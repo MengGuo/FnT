@@ -60,7 +60,7 @@ submission and guiding the revision, and the reviewers for their constructive
 feedback. All remarks have been carefully addressed. The main changes are
 summarized below; and detailed, point-by-point replies to every reviewer
 can be found on the subsequent pages. Changes in the
-paper are highlighted in \textcolor{blue}{blue}. Response references
+paper are highlighted in \textcolor{blue}{blue}. The response references
 use the revised numbering; reviewer quotations retain the original numbering.
 In particular, we have made the following \emph{major} changes in the revision:
 
@@ -139,48 +139,49 @@ structure and consistent notation, with any necessary deviations explicitly expl
 would make it easier for readers, especially those new to the subject, to connect the
 concepts across chapters.}
 \end{shaded*}
-\noindent\textbf{A:} Thank you for pointing out where the notation becomes harder
-to follow and for suggesting comments within the algorithms.
+\noindent\textbf{A:} Thank you for pointing out the notational burden and
+for suggesting comments within the algorithms. The revision now uses a common
+structure for the mobility models, distinguishes the related symbols explicitly, and
+adds comments explaining the main algorithmic steps.
 
-\textbf{Notation and symbol meanings.} Your comment about the later chapters
-highlights the need to make related quantities easy to identify when notation
-becomes more specialized. In Section~5.3.1 (p.~98), for example,
-$\widehat{\pi}^{\xi}$ identifies the time and location of each robot's
-detachment for request $\xi$. The symbol $\Pi^{\xi}$ maps each detached
-robot to its role location. Algorithm~5.5 (p.~103) carries both outputs into
-execution. The List of Symbols (p.~146) gives both meanings using the same
-symbols as Section~5.3.1.
+\textbf{Notation and symbol meanings.} Section~5.3.1 (p.~98) now distinguishes
+the detachment schedule $\widehat{\pi}^{\xi}$ from the role assignment
+$\Pi^{\xi}$. The former records when and where each robot leaves the backbone;
+the latter maps each detached robot to its role location. Algorithm~5.5 (p.~103)
+now passes both outputs to the execution procedure, and the List of Symbols
+(p.~146) now defines both quantities using the same notation as Section~5.3.1.
 
-\textbf{Algorithm readability.} Readers should be able to see
-the purpose of each block. The \texttt{\textbackslash tcc} comments in
-Algorithm~3.2 (p.~41) mark information exchange and verification of the
-current run on the updated model, the choice to resynthesize, repair, or
-retain that run, and the update after confirmed arrival. The loop carries
-the updated model and product forward. In Section~3.2.3, Algorithm~3.3
-(p.~47) checks the horizon before issuing a request. Algorithms~3.5 and~3.6
-(pp.~49--50) treat the requested action states as terminal targets in the
-forward detour searches.
+\textbf{Algorithm readability.} Algorithm~3.2 (p.~41) now includes
+\texttt{\textbackslash tcc} comments explaining the exchange of information,
+the verification of the current run, the choice to resynthesize, repair, or
+retain that run, and the recording of the executed step after arrival is confirmed.
+The accompanying explanation now makes clear
+that the loop carries the updated model and product forward. In Section~3.2.3,
+Algorithm~3.3 (p.~47) now checks the lookahead horizon before issuing
+an assistance request.
+Algorithms~3.5 and~3.6 (pp.~49--50) now explicitly treat the requested action
+states as terminal targets in the forward searches.
 
-\textbf{Common structure for mobility models.} You are right that the two
-mobility abstractions can use the same structure. Definition~2.3 in
-Section~2.1.3 (p.~17) and Eqs.~(3.4) and~(3.9) (pp.~42 and~44) use the
-same six fields for states, transitions, initial states, propositions,
-labels, and weights. In Section~3.2.1 (p.~43), the single navigation
-label $\sigma_{\mathcal{M}}$ now belongs to the action set of the composed
-model. The table in Section~3.2.2 (p.~44) relates each model's symbols to
-the six fields. The time-varying models in Sections~2.6 and~3.1
-(pp.~34 and~38) follow the same order.
+\textbf{Common structure for mobility models.} Definition~2.3 in
+Section~2.1.3 (p.~17) and Eqs.~(3.4) and~(3.9) (pp.~42 and~44) now use the
+same six fields for the states, transitions, initial states, propositions, labels,
+and weights. Section~3.2.1 (p.~43) now places the navigation label
+$\sigma_{\mathcal{M}}$ in the action set of the composed model. A table in
+Section~3.2.2 (p.~44) now relates the symbols of each model to the six common fields.
+The time-varying models in Sections~2.6 and~3.1 (pp.~34 and~38) now follow
+the same order and syntax.
 
-\textbf{Model-specific details.} In Section~3.2.2 (p.~44), the robot-specific
-weight $T_{\mathcal{M}}^i$ gives the travel duration used to schedule collaborations.
-The complete functionality model and conditional action map in Section~3.2.1
-(pp.~42--43) include the information needed for controller selection and checking
-action preconditions, respectively. Section~3.2.1 (p.~44)
-keeps each selected action in the projected plan so execution can select
-its controller. Section~3.2.2 (p.~44) explains the model extensions and
-places the idle action in the local-action set.
+\textbf{Model-specific details.} Section~3.2.2 (p.~44) now explains that the
+robot-specific weight $T_{\mathcal{M}}^i$ supplies the travel duration used
+to schedule the collaborations. Section~3.2.1 (pp.~42--44) now distinguishes the
+action labels needed to select the controller from the external valuations
+used to check the preconditions of each action. The projected plan now explicitly
+retains each selected action so that the execution procedure can select
+the corresponding controller.
+Section~3.2.2 (p.~44) now explains these extensions to the common mobility
+structure and explicitly includes the idle action among the local actions.
 
-We have made the following changes in the revision:
+Accordingly, we have made the following changes in the revision:
 \begin{itemize}
 \item \textbf{Notation and symbol meanings.} The definitions in
 \change{Section~5.3.1 (p.~98)} read
@@ -321,29 +322,34 @@ from the underlying dynamics. This is a reasonable choice of scope, but it shoul
 explicit. If continuous dynamics are not a focus of the monograph, presenting them later
 may improve the flow.}
 \end{shaded*}
-\noindent\textbf{A:} Thank you for pointing out the abrupt transition between the
-robot dynamics and the planning model, and for asking how the resulting plans are
-executed.
+\noindent\textbf{A:} Thank you for pointing out the abrupt transition between
+the robot dynamics and the planning model. The presentation now starts with the
+discrete motion abstraction and explains how the continuous dynamics are used
+to realize its transitions. The revised execution and complexity discussions also
+state what is assumed to be available before planning.
 
-\textbf{Motion model and transition construction.} Your suggestion to start with the
-weighted transition system provides a clearer order of presentation. The nonlinear
-dynamics describe how a local controller realizes an edge. For example, in
-Section~2.1.2 (p.~17), the feedback $u=k(y-x)$ steers a single integrator toward
-an interior point $y$ in an adjacent target cell. The motion stays in the convex union
-of the cells
-and enters the target in finite time. That controller justifies an edge in the nominal
-graph before planning. A robot can add edges online by applying the same feasibility
-test to its updated workspace information. Travel durations for collaboration scheduling
-come from each robot's motion model or execution data.
+\textbf{Motion model and transition construction.} Section~2.1.2 (pp.~16--17)
+now explains how local controllers justify an edge in the transition system.
+For example, the feedback controller $u=k(y-x)$ steers the robot
+toward an interior point $y$ in an adjacent cell. The motion remains in the
+convex union of the cells and reaches the target in finite time. This example
+now makes the feasibility test explicit before planning. The discussion also
+explains how the same test applies to edges added after workspace updates.
+The travel durations to schedule collaborations are now explicitly
+tied to the motion model and execution data of each robot.
 
-\textbf{Plan execution and complexity.} To answer your execution question, the
-supervisor advances on confirmed completion in the target region's admissible state
-set, which may also constrain heading or speed. If new sensing invalidates the active
-edge, the robot cancels the command and reports an interruption. The TIAGo example in
-Section~2.4.3 (p.~27) illustrates how navigation and supervisory behaviors carry out
-region goals and actions. Section~2.3.5 (p.~23) bounds the size of the translated task
-automaton. The search-time and memory bounds assume that automaton and the motion graph
-are already available.
+\textbf{Plan execution and complexity.} Section~2.3.4 (p.~23) now states that
+the planner advances only after the active controller completes its motion
+and the robot is confirmed to be in the admissible target state set. This set
+may constrain the heading or speed as well as the position.
+The execution rules now require cancellation of the active command and an
+interruption report if new sensing information invalidates the active transition. The
+existing TIAGo example in
+Section~2.4.3 (p.~27) also connects the navigation and supervisory behaviors
+to the execution of the specified region goals and actions. Section~2.3.5 (p.~23) now
+separates the size of the
+translated task automaton from the search-time and memory bounds, which
+assume that the task automaton and motion graph are already available.
 
 We have made the following changes in the revision:
 \begin{itemize}
@@ -394,37 +400,44 @@ material quickly. The earlier solutions rely on automata-based approaches, where
 discussion adopts a different methodology without clearly explaining the transition. A
 reader new to the subject may struggle to understand how this discussion relates to the
 preceding framework. The connection to the organization of Chapter 6 is also unclear. The
-chapter, titled ``Dynamic Uncertainty and Constraints,'' begins with an MDP representation
+chapter, titled ``Dynamic Uncertainty and Constraints'' begins with an MDP representation
 of the robot and its environment. However, the STL discussion does not appear to involve
 the same type of uncertainty, and its connection to the ``constraints'' component of the
 title is not clearly articulated. Explaining the motivation for introducing STL, the
 reason for the change in methodology, and the relationship to the chapter's themes would
 make this material feel more coherent with the rest of the monograph.}
 \end{shaded*}
-\noindent\textbf{A:} Thank you for pointing out that the link to the earlier LTL
-chapters and the role of the final section in Chapter~6 needed clarification.
+\noindent\textbf{A:} Thank you for pointing out the missing connection to the
+earlier LTL chapters. We have replaced the standalone STL presentation with
+a description of bounded-time LTL tasks to keep the task language consistent
+with the LTL framework
+of the paper. Section~6.3 now explains both the connection to automata and its
+distinct role within Chapter~6.
 
-\textbf{From LTL to bounded-time tasks.} The earlier LTL formulation provides a
-natural starting point, as you suggest. The propositions still record Boolean conditions,
-such as whether the team is inside a region. A bounded operator specifies when a condition
-must hold. For example, $\mathsf{F}_{[0,h]}a$ is true if $a$ holds at a sample within
-$h$ seconds. This is a bounded fragment of metric temporal logic on the sampling grid
-(Koymans, 1990). The interval can be expanded into ordinary LTL next steps on that grid
-(Alsmann and Lange, 2025). The optimizer uses the same sample indices when it scores
-waypoint perturbations, including those inside nested time windows.
+\textbf{From LTL to bounded-time tasks.} Section~6.3 (p.~125) now defines the
+task language as a bounded fragment of metric temporal logic evaluated on a
+sampling grid (Koymans, 1990). The propositions record Boolean conditions, such as
+whether the team is inside a region, and the bounded operators specify when these
+conditions must hold. For example, $\mathsf{F}_{[0,h]}a$ requires $a$ to hold
+at a sample within $h$ seconds. The revised discussion now explains how these
+intervals expand into ordinary LTL next steps on the grid (Alsmann and Lange,
+2025). The optimizer now explicitly uses the same sample indices for the waypoint
+perturbations, including those inside nested time windows.
 
-\textbf{Trajectory optimization and the role of Section~6.3.} As you note, the
-uncertainty in Sections~6.1 and~6.2 concerns transition outcomes and target forecasts,
-respectively. Section~6.3 addresses deadlines, formations, and connectivity under a
-given task and sampled motion model. The space-time construction of Maity and Baras
-(2015) shows how to plan bounded-time tasks using LTL and automata. In Section~6.3,
-two trajectories may both satisfy the same formula and offer different formation or
-connectivity margins. The search uses a surrogate built from those margins,
-following the quantitative semantics of Fainekos and Pappas (2009) and Donz\'e and
-Maler (2010). The Gaussian-process prior supplies provisional trajectories for
-robots that have yet to be planned. In final verification, a finite automaton tests
-whether exact task robustness is strictly positive using the optimized trajectories
-of the complete team.
+\textbf{Trajectory optimization and the role of Section~6.3.} The Chapter~6
+introduction (p.~109) now explains that Sections~6.1 and~6.2 address the
+uncertainty in the transition outcomes and target forecasts, respectively.
+It identifies the timing and geometric constraints under a given task and
+sampled motion model as the focus of Section~6.3.
+Section~6.3 now cites the space-time construction of Maity and Baras (2015)
+to explain the link to LTL and automata. It also now distinguishes the numerical
+search surrogate from the exact final verification. The surrogate incorporates
+the formation and connectivity margins, following Fainekos and Pappas (2009)
+and Donz\'e and Maler (2010). The mean trajectories from the Gaussian-process
+priors supply the provisional trajectories for the robots that have not yet
+been planned. The final verification now uses a finite automaton to evaluate
+the optimized trajectories of the complete team and determine whether the exact
+task robustness is strictly positive.
 
 We have made the following changes in the revision:
 \begin{itemize}
@@ -484,29 +497,40 @@ demonstrate the qualitative and quantitative differences among the solutions dev
 successive chapters and show how additional modeling assumptions or capabilities affect
 the results.}
 \end{shaded*}
-\noindent\textbf{A:} Thank you for suggesting a running example. Returning to a familiar
-mission makes it easier to see what each method contributes.
+\noindent\textbf{A:} Thank you for suggesting a running example.
+Section~1.3.7 (pp.~13--14) now introduces a recurring service mission, and the
+opening paragraphs of the case-study sections in Chapters~2--6 now revisit
+small variants of that setting.
+These variants connect the chapters while making their different task inputs
+and motion assumptions explicit.
 
-\textbf{A shared setting for local and team tasks.} The same rooms and service order
-provide a useful starting point. The method in Chapter~3 takes the robots' individual
-tasks as inputs. For example, robot~1 is assigned inspection at $A$ and delivery at
-$D$, while robot~2 is responsible for $E$. In Chapter~4, the planner
-receives the team requirement and decides who does each service. It can assign the
-inspection to robot~2 and the delivery to robot~1, with delivery starting after
-inspection finishes.
-With the same layout and services, readers can see how changing where the task
-is specified changes the decision the planner must make.
+\textbf{A shared setting for local and team tasks.} The examples in
+Sections~3.3 and~4.4 (pp.~51 and~77) now use the same rooms and service order
+to illustrate the distinction between the prescribed local tasks and a team task.
+In Chapter~3, robot~1 is assigned the inspection service at $A$ and the
+delivery service at $D$, while robot~2 is responsible for the service at $E$. In
+Chapter~4, the planner instead receives the
+team requirement and decides who performs each service. It may assign
+the inspection to robot~2 and the delivery to robot~1, with the delivery
+starting after the inspection finishes. The shared setting now makes clear how
+changing the task
+input changes the planning decision; the local-task and team-task formulations
+remain distinct.
 
-\textbf{Motion uncertainty and comparison.} The corridor layout also provides a familiar
-setting for introducing uncertainty. In Chapter~2, the motion plan selects feasible region
-transitions. In the MDP variant, the same traversal command can lead to different
-outcomes. The policy uses the observed region and the task progress recorded by
-the automaton, and planning accounts for the probability of safe return.
-Your point about quantitative comparison
-is well taken. To attribute a difference in runtime or success rate to the methods,
-a comparison would require matched planning inputs, execution assumptions,
-and performance measures. The stochastic corridor is an illustrative variant.
-The simulations in Section~6.4 address moving targets and timed formation.
+\textbf{Motion uncertainty and comparison.} Section~6.4 (pp.~134--135) now
+revisits the corridor as an illustrative variant of the uncertain motions.
+The motion planner in Chapter~2 selects a sequence of feasible region
+transitions, whereas the execution of a traversal command in the MDP can have
+different outcomes. The policy uses the observed region and the task progress
+recorded by the automaton, and the planning procedure accounts for the
+probability of a safe return. Your suggestion
+of quantitative comparisons is valuable, but differences in runtime or success
+rate can be attributed to the methods only when the planning inputs, execution
+assumptions, and performance measures are matched. Section~1.3.7 (p.~14) now
+states this limitation explicitly. Moreover, the corridor variant illustrates the
+modeling differences. The simulations in Section~6.4 address the problems
+of task coordination with moving targets and planning under timed
+formation requests.
 
 We have made the following changes in the revision:
 \begin{itemize}
@@ -563,32 +587,38 @@ Technology, 2014. doi:10.7907/TGFR-SS39.
 \href{https://johnbaras.com/wp-content/uploads/2020/10/15-08-MCC-2015-Final-Pub-Ver.pdf}%
 {``Motion planning in dynamic environments with bounded time temporal logic
 specifications.''} In
-\emph{2015 23rd Mediterranean Conference on Control and Automation (MED)}.
-IEEE, 2015. Author-hosted paper.
+\emph{23rd Mediterranean Conference on Control and Automation (MED)}.
+IEEE, 2015.
 \end{shaded*}
-\noindent\textbf{A:} Thank you for pointing us to Wolff (2014) and Maity and Baras
-(2015). Your comment helped us clarify how the final section relates to the
-automata-based methods in the earlier chapters.
+\noindent\textbf{A:} Thank you for pointing us to the additional references in Wolff (2014) and Maity and
+Baras (2015). Section~1.2.2 (p.~4) now discusses the mixed-integer alternative,
+and Section~6.3 now adopts the automata-based interpretation of bounded-time
+LTL tasks and describes the final verification of the candidate trajectories. Both
+references are now cited in the relevant
+discussions.
 
-\textbf{Alternative formulations.} Mixed-integer encodings merit discussion
-alongside automata-based synthesis, as you suggest. Wolff's thesis gives both an
-automaton-guided reachability formulation and a mixed-integer linear encoding
-of LTL constraints on continuous trajectories. The earlier chapters use
-accepting runs to organize plan repair, task decomposition, and coordination.
-The two constructions in the thesis place this choice in a broader context.
+\textbf{Alternative formulations.} The revised discussion now acknowledges
+that the thesis of Wolff develops both an automaton-guided formulation of
+constrained reachability and mixed-integer linear encodings of LTL constraints
+on continuous trajectories.
+These alternatives place the emphasis of the paper on accepting runs for plan repair,
+task decomposition, and coordination in a broader methodological context.
+Section~6.3.1 (p.~128) now also cites this work when discussing the
+mixed-integer constraints on the trajectory variables.
 
-\textbf{Automata for bounded-time robustness.} As you point out, Maity and Baras
-(2015) use a space-time abstraction to handle bounded requirements with LTL
-planning. In Section~6.3, the sample index records time, and a finite automaton
-tracks the part of the bounded-time formula that remains to be checked. At each
-threshold it reads the literals whose signed margins meet that threshold.
-For a nonconstant formula, the largest accepted leaf margin gives the exact
-robustness. A formula that reduces to true or false has exact robustness
-$+\infty$ or $-\infty$, respectively. In the optimization, a true root contributes
-zero to the task robustness term, and a false root makes the search return failure.
-Collaborative optimal transport generates candidate trajectories using a surrogate
-score. Final verification uses a single automaton pass to test whether the exact
-robustness of a complete candidate is strictly positive.
+\textbf{Automata for bounded-time robustness.} Section~6.3 (p.~125) now
+explains how Maity and Baras (2015) augment a spatial abstraction with time
+to express \emph{bounded requirements} through LTL. Section~6.3.2 (pp.~128--129)
+now gives the automaton used to evaluate the exact task robustness on the
+sampling grid. At each threshold, it reads the literals whose signed margins meet that
+threshold and tracks the part of the formula that remains to be checked.
+For a nonconstant
+formula, the largest accepted leaf margin gives the exact robustness.
+The revised text now distinguishes this exact value from the optimization
+convention. The collaborative optimal transport
+procedure still generates the candidate trajectories using a numerical surrogate.
+The final verification now uses a single automaton pass to test whether the
+exact robustness of a complete candidate is strictly positive.
 
 We have made the following changes in the revision:
 \begin{itemize}
@@ -630,13 +660,18 @@ from clarification.}
 \noindent\emph{1. In Definition 2.2, must the set $\pi_i$ be
 connected? More generally, what topological assumptions are required?}
 \end{shaded*}
-\noindent\textbf{A:} Thank you for this question. Definition~2.2 allows $\pi_i$ to be
-disconnected. Each region
-must be measurable, have well-defined membership, and carry a uniform label.
-An edge from $\pi_i$ to $\pi_j$ requires a controller that respects its input limits
-and takes every admissible state in $X_{\pi_i}$ to $X_{\pi_j}$ in finite time while
-the position stays in $\pi_i\cup\pi_j$. If reachability depends on the region
-component or entry orientation, a finer state partition can distinguish those cases.
+\noindent\textbf{A:} Thank you for this question. The discussion after
+Definition~2.2 (pp.~16--17) now explicitly states the topological and control
+requirements. A region $\pi_i$ may be disconnected, but it must be measurable,
+have well-defined membership, and carry a uniform label. An edge to $\pi_j$
+requires a controller that respects its input limits and takes every admissible
+state in $X_{\pi_i}$ to $X_{\pi_j}$ in finite time while the position stays in
+$\pi_i\cup\pi_j$. The revised discussion now explains that the abstraction
+must split the region or retain entry-state information if the required
+reachability depends on its connected component or entry orientation.
+Algorithms~2.2 and~3.2 (pp.~23 and~41) and the action-execution rules in
+Section~3.2.1 (pp.~43--44) now explicitly check the corresponding admissible
+state sets at the execution handoffs.
 
 We have made the following changes in the revision:
 \begin{itemize}
@@ -671,11 +706,14 @@ after confirming completion in $X_{\pi_{\mathcal{M}}}$.}
 \noindent\textbf{Q:} \emph{2. How is the Eval function defined in Section
 3.1.1, approximately three lines above equation (3.2)?}
 \end{shaded*}
-\noindent\textbf{A:} Thank you for requesting this clarification. For a label $l\subseteq
-AP$, $\texttt{Eval}(l)$ is its binary
-membership vector in the fixed order $(a_1,\cdots,a_K)$. Its $k$th entry equals $1$
-when $a_k\in l$ and equals $0$ otherwise. The $\ell_1$ distance between two such
-vectors counts the propositions on which their labels differ.
+\noindent\textbf{A:} Thank you for requesting this clarification.
+Section~2.5.1 (p.~29) now defines $\texttt{Eval}$ before it is used in
+Eq.~(2.21). For a label $l\subseteq AP$, $\texttt{Eval}(l)$ is its binary
+membership vector in the fixed order $(a_1,\cdots,a_K)$: the $k$th entry is $1$
+when $a_k\in l$ and $0$ otherwise. The $\ell_1$ distance therefore counts
+the propositions on which two labels differ. The same section (p.~30) now
+also explains how this distance is evaluated for a Boolean guard represented
+by an ordered binary decision diagram.
 
 We have made the following changes in the revision:
 \begin{itemize}
@@ -699,20 +737,22 @@ on the path can retain their bits in $\texttt{Eval}(l)$.}
 equation (3.3)? Other ways of combining task feasibility and environment transitions seem
 possible. A brief explanation of this choice would be helpful.}
 \end{shaded*}
-\noindent\textbf{A:} Thank you for raising this point. The linear combination prices
-specification mismatches
-in the same units as motion cost. The environment transition relation
-determines which edges the robot can execute. Among runs made up of those edges,
-one unit less of accumulated mismatch justifies up to $\alpha$ units of extra
-motion cost. The sum gives each edge a nonnegative scalar weight, so the relaxed
-product uses the same prefix-suffix shortest-path search as the standard product.
+\noindent\textbf{A:} Thank you for raising this point. The paragraph after
+Eq.~(2.22) in Section~2.5.1 (pp.~29--30) now explains the role of the linear
+combination and identifies alternatives. The environment transition relation
+determines which motions are feasible. Among runs using those edges, reducing
+the accumulated mismatch by one unit offsets $\alpha$ units of motion cost.
+This nonnegative scalar edge cost allows the same prefix-suffix shortest-path
+search as in the standard product.
 
-A lexicographic objective would minimize mismatch first and use motion cost
-to break ties. If some propositions are more important than others, a weighted
-distance can assign them higher mismatch costs. Section~2.5.2 requires
-each transition to respect the hard automaton's guard and the run to meet
-its B\"uchi acceptance condition. The latter also covers requirements such
-as recurrent charging.
+The revised paragraph now also discusses a lexicographic objective, which
+first minimizes the specification mismatch and then uses the motion cost to
+break ties. It also discusses a proposition-weighted distance, which assigns
+higher costs to more important mismatches. Section~2.5.2 now
+explicitly requires both the transition guards of the hard automaton and its
+B\"uchi acceptance condition, including requirements such as recurrent
+charging. The search interfaces now retain the start states compatible with
+the executed history and the original suffix weight when a plan is resynthesized.
 
 We have made the following changes in the revision:
 \begin{itemize}
@@ -745,20 +785,22 @@ valuable. In addition, quantities used in a theorem statement should preferably 
 before or within the statement, rather than introduced only in the proof, as is the case
 for $\underline{\alpha}$.}
 \end{shaded*}
-\noindent\textbf{A:} Thank you for this question. You can compute a sufficient threshold
-from any satisfying
-run. In the standard product $\mathcal{A}_p$, find an accepting state reachable
-from an initial state and a nonempty cycle through it. Evaluate the cost
-$C_{\textup{feas}}$ of this prefix-suffix run with the same $\gamma$ used in the
-relaxed objective, including the suffix closing edge. Then choose
-$\alpha>C_{\textup{feas}}/\min\{1,\gamma\}$. Any such run is sufficient, and a
-lower-cost run gives a tighter bound.
+\noindent\textbf{A:} Thank you for this question. Theorem~2.1 (p.~31) now
+defines a computable sufficient threshold within its statement, and the
+following discussion explains how to obtain it. You can use any satisfying
+prefix-suffix run of the standard product $\mathcal{A}_p$: find an accepting
+state reachable from an initial state and a nonempty cycle through it, then
+evaluate its cost $C_{\textup{feas}}$ with the same suffix weight $\gamma$
+used in the relaxed objective, including the closing edge. Choosing
+$\alpha>C_{\textup{feas}}/\min\{1,\gamma\}$ is sufficient. A lower-cost
+satisfying run gives a tighter bound, but optimality of this run is not needed.
 
-A positive mismatch contributes at least $1$ on the prefix or $\gamma$ on
-the suffix. The strict inequality makes every run with positive distance cost
-more than the satisfying run. An exhaustive search with no reachable accepting
-cycle establishes infeasibility. If the search stops early without a run,
-feasibility remains unresolved.
+The revised proof now makes the reason explicit. A positive mismatch
+contributes at least $1$ on the prefix or $\gamma$ on the suffix, so the
+strict inequality makes any run with positive distance cost more than the
+chosen satisfying run. The discussion now also distinguishes an exhaustive
+search finding no reachable accepting cycle, which establishes infeasibility,
+from a search stopped early without a run, which leaves feasibility unresolved.
 
 We have made the following changes in the revision:
 \begin{itemize}
@@ -833,23 +875,25 @@ and $(90,1)$, respectively.}
 is satisfied in practice and when it is likely to be violated. Examples of both situations
 would help readers assess its applicability.}
 \end{shaded*}
-\noindent\textbf{A:} Thank you for asking about feasibility. A request meets
-Assumption~3.1 when feasible replies
-cover all required roles with distinct helpers by $t_m+T$, where $t_m$ is the
-request time and $T$ is a common bound. For example, a robot at a service station
-may need one helper to hold a fixture and another to inspect it. If the reserved
-pair becomes free within $B$ of the request and their feasible replies arrive
-within a further $D$, the assignment is feasible by $t_m+B+D$.
+\noindent\textbf{A:} Thank you for asking when this assumption holds.
+Section~3.2.3 (p.~51) now gives examples where Assumption~3.1 holds or fails
+and states the additional conditions needed for progress. A request satisfies
+the assumption when a set of feasible replies covers all required roles with distinct
+helpers by $t_m+T$, where $t_m$ is the request time and $T$ is a uniform bound.
+For example, a service-station task may require one helper to hold a fixture
+and another to inspect it. If a reserved pair becomes free within $B$ of the
+request and their feasible replies arrive within a further $D$, an assignment
+is feasible by $t_m+B+D$.
 
-If the same robot is the only available helper for both roles, the assignment
-remains infeasible until a second compatible helper is available. A blocked route, lost
-communication, or repeated rejection can likewise prevent a uniform bound.
-
-A feasible assignment is committed after the selected helpers acknowledge
-validated schedules. Reservations prevent competing commitments, and observed
-completion releases each helper. Pending requests are retried every $D_i>0$
-time units. The completion guarantee also assumes that each robot makes
-finitely many revisions while its task is pending.
+The revised discussion now contrasts this case with one robot being the only
+compatible helper for both roles, a persistent route blockage, lost
+communication, or repeated rejection. These situations can prevent a uniform
+bound. The execution rules now also specify the reservations, the finite
+confirmation deadlines, the acknowledgements of the proposed schedules, and
+the release of the helpers after completion is observed.
+Pending requests are retried every $D_i>0$ time units. The completion guarantee
+now explicitly requires a compatible accepting continuation while retrying
+and finitely many revisions while each task is pending.
 
 We have made the following changes in the revision:
 \begin{itemize}
@@ -931,7 +975,7 @@ up very well. What I particularly like is that each section has a well-defined p
 formulation. I have some minor comments below.}
 \end{shaded*}
 \noindent\textbf{A:} We sincerely thank you for your careful review and constructive
-suggestions. We appreciate your positive assessment of the paper's structure and
+suggestions. We appreciate your positive assessment of the structure of the paper and
 its well-defined problem formulations. Your comments helped us identify where
 clearer definitions, consistent notation, and stronger links between the single-robot
 foundations and the subsequent multi-robot methods would benefit the reader. Below,
@@ -945,27 +989,30 @@ the robot is in the corresponding region. This unnecessarily leads to exponentia
 explosion. With n regions, we need $2^n$ propositions to represent it. However, a robot
 can only be in 1 region at a time (as correctly noted).}
 \end{shaded*}
-\noindent\textbf{A:} Thank you for pointing out the possible redundancy in the
-location encoding. You are right that the robot occupies only one region at a
-time, and the presentation should make this restriction explicit.
+\noindent\textbf{A:} Thank you for pointing out the possible redundancy in
+the location encoding. Section~2.1.1 (pp.~15--16) now distinguishes the number
+of location propositions from the number of their Boolean valuations, and
+Definition~2.1 now explicitly restricts the location labels to singleton sets.
+This makes the one-region-at-a-time restriction clear.
 
-\textbf{Location propositions and admissible labels.} The distinction is between
-the number of propositions and the number of their Boolean valuations.
-For $N$ regions, $AP_r$ contains $N$ propositions. Its power set contains
-$2^N$ valuations, of which only the $N$ singleton sets can represent the robot's
-location. For example, a robot in $\pi_2$ has location valuation $\{a_{r,2}\}$;
-its full label may also include workspace-property propositions from $AP_p$.
-Using a proposition for each region lets an LTL task name individual
-destinations while the partition ensures a unique location at each step.
+\textbf{Location propositions and admissible labels.} For $N$ regions,
+$AP_r$ contains $N$ propositions; its power set contains $2^N$ valuations.
+Only the $N$ singleton sets represent admissible robot locations.
+For example, a robot in $\pi_2$ has location valuation $\{a_{r,2}\}$, while
+its full label may also contain workspace-property propositions from $AP_p$.
+The revised explanation now makes clear that a proposition for each region
+lets the task name individual destinations without admitting simultaneous
+occupancy of several regions. It also specifies the ownership convention
+for the shared boundaries between regions.
 
-\textbf{Size of the planning model.} The motion abstraction has $N$ region
-states. Product construction evaluates the label of each such state against
-the task automaton; it does not require creating a state for every Boolean
-valuation. With $|Q|$ task-automaton states, the product has at most $N|Q|$
-states, as discussed in Section~2.3.5 (pp.~23--24).
-The exponential dependence on formula size in that analysis concerns the
-LTL-to-automaton translation. Thus the location encoding does not itself
-require a motion abstraction with $2^N$ states.
+\textbf{Size of the planning model.} The revised text now explicitly states
+that the motion abstraction has $N$ region states and does not enumerate
+$2^N$ valuations. The product construction evaluates the assigned label of each region
+against the task automaton. With $|Q|$ automaton states, the product has at most
+$N|Q|$ states, as discussed in Section~2.3.5 (pp.~23--24).
+The exponential dependence on the formula size concerns the translation from
+LTL to an automaton, rather than an increase in the number of motion states
+caused by the location encoding.
 
 We have made the following changes in the revision:
 \begin{itemize}
@@ -991,12 +1038,12 @@ propositions satisfy $L(\pi_i)\cap AP_r=\{a_{r,i}\}$.}
 \noindent\textbf{Q:} \emph{Definition 2.2: Please specify whether $t_s$ and
 $t_f$ are given or we should interpret this as they exist.}
 \end{shaded*}
-\noindent\textbf{A:} Thank you for pointing out this ambiguity. You are right that
-these quantifiers should be explicit. The starting time $t_s\geq 0$ can be any
-given time. For each such $t_s$ and admissible initial state $x_s$, the same
-navigation controller must reach the target at some finite time $t_f>t_s$.
-The arrival time is therefore required to exist and may depend on $x_s$ and
-$t_s$; it is not prescribed in advance.
+\noindent\textbf{A:} Thank you for pointing out this ambiguity.
+Definition~2.2 (p.~16) now states the quantifiers explicitly: $t_s\geq0$ is
+any given starting time, and for every admissible initial state $x_s$, the
+same navigation controller must reach the target at some finite $t_f>t_s$.
+The arrival time is required to exist and may depend on $x_s$ and $t_s$;
+it is not prescribed in advance.
 
 We have made the following changes in the revision:
 \begin{itemize}
@@ -1016,11 +1063,11 @@ $t\in[t_s,t_f]$.}
 prevents a symbolic transition...". It's unclear what "latter" means in this
 context.}
 \end{shaded*}
-\noindent\textbf{A:} Thank you for pointing out this ambiguity. You are right that
-``the latter'' does not identify the condition clearly. It refers to requiring the
-robot's position to remain within $\pi_i\cup\pi_j$ throughout $[t_s,t_f]$.
-This excludes visits to a third region that would be omitted from the symbolic
-transition.
+\noindent\textbf{A:} Thank you for pointing out this ambiguity. The sentence
+after Definition~2.2 now replaces ``the latter'' with an explicit reference
+to the position constraint. That constraint requires the position to remain
+in $\pi_i\cup\pi_j$ throughout $[t_s,t_f]$, excluding visits to a third
+region that would be omitted from the symbolic transition.
 
 We have made the following changes in the revision:
 \begin{itemize}
@@ -1037,13 +1084,14 @@ transition from visiting other regions absent from the discrete plan.}
 logic formulas are evaluated over these infinite words..." I believe the notion of "words"
 has not been introduced.}
 \end{shaded*}
-\noindent\textbf{A:} Thank you for pointing out this omission. You are right that
-``word'' should be introduced before it is used. Here a symbol is a set of atomic
-propositions true at one symbolic step. A word is a sequence of these symbols,
-and the labels along an infinite path form its infinite word, or trace.
-The state sequence $\tau$ describes the robot's motion through regions, and
-$\texttt{trace}(\tau)$ supplies the proposition sequence used to evaluate the LTL
-task. Definition~2.5 (p.~18) then states the semantics over this alphabet.
+\noindent\textbf{A:} Thank you for pointing out this omission. The paragraph
+after Definition~2.3 now introduces symbols, words, and traces before using
+them to explain the evaluation of temporal logic formulas. A symbol is the
+set of atomic
+propositions true at one symbolic step, and a word is a sequence of these
+symbols. The state sequence $\tau$ describes motion through regions, while
+$\texttt{trace}(\tau)$ gives the corresponding proposition sequence.
+Definition~2.5 (p.~18) then states the LTL semantics over this alphabet.
 
 We have made the following changes in the revision:
 \begin{itemize}
@@ -1064,17 +1112,20 @@ arbitrarily since the definition does not relate these elements to $\varphi$. Bu
 Lemma 2.1 states that this arbitrary construction ensures that the accepted language of
 $\mathcal{A}_{\varphi}$ is the language generated by $\varphi$.}
 \end{shaded*}
-\noindent\textbf{A:} Thank you for pointing out this gap. You are right that the
-tuple structure alone leaves the connection to $\varphi$ unspecified. An automaton
-associated with $\varphi$ must satisfy
-$\mathcal{L}_{\omega}(\mathcal{A}_{\varphi})=\texttt{Words}(\varphi)$;
-arbitrary choices of its components need not meet this condition. Lemma~2.1
-asserts that such an automaton can be constructed for every LTL formula, using
-the translation result in Theorem~5.41 of Baier and Katoen (2008). The subsequent
-product and satisfaction arguments rely on this language equivalence. Finite
-sc-LTL plans additionally use good-prefix acceptance with absorbing accepting
-states. Primed and tilde relaxations use the language guarantees stated for
-their respective constructions.
+\noindent\textbf{A:} Thank you for pointing out this gap. Definition~2.8
+(p.~20) now explicitly requires the associated automaton to accept exactly
+the infinite words satisfying $\varphi$. This condition was missing from the
+previous definition; an arbitrary tuple of automaton components need not
+satisfy it. Lemma~2.1 now states the existence of a construction with
+$\mathcal{L}_{\omega}(\mathcal{A}_{\varphi})=\texttt{Words}(\varphi)$,
+and its proof now cites the translation result in Theorem~5.41 of Baier and
+Katoen (2008).
+
+The subsequent arguments for the product construction and task satisfaction
+now explicitly use this language equivalence. The finite sc-LTL constructions now
+specify good-prefix
+acceptance with absorbing accepting states, while the primed and tilde
+relaxations retain the language guarantees of their respective constructions.
 
 We have made the following changes in the revision:
 \begin{itemize}
@@ -1136,14 +1187,13 @@ about what to do when the specification $\varphi$ is not satisfiable. It's uncle
 what this has to do with coordination. I feel like it fits Chapter 2 better.}
 \end{shaded*}
 \noindent\textbf{A:} Thank you for pointing out this organizational issue.
-You are right that these two constructions address single-robot synthesis
-rather than coordination. They belong with the nominal planning framework
-in Chapter~2. Task relaxation and hard--soft specifications now form
-Sections~2.5.1 and~2.5.2, respectively. Their mathematical constructions
-and algorithms are retained. Chapter~3 uses these local planning tools
-when observations or received information require a robot to revise its
-plan. The coordination mechanism in Section~3.1 exchanges task-relevant
-workspace information between robots.
+We have moved task relaxation and hard--soft specifications from Chapter~3
+to Sections~2.5.1 and~2.5.2, respectively. These single-robot constructions
+and their algorithms now follow the nominal synthesis procedure in Chapter~2.
+Chapter~3 now focuses on their use
+within coordination: Section~3.1 exchanges task-relevant workspace information,
+and each robot applies the local planning tools when observations or received
+information require a plan revision.
 
 We have made the following changes in the revision:
 \begin{itemize}
@@ -1175,15 +1225,15 @@ The chapter roadmaps and response references follow this organization.
 section has nothing to do with robot coordination. Consider moving it to Chapter
 2.}
 \end{shaded*}
-\noindent\textbf{A:} Thank you for this suggestion. You are right that
-incorporating one robot's observations and revising its plan are single-robot
-operations, even when the same routine is later used by a team. This material
-belongs with the planning foundations in Chapter~2. Section~2.6 now develops
-online sensing, model updates, and a safe continuation compatible with the
-executed history. Chapter~3 begins with collaborative knowledge transfer:
-robots exchange task-relevant labels and apply the Section~2.6 routine to
-their own models. The update equations, revision algorithm, and conditional
-validity and safety guarantees retain their mathematical content.
+\noindent\textbf{A:} Thank you for this suggestion. We have moved the
+single-robot sensing and plan-adaptation material to Section~2.6 in Chapter~2.
+It now describes how a single robot incorporates its observations, updates
+its model, and computes a safe continuation compatible with the executed
+history, alongside the other planning foundations.
+Chapter~3 now begins with collaborative knowledge transfer: robots exchange
+task-relevant labels and apply the Section~2.6 routine to their own models.
+This placement now separates the local adaptation routine from the
+information exchange that enables coordination between robots.
 
 We have made the following changes in the revision:
 \begin{itemize}
@@ -1212,18 +1262,24 @@ this separation; later method references use the revised numbering.
 \noindent\textbf{Q:} \emph{Section 3.1.4: Unlike earlier sections, this
 section does not have a precise problem formulation.}
 \end{shaded*}
-\noindent\textbf{A:} Thank you for pointing this out. You are right that
-the coordination decisions and their requirements should be stated explicitly.
-Here the decisions are the task-relevant messages sent to current neighbors
-and the local plan updates after sensing or communication. Each robot retains
-its own motion model and hard and soft tasks; received labels update its
-workspace knowledge. The required continuation must be compatible with the
-executed history and preserve validity and hard-task satisfaction on the
-current model. Exact resynthesis minimizes the local relaxed cost in
-Eq.~(2.31); local repair need not attain that minimum. The guarantee requires
-an initial safe accepting run and a compatible safe continuation after each
-update. Theorem~3.1 (p.~40) applies during uninterrupted execution when each
-required search or revision succeeds before the affected transition is executed.
+\noindent\textbf{A:} Thank you for pointing out the missing problem
+formulation. Section~3.1 (pp.~38--39) now states the knowledge-transfer
+problem explicitly in Problem~3.1, before presenting the synthesis procedure.
+It specifies the inputs, the decisions governing message exchange and local
+plan updates, the optimization objective, and the conditions for feasibility
+and execution.
+
+Each robot retains its own motion model and hard and soft tasks; received
+labels update its workspace knowledge. The required continuation is compatible
+with the executed history and preserves validity and hard-task satisfaction
+on the current model. The formulation now distinguishes the exact resynthesis
+procedure, which minimizes the local relaxed cost in Eq.~(2.31), from the local
+repair procedure,
+which need not attain that minimum. It also now states the need for an initial
+safe accepting run and a compatible safe continuation after every update.
+Theorem~3.1 (p.~40) now explicitly limits its guarantee to uninterrupted
+execution in which every required search or revision succeeds before the
+affected transition is executed.
 
 We have made the following changes in the revision:
 \begin{itemize}
@@ -1256,24 +1312,27 @@ exactly the same as LTL as an sc-LTL formula is also an LTL formula but the arti
 not make this obvious for those who don't know these logics.}
 \end{shaded*}
 \noindent\textbf{A:} Thank you for suggesting that sc-LTL be defined before
-it is used in the examples and for pointing out the reference after Eq.~(4.1).
-You are right that its relationship with LTL should be explicit. An sc-LTL
-formula uses LTL operators and the same infinite-word semantics, with a
-restricted grammar in positive normal form. Its satisfaction can be certified
-by a finite good prefix: every infinite continuation of that prefix satisfies
-the formula. A satisfying execution of the tasks in Section~3.3 and Chapter~4
-can therefore be certified after finitely many symbolic steps. Persistent
-surveillance such as $\square\Diamond a$ requires recurring behavior and has
-no such finite certificate. The good-prefix convention in Section~2.2.1 is
-supported by Kupferman and Vardi (2001).
+its use. Section~2.2.1 (pp.~18--19) now defines the syntactically co-safe
+fragment and explains its relationship to LTL before the later examples.
+The explanation after Eq.~(4.1) now refers to this definition explicitly.
+An sc-LTL formula uses LTL operators and the same infinite-word semantics,
+with a restricted grammar in positive normal form. Its satisfaction can be
+certified by a finite good prefix: every infinite continuation of that prefix
+satisfies the formula.
+The revised discussion now cites Kupferman and Vardi (2001) for this convention.
+This explains why the tasks in Section~3.3 and Chapter~4 admit finite
+certificates, whereas persistent surveillance such as $\square\Diamond a$
+requires recurring behavior.
 
-This distinction also matters in the later methods. A finite product must
-read both the initial and terminal labels and stop at an accepting prefix,
-including a zero-transition plan when the initial label suffices. In Chapter~6,
-the complete safe-return and recurring response rules remain general LTL.
-The online planner handles the residual sc-LTL obligations released so far;
-finishing that finite batch does not certify a rule governing future releases.
-Monitoring therefore continues when the current batch is empty.
+The later finite-plan constructions now explicitly read the labels at both
+the initial and terminal states and stop at an accepting prefix, including
+a zero-transition
+plan when the initial label suffices. Chapter~6 now also distinguishes the
+general LTL rules governing safe return and recurring responses from the
+residual sc-LTL obligations that have already been released. Finishing that finite
+batch does not
+certify the rules governing future releases, so the online planner now explicitly
+continues monitoring when the current batch is empty.
 
 We have made the following changes in the revision:
 \begin{itemize}
@@ -1372,15 +1431,16 @@ $\varphi_i$ or a relaxed version of it but this coordination and relaxation does
 really take into account the global specification. I'd just avoid using "bottom-up" and
 "top-down" in the title.}
 \end{shaded*}
-\noindent\textbf{A:} Thank you for pointing out that the titles could suggest
-two approaches to the same planning problem. You are right that the chapters
-start from different specifications. Chapter~3 takes prescribed local formulas
-$\varphi_i$ and coordinates information exchange or assistance between robots.
-Local task relaxation also concerns those supplied formulas; it does not derive
-a team mission. Chapter~4 starts from a team-level specification and determines
-its subtasks, temporal dependencies, and robot assignments. The distinction
-concerns the task inputs and planning decisions, so the titles should identify
-those inputs directly.
+\noindent\textbf{A:} Thank you for pointing out that the titles suggested
+two approaches to the same problem. We have removed ``bottom-up'' and
+``top-down'' from the chapter titles. The titles of Chapters~3 and~4 now
+identify local and global task specifications, respectively, and their
+introductions now explain the different task inputs and planning decisions.
+Chapter~3 takes the prescribed local formulas $\varphi_i$ and coordinates
+the exchange of information or the provision of assistance between robots;
+the local task relaxation concerns
+those supplied formulas. Chapter~4 starts from a team-level specification
+and determines its subtasks, temporal dependencies, and robot assignments.
 
 We have made the following changes in the revision:
 \begin{itemize}
@@ -1427,24 +1487,21 @@ can introduce the notation of Eq (4.1) here, i.e., say that this is ltl(AP). Or 
 just remove this notation and just say in Equation 4.1 that you consider sc-LTL formula
 over $\mathbf{p}\cup\mathbf{a}\cup\mathbf{c}$.}
 \end{shaded*}
-\noindent\textbf{A:} Thank you for pointing out that the formula-set notation
-needs a definition before its use. You are right that this should be clear
-from Chapter~2. The notation $\mathrm{LTL}(AP)$ denotes the set of LTL formulas
-over the proposition set $AP$, and $\mathrm{sc\mbox{-}LTL}(AP)$ denotes its
-syntactically co-safe fragment. Thus, Eq.~(4.1) states that the global task
-belongs to this fragment over the location, local-action, and collaborative-behavior
-propositions defined immediately above it. Section~2.2.1 defines both classes
-before their use, and the explanation beside Eq.~(4.1) makes this specialization
-explicit.
+\noindent\textbf{A:} Thank you for pointing out the undefined formula-set
+notation. Section~2.2.1 now defines $\mathrm{LTL}(AP)$ as the set of LTL
+formulas over $AP$ and $\mathrm{sc\mbox{-}LTL}(AP)$ as its syntactically
+co-safe fragment. Equation~(4.1) and its explanation now explicitly identify
+the global task as an sc-LTL formula over the location, local-action, and
+collaborative-behavior propositions defined immediately above it.
 
-The proposition set and automaton alphabet also have different roles:
-$AP$ contains propositions, whereas $\Sigma=2^{AP}$ contains input letters.
-A transition label is therefore an element of $\Sigma$, while a self-loop
-exclusion set is a subset of $AP$ when that set representation is valid.
-A general Boolean guard can also require positive propositions. Such guards
-remain in the full automaton and are not approximated by exclusion sets.
-The later set-based construction is restricted accordingly, and complete
-candidate schedules must pass an original-automaton trace check.
+The related notation now also distinguishes the proposition set $AP$ from
+the input alphabet $\Sigma=2^{AP}$. A transition label is an element of
+$\Sigma$, whereas a self-loop exclusion set is a subset of $AP$ when that
+representation is valid. The revised discussion now states the restriction
+on the later set-based construction: general Boolean guards can require
+positive propositions and remain in the full automaton. Complete candidate
+schedules must now explicitly be checked against the original automaton
+using their proposition traces.
 
 We have made the following changes in the revision:
 \begin{itemize}
