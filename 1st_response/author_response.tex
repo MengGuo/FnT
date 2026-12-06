@@ -671,7 +671,7 @@ must split the region or retain entry-state information if the required
 reachability depends on its connected component or entry orientation.
 Algorithms~2.2 and~3.2 (pp.~23 and~41) and the action-execution rules in
 Section~3.2.1 (pp.~43--44) now explicitly check the corresponding admissible
-state sets during execution.
+state sets.
 We have made the following changes in the revision:
 \begin{itemize}
 \item The discussion after Definition~2.2 (pp.~16--17) reads as follows.
@@ -986,8 +986,7 @@ the location encoding. Section~2.1.1 (pp.~15--16) now distinguishes the number
 of location propositions from the number of their Boolean valuations, and
 Definition~2.1 now explicitly restricts the location labels to singleton sets.
 This makes the one-region-at-a-time restriction clear.
-
-\textbf{Location propositions and admissible labels.} For $N$ regions,
+For $N$ regions,
 $AP_r$ contains $N$ propositions; its power set contains $2^N$ valuations.
 Only the $N$ singleton sets represent admissible robot locations.
 For example, a robot in $\pi_2$ has location valuation $\{a_{r,2}\}$, while
@@ -996,8 +995,7 @@ The revised explanation now makes clear that a proposition for each region
 lets the task name individual destinations without admitting simultaneous
 occupancy of several regions. It also specifies the ownership convention
 for the shared boundaries between regions.
-
-\textbf{Size of the planning model.} The revised text now explicitly states
+The revised text now explicitly states
 that the motion abstraction has $N$ region states and does not enumerate
 $2^N$ valuations. The product construction evaluates the assigned label of each region
 against the task automaton. With $|Q|$ automaton states, the product has at most
@@ -1005,7 +1003,6 @@ $N|Q|$ states, as discussed in Section~2.3.5 (pp.~23--24).
 The exponential dependence on the formula size concerns the translation from
 LTL to an automaton, rather than an increase in the number of motion states
 caused by the location encoding.
-
 We have made the following changes in the revision:
 \begin{itemize}
 \item The paragraph after the definition of $AP$ in Section~2.1.1 (pp.~15--16)
@@ -1036,7 +1033,6 @@ any given starting time, and for every admissible initial state $x_s$, the
 same navigation controller must reach the target at some finite $t_f>t_s$.
 The arrival time is required to exist and may depend on $x_s$ and $t_s$;
 it is not prescribed in advance.
-
 We have made the following changes in the revision:
 \begin{itemize}
 \item Definition~2.2 in Section~2.1.2 (p.~16), with Eq.~(2.3), states:
@@ -1060,7 +1056,6 @@ after Definition~2.2 now replaces ``the latter'' with an explicit reference
 to the position constraint. That constraint requires the position to remain
 in $\pi_i\cup\pi_j$ throughout $[t_s,t_f]$, excluding visits to a third
 region that would be omitted from the symbolic transition.
-
 We have made the following changes in the revision:
 \begin{itemize}
 \item The paragraph immediately after Definition~2.2 in Section~2.1.2 (p.~16)
@@ -1084,7 +1079,6 @@ propositions true at one symbolic step, and a word is a sequence of these
 symbols. The state sequence $\tau$ describes motion through regions, while
 $\texttt{trace}(\tau)$ gives the corresponding proposition sequence.
 Definition~2.5 (p.~18) then states the LTL semantics over this alphabet.
-
 We have made the following changes in the revision:
 \begin{itemize}
 \item Section~2.1.3 (p.~17), after Definition~2.3 and before the trace definition,
@@ -1112,13 +1106,11 @@ satisfy it. Lemma~2.1 now states the existence of a construction with
 $\mathcal{L}_{\omega}(\mathcal{A}_{\varphi})=\texttt{Words}(\varphi)$,
 and its proof now cites the translation result in Theorem~5.41 of Baier and
 Katoen (2008).
-
 The subsequent arguments for the product construction and task satisfaction
 now explicitly use this language equivalence. The finite sc-LTL constructions now
 specify good-prefix
 acceptance with absorbing accepting states, while the primed and tilde
 relaxations retain the language guarantees of their respective constructions.
-
 We have made the following changes in the revision:
 \begin{itemize}
 \item Definition~2.8 in Section~2.3.1 (p.~20) explicitly requires the
@@ -1186,8 +1178,8 @@ Chapter~3 now focuses on their use
 within coordination: Section~3.1 exchanges task-relevant workspace information,
 and each robot applies the local planning tools when observations or received
 information require a plan revision.
-
 We have made the following changes in the revision:
+
 \begin{itemize}
 \item The former Sections~3.1.1 and~3.1.2 are now Sections~2.5.1
 (pp.~28--31) and~2.5.2 (pp.~31--34). Section~2.5 (p.~28),
@@ -1226,7 +1218,6 @@ Chapter~3 now begins with collaborative knowledge transfer: robots exchange
 task-relevant labels and apply the Section~2.6 routine to their own models.
 This placement now separates the local adaptation routine from the
 information exchange that enables coordination between robots.
-
 We have made the following changes in the revision:
 \begin{itemize}
 \item The former Section~3.1.3 is now Section~2.6 (pp.~34--37),
@@ -1260,7 +1251,6 @@ problem explicitly in Problem~3.1, before presenting the synthesis procedure.
 It specifies the inputs, the decisions governing message exchange and local
 plan updates, the optimization objective, and the conditions for feasibility
 and execution.
-
 Each robot retains its own motion model and hard and soft tasks; received
 labels update its workspace knowledge. The required continuation is compatible
 with the executed history and preserves validity and hard-task satisfaction
@@ -1272,8 +1262,8 @@ safe accepting run and a compatible safe continuation after every update.
 Theorem~3.1 (p.~40) now explicitly limits its guarantee to uninterrupted
 execution in which every required search or revision succeeds before the
 affected transition is executed.
-
 We have made the following changes in the revision:
+
 \begin{itemize}
 \item Problem~3.1 in Section~3.1 (pp.~38--39), before the initial synthesis,
 states the inputs, message and plan-update decisions, cost objective, and
@@ -1315,7 +1305,6 @@ The revised discussion now cites Kupferman and Vardi (2001) for this convention.
 This explains why the tasks in Section~3.3 and Chapter~4 admit finite
 certificates, whereas persistent surveillance such as $\square\Diamond a$
 requires recurring behavior.
-
 The later finite-plan constructions now explicitly read the labels at both
 the initial and terminal states and stop at an accepting prefix, including
 a zero-transition
@@ -1325,8 +1314,8 @@ residual sc-LTL obligations that have already been released. Finishing that fini
 batch does not
 certify the rules governing future releases, so the online planner now explicitly
 continues monitoring when the current batch is empty.
-
 We have made the following changes in the revision:
+
 \begin{itemize}
 \item Section~2.2.1 (p.~19) defines the fragment and illustrates its semantics:
 \change{The syntactically co-safe fragment, denoted by $\mathrm{sc\mbox{-}LTL}(AP)$,
@@ -1433,8 +1422,8 @@ the exchange of information or the provision of assistance between robots;
 the local task relaxation concerns
 those supplied formulas. Chapter~4 starts from a team-level specification
 and determines its subtasks, temporal dependencies, and robot assignments.
-
 We have made the following changes in the revision:
+
 \begin{itemize}
 \item The chapter titles on pp.~38 and~56 identify the task formulations:
 
@@ -1485,7 +1474,6 @@ formulas over $AP$ and $\mathrm{sc\mbox{-}LTL}(AP)$ as its syntactically
 co-safe fragment. Equation~(4.1) and its explanation now explicitly identify
 the global task as an sc-LTL formula over the location, local-action, and
 collaborative-behavior propositions defined immediately above it.
-
 The related notation now also distinguishes the proposition set $AP$ from
 the input alphabet $\Sigma=2^{AP}$. A transition label is an element of
 $\Sigma$, whereas a self-loop exclusion set is a subset of $AP$ when that
@@ -1494,7 +1482,6 @@ on the later set-based construction: general Boolean guards can require
 positive propositions and remain in the full automaton. Complete candidate
 schedules must now explicitly be checked against the original automaton
 using their proposition traces.
-
 We have made the following changes in the revision:
 \begin{itemize}
 \item Section~2.2.1 (p.~19) introduces the formula-set notation:
@@ -1549,68 +1536,5 @@ of our paper. Your comments helped us clarify how the definitions, problem
 formulations, and chapter organization fit together. We appreciate your
 constructive guidance throughout the review.
 
-
-\newpage
-\section*{Additional technical corrections}
-The final consistency review also identified the technical points below.
-These corrections clarify the mathematical statements and the checks required
-of the algorithms. The reported numerical results are retained; no new
-experimental validation is claimed.
-
-We have made the following changes in the revision:
-\begin{itemize}
-\item \textbf{Planning and execution checks.}
-Section~4.1.2 (p.~60) distinguishes tested candidates from verified schedules:
-\change{Each complete schedule is checked on $\mathcal{B}_\varphi$ before it can
-be returned.}
-Section~4.2.2 (p.~66) distinguishes a task from its alphabet letter:
-\change{Here $\omega$ is an individual task, $\{\omega\}$ is its valuation, and
-$\Xi_\omega$ denotes its required subtask collection.}
-The same section (p.~67) limits dominance pruning:
-\change{If this continuation relation has not been established, both nodes are
-retained and the profile is used only to order their exploration.}
-Complete leaves also require a feasible disjoint team formation and feasible
-local execution plans.
-The switch test in Section~4.2.4 (p.~72) now checks both affected costs:
-\change{The first inequality prevents an increase in the global maximum, and the
-second strictly decreases the sum, while unaffected costs remain fixed.}
-Algorithm~5.2 (p.~90) initializes all robot positions and includes every
-navigation arrival time. Its explanation on p.~89 states:
-\change{The full graph and all arrival bounds are checked before an improvement
-is accepted.}
-Section~5.2.2 (p.~95) specifies the return fallback:
-\change{If even the empty uncommitted tails fail, the existing
-certified continuation is retained. Without such a continuation the routine
-reports infeasibility; appending a late return cannot repair the violation.}
-The corresponding guarantees now state their feasibility assumptions and
-avoid claiming global optimality or general search completeness.
-
-\item \textbf{Probabilities, risk, and completion updates.}
-The proof of Theorem~6.1 (p.~113) states:
-\change{The first-hit event is counted once, including a hit at the initial state.}
-Section~6.1.1 (p.~111), Eq.~(6.6), defines recoverability by the infimum of
-return success probabilities over reachable request states; the baseline and
-option constraints use the same state-wise requirement.
-Section~6.2.4 (p.~122) defines upper-tail CVaR through its optimization form:
-\change{This definition handles probability mass at the quantile; it is not in
-general the conditional mean given $Z\ge\mathrm{VaR}_\alpha$
-(Rockafellar and Uryasev, 2002).}
-The same section states the sampling requirement:
-\change{Conformal regions alone do not define a distribution for these scenarios.}
-Lemma~6.2 (p.~123) uses a union bound rather than an independence assumption:
-\change{The union bound gives
-$\Pr(\bigcap_{m=1}^M E_m)\ge\max\{0,1-M\delta\}$ without independence.}
-It also requires a valid future target-speed bound, positive feasible closing
-speed, and valid task durations.
-Section~6.2.5 (pp.~123--125), Eq.~(6.41), reevaluates the residual plan after completion:
-\change{The subtask record $\Omega_\iota$ is used only for execution bookkeeping.
-No formula count is divided by a subtask count, and the average absolute
-completion-time objective is not decremented once per clock tick.}
-\end{itemize}
-
-\noindent Rockafellar, R. T. and Uryasev, S. (2002).
-Conditional value-at-risk for general loss distributions.
-\emph{Journal of Banking \& Finance}, 26(7), 1443--1471.
-\url{https://doi.org/10.1016/S0378-4266(02)00271-6}.
 
 \end{document}
