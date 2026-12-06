@@ -661,7 +661,7 @@ from clarification.}
 connected? More generally, what topological assumptions are required?}
 \end{shaded*}
 \noindent\textbf{A:} Thank you for this question. The discussion after
-Definition~2.2 (pp.~16--17) now explicitly states the topological and control
+Definition~2.2 (pp.~16--17) now explicitly describes the topological and control
 requirements. A region $\pi_i$ may be disconnected, but it must be measurable,
 have well-defined membership, and carry a uniform label. An edge to $\pi_j$
 requires a controller that respects its input limits and takes every admissible
@@ -671,8 +671,7 @@ must split the region or retain entry-state information if the required
 reachability depends on its connected component or entry orientation.
 Algorithms~2.2 and~3.2 (pp.~23 and~41) and the action-execution rules in
 Section~3.2.1 (pp.~43--44) now explicitly check the corresponding admissible
-state sets at the execution handoffs.
-
+state sets during execution.
 We have made the following changes in the revision:
 \begin{itemize}
 \item The discussion after Definition~2.2 (pp.~16--17) reads as follows.
@@ -714,7 +713,6 @@ when $a_k\in l$ and $0$ otherwise. The $\ell_1$ distance therefore counts
 the propositions on which two labels differ. The same section (p.~30) now
 also explains how this distance is evaluated for a Boolean guard represented
 by an ordered binary decision diagram.
-
 We have made the following changes in the revision:
 \begin{itemize}
 \item Section~2.5.1 (p.~29) defines the encoding before Eq.~(2.21) as follows.
@@ -744,7 +742,6 @@ determines which motions are feasible. Among runs using those edges, reducing
 the accumulated mismatch by one unit offsets $\alpha$ units of motion cost.
 This nonnegative scalar edge cost allows the same prefix-suffix shortest-path
 search as in the standard product.
-
 The revised paragraph now also discusses a lexicographic objective, which
 first minimizes the specification mismatch and then uses the motion cost to
 break ties. It also discusses a proposition-weighted distance, which assigns
@@ -753,7 +750,6 @@ explicitly requires both the transition guards of the hard automaton and its
 B\"uchi acceptance condition, including requirements such as recurrent
 charging. The search interfaces now retain the start states compatible with
 the executed history and the original suffix weight when a plan is resynthesized.
-
 We have made the following changes in the revision:
 \begin{itemize}
 \item The paragraph after Eq.~(2.22) in Section~2.5.1 (pp.~29--30) now reads as follows.
@@ -794,17 +790,15 @@ evaluate its cost $C_{\textup{feas}}$ with the same suffix weight $\gamma$
 used in the relaxed objective, including the closing edge. Choosing
 $\alpha>C_{\textup{feas}}/\min\{1,\gamma\}$ is sufficient. A lower-cost
 satisfying run gives a tighter bound, but optimality of this run is not needed.
-
 The revised proof now makes the reason explicit. A positive mismatch
 contributes at least $1$ on the prefix or $\gamma$ on the suffix, so the
 strict inequality makes any run with positive distance cost more than the
 chosen satisfying run. The discussion now also distinguishes an exhaustive
 search finding no reachable accepting cycle, which establishes infeasibility,
 from a search stopped early without a run, which leaves feasibility unresolved.
-
 We have made the following changes in the revision:
 \begin{itemize}
-\item Section~2.5.1 (p.~30) states the scope of relaxed synthesis.
+\item Section~2.5.1 (p.~30) describes the scope of relaxed synthesis.
 \change{The relaxed product $\mathcal{A}_r$ can be searched regardless of whether
 the standard product $\mathcal{A}_p$ admits an accepting run.}
 
@@ -834,8 +828,8 @@ gives a tighter sufficient bound. If an exhaustive search finds no reachable
 accepting cycle, the task is infeasible. A time-limited search that returns
 no such run leaves feasibility unresolved.}
 
-\item The full displays of Eqs.~(2.24) and~(2.25) (p.~30) and Eq.~(2.31) (p.~33)
-are marked in blue and include the suffix closing edge. The closing-edge
+\item Eqs.~(2.24) and~(2.25) (p.~30) and Eq.~(2.31) (p.~33)
+now include the suffix closing edge. The closing-edge
 terms are \change{$w_c(\pi_n,\pi_f)$},
 \change{$\texttt{Dist}(L_c(\pi_n),\allowbreak\chi(q_n,q_f))$}, and
 \change{$\texttt{Dist}(L_c(\pi_n),\allowbreak\chi_2(q_n'|_{Q_2},q_f'|_{Q_2}))$}.
@@ -884,7 +878,6 @@ For example, a service-station task may require one helper to hold a fixture
 and another to inspect it. If a reserved pair becomes free within $B$ of the
 request and their feasible replies arrive within a further $D$, an assignment
 is feasible by $t_m+B+D$.
-
 The revised discussion now contrasts this case with one robot being the only
 compatible helper for both roles, a persistent route blockage, lost
 communication, or repeated rejection. These situations can prevent a uniform
@@ -894,7 +887,6 @@ the release of the helpers after completion is observed.
 Pending requests are retried every $D_i>0$ time units. The completion guarantee
 now explicitly requires a compatible accepting continuation while retrying
 and finitely many revisions while each task is pending.
-
 We have made the following changes in the revision:
 \begin{itemize}
 \item The discussion after Assumption~3.1 in Section~3.2.3 (p.~51) reads as follows.
