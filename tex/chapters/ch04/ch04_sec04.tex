@@ -3,10 +3,8 @@
 \label{sec:ch04_case_study}
 
 \begin{revision}
-In the team-task variant of Section~\ref{ch01:subsec:recurring-example},
-inspection at $A$ must finish before delivery at $D$ begins.
-Service at $E$ is independent of that order.
-If both robots can inspect, only robot~1 can deliver, and robot~2 can
+In the team-task variant of Section~\ref{ch02:subsec:recurring-example},
+if both robots can inspect, only robot~1 can deliver, and robot~2 can
 serve $E$, the planner may assign $A$ and $E$ to robot~2 and $D$ to
 robot~1 when the routes and service order permit. The decomposition
 records both the order and the exclusion of overlap. The assignment
@@ -224,11 +222,9 @@ Figure~\ref{ch04:fig:case_large_scale_states} reports the stacked state
 statistics. Each major workload injection produces a characteristic
 cycle: newly arrived tasks first appear as unassigned workload, then
 migrate into the assigned set after replanning, and finally decrease as
-the corresponding teams complete execution. This recurring
-arrival--replan--assign--execute pattern shows that the system does not
-accumulate a growing unresolved backlog over time.
-Instead, the system prevents the released workload from accumulating into a
-persistent backlog, even when some waves overlap temporally with later releases.
+the corresponding teams complete execution. \rev{This recurring arrival--replan--assign--execute pattern shows that the system
+prevents a persistent backlog, even when some task waves overlap temporally with later
+releases.}
 The most prominent disturbance again appears near $105.0\,\mathrm{s}$,
 where the rise in unassigned and assigned workload coincides with the
 largest wave-level response time. The red dashed lines in the figure
@@ -255,11 +251,9 @@ individual robots, the middle layers represent intermediate subteams
 formed during planning and regrouping, and the right side represents the
 high-level execution units that carry the mission through its later
 stages. The varying edge widths indicate different amounts of member
-flow and capability transfer. This figure makes explicit a central claim
-of Section~\ref{ch04:subsec:task}: hierarchical coordination is not merely
-a static partition of the fleet, but a dynamic reorganization process in
-which subteams may be created, inherited, merged, or reconfigured as the
-mission evolves. Compared with a flat individual-level scheduler, such a
+flow and capability transfer. \rev{This figure illustrates how the hierarchical coordination of
+Section~\ref{ch04:subsec:task} creates, inherits, merges, or reconfigures subteams as
+the mission evolves.} Compared with a flat individual-level scheduler, such a
 layered structure is substantially better suited to large fleets under
 mixed static-known, static-unknown, and dynamic-known workloads.
 
@@ -276,8 +270,8 @@ reorganization.
 \label{ch04:fig:case_large_scale_sankey}
 \end{figure}
 
-Overall, these results confirm the practical role of the methods
-developed in Section~\ref{ch04:subsec:task}. The uncertain mission model
+\rev{The results confirm the practical role of the methods developed in
+Section~\ref{ch04:subsec:task}.} The uncertain mission model
 supports persistent online arrivals, the simultaneous decomposition and
 assignment stage controls the combinatorial growth of the planning
 problem, the team-formation layer enables bounded parallel execution,
@@ -435,9 +429,9 @@ an injured person is detected during fire suppression; the event is
 interpreted as a higher-priority rescue mission, escalated, and reassigned
 to a more suitable group. In the second, a legged robot is dispatched to
 fix a damaged storage tank through a dedicated platform-level action
-primitive. These episodes verify that the formal task hierarchy is not
-only synthesized offline, but also updated online when new task instances,
-new resources, or platform-specific execution requirements appear. Across
+primitive. \rev{These episodes verify the offline synthesis and online updating of the formal task
+hierarchy when new task instances, new resources, or platform-specific execution
+requirements appear.} Across
 $10$ hardware trials, the framework achieves a task success rate of
 $100\%$. The average end-to-end planning time is $21.6\,\mathrm{s}$,
 and the plan consistency is $95\%$. Each trial requires about $50$ operator

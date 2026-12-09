@@ -1,8 +1,8 @@
 \section{Dependent Local Tasks with Collaborative Actions}
 \label{ch03:sec:dep-local-collab}
 
-Robots must not only navigate the workspace, but also execute actions that
-interact with the environment. This section first builds a unified model of
+\rev{Robots must navigate the workspace and execute actions that interact with the
+environment.} This section first builds a unified model of
 motion and actions, so that local temporal tasks can specify both where the
 robot moves and which actions it performs. The resulting planning scheme extends
 the nominal automata-based solution of Chapter~\ref{chap:preliminaries}.
@@ -537,8 +537,7 @@ $\mathcal{O}((|Q_{p,i}|+|\delta_{p,i}|)\log(2+|Q_{p,i}|))$.
 Projection gives
 $\tau_{\mathcal{R},\textup{init}}^i \triangleq
 R_{p,\textup{init}}^i|_{\Pi_{\mathcal{R}}^i}$, which fulfills $\varphi_i$.
-These plans are synthesized locally rather than by a central coordinator
-\citep{chen2012formal,guo2012infeasible}. If
+\rev{Each robot synthesizes its plan locally \citep{chen2012formal,guo2012infeasible}.} If
 $\tau_{\mathcal{R},\textup{init}}^i$ contains collaborative actions, execution
 requires online assistance from other robots.
 

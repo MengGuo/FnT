@@ -7,15 +7,12 @@ particular, the mismatch between expressive temporal-task semantics and
 computationally manageable multi-robot coordination, the difficulty of
 maintaining task correctness under incomplete models and evolving requests, and
 the further complications introduced by communication limits, uncertainty, and
-dynamic task structure. The purpose of the present section is to turn that
-literature map into the organizing logic of the book. Rather than revisiting
-the earlier review, the discussion below explains how the later chapters take
-up these issues in a deliberate order, starting from the nominal synthesis
-setting and then moving toward progressively richer coordination scenarios.
+dynamic task structure. \rev{The following chapter descriptions trace how these issues enter the planning
+problem, from nominal synthesis to increasingly complex coordination scenarios.}
 Where appropriate, the chapter descriptions also identify the published papers
 on which the corresponding technical developments are based.
-The resulting structure is cumulative, but it is also driven by the gaps
-identified in the previous section. Chapter~\ref{chap:preliminaries}
+\rev{The chapters build on the preceding methods and address the gaps identified in the
+previous section.} Chapter~\ref{chap:preliminaries}
 establishes the formal basis in the single-robot case, which provides the
 technical reference point for the rest of the monograph. Chapter~\ref{chap:bottom-up}
 addresses the difficulties that arise when coordination is induced by local
@@ -51,31 +48,28 @@ formula is translated into a B\"uchi automaton, combined with the motion
 abstraction through a product construction, and searched for an accepting run
 that yields a discrete plan. That plan is then interpreted by a hybrid
 execution strategy that connects symbolic decisions to continuous motion.
-\rev{Section~\ref{ch02:sec:task_relaxation} then treats task relaxation and
-hard--soft specifications, and Section~\ref{ch03:sec:partial} develops online
-sensing and plan adaptation. These single-robot constructions supply the
-local planning and update routines reused in Chapter~\ref{chap:bottom-up}
-for collaborative knowledge transfer.}
-Chapter~\ref{chap:preliminaries} therefore plays a dual role. It supplies the
-technical preliminaries used throughout the book, but it also fixes the
-nominal benchmark against which the later extensions should be read.
+\rev{These nominal constructions supply the planning foundation for the
+task relaxation, online adaptation, and collaboration methods in
+Chapter~\ref{chap:bottom-up}.}
+\rev{Chapter~\ref{chap:preliminaries} supplies the technical preliminaries used
+throughout the book and the nominal benchmark for the later extensions.}
 
-\subsection{\rev{Coordination under local tasks}}
+\subsection{\rev{Collaboration under local tasks}}
 \label{sec:ch01:outline:bottomup}
 
-With that baseline in place, Chapter~\ref{chap:bottom-up} turns to multi-robot
-coordination in a setting where the tasks are assigned locally rather than
-globally. The emphasis is on how coordination emerges when robots that are
+\rev{Chapter~\ref{chap:bottom-up} addresses multi-robot coordination under locally
+assigned temporal tasks.} The emphasis is on how coordination emerges when robots that are
 initially planned in a decentralized way begin to affect one another through
 shared resources, action dependencies, missing knowledge, or temporary needs
-for assistance. This perspective is especially natural for heterogeneous
-teams, where the task of each robot is shaped by its own capabilities and by
-the information available in its local neighborhood.
-\rev{The first part of the chapter uses the local update routine of
-Section~\ref{ch03:sec:partial} for collaborative knowledge transfer in
-partially known workspaces.} The problem there is no longer only how to compute
-a satisfying plan, but how to preserve meaningful task progress when the
-workspace model changes during execution. This development follows the line of
+for assistance. \rev{In heterogeneous teams, the task of each robot depends on its capabilities and the
+information available in its local neighborhood.}
+\rev{Section~\ref{ch03:sec:task_relaxation_adaptation} first develops task
+relaxation and hard--soft synthesis in Sections~\ref{ch03:sec:infeasible}
+and~\ref{ch03:sec:soft-hard}. It then introduces online sensing and plan
+adaptation in Section~\ref{ch03:sec:partial}, which supplies the update
+routine for collaborative knowledge transfer in
+Section~\ref{ch03:sec:multi-partial}.} \rev{The problem is to compute satisfying plans and preserve task progress when the
+workspace model changes during execution.} This development follows the line of
 work on plan revision, infeasible local specifications, multi-agent plan
 reconfiguration, and knowledge transfer developed by
 \citet{guo2013revising,guo2012infeasible,guo2015multi,guo2014distributed}.
@@ -85,18 +79,14 @@ the required support. It closes with contingent collaboration, in which
 requests are triggered during execution rather than specified exhaustively in
 advance. These mechanisms are based on the bottom-up coordination,
 heterogeneous task-and-motion coordination, and contingent formation-control
-frameworks of~\citet{guo2015bottom,guo2016task,guo2017hybrid}. What
-distinguishes the chapter as a whole is that coordination is not imposed by a
-single team-level mission. It arises from local plans whose interactions become
-visible only as execution unfolds.
+frameworks of~\citet{guo2015bottom,guo2016task,guo2017hybrid}. \rev{Coordination arises from interactions among local plans that become apparent as
+execution unfolds.}
 
-\subsection{\rev{Synthesis and coordination under global tasks}}
+\subsection{\rev{Coordination under global tasks}}
 \label{sec:ch01:outline:topdown}
 
-A different organizational principle appears in
-Chapter~\ref{chap:top-down}. Here the point of departure is not a collection of
-local specifications, but a global temporal mission posed at the level of the
-team. The central question is how such a mission should be decomposed and
+\rev{Chapter~\ref{chap:top-down} starts from a global temporal mission specified for the
+team.} The central question is how such a mission should be decomposed and
 distributed so that the resulting robot behaviors remain consistent with the
 original team objective. In this sense, the chapter complements
 Chapter~\ref{chap:bottom-up}. The earlier chapter studies how coordination can
@@ -120,12 +110,10 @@ losing its temporal structure.
 \subsection{Partial knowledge and limited communication}
 \label{sec:ch01:outline:partial}
 
-The next step is motivated less by task structure than by operational reality.
-Even if the temporal objective is well posed and the coordination architecture
-is sound, robot teams rarely act with complete and perfectly shared knowledge.
-Chapter~\ref{chap:communication} addresses this difficulty by treating
-information flow as part of the planning problem rather than as a background
-assumption.
+\rev{Even when the temporal objective is well posed and the coordination architecture is
+sound, robot teams often operate with incomplete or unevenly shared knowledge.}
+\rev{Chapter~\ref{chap:communication} incorporates information flow into the planning
+problem.}
 The chapter first examines settings in which communication and collaboration
 must be planned jointly, following the adaptive communication and coordination
 framework of~\citet{zhang2026cocoplan}. It then considers exploration and
@@ -140,10 +128,8 @@ an operator may insert requests, guide decisions, or supply missing intent
 without replacing the underlying autonomous planning framework, following the
 human-oriented exploration and assistance frameworks of
 \citet{jhunjhunwala2021ihero,zhang2025flykites,tian2026bodyguards}.
-The common thread across these sections
-is that temporal-task coordination must now coexist with incomplete awareness
-of the environment, of peer plans, and of the future availability of
-communication itself.
+\rev{The methods account for incomplete knowledge of the environment, peer plans, and
+future communication availability.}
 
 \subsection{Dynamic uncertainty and constraints}
 \label{sec:ch01:outline:uncertainty}
@@ -168,84 +154,22 @@ based on results from~\citet{zhao2026umbrella}.
 finite-automaton evaluation of bounded-time task robustness.
 The formulation builds on work that couples abstract task reasoning
 with signal-based trajectory synthesis~\citep{lindemann2019coupled,zhang2026clot}.}
-By this stage, the monograph has moved well beyond the question of whether a
-symbolic task can be satisfied on a fixed abstraction. The problem is now how
-formal task semantics can still guide planning when the system model, the
-environment, and even the relevant signals evolve during execution.
+\rev{These planning problems require formal task semantics that remain applicable as the
+system model, environment, and task-relevant signals evolve during execution.}
 
 \subsection{Outlook and open problems}
 \label{sec:ch01:outline:outlook}
 
 Chapter~\ref{chap:outlook} closes the monograph by drawing out the research
 questions that remain unresolved after the technical development of the
-preceding chapters. The aim is not to append a detached list of future topics,
-but to identify the main fault lines that cut across the entire book. These
+preceding chapters. \rev{It identifies open questions shared by the methods developed throughout the book.} These
 include the scaling behavior of compositional and reactive synthesis,
 coordination for continual tasks in nonstationary or adversarial environments,
 and the integration of learning-based methods with formal guarantees that
 remain meaningful at the system level. The discussion is framed by the recent
 survey perspective of~\citet{li2025survey}, while remaining focused on the
 specific methodological trajectory developed in this monograph.
-For that reason, the final chapter should be read as a continuation of the
-earlier material rather than as a separate epilogue. The challenges discussed
-there arise directly from the limitations of the methods developed in
-Chapters~\ref{chap:preliminaries} through~\ref{chap:uncertainty}. The overall
-arc of the monograph is therefore intentionally open-ended. It develops a
-coherent set of foundations and coordination frameworks, but it also makes
-clear that the broader problem of hybrid coordination under complex temporal
-tasks remains an active and expanding area of research.
-
-
-\begin{revision}
-% AUTHOR QUESTION AQ2: Quantitative recurring benchmark
-% Should the recurring nine-region service example become an experimental benchmark across the
-% applicable methods? Which code, common robot model, task instances, and logs should be used? The
-% added example is explanatory; there are no fabricated measurements or cross-method rankings.
-\subsection{A recurring service-mission example}
-\label{ch01:subsec:recurring-example}
-
-Consider the rooms and corridor of Section~\ref{ch02:subsec:case_workspace}.
-Let $A=r_3$, $D=r_5$, and $E=r_6$ be service regions, with a base at $r_1$.
-The initial visitation task is
-$\psi\triangleq\Diamond(a\wedge\Diamond d)\wedge\Diamond e$,
-where $a$, $d$, and $e$ denote visits to $A$, $D$, and $E$.
-The same layout supports an inspection at $A$ followed by delivery at $D$,
-with another service at $E$, once action-completion propositions and
-capability requirements are added. The visitation formula alone does not
-encode those action effects.
-
-For one capable robot, the nominal problem is to choose the visit route.
-The two-robot variants share the service requirements and differ in how
-they are assigned. In the local-task variant, robot~1 is assigned
-inspection at $A$ followed by delivery at $D$, and robot~2 is assigned
-service at $E$. In the team-task variant, the planner receives the
-requirement that inspection finish before delivery begins and chooses
-the assignments.
-The communication variant asks when a blocked-route update reaches a peer.
-
-The uncertain-motion variant uses the same regions and labels. The labeled
-transition system specifies feasible edges between regions. The MDP adds
-probabilities for the outcomes of each action. The outbound policy uses
-the observed region and the task progress recorded by the automaton.
-Moving service locations and bounded-time
-formation constraints illustrate two further changes to the planning problem.
-
-\begin{center}
-\small
-\begin{tabularx}{\textwidth}{p{0.12\textwidth}XX}
-\toprule
-Chapter & Added modeling feature & Planning object \\
-\midrule
-\ref{chap:preliminaries} & Known map; one capable robot & Symbolic accepting run and edge controllers \\
-\ref{chap:bottom-up} & Local tasks with edge updates, label updates, or assistance & Local product runs and request--reply decisions \\
-\ref{chap:top-down} & Team tasks with service order and heterogeneous capabilities & R-posets, assignments, and team plans \\
-\ref{chap:communication} & Delayed knowledge and limited communication & Task plans with explicit exchange events \\
-\ref{chap:uncertainty} & Stochastic outcomes, moving targets, or timed signal constraints & Policies, reactive assignments, or sampled trajectories \\
-\bottomrule
-\end{tabularx}
-\end{center}
-These small variants illustrate how the inputs, planning decisions, and
-outputs change across chapters. A quantitative comparison requires matching
-the inputs, execution assumptions, and performance measures for the
-methods being compared.
-\end{revision}
+\rev{The final chapter develops these questions from the limitations of the methods in
+Chapters~\ref{chap:preliminaries} through~\ref{chap:uncertainty}.} \rev{The monograph develops foundations and coordination frameworks for hybrid
+coordination under complex temporal tasks and identifies issues requiring further
+research.}

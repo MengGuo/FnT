@@ -3,10 +3,8 @@
 \label{sec:ch03_case_study}
 
 \begin{revision}
-In the local-task variant of Section~\ref{ch01:subsec:recurring-example},
-robot~1 is assigned inspection at $A$ followed by delivery at $D$, and
-robot~2 is assigned service at $E$. If robot~1 detects a blockage on a
-planned corridor before entering it, the method in
+For the local-task assignment in Section~\ref{ch02:subsec:recurring-example},
+if robot~1 detects a blockage on a planned corridor before entering it, the method in
 Section~\ref{ch03:sec:partial} checks whether the task
 still admits a feasible continuation. If a blockage invalidates the active
 edge, Algorithm~\ref{ch03:alg:scheme} cancels the command and reports an
@@ -19,12 +17,10 @@ request--reply mechanism at a larger scale.
 
 This section illustrates the local-task formulation and the distributed
 coordination mechanism developed in this chapter through a representative
-heterogeneous multi-robot simulation. The objective is to show how
-motion-and-action planning, collaborative request generation, reply evaluation,
-local assignment, and online plan adaptation interact in a single execution,
-rather than to introduce an additional planning layer beyond the framework of
-Section~\ref{ch03:sec:task_relaxation_adaptation}
-and~\ref{ch03:sec:dep-local-collab}.
+heterogeneous multi-robot simulation. \rev{The simulation shows how motion-and-action planning, collaborative request
+generation, reply evaluation, local assignment, and online plan adaptation interact
+during execution within the framework of
+Section~\ref{ch03:sec:task_relaxation_adaptation} and~\ref{ch03:sec:dep-local-collab}.}
 
 %==============================
 \subsection{Workspace and system description}
@@ -133,12 +129,9 @@ $t=156.2\,\mathrm{s}$. The faded curves indicate the trajectories already
 traveled by the robots. The snapshots show a progressive transition from early
 deployment near the base locations, to the dense middle stage in which multiple
 collaborative dependencies are active simultaneously, and finally to the
-completion stage at which all local tasks have been satisfied. In particular,
-the intermediate snapshot at $t=93.7\,\mathrm{s}$ shows several concurrent
-dependencies across multiple regions, which demonstrates that the scheme does
-not rely on a single global synchronization point. Instead, collaborations are
-formed, confirmed, executed, and removed asynchronously according to the local
-progress of the involved robots.
+completion stage at which all local tasks have been satisfied. \rev{The intermediate snapshot at $t=93.7\,\mathrm{s}$ shows several concurrent
+dependencies across multiple regions. Collaborations are formed, confirmed, executed,
+and removed asynchronously according to the local progress of the involved robots.}
 
 \begin{figure}[t!]
 \centering
@@ -159,10 +152,9 @@ and the vertical axis denotes the robot index used in the simulator log. The
 labels \texttt{p}, \texttt{d}, \texttt{record}, and \texttt{circle}
 denote pick, drop, record, and circle actions; labels prefixed by
 \texttt{help\_} denote assisting actions executed in support of a
-collaborative action. The timeline shows that collaborative actions are not
-inserted by a centralized global schedule. Instead, they are requested when a
-collaborative action enters the finite planning horizon and are executed at the
-corresponding plan state together with the confirmed assisting actions. This
+collaborative action. \rev{The timeline shows collaborative actions being requested when they enter the finite
+planning horizon and executed at the corresponding plan states together with the
+confirmed assisting actions.} This
 pattern is consistent with the
 finite-horizon request mechanism of Algorithm~\ref{ch03:alg:request} and the
 delayed adaptation procedure of Algorithm~\ref{ch03:alg:delay}: only the
@@ -194,9 +186,8 @@ Normalized by the number of requests, the average communication load is about
 $17.0$ messages per request, including approximately $23.0$ messages for each
 coordinator-mediated request and $4.5$ messages for each local request. The mean
 message rate over the full run is approximately
-$782/156.2 \approx 5.01$ messages per second. These numbers show that local
-coordination is relatively cheap when it is available, while broader
-coordination remains event-driven rather than persistent. The message bursts
+$782/156.2 \approx 5.01$ messages per second. \rev{These numbers show that local coordination is relatively cheap when available and
+that broader coordination is triggered by request events.} The message bursts
 therefore occur primarily near the instants at which collaborative dependencies
 are requested, evaluated, and confirmed, which is precisely the behavior
 intended by the distributed online coordination scheme.
@@ -213,8 +204,8 @@ which shows the event-driven nature of the proposed coordination mechanism.
 \end{figure}
 
 
-Algorithmically, the instance also illustrates why the bottom-up construction is
-used instead of composing the full team model. This comparison follows the
+\rev{The instance also illustrates the computational benefit of the bottom-up
+construction.} This comparison follows the
 complexity estimates reported for the source benchmark of \citet{guo2016task},
 and is independent of the reproduced completion time. The centralized product
 for the same benchmark class would combine $20$ motion abstractions and the task
@@ -239,9 +230,9 @@ the finite planning horizon of individual robots.
 
 \rev{This chapter developed multi-robot coordination under prescribed local
 temporal tasks.}
-\rev{Section~\ref{ch03:sec:task_relaxation_adaptation} combined the local
-sensing and plan revision routine of Section~\ref{ch03:sec:partial} with
-task-relevant information exchange between robots.}
+\rev{Section~\ref{ch03:sec:task_relaxation_adaptation} developed task
+relaxation and online plan adaptation, then applied these local constructions
+to collaborative knowledge transfer in Section~\ref{ch03:sec:multi-partial}.}
 Section~\ref{ch03:sec:dep-local-collab} then introduced dependent local
 tasks with collaborative actions and a distributed execution-time
 coordination mechanism for request, reply, assignment, and adaptation.

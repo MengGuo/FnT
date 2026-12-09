@@ -414,9 +414,8 @@ The algorithm stops when $\mathcal{Q}$ is empty or the time budget is exhausted,
 and returns the incumbent plan $J^\star$. Because bounds and the incumbent are
 updated throughout the search, the method is anytime.
 
-The algorithm co-optimizes task assignment and communication scheduling within
-a single branch-and-bound framework, instead of treating communication as a
-secondary feasibility check after task allocation. Through the adaptive
+\rev{The algorithm jointly optimizes task assignment and communication scheduling within
+a single branch-and-bound framework.} Through the adaptive
 objective in \eqref{ch05:eq:adaptive_objective}, candidate collective plans are
 evaluated by the task-completion rate achieved before the next communication
 event, which links online task arrivals, communication timing, and operating
@@ -562,9 +561,8 @@ link graph with the prescribed quality threshold. A failed initialization
 makes the calling search branch infeasible; it is not returned as an event.}
 Algorithm~\ref{ch05:alg:comopt} addresses the optimization problem in
 \eqref{ch05:eq:comm-opt} through iterative refinement of the communication
-configuration. Rather than enumerating all feasible communication positions,
-the procedure starts from a simple reference configuration and improves it
-gradually. This design is appropriate in the present framework because the
+configuration. \rev{The procedure starts from a reference configuration and improves it without
+enumerating all feasible communication positions.} This design is appropriate in the present framework because the
 communication-event optimization is invoked repeatedly inside the higher-level
 coordination loop. A lightweight refinement procedure is therefore preferable
 to an exhaustive global search.

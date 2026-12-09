@@ -3,7 +3,7 @@
 \label{ch06:sec:case}
 
 \begin{revision}
-In the uncertain-motion variant of Section~\ref{ch01:subsec:recurring-example},
+In the uncertain-motion variant of Section~\ref{ch02:subsec:recurring-example},
 a traversal command can reach the next region or leave the robot at the
 corridor entrance. The MDP assigns probabilities to the two outcomes.
 The outbound policy uses the observed region and the task progress
@@ -169,11 +169,9 @@ plan churn.
 The system terminates at $t=136\,\mathrm{s}$ and completes all
 $10$ tasks with an average makespan of $66.9\,\mathrm{s}$. Since
 $2$ of the $10$ tasks are reactive scouting tasks, the online component
-accounts for $20\%$ of the total mission workload. Moreover, the ratio
-between the average makespan and the total mission duration is
-approximately $66.9/136 \approx 0.492$, which indicates that the team
-maintains a substantial degree of parallelism instead of resolving the
-tasks in a nearly sequential manner. From the Gantt chart, the busiest
+accounts for $20\%$ of the total mission workload. \rev{Moreover, the ratio between the average makespan and the total mission duration is
+approximately $66.9/136 \approx 0.492$, indicating substantial parallelism in task
+execution.} From the Gantt chart, the busiest
 stage occurs around $t=77\,\mathrm{s}$ to $t=82\,\mathrm{s}$, where
 about $7$ UAVs are active simultaneously, including approximately
 $2$ tracking UAVs and $5$ interception UAVs. This concurrent activity
@@ -355,8 +353,7 @@ to moving targets and evolving task information.
 trajectory-optimization perspective based on collaborative optimal
 transport, combining bounded-time task robustness, geometric safety, and
 inter-robot coupling in a single objective.}
-Overall, these sections show that effective multi-robot planning
-under uncertainty requires the coordinated use of symbolic abstraction,
-reactive replanning, and continuous optimization, depending on whether
-the dominant challenge lies in probabilistic task evolution, dynamic
-task geometry, or tightly coupled motion synthesis.
+\rev{These sections show that effective multi-robot planning under uncertainty requires
+the coordinated use of symbolic abstraction, reactive replanning, and continuous
+optimization, depending on whether the dominant challenge lies in probabilistic task
+evolution, dynamic task geometry, or tightly coupled motion synthesis.}

@@ -1,7 +1,7 @@
 % Existing labels are retained to preserve all manuscript cross-references.
 % The relocated single-robot routine is highlighted in full.
 \begingroup\color{blue}
-\section{\rev{Online Sensing and Plan Adaptation}}
+\subsection{\rev{Online sensing and plan adaptation}}
 \label{ch03:sec:partial}
 
 \begin{revision}
@@ -38,7 +38,7 @@ arise: (I) how should the robot's sensing information be modeled;
 and (III) how can the motion and task plan be kept valid and safe throughout execution?
 \end{problem}
 
-\subsection{\rev{Initial plan synthesis}}
+\subsubsection{\rev{Initial plan synthesis}}
 
 At $t=0$, the initial plan is synthesized by
 Section~\ref{ch03:sec:soft-hard} from $\mathcal{T}_c^0$ and~$\varphi$. For
@@ -49,7 +49,7 @@ fly. Even if the soft component is initially infeasible,
 Theorem~\ref{ch03:theo:safety} guarantees that $\tau^0$ is valid and safe with
 respect to $\mathcal{T}_c^0$.
 
-\subsection{\rev{Real-time knowledge update}}
+\subsubsection{\rev{Real-time knowledge update}}
 \label{ch03:subsec:knowledge-update}
 
 The robot acquires workspace information through sensing during execution.
@@ -74,7 +74,7 @@ the symbolic workspace information revealed at time~$t$. The extraction of
 \eqref{ch03:eq:sense-info} from raw sensor data depends on the sensing modality
 and is not needed here.
 
-\subsection{\rev{Transition system update}}\label{ch03:subsubsec:updateT}
+\subsubsection{\rev{Transition system update}}\label{ch03:subsubsec:updateT}
 
 At time~$t$, the robot may receive new information through
 $\textbf{Sense}^t$. This information is used to update the current
@@ -106,7 +106,7 @@ where $\widetilde{\Pi} \subseteq \Pi$ denotes the set of regions whose labeling
 function changes during the update. If $\textbf{Sense}^t$ is empty, then
 $\mathcal{T}_c^{t^+} = \mathcal{T}_c^{t^-}$.
 
-\subsection{\rev{Safety-ensured plan revision}}\label{ch03:subsec:realtime}
+\subsubsection{\rev{Safety-ensured plan revision}}\label{ch03:subsec:realtime}
 
 Because $\mathcal{T}_c^t$ may change during execution, the current plan must
 be re-evaluated for validity, safety, and optimality. The update first modifies

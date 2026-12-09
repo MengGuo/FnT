@@ -4,7 +4,7 @@
 
 \begin{revision}
 In the recurring mission of
-Section~\ref{ch01:subsec:recurring-example}, a robot may discover that
+Section~\ref{ch02:subsec:recurring-example}, a robot may discover that
 the route to $D$ is blocked while a peer still plans to use that route.
 A motion plan alone does not determine when the peer learns the update.
 Scheduled exchange events or a temporary relay chain add this missing
@@ -64,11 +64,10 @@ contains $10$ heterogeneous robots operating under the same
 low-level motion and communication parameters, namely a
 maximum speed of $v_i^{\max}=2\,\mathrm{m/s}$, a sensing
 radius of $d_i=8\,\mathrm{m}$, and a communication range of
-$r_i=10\,\mathrm{m}$. In this setting, the robots must not only
-execute their assigned tasks, but also establish feasible
-communication topologies around occlusions and bottlenecks so
-that task allocation and subsequent coordination remain
-well-defined in the presence of severe geometric constraints.
+$r_i=10\,\mathrm{m}$. \rev{In this setting, the robots must execute their assigned tasks and establish
+feasible communication topologies around occlusions and bottlenecks so that task
+allocation and subsequent coordination remain well-defined under severe geometric
+constraints.}
 
 The mission contains four task classes with strict temporal
 precedence constraints. Rescue tasks must be completed before
@@ -123,10 +122,8 @@ task timeline respects the temporal-relation constraints in
 dispatch is consistent with the assignment step in
 \eqref{ch05:eq:task-assign}. The sparse use of communication
 events is also aligned with the adaptive planning objective in
-\eqref{ch05:eq:adaptive_objective}. Hence, this case study
-serves as an execution-level validation of the formulation in
-Section~\ref{ch05:sec:ch05_interm_team}, rather than merely a
-qualitative illustration of robot behavior.
+\eqref{ch05:eq:adaptive_objective}. \rev{This case study provides an execution-level validation of the formulation in
+Section~\ref{ch05:sec:ch05_interm_team}.}
 
 Starting from $t=78\,\mathrm{s}$, the team first establishes a
 communication graph at $t=99\,\mathrm{s}$, that is, after an
@@ -171,11 +168,9 @@ the interval from the first communication phase at
 $t=99\,\mathrm{s}$ to mission completion is only
 $56\,\mathrm{s}$, and the second communication phase occurs
 exactly $28\,\mathrm{s}$ after the first and $28\,\mathrm{s}$
-before mission completion. This temporal structure indicates
-that the framework does not rely on frequent global
-reorganization; rather, it uses sparse communication events to
-update the task allocation and then sustains execution through
-local motion and coordination.
+before mission completion. \rev{This temporal structure indicates that the framework uses sparse communication
+events to update the task allocation and then sustains execution through local motion
+and coordination.}
 The Gantt chart further shows that most robots spend the
 majority of their active time in navigation rather than idle
 waiting, while the communication intervals remain localized
@@ -184,11 +179,9 @@ is consistent with the online execution mechanism in
 Section~\ref{ch05:subsec:online}: communication is invoked when
 needed to synchronize allocation and maintain team-level
 consistency, but it does not dominate the mission timeline.
-Overall, these results demonstrate that the proposed
-framework can coordinate a heterogeneous multi-robot team in a
-cluttered subterranean environment while simultaneously
-handling communication constraints, temporal precedence
-constraints, and capability-matching requirements.
+\rev{The results demonstrate that the proposed framework can coordinate a heterogeneous
+multi-robot team in a cluttered subterranean environment while handling communication
+constraints, temporal precedence constraints, and capability-matching requirements.}
 
 %==============================
 \subsection{Case study of dual-team exploration with online tasks}

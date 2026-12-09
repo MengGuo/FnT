@@ -1,5 +1,5 @@
 %==============================
-\section{Hierarchical Coordination of Large-Scale Fleets}\label{ch04:subsec:task}
+\section{\rev{Hierarchical Coordination of Large-scale Fleets}}\label{ch04:subsec:task}
 
 Large-fleet temporal coordination is constrained both by logic, because missions
 impose ordering, concurrency, and collaboration requirements, and by
@@ -150,8 +150,8 @@ partitioned into $K$ abstract teams indexed by
 $\mathcal{K} \triangleq \{1,\cdots,K\}$, where the value of $K$ is not fixed in
 advance. To avoid conflict with the collaborative behaviors $C_k$ introduced in
 Section~\ref{ch04:sec:po_decomp_assignment}, the teams are denoted here by
-$\mathcal{T}_k$. Each team is described by an abstract capability profile to be
-instantiated later, rather than by a fixed set of robot identities. Let
+$\mathcal{T}_k$. \rev{Each team is initially described by an abstract capability profile and instantiated
+with specific robots later.} Let
 $\Gamma_k$ denote the local plan of team $\mathcal{T}_k$, written as a sequence
 of task symbols assigned to that team.
 
@@ -266,9 +266,7 @@ $\Omega^-_{\nu_h^\star}=\emptyset$, the node admits no further expansion.}
 
 A new team can also be created during expansion. In that case, the index set is
 enlarged to $\mathcal{K}\cup\{K+1\}$, an empty local plan is introduced for the
-new team, and the selected task symbol is assigned to it. In this way, team
-formation and task assignment emerge jointly from the search rather than being
-fixed in advance.
+new team, and the selected task symbol is assigned to it. \rev{The search jointly determines team formation and task assignment.}
 After assigning a task $\omega_k^\ell$ to team $k$, the capacity profile is
 updated by:
 \begin{equation}

@@ -1,9 +1,15 @@
-\section{\rev{Collaborative Knowledge Transfer}}
+\section{\rev{Task Relaxation and Adaptation}}
 \label{ch03:sec:task_relaxation_adaptation}
+\label{ch02:sec:task_relaxation}
+
+\input{chapters/ch02/ch02_task_relaxation}
+\input{chapters/ch02/ch02_online_adaptation}
+
+\subsection{\rev{Collaborative knowledge transfer}}
 \label{ch03:sec:multi-partial}
 
 \begin{revision}
-Each robot in this section retains its own local task and motion model.
+Each robot in this subsection retains its own local task and motion model.
 The single-robot sensing and plan-update routine in
 Section~\ref{ch03:sec:partial} supplies the local adaptation mechanism.
 The coordination problem is to exchange task-relevant region labels and
@@ -60,7 +66,7 @@ capabilities. Correctness is relative to each current symbolic model,
 and does not imply knowledge of unobserved workspace properties.
 \end{revision}
 
-\subsection{\rev{Initial synthesis}}
+\subsubsection{\rev{Initial synthesis}}
 
 At time $t = 0$, each robot~$i \in \mathcal{N}$ synthesizes its own initial
 plan by the framework of Section~\ref{ch03:sec:soft-hard}, using
@@ -74,7 +80,7 @@ respectively. Even when the soft component of $\varphi_i$ is initially
 infeasible, Theorem~\ref{ch03:theo:safety} guarantees that $\tau_i^0$ is valid
 and safe with respect to $\mathcal{T}_i^0$.
 
-\subsection{\rev{Knowledge transfer protocol}}
+\subsubsection{\rev{Knowledge transfer protocol}}
 \label{ch03:subsec:know-transfer}
 
 Knowledge transfer uses the team communication network. Under fixed-topology
@@ -142,7 +148,7 @@ subscription-based, while replies are event-driven and carry only new
 subscriber-relevant information. The mechanism can be implemented over
 multicast or unicast communication.
 
-\subsection{\rev{Online plan verification and adaptation}}
+\subsubsection{\rev{Online plan verification and adaptation}}
 \label{ch03:subsec:multi-revise}
 
 After receiving $\textbf{Sense}_i^t$ and replies
@@ -165,7 +171,7 @@ $t - T_i \geq T_i^{\textup{call}}$, the optimal search is called on
 $\tilde{\mathcal{A}}_{r,i}^t$ from the compatible product-state set
 $Q'_{i,\tau_{\textup{past}}}$, after which $\Upsilon_i^t$ and $T_i$ are reset.
 
-\subsection{\rev{Overall structure}}\label{ch03:subsec:structure}
+\subsubsection{\rev{Overall structure}}\label{ch03:subsec:structure}
 
 \begin{revision}
 Algorithm~\ref{ch03:alg:scheme} starts from a safe accepting run for each robot.

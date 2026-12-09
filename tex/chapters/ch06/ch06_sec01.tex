@@ -1,5 +1,5 @@
 %==============================
-\section{Probabilistic Temporal Tasks and Safe-Return Constraints}
+\section{\rev{Probabilistic Temporal Tasks and Safe-return Constraints}}
 \label{ch06:sec:ch06_safe_plan}
 
 This section considers uncertain motion planning for a robot modeled by a
@@ -541,15 +541,12 @@ both temporal constraints are enforced directly on product automata built over
 the original MDP \(\mathcal{M}\). To reduce this complexity, two feature-based
 abstractions are introduced as semi-MDPs. One abstraction is constructed for
 the safe-return specification, and the other is constructed for the nominal
-task. Planning is then carried out on these abstractions rather than on the
-full model.
+task. \rev{Planning proceeds on these semi-MDP abstractions.}
 The construction follows the semi-MDP and option framework of
 \citet{sutton1999between}. Each abstract transition represents a motion policy
-between two feature states. As in the baseline method, the return policy is
-synthesized first, because its value function is required when building the
-task-level abstraction. The structure is hierarchical: the return policy is
-computed first and then used to construct the task-level abstraction for
-outbound planning.
+between two feature states. \rev{Following the baseline method, the hierarchical construction first synthesizes the
+return policy and then uses its value function to build the task-level abstraction for
+outbound planning.}
 
 
 \subsubsection{Hierarchical synthesis of the return policy}

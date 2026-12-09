@@ -1,4 +1,4 @@
-\chapter{Preliminaries for Single-Robot Temporal Logic Task Planning}
+\chapter{\rev{Nominal Temporal Logic Task Planning}}
 \label{chap:preliminaries}
 
 This chapter presents the nominal single-robot framework for integrated motion
@@ -7,9 +7,10 @@ system, temporal specifications are interpreted over the resulting symbolic
 states, and automata-based synthesis computes a cost-aware plan. The plan is
 then refined into a hybrid controller that realizes the prescribed task in the
 continuous workspace.
-\rev{Section~\ref{ch02:sec:task_relaxation} extends this framework to infeasible
-tasks through relaxation and the separation of hard and soft requirements.
-Section~\ref{ch03:sec:partial} then treats online sensing and plan adaptation.}
+\rev{These nominal constructions provide the foundation for the task
+relaxation, online adaptation, and collaborative knowledge transfer developed
+in Section~\ref{ch03:sec:task_relaxation_adaptation} of
+Chapter~\ref{chap:bottom-up}.}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -258,9 +259,8 @@ directly over continuous trajectories. Ultimately periodic paths may be written
 compactly using the $\omega$-operator~\citep{baier2008principles}. The
 transition system $\mathcal{T}_c$ is fully known if it faithfully captures the
 workspace and motion capabilities, and static if it does not vary with time.
-These constructions fix the nominal symbolic model for the chapter. Workspace
-partitioning, control-driven reachability, and weighted transitions yield a
-finite abstraction grounded in dynamics rather than geometry alone.
+These constructions fix the nominal symbolic model for the chapter. \rev{Workspace partitioning, control-driven reachability, and weighted transitions yield
+a finite abstraction that accounts for robot dynamics.}
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -1052,14 +1052,6 @@ Example~\ref{ch02:exam:complexity}.
 \section{Case Study}
 \label{ch02:sec:case_study}
 
-\begin{revision}
-In the recurring example of Section~\ref{ch01:subsec:recurring-example},
-one robot visits $A$ before $D$ and also visits $E$. The automaton records
-which visit obligations remain, while $\mathcal{T}_c$ determines feasible
-corridor routes. A blocked passage is outside this nominal, fixed-model
-case and motivates the model updates in Chapter~\ref{chap:bottom-up}.
-\end{revision}
-
 This case study instantiates the nominal synthesis pipeline on a concrete
 single-robot problem, showing how workspace abstraction, temporal-task
 specification, product construction, and hybrid execution combine in one
@@ -1099,6 +1091,36 @@ is instantiated so adjacent-region transitions are executable by the navigation
 and action stack. The resulting $\mathcal{T}_c$ has $9$ states and
 $16$ transitions; simulation adds Gaussian actuation perturbations to model
 execution noise.
+
+\begin{revision}
+% AUTHOR QUESTION AQ2: Quantitative recurring benchmark
+% Should the recurring nine-region service example become an experimental benchmark across the
+% applicable methods? Which code, common robot model, task instances, and logs should be used? The
+% added example is explanatory; there are no fabricated measurements or cross-method rankings.
+\noindent\phantomsection%
+\label{ch02:subsec:recurring-example}%
+\label{ch01:subsec:recurring-example}%
+\textbf{Recurring service-task example.}
+The same layout supports a service-task example used in the later chapters.
+Let $A=r_3$, $D=r_5$, and $E=r_6$, with a base at $r_1$.
+For one capable robot, the nominal visitation task is
+$\psi\triangleq\Diamond(a\wedge\Diamond d)\wedge\Diamond e$,
+where $a$, $d$, and $e$ abbreviate the location propositions
+$\textsf{r3}$, $\textsf{r5}$, and $\textsf{r6}$, respectively.
+The task automaton tracks the remaining visits, and $\mathcal{T}_c$ determines
+the feasible corridor routes. The service variant adds action-completion
+propositions and capability requirements: inspection at $A$ must finish before
+delivery at $D$ starts, while service at $E$ is independent of this order.
+
+With prescribed local tasks, robot~1 is assigned the inspection and delivery,
+and robot~2 is assigned service at $E$. With a global task, the planner chooses
+the assignments subject to the service order and robot capabilities.
+Chapters~\ref{chap:bottom-up}--\ref{chap:uncertainty} revisit the setting with
+blocked routes, delayed communication, stochastic motion, moving service
+locations, and timed formations. These variants illustrate the modeling and
+planning differences; quantitative comparisons require matched task inputs,
+execution assumptions, and performance measures.
+\end{revision}
 
 %==============================
 \subsection{Representative task instances}
@@ -1315,21 +1337,17 @@ execution stack; see \citep{guo_tiago_ltl_flexbe} for implementation details.
 
 
  %==============================
-\input{chapters/ch02/ch02_task_relaxation}
-\input{chapters/ch02/ch02_online_adaptation}
 
 \section{Summary}
 \label{ch02:sec:ch02_summary}
 
 
 \begin{revision}
-This chapter established nominal and relaxed single-robot planning methods.
+This chapter established the nominal single-robot planning framework.
 Robot motion was abstracted as a control-driven weighted transition system,
 and LTL tasks were synthesized through automaton construction, product search,
-and hybrid execution. Task relaxation then extended the nominal construction
-to infeasible specifications, with hard requirements retained separately from
-soft preferences. Online sensing and history-compatible plan revision then
-adapted these methods to changing workspace information. The resulting local
-routines support the collaborative knowledge transfer developed in
+and hybrid execution. These nominal methods provide the basis for the task
+relaxation, online adaptation, and collaborative knowledge transfer developed
+in Section~\ref{ch03:sec:task_relaxation_adaptation} of
 Chapter~\ref{chap:bottom-up}.
 \end{revision}
