@@ -13,8 +13,9 @@ the nominal structure and is modified only when the request cannot be fulfilled
 within the current embedding. Then a subset of robots is detached, assigned to a
 request-consistent topology, and merged back after completion. The section first
 formulates single-request topology optimization, including resizing, role
-assignment, and realization cost, and then extends the mechanism to multiple
-online requests through admissibility, compatibility, and sequential execution.
+assignment, and realization cost, then handles multiple online requests through
+admissibility, compatibility, and
+sequential execution.
 
 %==============================
 %==============================
@@ -114,17 +115,13 @@ family \(\widehat{\mathcal{G}}^{\xi}\), weight \(w_{\texttt{n}}\)}
 
 Extract \(\mathcal{C}^{+}\) from the local plans associated with
 \(\mathcal{G}^{\texttt{w}}\)\;
-Initialize \(J^\star\leftarrow +\infty\)\;
-Choose an initial candidate
-\(\mathcal{G}_{1}^{\xi}\in\widehat{\mathcal{G}}^{\xi}\)\;
+Initialize \(J^\star\leftarrow +\infty\); Choose an initial candidate
+  \(\mathcal{G}_{1}^{\xi}\in\widehat{\mathcal{G}}^{\xi}\)\;
 
 \For{\(q=1,2,\cdots,|\widehat{\mathcal{G}}^{\xi}|\)}{
-  Extract \(\mathcal{N}^{\xi}\) and \(\mathbf{p}_0^{\xi}\) from
-  \(\mathcal{G}_{q}^{\xi}\)\;
-
-  \(\mathcal{G}^{\texttt{w}'}\leftarrow
-  \mathcal{G}^{\texttt{w}}[
-  \mathcal{N}^{\texttt{w}}\setminus\mathcal{N}^{\xi}]\)\;
+  Extract \(\mathcal{N}^{\xi}\) and \(\mathbf{p}_0^{\xi}\) from \(\mathcal{G}_{q}^{\xi}\);
+    \(\mathcal{G}^{\texttt{w}'}\leftarrow \mathcal{G}^{\texttt{w}}[
+    \mathcal{N}^{\texttt{w}}\setminus\mathcal{N}^{\xi}]\)\;
 
   \(\left(
   T^{\texttt{trs}}(
@@ -137,23 +134,17 @@ Choose an initial candidate
   \eqref{ch05:eq:topologymatch_trs}\;
 
   \If{a feasible detachment schedule is returned}{
-    \(\Pi^{\xi}\leftarrow
-    \texttt{LBAP}(
-    \mathcal{N}^{\xi},\mathbf{p}_0^{\xi},\widehat{\pi}^{\xi})\) by
-    \eqref{ch05:eq:role_assignment}\;
+    \(\Pi^{\xi}\leftarrow \texttt{LBAP}(
+      \mathcal{N}^{\xi},\mathbf{p}_0^{\xi},\widehat{\pi}^{\xi})\) by
+      \eqref{ch05:eq:role_assignment}; Evaluate \(J^{\xi}\) by
+      \eqref{ch05:eq:match_objective}\;
 
-    Evaluate \(J^{\xi}\) by \eqref{ch05:eq:match_objective}\;
-
-    \If{\(J^{\xi}<J^\star\)}{
-      Store the current solution and set
-      \(J^\star\leftarrow J^{\xi}\)\;
-    }
+    \lIf{\(J^{\xi}<J^\star\)}{Store the current solution and set \(J^\star\leftarrow
+      J^{\xi}\)}
   }
 
-  \If{unevaluated candidates remain}{
-    Select the next candidate by
-    \eqref{ch05:eq:topologymatch_next_candidate}\;
-  }
+  \lIf{unevaluated candidates remain}{Select the next candidate by
+    \eqref{ch05:eq:topologymatch_next_candidate}}
 }
 \Return the stored best solution\;
 \end{algorithm}
@@ -255,9 +246,8 @@ which \eqref{ch05:eq:topologymatch_trs} returns a feasible detachment
 schedule for the corresponding robot set \(\mathcal{N}^{\xi}\). Then
 Algorithm~\ref{ch05:alg:topologymatch} terminates in finite time and returns
 \((\mathcal{G}^{\texttt{w}'},\mathcal{G}^{\xi},
-\widehat{\pi}^{\xi},\Pi^{\xi})\) such that the resulting transition is
-executable under the detachment mechanism, and the objective in
-\eqref{ch05:eq:match_objective} is minimized over all candidates in
+\widehat{\pi}^{\xi},\Pi^{\xi})\) with an executable detachment transition, minimizing
+\eqref{ch05:eq:match_objective} over all candidates in
 \(\widehat{\mathcal{G}}^{\xi}\).
 \end{lemma}
 \begin{proof}
@@ -266,11 +256,9 @@ Algorithm~\ref{ch05:alg:topologymatch} and from the construction steps in
 \eqref{ch05:eq:topologymatch_trs}, \eqref{ch05:eq:role_assignment},
 and \eqref{ch05:eq:match_objective}.
 First, the candidate family \(\widehat{\mathcal{G}}^{\xi}\) is finite
-by construction. Algorithm~\ref{ch05:alg:topologymatch} examines one
-candidate at each iteration and never revisits an already evaluated
-candidate, since the next candidate is selected from the unevaluated
-set through the ordering rule associated with the search step. Hence
-the outer loop can execute at most
+by construction. Algorithm~\ref{ch05:alg:topologymatch} examines one unevaluated
+candidate per iteration under the search ordering rule. Hence
+the outer loop executes at most
 \(|\widehat{\mathcal{G}}^{\xi}|\) times.
 
 For a fixed candidate \(\mathcal{G}^{\xi}\), the corresponding robot
@@ -402,10 +390,9 @@ the wheel backbone is restored for continued exploration.
 Requests \(\xi_4\) and \(\xi_6^i\) require a reliable and
 consistent chain between the operator \(\texttt{h}\) and a
 designated robot at \(p_i^{\star}\), as required by~\eqref{ch05:eq:chain}.
-These requests are therefore realized
-through a communication-ensured chain by selecting anchor points
-along the shortest path from \(p_{\texttt{h}}\) to \(p_i^{\star}\)
-so that the hop-by-hop communication quality satisfies:
+These requests use a communication-ensured chain with anchors on the shortest path from
+\(p_{\texttt{h}}\) to \(p_i^{\star}\)
+with hop-by-hop quality satisfying:
 \begin{equation}
 \label{ch05:eq:cec}
 \mathbf{p}^{\xi}\triangleq p_0p_1\cdots p_C,
@@ -474,11 +461,9 @@ request-specific subtopologies that have already been instantiated but
 have not yet completed their assigned tasks. This decomposition is
 needed because newly arriving requests are evaluated relative to the
 robots that remain available on the current backbone, rather than
-relative to the full fleet. It also makes explicit that online request
-handling takes place on an evolving topology whose structure depends on
-both previously accepted requests and the residual communication
-backbone that they leave behind. Accordingly, the embedded topology is
-written as:
+relative to the full fleet. Online requests thus act on an evolving topology determined
+by accepted requests and the
+residual communication backbone. The embedded topology is
 \begin{equation}
 \label{ch05:eq:decomposition}
 \mathcal{G}(t) \triangleq
@@ -587,10 +572,9 @@ found admissible.
     in parallel\;
 
     \uIf{meeting event \(\mathbf{c}_{ij}\) occurs}{
-      \(\Gamma_i,\Gamma_j,\mathbf{c}_{ij}^{+}
-      \leftarrow
-      \texttt{IntmCoord}(\Gamma_i,\Gamma_j,\chi_{ij})\)\;
-      Update the embeddings of \(\mathcal{G}^{\texttt{w}}\)\;
+      \(\Gamma_i,\Gamma_j,\mathbf{c}_{ij}^{+} \leftarrow
+        \texttt{IntmCoord}(\Gamma_i,\Gamma_j,\chi_{ij})\); Update the embeddings of
+        \(\mathcal{G}^{\texttt{w}}\)\;
     }
 
     \tcc{\textbf{Request processing}}
@@ -618,11 +602,8 @@ found admissible.
           \right)\)\;
 
           \uIf{an executable instantiation is returned}{
-            \(\mathcal{G}^{\texttt{w}}
-            \leftarrow
-            \widetilde{\mathcal{G}}^{\texttt{w}}\)\;
-            Add \(\widetilde{\mathcal{G}}^{\ell}\) to
-            \(\mathcal{G}\)\;
+            \(\mathcal{G}^{\texttt{w}} \leftarrow \widetilde{\mathcal{G}}^{\texttt{w}}\);
+              Add \(\widetilde{\mathcal{G}}^{\ell}\) to \(\mathcal{G}\)\;
             \rev{Store \((\widetilde{\pi}^{\ell},\widetilde{\Pi}^{\ell})\)
             for request \(\xi^{\ell}\).}\;
           }
@@ -633,16 +614,16 @@ found admissible.
         }
       }
 
-      \rev{Execute the stored detachment schedules, route each detached robot
-      to its stored role location, and update \(\mathcal{G}\).}\;
+      \rev{Execute detachment schedules, route robots to assigned role locations, and
+        update
+\(\mathcal{G}\).}\;
     }
 
     \tcc{\textbf{Active-request execution}}
     \ForEach{active request \(\xi^{\ell}\) in parallel}{
       All robots in the associated subgroup perform \(\xi^{\ell}\)\;
-      \uIf{\(\xi^{\ell}\) is fulfilled}{
-        Trigger the rejoin procedure and update \(\mathcal{G}\)\;
-      }
+      \lIf{\(\xi^{\ell}\) is fulfilled}{Trigger the rejoin procedure and update
+        \(\mathcal{G}\)}
     }
   }
 \end{algorithm}
@@ -654,13 +635,14 @@ found admissible.
 
 The interaction interface parses an operator command at time \(t\) into a
 request bundle \(\Xi \triangleq \{\xi^{\ell}\}\) with parameters and transmits
-it through intermittent communication. Execution remains distributed and is
-driven by Algorithm~\ref{ch05:alg:coordination}. Initially,
+it through intermittent communication. Algorithm~\ref{ch05:alg:coordination} drives
+distributed execution. Initially,
 \(\mathcal{G}=\mathcal{G}_{0}^{\texttt{w}}\) satisfies the intra-fleet latency
 bound \(T_{\texttt{h}}\), while external-demand exchange under
 \(\xi_7^{\texttt{e}}\) is subject to \(T_{\texttt{e}}\). At each meeting,
-\(\texttt{IntmCoord}(\cdot)\) fuses embeddings and data, maintaining
-latency-bounded propagation without centralized synchronization.
+\(\texttt{IntmCoord}(\cdot)\) fuses embeddings and data for latency-bounded propagation
+without centralized
+synchronization.
 
 When a new request bundle \(\Xi\) is received, the online
 coordination layer processes the requests sequentially under the

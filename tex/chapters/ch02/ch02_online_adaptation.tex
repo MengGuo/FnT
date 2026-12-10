@@ -1,29 +1,26 @@
 % Existing labels are retained to preserve all manuscript cross-references.
-% The relocated single-robot routine is highlighted in full.
-\begingroup\color{blue}
-\subsection{\rev{Online sensing and plan adaptation}}
+
+\subsection{Online sensing and plan adaptation}
 \label{ch03:sec:partial}
 
-\begin{revision}
-The following single-robot routine applies the hard--soft synthesis of
-Section~\ref{ch03:sec:soft-hard} after new sensing changes the workspace
-abstraction. A revised continuation must remain compatible with the executed
-history. Section~\ref{ch03:sec:multi-partial} reuses this routine after robots
-exchange task-relevant region labels.
-\end{revision}
+\rev{This single-robot routine applies the hard--soft synthesis of
+Section~\ref{ch03:sec:soft-hard} after sensing updates the workspace abstraction.} \rev{A
+revised continuation must respect the executed history.}
+\rev{Section~\ref{ch03:sec:multi-partial} reuses this routine after robots
+exchange task-relevant region labels.}
 
 In practice, the transition-system model may become inconsistent with the
 actual workspace during execution. A plan synthesized off-line can therefore
 become invalid, unsafe, or suboptimal after new information is acquired. This
 motivates an online framework in which the robot monitors execution, updates the
 workspace model, and revises the current plan while preserving validity and
-safety. The transition system available at time $t \geq 0$ is
+safety. \rev{The transition system available at time $t \geq 0$ is}
 \begin{equation}\label{ch03:eq:t-FTS}
 \mathcal{T}_c^t\triangleq (\Pi,\, \longrightarrow_c^t,\, \Pi_0,\,AP,\, L_c^t,\, w_c^t),
 \end{equation}
-where the region set $\Pi$, the initial-state set $\Pi_0$, and the
-proposition set $AP$ are taken to be fixed. Only the transition relation, the
-labeling function, and the transition weights are updated over time. The task specification is also fixed
+\rev{where the region set $\Pi$, the initial-state set $\Pi_0$, and the proposition set $AP$
+are fixed.} \rev{Only the transition relation, labels, and weights
+change over time.} The task specification is also fixed
 during execution and retains the decomposition
 $\varphi \triangleq
 \varphi^{\textup{soft}} \wedge \varphi^{\textup{hard}}$
@@ -38,7 +35,7 @@ arise: (I) how should the robot's sensing information be modeled;
 and (III) how can the motion and task plan be kept valid and safe throughout execution?
 \end{problem}
 
-\subsubsection{\rev{Initial plan synthesis}}
+\subsubsection{Initial plan synthesis}
 
 At $t=0$, the initial plan is synthesized by
 Section~\ref{ch03:sec:soft-hard} from $\mathcal{T}_c^0$ and~$\varphi$. For
@@ -49,13 +46,11 @@ fly. Even if the soft component is initially infeasible,
 Theorem~\ref{ch03:theo:safety} guarantees that $\tau^0$ is valid and safe with
 respect to $\mathcal{T}_c^0$.
 
-\subsubsection{\rev{Real-time knowledge update}}
+\subsubsection{Real-time knowledge update}
 \label{ch03:subsec:knowledge-update}
 
-The robot acquires workspace information through sensing during execution.
-Only locally observed information is used here. Inter-robot information
-exchange is introduced in Section~\ref{ch03:sec:multi-partial}.
-\begin{revision}
+\rev{The robot senses workspace information during execution and uses only local observations
+here.} \rev{Section~\ref{ch03:sec:multi-partial} introduces inter-robot exchange.}
 Let $\textbf{Sense}^t$ denote the sensing information obtained
 at time $t \geq 0$, either upon reaching a region or while traversing a
 transition:
@@ -64,17 +59,15 @@ transition:
 \{\, ((\pi,\, S,\, S_{\neg}),\, E,\, E_{\neg}) \,\},
 \label{ch03:eq:sense-info}
 \end{equation}
-where $\pi \in \Pi$ is an observed region, $S$ and $S_{\neg}$ contain
-propositions confirmed true and false at~$\pi$, respectively,
-$(\pi_i,\, \pi_j,\, w) \in E$ proposes a transition or a weight update, and
-$(\pi_i,\, \pi_j) \in E_{\neg}$ identifies a transition to remove.
-\end{revision}
+\rev{where $\pi \in \Pi$ is observed, $S$ and $S_{\neg}$ record propositions confirmed true
+and false at~$\pi$, respectively, $(\pi_i,\, \pi_j,\, w) \in E$ proposes an edge or
+weight update, and $(\pi_i,\, \pi_j) \in E_{\neg}$ is to be deleted.}
 Thus $\textbf{Sense}^t$ encodes
 the symbolic workspace information revealed at time~$t$. The extraction of
 \eqref{ch03:eq:sense-info} from raw sensor data depends on the sensing modality
 and is not needed here.
 
-\subsubsection{\rev{Transition system update}}\label{ch03:subsubsec:updateT}
+\subsubsection{Transition system update}\label{ch03:subsubsec:updateT}
 
 At time~$t$, the robot may receive new information through
 $\textbf{Sense}^t$. This information is used to update the current
@@ -85,16 +78,13 @@ If $(\pi,\, S,\, S_{\neg})$ is obtained from \eqref{ch03:eq:sense-info}, then
 the labeling function is updated according to
 $L_c^{t^+}(\pi) \triangleq
 \big(L_c^{t^-}(\pi) \cup S\big) \setminus S_{\neg}$.
-\begin{revision}
-An online update adds an edge only after identifying a local controller
+\rev{An online update adds an edge only after identifying a local controller
 that satisfies Definition~\ref{ch02:def:transition} under the updated
-workspace information. The controller is stored with the edge. An
-existing edge can be reweighted while its controller remains feasible.
-The update removes the edges in $E_{\neg}$ and signals an interruption
-if it removes the active edge or invalidates its controller.
-\end{revision}
-For convenience, the set of regions whose outgoing adjacency information
-must be reconstructed is defined by
+workspace information.} \rev{The controller is stored with the edge.} \rev{An
+existing edge can be reweighted while its controller remains feasible.}
+\rev{The update removes the edges in $E_{\neg}$ and signals an interruption
+if it removes the active edge or invalidates its controller.}
+\rev{The regions requiring reconstruction of outgoing adjacency information form the set}
 \begin{equation}
 \widehat{\Pi} \triangleq
 \widetilde{\Pi} \cup
@@ -102,11 +92,11 @@ must be reconstructed is defined by
 \text{ or } (\pi_i,\, \pi_j) \in E_{\neg} \,\},
 \label{ch03:eq:widehat}
 \end{equation}
-where $\widetilde{\Pi} \subseteq \Pi$ denotes the set of regions whose labeling
-function changes during the update. If $\textbf{Sense}^t$ is empty, then
+\rev{where $\widetilde{\Pi} \subseteq \Pi$ denotes the set of regions whose labeling
+function changes during the update.} If $\textbf{Sense}^t$ is empty, then
 $\mathcal{T}_c^{t^+} = \mathcal{T}_c^{t^-}$.
 
-\subsubsection{\rev{Safety-ensured plan revision}}\label{ch03:subsec:realtime}
+\subsubsection{Safety-ensured plan revision}\label{ch03:subsec:realtime}
 
 Because $\mathcal{T}_c^t$ may change during execution, the current plan must
 be re-evaluated for validity, safety, and optimality. The update first modifies
@@ -218,7 +208,7 @@ weight $\gamma$ used in the original synthesis.}
 \rev{To apply the penalty bound in \eqref{ch03:underalpha} to exact
 resynthesis after an update, compute the feasible continuation in the
 updated unrelaxed hard--soft product from a state reachable along the
-executed history in that product. Evaluate its motion cost with the
+executed history in that product.} \rev{Evaluate its motion cost with the
 same $\gamma$ used in the relaxed continuation search.}
 
 \begin{algorithm}[t]
@@ -243,16 +233,13 @@ same $\gamma$ used in the relaxed continuation search.}
       + \texttt{tail}(\texttt{last}(bridge),\, R^{t^-}_{\textup{pre}})$\;
     }
     \Else{
-      \rev{$R^{t^+} =
-      \texttt{OptRun}(\tilde{\mathcal{A}}_{r}^{t^+},
-      Q'_{\tau_{\textup{past}}},\gamma)$}\;
-      \textbf{return} $R^{t^+}$\;
+      \rev{$R^{t^+} = \texttt{OptRun}(\tilde{\mathcal{A}}_{r}^{t^+},
+        Q'_{\tau_{\textup{past}}},\gamma)$;} \textbf{return} $R^{t^+}$\;
     }
   }
 
-  \If{$(q'_s,\, q'_{s+1}) \in R^{t^-}_{\textup{suf}}$}{
-    Apply the same procedure to $R^{t^-}_{\textup{suf}}$\;
-  }
+  \lIf{$(q'_s,\, q'_{s+1}) \in R^{t^-}_{\textup{suf}}$}{Apply the same procedure to
+    $R^{t^-}_{\textup{suf}}$}
 }
 \textbf{return}
 $R^{t^+} = \langle R^{t^-}_{\textup{pre}},\, R^{t^-}_{\textup{suf}} \rangle$\;
@@ -279,21 +266,19 @@ run.
 \rev{If no bridge can be found for some transition, the algorithm calls
 \texttt{OptRun} on the updated product with start set
 $Q'_{\tau_{\textup{past}}}$ and suffix weight $\gamma$.}
-By assumption, a compatible accepting run exists,
-so this search succeeds and returns one such run. In either case, the resulting
-run is an accepting run of $\tilde{\mathcal{A}}_{r}^{t^+}$ whose projection
-extends $\tau_{\textup{past}}$. Theorem~\ref{ch03:theo:safety} then implies
+\rev{By assumption, a compatible accepting run exists, so the search returns one.} \rev{In either
+case, an accepting run of $\tilde{\mathcal{A}}_{r}^{t^+}$ is obtained, and its
+projection extends $\tau_{\textup{past}}$.} Theorem~\ref{ch03:theo:safety} then implies
 that the complete trajectory $\tau_{\textup{comp}}$ is valid and safe.
 \end{proof}
 
 Algorithm~\ref{ch03:alg:scheme} later combines the revision procedure of
 Algorithm~\ref{ch03:alg:revise} with the optimal search routine of
 Algorithm~\ref{ch02:alg:optimal}; additional implementation details appear
-in~\citep{guo2014cooperative}. \rev{At a confirmed admissible state, the
-supervisor uses the revised run to select the next target. If an update
-invalidates the active controller, the supervisor handles the interruption
-before further symbolic execution.}
+in~\citep{guo2014cooperative}. \rev{At a confirmed admissible state, the supervisor
+selects the next target from the revised
+run.} \rev{It handles interruptions from invalidated active controllers before resuming
+symbolic execution.}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\endgroup

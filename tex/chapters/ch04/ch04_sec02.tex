@@ -52,9 +52,9 @@ $\boldsymbol{\omega}_m \triangleq
 \end{equation}
 where the syntax and semantics follow
 Chapter~\ref{chap:preliminaries}. Each collaborative task
-$\omega_{m,k}\in\boldsymbol{\omega}_m$ is characterized by an execution region
+$\omega_{m,k}\in\boldsymbol{\omega}_m$ has an execution region
 $S_{m,k}\subset\mathcal{W}$, a duration estimator
-$\eta_{m,k}(\cdot)$, and a collection of required subtasks defined as:
+$\eta_{m,k}(\cdot)$, and the required subtasks
 \[
 \Xi_{m,k}\triangleq
 \{(n_{m,k}^{j},a_{m,k}^{j},s_{m,k}^{j})\}_{j=1}^{J_{m,k}},
@@ -98,9 +98,9 @@ and the average mission completion time in
 \end{problem}
 
 This formulation combines temporal missions, uncertain collaborative subtasks,
-and fleet-level execution constraints. Direct centralized formulations become
-rapidly intractable as the numbers of missions, tasks, and robots increase,
-which motivates the hierarchical treatment below.
+and fleet-level execution constraints. Centralized formulations soon become intractable
+as missions, tasks, and robots
+increase, motivating the hierarchy below.
 
 
 
@@ -131,8 +131,8 @@ correctness but scale poorly
 mechanisms include local coordination~\citep{lindemann2019coupled}, decision
 trees~\citep{chen2025realtime}, distributed sampling~\citep{kantaros2020stylus},
 hierarchical decoupling~\citep{luo2025simultaneous}, and partial-order reasoning
-\citep{liu2024time}. Here, decomposition and team assignment are performed
-simultaneously within one automaton-guided search.
+\citep{liu2024time}. Here, one automaton-guided search jointly decomposes tasks and
+assigns teams.
 \begin{revision}
 For each mission $\varphi_m \in \Phi$, let
 \[
@@ -213,8 +213,9 @@ capacity profile below:
 \{(\beta_k^j,a^j)\mid a^j\in\mathcal{A},\ \beta_k^j>0\},
 \end{equation}
 where $\mathcal{A} \triangleq \bigcup_{i\in\mathcal{N}}\mathcal{A}_i$ is the
-global action set, and $\beta_k^j$ is the minimum number of robots capable of
-action $a^j$ required by the tasks currently assigned to $\Gamma_k$. \rev{The necessary fleet-capacity screen is}
+global action set, and $\beta_k^j$ is the minimum number of robots with action $a^j$
+needed by the tasks in
+$\Gamma_k$. \rev{The necessary fleet-capacity screen is}
 \begin{equation}
 \label{ch04:eq:capacity-bound}
 \sum_{k\in\mathcal{K}} \beta_k^j
@@ -262,7 +263,7 @@ $\widehat{Q}_m^+ \triangleq
 \bigcup_{q_m\in\widehat{Q}_m}\delta^m(q_m,\{\omega\}\cap\boldsymbol{\omega}_m)$
 is the updated set of reachable states for mission $\varphi_m$. If any updated set is empty, the child is discarded before scoring. The edge
 $(\nu_h^\star,\nu^+)$ is then added to the search tree $\mathfrak{T}$. If
-$\Omega^-_{\nu_h^\star}=\emptyset$, the node admits no further expansion.}
+$\Omega^-_{\nu_h^\star}=\emptyset$, expansion stops.}
 
 A new team can also be created during expansion. In that case, the index set is
 enlarged to $\mathcal{K}\cup\{K+1\}$, an empty local plan is introduced for the
@@ -277,7 +278,7 @@ updated by:
 \qquad \forall a^j\in\mathcal{A},
 \end{equation}
 where $\beta_k^j$ is set to zero if no task in $\Gamma_k$ requires action
-$a^j$. The corresponding estimated ending time is updated by:
+$a^j$. The estimated ending time becomes:
 \begin{equation}
 \label{ch04:eq:estimated_time}
 t_{\mathrm{e}}(\omega_k^\ell) \triangleq
@@ -286,17 +287,17 @@ t_{\mathrm{e}}(\omega_k^\ell) \triangleq
 + T_{\mathrm{nav}}(S_k^{\ell-1},S_k^\ell)
 + T_{\mathrm{exec}}(\omega_k^\ell),
 \end{equation}
-where $\texttt{Pre}(\omega_k^\ell)$ is the set of preceding tasks of
-$\omega_k^\ell$ that have already been assigned, and
-$T_{\mathrm{nav}}(S_k^{\ell-1},S_k^\ell)$ is the estimated navigation time
-between the execution regions of two consecutive tasks.
+where $\texttt{Pre}(\omega_k^\ell)$ contains the assigned predecessors of
+$\omega_k^\ell$, and $T_{\mathrm{nav}}(S_k^{\ell-1},S_k^\ell)$ estimates travel time
+between consecutive task regions.
 
-\begin{algorithm}
-\color{blue}[t!]
+\begin{algorithm}[t!]
+\color{blue}
   \caption{Simultaneous task decomposition and team assignment}
   \label{ch04:alg:ss-TaskAssign}
   \SetAlgoLined
-  \KwIn{\rev{Finite depth bound $D_{\max}$,} $\Phi=\{\varphi_1,\cdots,\varphi_M\}$, automata
+  \KwIn{\rev{Finite depth bound $D_{\max}$,} $\Phi=\{\varphi_1,\cdots,\varphi_M\}$,
+    automata
         $\{\mathcal{B}_{\varphi_m}\}$, fleet $\mathcal{N}$.}
   \KwOut{Number of teams $K$, capability profiles $\{\Lambda_k\}$, and local
          plans $\{\Gamma_k\}$.}
@@ -317,16 +318,15 @@ between the execution regions of two consecutive tasks.
       Obtain $\Omega^-_{\nu_h^\star}$ by~\eqref{ch04:eq:task-candidate}.\;
       \ForEach{$\omega \in \Omega^-_{\nu_h^\star}$}{
         \If{a new team is created}{
-          Create team $K+1$ and set $\Gamma_{K+1}=\emptyset$.\;
-          Update the team index set $\mathcal{K}$.\;
+          Create team $K+1$ and set $\Gamma_{K+1}=\emptyset$. Update the team index set
+            $\mathcal{K}$.\;
         }
         \ForEach{$k \in \mathcal{K}$}{
-          Generate $\nu^+$ by~\eqref{ch04:eq:expand}.\;
-          Update $\widehat{Q}_m^+$ for all $m\in\mathcal{M}$.\;
+          Generate $\nu^+$ by~\eqref{ch04:eq:expand}. Update $\widehat{Q}_m^+$ for all
+            $m\in\mathcal{M}$.\;
           \rev{Discard the child if any $\widehat Q_m^+$ is empty.}\;
-          Update $\Lambda_k$ by~\eqref{ch04:eq:update-constraint}.\;
-          Update $t_{\mathrm{e}}(\omega_k^\ell)$ by
-          \eqref{ch04:eq:estimated_time}.\;
+          Update $\Lambda_k$ by~\eqref{ch04:eq:update-constraint}. Update
+            $t_{\mathrm{e}}(\omega_k^\ell)$ by \eqref{ch04:eq:estimated_time}.\;
           \lIf{\eqref{ch04:eq:capacity-bound} is violated}
              {mark $\nu^+$ infeasible}
           Add $(\nu_h^\star,\nu^+)$ to $\mathfrak{T}$.\;
@@ -336,15 +336,15 @@ between the execution regions of two consecutive tasks.
 
     \tcc{Bounding}
     \ForEach{$\nu \in \mathcal{V}$}{
-      Compute $\zeta(\nu)$ by~\eqref{ch04:eq:profile}.\;
-      Prune dominated nodes by~\eqref{ch04:eq:dominance}.\;
+      Compute $\zeta(\nu)$ by~\eqref{ch04:eq:profile}. Prune dominated nodes
+        by~\eqref{ch04:eq:dominance}.\;
     }
     Update $\overline{\mathcal{V}}$ by~\eqref{ch04:eq:frontier}.\;
   }
 
   \tcc{Termination}
-  Compute $\overline{\mathcal{V}}^\star$ by~\eqref{ch04:eq:complete-nodes}.\;
-  Select $\nu_{K^\star}^\star$ by~\eqref{ch04:eq:termination}.\;
+  Compute $\overline{\mathcal{V}}^\star$ by~\eqref{ch04:eq:complete-nodes}. Select
+    $\nu_{K^\star}^\star$ by~\eqref{ch04:eq:termination}.\;
   \Return $K^\star$, $\{\Lambda_k\}$, and $\{\Gamma_k\}$.\;
 \end{algorithm}
 
@@ -399,8 +399,8 @@ retained and the profile is used only to order their exploration.}
 \rev{A finite task-occurrence or search-depth bound $D_{\max}$ is supplied
 with the computational budget. Nodes beyond this bound are not expanded.
 The search terminates when its budget is exhausted or its finite frontier
-is empty. Cyclic automata do not by themselves imply a finite search tree.} Among the frontier nodes, the set of complete
-assignments is given by:
+is empty. Cyclic automata do not by themselves imply a finite search tree.} The complete
+assignments among the frontier nodes are
 \begin{equation}
 \color{blue}
 \label{ch04:eq:complete-nodes}
@@ -413,9 +413,9 @@ assignments is given by:
 \rev{where $\texttt{Verify}(\nu)$ checks the actual timed mission traces,
 a concrete disjoint team formation, and feasible local execution plans under
 the stated motion and duration models.
-A failed formation or local execution check rejects this leaf, and the search continues with
-other nodes, including alternative team counts. The capacity count in
-\eqref{ch04:eq:capacity-bound} is only a necessary screening test.}
+A failed formation or execution check rejects the leaf; the search continues with other
+nodes and team counts. The capacity count in
+\eqref{ch04:eq:capacity-bound} is only a necessary screen.}
 The final node is selected by:
 \begin{equation}
 \label{ch04:eq:termination}
@@ -461,8 +461,9 @@ The test in \eqref{ch04:eq:complete-nodes} excludes leaves with a failed
 mission trace or an infeasible formation MILP. Selection by
 \eqref{ch04:eq:termination} minimizes the stated value over the remaining
 leaves. This argument makes no completeness claim beyond the represented
-singleton-event and depth-bounded search. Execution correctness additionally
-requires the realized task labels and timing to respect the verified schedule.
+singleton-event and depth-bounded search. Execution is correct only if the realized
+labels and timing respect the verified
+schedule.
 \end{proof}
 \end{revision}
 
@@ -665,9 +666,9 @@ J_k^\ell \triangleq
 where $\mathbb{K}(x_u,x_v)$ is the set of feasible motion primitives
 connecting the states $x_u$ and $x_v$. The cost in
 \eqref{ch04:eq:augmented-cost} therefore combines subtask sequencing and
-dynamically feasible motion. \rev{Practical implementations can employ motion
-primitives such as Dubins curves~\citep{ny2011dubins, vavna2015dubins}, together
-with hybrid-A$^\star$ type search~\citep{erke2020improved}, to obtain the plans
+dynamically feasible motion. \rev{Implementations can use Dubins motion
+primitives~\citep{ny2011dubins, vavna2015dubins}
+and hybrid-A$^\star$ search~\citep{erke2020improved} to obtain plans
 $\widetilde{\tau}_k^\ell$ and trajectories
 $\{x_i^\ell\}_{i\in\mathcal{N}_k}$.}
 
@@ -742,8 +743,7 @@ and relative velocities. The instantaneous coordination cost is given by:
 +
 \frac{1}{J_k^\ell}\sum_{j\in\Xi_k^\ell}\chi(\mathcal{R}_j),
 \end{equation}
-where the first term captures the current makespan across subtasks, and the
-second promotes balanced workload among coalitions.
+where the first term is current makespan and the second balances coalition workloads.
 
 \begin{revision}
 A local switch is evaluated with the target positions and coalition cost
@@ -782,9 +782,9 @@ The dynamic-and-unknown case is not pursued here. Without knowing the number and
 locations of moving subtasks, task completion cannot be certified reliably; such
 settings would require combining exploration with dynamic coalition updates.
 
-\rev{The following statements assume feasible local navigation and action
-models and successful underlying optimization. A failed local problem rejects
-the abstract candidate rather than yielding an executable team plan.}
+\rev{The statements assume feasible local navigation and action models and successful
+optimization. A failed local problem rejects the abstract candidate without an
+executable plan.}
 
 \begin{theorem}
 \label{ch04:thm:local-correctness}
@@ -793,9 +793,10 @@ coordination strategies in Section~\ref{ch04:subsec:local_coordination}
 produce feasible local execution plans and trajectories. In the static and
 known case, the local makespan objective is optimized directly. In the static
 and unknown case, feasibility is preserved while the increase in execution cost
-caused by online insertions is minimized. \rev{For frozen target states and a fixed coalition cost function,
+caused by online insertions is minimized. \rev{With frozen targets and a fixed coalition
+cost function,
 synchronized feasible switches satisfying \eqref{ch04:eq:switch-condition}
-terminate at a partition with no improving switch under that rule.
+terminate at a partition with no improving switch.
 For moving targets, the rule provides an instantaneous improvement test,
 not convergence to a fixed locally optimal partition.}
 \end{theorem}

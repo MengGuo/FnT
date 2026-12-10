@@ -3,10 +3,11 @@
 
 \rev{This section reviews selected literature on the planning and coordination problems
 studied in this monograph.} The review starts from
-multi-robot task allocation, where missions are usually represented as jobs, visits,
-coalitions, and schedules. It then turns to formal methods for task and motion synthesis,
-where the mission itself is given a precise temporal semantics. The remaining subsections
-follow the assumptions that are gradually relaxed in the later chapters: complete prior
+multi-robot task allocation, typically representing missions as jobs, visits,
+coalitions, and schedules. It then turns to formal methods for task and motion
+synthesis,
+where the mission itself is given a precise temporal semantics. The remaining
+subsections follow the assumptions relaxed in later chapters: complete prior
 models, exact realizability, centralized coordination, persistent communication, and
 static task structure.
 
@@ -23,7 +24,7 @@ planning, with particular emphasis on the distinction between centralized and di
 coordination \citep{khamis2015multi, torreno2017cooperative}. Recent surveys broaden this
 view to market-based, optimization-based, learning-based, and heterogeneous-team settings
 \citep{quinton2023market, athira2025systematic, almahmud2026review}. \rev{The common abstractions in this literature are tasks, jobs, and resource claims.
-They generally leave the behavioral semantics of a temporal specification implicit.}
+The behavioral semantics of temporal specifications generally remains implicit.}
 
  (I) \emph{Task decomposition and centralized fleet planning}. Centralized
 formulations are natural when the planner has access to the full task set, the
@@ -74,8 +75,8 @@ automaton, the feasible suffixes of an existing plan, or the compatibility
 between a local action and a future collaboration. \rev{A small fleet-management update can have a nonlocal effect on task satisfaction, so
 the later chapters handle allocation and temporal feasibility jointly.} Allocation methods provide the fleet-level coordination
 background through metrics such as assignment cost, service time, travel
-distance, load balance, and throughput, whereas formal methods provide the
-language needed to define long-horizon task correctness, including recurrence,
+distance, load balance, and throughput, whereas formal methods define long-horizon task
+correctness, including recurrence,
 avoidance until service completion, conditional response, and temporally ordered
 collaboration.
 
@@ -112,10 +113,10 @@ the product of the robot model and the task automaton. \rev{This architecture wa
 in early symbolic robotic planning work \citep{belta2007symbolic, fainekos2009temporal,
 bhatia2010sampling} and has since become one of the main formal-methods interfaces to task
 and motion planning \citep{zhao2024tampsurvey}.} \rev{The same logical framework handles surveillance, sequencing, persistent visitation,
-and conditional response.} At the same time, the
-pipeline depends strongly on the quality and size of the finite abstraction, which becomes
-a recurring issue once the workspace, task labels, or execution assumptions are not fully
-known in advance.
+and conditional response.} The pipeline depends strongly on the quality and size of the
+finite abstraction, a
+recurring issue when the workspace, task labels, or execution assumptions are
+incompletely known.
 
  (III) \emph{Integrated task and motion synthesis with actions}. Pure
 region-visitation models become restrictive when a mission also contains actions whose
@@ -126,9 +127,9 @@ semantics with motion planning under temporal logic is substantially more diffic
 Robotics work on manipulation-oriented temporal planning and motion--action coupling
 \citep{he2015towards, guo2013motion} illustrates the need to represent more than region
 transitions alone. Some formulations attach actions permanently to locations, while others
-treat action propositions as freely switchable labels; both choices can obscure the actual
-feasibility of execution when local resources, service behaviors, or collaborative
-operations become part of the mission.
+treat action propositions as freely switchable labels; both can obscure execution
+feasibility in missions involving local resources, service
+behaviors, or collaborative operations.
 
  (IV) \emph{Expressiveness, robustness, and scalability limits}. The expressive
 power of formal synthesis comes with computational limits. Robustness semantics and
@@ -318,8 +319,7 @@ The literature on online coordination therefore exposes a central asymmetry. A r
 often detect a local need for help, repair, or communication before the rest of the team
 has enough information to reason about it globally. The coordination architecture must
 then mediate between local urgency and global consistency. \rev{Temporary collaboration, bounded-delay information fusion, and topology-aware
-request handling determine whether the temporal mission remains coherent during
-execution.}
+request handling determine temporal mission coherence during execution.}
 
  (I) \emph{Online and contingent collaboration}. Online and contingent
 collaboration addresses the first part of this shift. In reactive task allocation,
@@ -376,9 +376,9 @@ difficulty, and operator intent
 \citep{jiang2019mixed, kortenkamp2016integrating}. \rev{Temporal robotic planning must incorporate human intervention into a coordination
 architecture that preserves task progress, inter-robot consistency, and mission-level
 safety, especially when the operator receives delayed or incomplete information about
-the fleet state \citep{jhunjhunwala2021ihero, orton2020madcat, walker2023ar}.} \rev{A coordination layer must keep human input, robot-to-robot information flow, and
-temporal task semantics mutually consistent across autonomous operation and
-teleoperation.}
+the fleet state \citep{jhunjhunwala2021ihero, orton2020madcat, walker2023ar}.} \rev{The
+coordination layer must keep human input, inter-robot information flow, and temporal
+task semantics consistent in autonomous operation and teleoperation.}
 
 
 %==================================================
@@ -386,8 +386,8 @@ teleoperation.}
 \subsection{Uncertainty, abstraction and dynamic tasks}
 \label{sec:ch01:rw:extensions}
 
-\rev{Recent work incorporates uncertainty, abstraction, safety, and evolving task
-semantics into the core planning problem.}
+\rev{Recent planning addresses uncertainty, abstraction, safety, and evolving task
+semantics.}
 
  (I) \emph{Probabilistic temporal-task planning}. Markov decision processes,
 probabilistic model checking, and multi-objective verification make it possible to
@@ -442,8 +442,8 @@ interacting requirements.}
 Finally, dynamic task models sharpen the distinction between task updates and ordinary
 disturbances. A disturbance changes the state of the system or the quality of a candidate
 trajectory, while a task update changes the condition under which the trajectory is judged.
-A coordination method must therefore maintain both executable behavior and an up-to-date
-interpretation of what the behavior is supposed to satisfy.
+A coordination method must maintain executable behavior and an up-to-date interpretation
+of its requirements.
 
 
 These four developments also mark a change in how formal task planning should be
@@ -451,5 +451,5 @@ interpreted. The classical abstraction-to-automaton pipeline remains a useful fo
 but it is no longer sufficient as a complete deployment model. The planner must decide
 what information to retain, which constraints are hard or soft, how to compare partial
 satisfaction with strict satisfaction, and how to update the task representation when the
-environment or mission changes. \rev{The coordination architecture developed in this monograph incorporates these
+environment or mission changes. \rev{The coordination architecture incorporates these
 decisions into task synthesis.}

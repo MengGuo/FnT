@@ -2,14 +2,14 @@
 \section{\rev{Probabilistic Temporal Tasks and Safe-return Constraints}}
 \label{ch06:sec:ch06_safe_plan}
 
-This section considers uncertain motion planning for a robot modeled by a
-labeled Markov decision process, abbreviated as MDP. The nominal mission is
+This section studies uncertain motion planning for a robot using a labeled Markov
+decision process (MDP). The nominal mission is
 specified by an LTL formula, while safety is represented by a separate
 safe-return requirement. This separation is needed because productive operation
 and permanent residence in a safe set are generally incompatible on the same
-infinite execution. \rev{The temporal-logic background follows
-Chapter~\ref{chap:preliminaries}, and remains
-consistent with probabilistic temporal-planning models
+infinite execution. \rev{The temporal-logic background in
+Chapter~\ref{chap:preliminaries} is consistent with
+probabilistic planning models
 \citep{guo2018probabilistic, belta2017formal, ding2014ltl}.}
 
 %==============================================================
@@ -56,10 +56,10 @@ labels may mark exits, victims, charging stations, or hazards.
 
 
 The nominal mission is an LTL formula $\varphi$ over the proposition set
-$AP$ from \eqref{ch06:eq:mdp}. \rev{The syntax and semantics follow
-Section~\ref{ch02:sec:LTL}; the automata-based construction follows
-Sections~\ref{ch02:subsec:NBA}--\ref{ch02:subsec:product}, using
-deterministic automata for probabilistic planning
+$AP$ from \eqref{ch06:eq:mdp}. \rev{Syntax and semantics follow
+Section~\ref{ch02:sec:LTL}; construction follows
+Sections~\ref{ch02:subsec:NBA}--\ref{ch02:subsec:product}, with deterministic automata
+for probabilistic planning
 \citep{baier2008principles, belta2017formal}.}
 Typical tasks include persistent surveillance,
 $\varphi = (\Box \Diamond r_1) \wedge (\Box \Diamond r_2)
@@ -81,8 +81,7 @@ over admissible actions based on the observed history. The set of such policies
 is denoted by $\overline{\boldsymbol{\mu}}$.
 Given $\boldsymbol{\mu} \in \overline{\boldsymbol{\mu}}$, the MDP in
 \eqref{ch06:eq:mdp} induces a probability measure over
-$\mathbf{R}_{\infty}$ \citep{baier2008principles}. The corresponding task
-satisfaction probability is given by:
+$\mathbf{R}_{\infty}$ \citep{baier2008principles}. The task satisfaction probability is
 \begin{equation}
 \label{ch06:eq:satisfy}
 \textbf{Sat}_{\mathcal{M}}^{\boldsymbol{\mu}} \triangleq
@@ -108,9 +107,9 @@ The outbound performance criterion is the expected mean cost:
 \right],
 \end{equation}
 \rev{where the time average measures persistent performance over an
-infinite execution.} An average-cost
-criterion is used instead of a stochastic-shortest-path cost, since the latter
-is tailored to terminating tasks
+infinite execution.} Average cost suits persistent tasks; stochastic-shortest-path cost
+targets terminating
+tasks
 \citep{puterman2014markov,bertsekas1995neuro,polychronopoulos1996stochastic}.
 
 \subsubsection{Safe-return constraints}
@@ -133,9 +132,9 @@ phase and, afterwards, permanent residence in the safe set
 \citep{baier2008principles,pnueli1981temporal}.
 
 Under a return policy
-$\boldsymbol{\mu}_{\texttt{r}} \in \overline{\boldsymbol{\mu}}$, the
-probability of satisfying the safe-return specification in
-\eqref{ch06:eq:safe-task} is given by:
+$\boldsymbol{\mu}_{\texttt{r}} \in \overline{\boldsymbol{\mu}}$, the safe-return
+probability for
+\eqref{ch06:eq:safe-task} is
 \begin{equation}
 \label{ch06:eq:sat-return}
 \textbf{Sat}_{\mathcal{M}}^{\boldsymbol{\mu}_{\texttt{r}}} \triangleq
@@ -165,9 +164,9 @@ $\boldsymbol\mu_{\texttt r}$ the policy started on a return request.
 Write $V_{\texttt r}^{\boldsymbol\mu_{\texttt r}}(x)$ for the probability
 of satisfying $\varphi_{\texttt r}$ when return starts at $x$, with the
 return automaton and controller memory initialized there.
-Let $\operatorname{Reach}(\boldsymbol\mu_{\texttt o})$ contain every MDP
-state reachable with positive probability during outbound execution.
-Recoverability at any request history is measured by
+Let $\operatorname{Reach}(\boldsymbol\mu_{\texttt o})$ contain all MDP states reachable
+with positive outbound probability. Recoverability at
+any request history is
 \begin{equation}
 \label{ch06:eq:sat-return-new}
 \textbf{Safe}_{\mathcal M}^{\boldsymbol\mu_{\texttt o},
@@ -176,9 +175,9 @@ Recoverability at any request history is measured by
 V_{\texttt r}^{\boldsymbol\mu_{\texttt r}}(x),
 \end{equation}
 where the infimum is over reachable states, not over a sum of possible
-switching times. A lower bound on this quantity applies to every switching
-history, and hence to any externally requested switching time. It is stronger
-than an average guarantee for one prescribed switching distribution.
+switching times. The bound holds for every switching history and externally requested
+switching time, a
+stronger guarantee than averaging over one prescribed switching distribution.
 \end{revision}
 
 \begin{definition}
@@ -242,8 +241,8 @@ if it preserves a return policy satisfying the safety constraint in~\eqref{ch06:
 This subsection reformulates the two constraints in
 Problem~\ref{ch06:prob:main} on product automata. The return policy is computed
 first, and the outbound policy is then synthesized under the induced
-safe-return values. \rev{The construction follows the standard automata-based
-treatment of MDPs under temporal logic specifications
+safe-return values. \rev{The construction uses standard automata-based temporal-logic
+planning for MDPs
 \citep{klein2007ltl2dstar, baier2008principles, belta2017formal, guo2018probabilistic}.}
 
 \subsubsection{Product automata and accepting components}
@@ -264,8 +263,7 @@ Q_{\psi}, 2^{AP}, \delta_{\psi}, q_{\psi}^{0},
 where \(Q_{\psi}\) is a finite state set, \(2^{AP}\) is the input alphabet,
 \(\delta_{\psi} \colon Q_{\psi} \times 2^{AP} \rightarrow Q_{\psi}\) is the
 transition function, \(q_{\psi}^{0} \in Q_{\psi}\) is the initial state, and
-\(\mathrm{Acc}_{\mathcal{A}_{\psi}}\) is the Rabin accepting condition.
-The accepting condition is given by:
+\(\mathrm{Acc}_{\mathcal{A}_{\psi}}\) is the Rabin accepting condition:
 \begin{equation}
 \label{ch06:eq:dra-acc}
 \mathrm{Acc}_{\mathcal{A}_{\psi}} \triangleq
@@ -281,13 +279,13 @@ for each \(i = 1,\cdots,N\). Given an infinite word
 \(w = l_{0} l_{1} l_{2} \cdots\) over \(2^{AP}\), the corresponding run of
 \(\mathcal{A}_{\psi}\) is the sequence
 \(q_{0} q_{1} q_{2} \cdots\), where \(q_{0} = q_{\psi}^{0}\) and
-\(q_{k+1} = \delta_{\psi}(q_{k}, l_{k})\) for all \(k \geq 0\). This run is
-accepting if there exists at least one pair
+\(q_{k+1} = \delta_{\psi}(q_{k}, l_{k})\) for all \(k \geq 0\). This run is accepting if
+some pair
 \(\bigl(H_{\mathcal{A}_{\psi}}^{i}, I_{\mathcal{A}_{\psi}}^{i}\bigr)\) such
 that \(H_{\mathcal{A}_{\psi}}^{i}\) is visited only finitely many times and
 \(I_{\mathcal{A}_{\psi}}^{i}\) is visited infinitely many times
-\citep{baier2008principles}. Translation tools such as \texttt{ltl2dstar} can
-be used to construct \(\mathcal{A}_{\psi}\) from \(\psi\)
+\citep{baier2008principles}. Tools such as \texttt{ltl2dstar} construct
+\(\mathcal{A}_{\psi}\) from \(\psi\)
 \citep{klein2007ltl2dstar}.
 For the task formula \(\varphi\), let
 \begin{equation}
@@ -392,11 +390,11 @@ $S^{\textup{\texttt{r}}}_{\Xi} \triangleq
 (S^{\textup{\texttt{r}}}_{c},U^{\textup{\texttt{r}}}_{c})
 \in \Xi_{\mathrm{acc}}^{\textup{\texttt{r}}}
 }S^{\textup{\texttt{r}}}_{c}$.
-Since both automata are deterministic, product policies and MDP policies
-correspond uniquely. Product policies are denoted by
+Determinism makes the product and MDP policies correspond uniquely.
+Product policies are
 \(\boldsymbol{\pi}_{\textup{\texttt{o}}}\) and
-\(\boldsymbol{\pi}_{\textup{\texttt{r}}}\); the corresponding MDP policies
-remain \(\boldsymbol{\mu}_{\textup{\texttt{o}}}\) and
+\(\boldsymbol{\pi}_{\textup{\texttt{r}}}\); their MDP counterparts are
+\(\boldsymbol{\mu}_{\textup{\texttt{o}}}\) and
 \(\boldsymbol{\mu}_{\textup{\texttt{r}}}\).
 
 \subsubsection{Reformulation of the task and safe-return constraints}
@@ -433,9 +431,9 @@ In a finite product MDP, satisfying trajectories eventually enter an
 accepting end component with probability one. Conversely, after an AMEC is
 reached, its accepting controller satisfies the Rabin condition almost
 surely~\citep{baier2008principles,guo2018probabilistic}.
-The first-hit event is counted once, including a hit at the initial state.
-Absorbing target states may be used for reachability computation, but their
-state indicators are not summed over the infinite continuation.
+The first hit is counted once, including an initial-state hit.
+Absorbing targets may support reachability computation, but their indicators are not
+summed over the infinite continuation.
 \end{proof}
 
 \begin{theorem}
@@ -456,8 +454,8 @@ v_{\texttt r}^{\star}(s)\triangleq
 \max_{\boldsymbol\pi_{\texttt r}}
 \Pr_s^{\boldsymbol\pi_{\texttt r}}(\tau_{\texttt r}<\infty),
 \end{equation}
-where $s$ is the return-product initial state and the maximization is over
-return policies with accepting continuations.
+where $s$ is the initial return-product state; policies must have accepting
+continuations.
 \end{theorem}
 \begin{proof}
 Finite-MDP reachability admits a policy attaining these values from all
@@ -472,8 +470,7 @@ over mutually exclusive request times is involved.
 \label{ch06:subsec:complexity}
 
 \begin{revision}
-The baseline first computes return reachability values and a common
-maximizing return policy:
+The baseline computes return reachability and a common maximizing policy:
 \begin{equation}
 \label{ch06:eq:new-problem-safe}
 \max_{\boldsymbol\pi_{\texttt r}}
@@ -519,14 +516,11 @@ is insufficient. The products remain the main source of state-space growth.
 v^{\star}_{\textup{\texttt{r}}})\), and
 \((\mathcal{P}_{\textup{\texttt{o}}},\boldsymbol{\pi}_{\textup{\texttt{o}}})\).}
 Construct \(\mathcal{P}_{\textup{\texttt{r}}}\) and compute
-\(S^{\textup{\texttt{r}}}_{\Xi}\)\;
-Solve \eqref{ch06:eq:new-problem-safe} for
-\(\boldsymbol{\pi}_{\textup{\texttt{r}}}\) and
-\(v^{\star}_{\textup{\texttt{r}}}\)\;
+  \(S^{\textup{\texttt{r}}}_{\Xi}\); Solve \eqref{ch06:eq:new-problem-safe} for
+  \(\boldsymbol{\pi}_{\textup{\texttt{r}}}\) and \(v^{\star}_{\textup{\texttt{r}}}\)\;
 Construct \(\mathcal{P}_{\textup{\texttt{o}}}\) and compute
-\(S^{\textup{\texttt{o}}}_{\Xi}\)\;
-Solve \eqref{ch06:eq:new-problem} for
-\(\boldsymbol{\pi}_{\textup{\texttt{o}}}\)\;
+  \(S^{\textup{\texttt{o}}}_{\Xi}\); Solve \eqref{ch06:eq:new-problem} for
+  \(\boldsymbol{\pi}_{\textup{\texttt{o}}}\)\;
 \end{algorithm}
 
 
@@ -640,7 +634,7 @@ smaller than the original MDP.
 
 (II) \emph{Abstract return-policy synthesis.}
 Given \(\mathcal{M}'_{\textup{\texttt{r}}}\) and the automaton
-\(\mathcal{A}_{\textup{\texttt{r}}}\), their product is given by:
+\(\mathcal{A}_{\textup{\texttt{r}}}\), their product is
 \begin{equation}
 \label{ch06:eq:abstract-safe-product}
 \mathcal{P}'_{\textup{\texttt{r}}} \triangleq
@@ -669,8 +663,8 @@ The abstract return policy
 general LTL: the eventual-permanence requirement is not, in general, certified
 by a finite good prefix. The transient requirement remains sc-LTL. The set
 \(S'_{\textup{\texttt{r}},\Xi}\) is the union of return-product AMECs;
-reaching it must be followed by an accepting policy within the reached
-component to satisfy the full return specification.}
+after entry, an accepting policy must satisfy the full return specification within that
+component.}
 
 \subsubsection{Hierarchical synthesis of the nominal task}
 \label{ch06:subsec:task-plan}
@@ -724,9 +718,8 @@ At an abstract boundary state it agrees with the corresponding product
 value. Intermediate-state values must be computed on the original MDP
 under the lifted return options; endpoint values are not interpolated.
 The return policy must be defined on every retained low-level state.
-As in the baseline, unsafe states and options that can leave the permitted
-controlled-invariant subset are excluded. If no such option exists, the
-macro transition is omitted.
+As in the baseline, unsafe states and options leaving the permitted controlled-invariant
+subset are excluded. If no option remains, omit the macro transition.
 \end{revision}
 Once the option
 \(\boldsymbol{\mu}'_{\textup{\texttt{o}}}(x_f,x_t)\) is fixed, the induced
@@ -838,23 +831,20 @@ v'^{\star}_{\textup{\texttt{r}}})\), and
 (\mathcal{P}'_{\textup{\texttt{o}}},
 (\boldsymbol{\pi}'_{\textup{\texttt{o}},\texttt{pre}},
 \boldsymbol{\pi}'_{\textup{\texttt{o}},\texttt{suf}}))\).}
-Construct \(\mathcal{A}_{\textup{\texttt{r}}}\)\;
-Build \(\mathcal{M}'_{\textup{\texttt{r}}}\) and its options
-\(\boldsymbol{\mu}'_{\textup{\texttt{r}}}\)\;
-Construct \(\mathcal{P}'_{\textup{\texttt{r}}}\) by
-\eqref{ch06:eq:abstract-safe-product}\;
-Synthesize \(\boldsymbol{\pi}'_{\textup{\texttt{r}}}\) and
-\(v'^{\star}_{\textup{\texttt{r}}}\)\;
-Construct \(\mathcal{A}_{\textup{\texttt{o}}}\)\;
-Build \(\mathcal{M}'_{\textup{\texttt{o}}}\) and its options
-\(\boldsymbol{\mu}'_{\textup{\texttt{o}}}\), using
-\(v'^{\star}_{\textup{\texttt{r}}}\)\;
-Construct \(\mathcal{P}'_{\textup{\texttt{o}}}\) by
-\eqref{ch06:eq:abstract-task-product}\;
-Synthesize
-\((\boldsymbol{\pi}'_{\textup{\texttt{o}},\texttt{pre}},
-\boldsymbol{\pi}'_{\textup{\texttt{o}},\texttt{suf}})\) from
-\eqref{ch06:eq:abstract-prod-task-lp}\;
+Construct \(\mathcal{A}_{\textup{\texttt{r}}}\); Build
+  \(\mathcal{M}'_{\textup{\texttt{r}}}\) and its options
+  \(\boldsymbol{\mu}'_{\textup{\texttt{r}}}\)\;
+Construct \(\mathcal{P}'_{\textup{\texttt{r}}}\) by \eqref{ch06:eq:abstract-safe-product};
+  Synthesize \(\boldsymbol{\pi}'_{\textup{\texttt{r}}}\) and
+  \(v'^{\star}_{\textup{\texttt{r}}}\)\;
+Construct \(\mathcal{A}_{\textup{\texttt{o}}}\); Build
+  \(\mathcal{M}'_{\textup{\texttt{o}}}\) and its options
+  \(\boldsymbol{\mu}'_{\textup{\texttt{o}}}\), using
+  \(v'^{\star}_{\textup{\texttt{r}}}\)\;
+Construct \(\mathcal{P}'_{\textup{\texttt{o}}}\) by \eqref{ch06:eq:abstract-task-product};
+  Synthesize \((\boldsymbol{\pi}'_{\textup{\texttt{o}},\texttt{pre}},
+  \boldsymbol{\pi}'_{\textup{\texttt{o}},\texttt{suf}})\) from
+  \eqref{ch06:eq:abstract-prod-task-lp}\;
 \end{algorithm}
 
 
@@ -889,9 +879,9 @@ and the accepting prefix/suffix programs are feasible.}
 The hierarchical policies
 \(\boldsymbol{\pi}'_{\textup{\texttt{r}}}\) and
 \(\boldsymbol{\pi}'_{\textup{\texttt{o}}}\) satisfy the task and safe-return
-constraints in \eqref{ch06:eq:objective}. Moreover, the optimization in
-\eqref{ch06:eq:abstract-prod-task-lp} minimizes the cost induced on the
-abstract product \(\mathcal{P}'_{\textup{\texttt{o}}}\).
+constraints in \eqref{ch06:eq:objective}. Moreover,
+\eqref{ch06:eq:abstract-prod-task-lp} minimizes the induced cost on abstract
+product \(\mathcal{P}'_{\textup{\texttt{o}}}\).
 \end{theorem}
 
 \begin{proof}
@@ -910,9 +900,9 @@ the reached component.} Therefore, the
 task-satisfaction bound in \eqref{ch06:eq:objective} is satisfied.
 Finally, \eqref{ch06:eq:abstract-prod-task-lp-objective} minimizes the cost
 defined on the abstract product \(\mathcal{P}'_{\textup{\texttt{o}}}\).
-Because the local options used to construct
-\(\mathcal{M}'_{\textup{\texttt{o}}}\) prioritize reachability and safety
-rather than exact transition-cost minimization, this hierarchical cost is an
-approximation of the original cost in \eqref{ch06:eq:objective}. The
-constraint satisfaction, however, is preserved.
+The local options constructing
+\(\mathcal{M}'_{\textup{\texttt{o}}}\) prioritize reachability and safety over exact
+transition-cost minimization. The
+hierarchical cost thus approximates the original cost in \eqref{ch06:eq:objective} while
+preserving constraint satisfaction.
 \end{proof}

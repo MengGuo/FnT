@@ -4,11 +4,11 @@
 
 \begin{revision}
 In the recurring mission of
-Section~\ref{ch02:subsec:recurring-example}, a robot may discover that
-the route to $D$ is blocked while a peer still plans to use that route.
+Section~\ref{ch02:subsec:recurring-example}, a robot may discover a blocked route to $D$
+while a peer still plans to use it.
 A motion plan alone does not determine when the peer learns the update.
-Scheduled exchange events or a temporary relay chain add this missing
-information constraint. The following case studies instantiate these
+Scheduled exchanges or a temporary relay chain supply this information constraint. The
+following case studies instantiate these
 mechanisms in larger environments.
 \end{revision}
 
@@ -20,10 +20,9 @@ environment under temporal and capability constraints. The second case
 study combines the intermittent-communication exploration framework of
 Section~\ref{ch05:sec:intermittent_comm} with the topology-adaptive online
 request mechanism of Section~\ref{ch05:sec:ch05_human} in a dual-team
-exploration mission. Together, these studies provide execution-level
-validation of the main formulations and coordination mechanisms of this
-chapter under sparse communication, partial knowledge, and online task
-updates.
+exploration mission. Together, these studies validate the formulations and coordination
+mechanisms under
+sparse communication, partial knowledge, and online task updates.
 
 %==============================
 \subsection{Case study in a subterranean cave environment}
@@ -98,11 +97,9 @@ representative keyframes at $t=99\,\mathrm{s}$,
 $t=106\,\mathrm{s}$, and $t=127\,\mathrm{s}$. The labels on
 the left side of the Gantt chart identify the robots by
 capability class and index; for example, \texttt{1\_1} denotes
-the first robot in the first capability class. The chart also
-distinguishes navigation, execution, communication, and idle
-intervals, which provides a direct view of how the proposed
-framework interleaves communication-graph formation with
-task execution.
+the first robot in the first capability class. The chart distinguishes navigation,
+execution, communication, and idle intervals,
+showing how communication-graph formation interleaves with task execution.
 
 %==============================
 \subsubsection{Execution results}
@@ -122,7 +119,7 @@ task timeline respects the temporal-relation constraints in
 dispatch is consistent with the assignment step in
 \eqref{ch05:eq:task-assign}. The sparse use of communication
 events is also aligned with the adaptive planning objective in
-\eqref{ch05:eq:adaptive_objective}. \rev{This case study provides an execution-level validation of the formulation in
+\eqref{ch05:eq:adaptive_objective}. \rev{This execution validates the formulation in
 Section~\ref{ch05:sec:ch05_interm_team}.}
 
 Starting from $t=78\,\mathrm{s}$, the team first establishes a
@@ -264,9 +261,9 @@ the lower part of the workspace, while operator~2 also completes three
 feasible relocations and reaches the left portion of the map. These
 relocations are consistent with the two realization modes of \(\xi_3\)
 described in Section~\ref{ch05:sec:problem-exploration}: whenever
-\eqref{ch05:eq:base-location} is satisfied, only the embeddings are
-updated; otherwise, a temporary migration topology is instantiated and
-later merged back into the wheel backbone.
+\eqref{ch05:eq:base-location} is satisfied, only embeddings change; otherwise, a
+temporary migration topology is created and later
+merged into the wheel backbone.
 
 During the mission, team~1 detects and completes tasks~3 and~4, and
 then executes a migration at \(t=1378\,\mathrm{s}\) toward the
@@ -328,22 +325,19 @@ to a reduction of approximately \(44.7\%\). For team~2, chains of
 length \(2\) are instantiated at \(275\,\mathrm{s}\) and
 \(905\,\mathrm{s}\) to complete tasks~1 and~2. In these intervals,
 operator~2 teleoperates the terminal robot through the chain while
-performing local inspection around the task region. The experiment also
-shows that the framework remains well-defined in degenerate cases where
-the active communication topology in spread mode or chain mode contains
-only one or two robots.
+performing local inspection around the task region. The framework also remains
+well-defined when the active spread or chain topology
+contains only one or two robots.
 
 \begin{figure}[t!]
 \centering
 \includegraphics[width=0.9\linewidth]
 {figures/ch05/ch05_case_dual_team_modes.png}
 \caption{
-Evolution of the operating modes and embedded communication topologies
-for the two teams. The switches among spread mode, chain mode, and
-migrate mode correspond, respectively, to latency-bounded exploration
-on the wheel backbone, request-consistent instantiation of
-communication-ensured chains, and connectivity-preserving operator
-relocation or group migration.
+Operating modes and embedded communication topologies of the two teams. Spread, chain,
+and migrate modes correspond to latency-bounded wheel exploration, request-consistent
+communication chains, and connectivity-preserving operator relocation or group
+migration, respectively.
 }
 \label{ch05:fig:case-modes}
 \end{figure}

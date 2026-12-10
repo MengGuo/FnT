@@ -227,10 +227,9 @@ maintaining an intra-group chain constraint with threshold
 $0.8\,\mathrm{m}$. In the second stage, the three subgroups merge into a
 single connected team and then pass through a narrow corridor to reach
 the final target region.
-Let $\mu_{A_j}$ denote the predicate that subgroup $j$ enters its
-designated target region. Let $\mu_{\textup{chain}}^j$ denote the chain
-predicate for subgroup $j$, and let $\mu_{\textup{conn}}$ denote the
-predicate that the whole team remains connected.
+Let $\mu_{A_j}$ denote entry of subgroup $j$ into its target region,
+$\mu_{\textup{chain}}^j$ the chain predicate for subgroup $j$, and $\mu_{\textup{conn}}$
+the predicate for full-team connectivity.
 \begin{revision}
 The corresponding bounded-time LTL task is
 \begin{equation}
@@ -275,10 +274,9 @@ constraint margin of $1\,\mathrm{m}$. In addition, two visitation
 objectives are imposed over the full horizon. For each objective, two
 candidate target regions are given, and satisfying either one is
 sufficient.
-Let $\mu_A^{i,j}$ denote the predicate that all robots simultaneously
-enter the~$j$-th candidate region of the~$i$-th visitation objective, and
-let $\mu_{\textup{chain}}$ denote the chain predicate for the whole
-team.
+Let $\mu_A^{i,j}$ denote simultaneous entry of all robots into the~$j$-th candidate
+region of visitation objective~$i$, and $\mu_{\textup{chain}}$ the whole-team chain
+predicate.
 \begin{revision}
 The corresponding bounded-time LTL task is
 \begin{equation}
@@ -314,12 +312,11 @@ sets, and the planning time is $36.97\,\mathrm{s}$.
 {figures/ch06/case_alternative_target_visitation.png}
 \caption{
 Alternative target visitation under persistent chain constraints. Left:
-planned trajectories of the $12$-robot team in a workspace with
-non-convex obstacles. Right: robustness traces of the candidate-region
+planned trajectories of the $12$-robot team among non-convex obstacles. Right:
+robustness traces of the candidate-region
 predicates and the chain predicate associated with
-\eqref{ch06:eq:case_alternative_visitation}. The positive robustness of
-one predicate in each disjunctive target set confirms task
-satisfaction.
+\eqref{ch06:eq:case_alternative_visitation}. One positively robust predicate per
+disjunctive target set confirms satisfaction.
 }
 \label{ch06:fig:alternative-visitation}
 \end{figure}

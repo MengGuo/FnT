@@ -7,10 +7,8 @@ system, temporal specifications are interpreted over the resulting symbolic
 states, and automata-based synthesis computes a cost-aware plan. The plan is
 then refined into a hybrid controller that realizes the prescribed task in the
 continuous workspace.
-\rev{These nominal constructions provide the foundation for the task
-relaxation, online adaptation, and collaborative knowledge transfer developed
-in Section~\ref{ch03:sec:task_relaxation_adaptation} of
-Chapter~\ref{chap:bottom-up}.}
+\rev{These constructions underpin the multi-robot planning and coordination methods
+developed in the following chapters.}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -18,12 +16,6 @@ Chapter~\ref{chap:bottom-up}.}
 \section{Abstraction of Robot Motion}
 \label{ch02:sec:system_abstraction_task_specification}
 
-\begin{revision}
-The planner represents robot motion by a weighted transition system whose
-states are workspace regions and whose edges are feasible motions between regions.
-Each edge is realized by a local navigation controller. The robot dynamics enter
-through the construction and execution of these controllers.
-\end{revision}
 
 \subsection{Workspace model}
 \label{ch02:subsec:workspacemodel}
@@ -64,12 +56,12 @@ set of atomic propositions is then defined by
 $AP \triangleq AP_r \cup AP_p$.
 
 \begin{revision}
-The set $AP_r$ contains $N$ propositions. Its Boolean alphabet $2^{AP_r}$
+Note that the set $AP_r$ contains $N$ propositions. Its Boolean alphabet $2^{AP_r}$
 contains $2^N$ valuations, of which the partition admits only the $N$
 singletons $\{a_{r,i}\}$. The motion abstraction has $N$ region states,
 each with an assigned label; constructing it does not require enumerating
 the full Boolean alphabet. Location propositions let LTL tasks name
-individual regions. Workspace-property propositions may hold together
+individual regions. Propositions for  workspace properties may hold together
 with the location proposition. A fixed ownership convention assigns each
 shared geometric boundary point to one region.
 \end{revision}
@@ -83,7 +75,7 @@ hold in that region. \rev{For every $i\in\{1,\cdots,N\}$, the location
 propositions satisfy $L(\pi_i)\cap AP_r=\{a_{r,i}\}$.}
 \end{definition}
 
-Definition~\ref{ch02:def:labeling} attaches semantic information to each
+Note that Definition~\ref{ch02:def:labeling} attaches semantic information to each
 symbolic state. A robot motion through the partition then induces a sequence of
 truth assignments, which is later interpreted against temporal logic formulas.
 The labeling is assumed uniform within each region; if a property holds only on
@@ -95,13 +87,14 @@ decomposition~\citep{lavalle2006planning}, may generate such partitions, but
 this purely geometric step does not yet encode dynamics or controllers.
 
 
-\subsection{\rev{Continuous realization of transitions}}
+\subsection{Control-driven weighted transition system}
+\label{ch02:subsec:FTS}
 \label{ch02:subsec:robotdynamics}
 
 \begin{revision}
-A local navigation controller realizes an edge by steering the robot from
-its source region to its target region. To describe this motion, consider
-the continuous-time model
+Admissible transitions between regions require a local navigation controller
+that steers the robot from its source region to its target region.
+Consider the continuous-time robot model:
 \begin{equation}
 \dot{x}(t) = f\bigl(x(t),u(t)\bigr),
 \label{ch02:eq:dynamic}
@@ -114,8 +107,6 @@ nonempty set of admissible states from which every outgoing controller can start
 \end{revision}
 
 \begin{definition}
-% AUTHOR QUESTION AQ3: Controller contract and state representation
-% Confirm the admissible state sets and transition guarantees of the platform primitives.
 \label{ch02:def:transition}
 \begin{revision}
 Let $\pi_i,\pi_j \in \Pi$. A control-driven transition from $\pi_i$ to $\pi_j$
@@ -124,7 +115,7 @@ $\mathcal{U} : \mathbb{R}^{n_x} \times \Pi \times \Pi \to \mathbb{R}^{m}$
 with the following property. For any given starting time $t_s\geq 0$ and
 any admissible initial state $x_s\in X_{\pi_i}$, there exists a finite
 arrival time $t_f>t_s$ such that, with $x(t_s)=x_s$, the control input is
-given by
+given by:
 \begin{equation}
 u(t) \triangleq \mathcal{U}\bigl(x(t),\pi_i,\pi_j\bigr),
 \quad t \in [t_s,t_f],
@@ -137,7 +128,7 @@ $p(x(t))\in\pi_i\cup\pi_j$ for all $t\in[t_s,t_f]$.
 \end{definition}
 
 \begin{revision}
-Definition~\ref{ch02:def:transition} requires both controller realizability and
+Note that Definition~\ref{ch02:def:transition} requires both controller realizability and
 confinement to the source and target regions. The confinement condition
 $p(x(t))\in\pi_i\cup\pi_j$ for all $t\in[t_s,t_f]$ prevents a symbolic
 transition from visiting other regions absent from the discrete plan.
@@ -155,47 +146,9 @@ dimarogonas2005decentralized}. Since a controller is rarely compatible with an
 arbitrary partition, the geometry may require refinement or reshaping, yielding
 an over- or under-approximation~\citep{saidi1999abstract} before the
 abstraction is complete.
-
-\begin{revision}
-No connectedness or convexity assumption alone guarantees a transition.
-The regions are taken to be measurable and to have well-defined membership
-tests and uniform labels. Connected, geometrically simple cells are useful
-for constructing navigation laws, but Definition~\ref{ch02:def:transition}
-requires the stronger control property stated there. If a disconnected
-region contains an unreachable component, an edge cannot be justified by a
-controller that works only from another component. The abstraction must
-then split the region or retain the relevant entry-state information.
-The admissible state sets may restrict orientation or velocity. If a common
-set cannot support the intended outgoing edges, the abstraction must retain
-the relevant state information through a finer partition of the state space.
-
-For the nominal model, candidate region pairs are tested against a library
-of admissible local controllers before task planning. An edge is retained only
-when its controller reaches the admissible target set in finite time,
-respects the input limits, and remains inside the source--target pair from
-every admissible source state. A single successful simulation or
-geometric adjacency is insufficient to establish it.
-For example, consider $\dot{x}=u$ on two adjacent rectangular cells whose
-union is convex, with $X_\pi=\pi$ for each cell. Choose a point $y$ in the
-target interior and apply $u=k(y-x)$, with $k>0$ selected to satisfy the input bound on the
-bounded cell pair. The trajectory
-$x(t)=y+\exp(-k(t-t_s))(x_s-y)$ stays in that union and enters the target
-cell in finite time. This gives a local controller for this particular
-geometry and dynamics; other models require their own reachability
-construction or a refined partition.
-The weight attached to a retained edge is obtained from the corresponding
-motion primitive, or from an explicitly identified cost estimate. In
-particular, center-to-center distance is a planning surrogate and need not
-equal the duration or cost of every continuous realization.
-\end{revision}
-
-
-\subsection{Control-driven weighted transition system}
-\label{ch02:subsec:FTS}
-
-The preceding ingredients define the symbolic motion model. Each region
-$\pi_i \in \Pi$ becomes a discrete state, and admissible state changes are
-exactly those induced by Definition~\ref{ch02:def:transition}.
+\rev{The workspace partition and these control-driven transitions define the symbolic
+motion model.} Each region $\pi_i \in \Pi$ becomes a discrete state, and admissible
+state changes are exactly those induced by Definition~\ref{ch02:def:transition}.
 
 \begin{definition}
 \label{ch02:def:FTS}
@@ -215,16 +168,6 @@ Definition~\ref{ch02:def:labeling}, and
 $w_c : \longrightarrow_c \to \mathbb{R}_{\geq 0}$ assigns a nonnegative cost to
 each enabled transition.
 \end{definition}
-
-\begin{revision}
-A weighted transition system for mobility uses the ordered tuple
-$(S,\longrightarrow,S_0,AP,L,w)$, where the entries give the states,
-transition relation, initial states, propositions, labeling map, and edge weights.
-Equation~\eqref{ch02:eq:fts} uses the workspace regions as states, so $S=\Pi$.
-The mobility models in Chapter~\ref{chap:bottom-up} use this order for both
-fixed and time-varying abstractions. A time superscript on a component
-indicates that its value can change as the robot updates the model.
-\end{revision}
 
 The weighted transition system in \eqref{ch02:eq:fts} is the discrete model on
 which tasks are interpreted. The weight $w_c$ may represent travel time, path
@@ -259,8 +202,9 @@ directly over continuous trajectories. Ultimately periodic paths may be written
 compactly using the $\omega$-operator~\citep{baier2008principles}. The
 transition system $\mathcal{T}_c$ is fully known if it faithfully captures the
 workspace and motion capabilities, and static if it does not vary with time.
-These constructions fix the nominal symbolic model for the chapter. \rev{Workspace partitioning, control-driven reachability, and weighted transitions yield
-a finite abstraction that accounts for robot dynamics.}
+These constructions fix the nominal symbolic model for the chapter. \rev{Workspace
+partitioning, control-driven reachability, and weighted transitions yield a finite
+abstraction of robot dynamics.}
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -282,7 +226,7 @@ are constructed recursively from atomic propositions and temporal operators.
 
 \begin{definition}
 \label{ch02:def:ltl_syntax}
-An LTL formula over $AP$ is generated by the grammar
+An LTL formula over $AP$ is generated by the grammar:
 \begin{equation}
 \varphi ::= \top \mid a \mid \neg \varphi \mid \varphi_1 \vee \varphi_2
 \mid \bigcirc \varphi \mid \varphi_1 \,\mathsf{U}\, \varphi_2,
@@ -291,20 +235,25 @@ An LTL formula over $AP$ is generated by the grammar
 where $a \in AP$, $\neg$ for negation,
 $\vee$ for disjunction, $\bigcirc$ for the next operator, and
 $\mathsf{U}$ for the until operator.
+\rev{The set of these formulas is denoted by $\mathrm{LTL}(AP)$.
+Restricting negation to atomic propositions in this grammar, and allowing
+$\bot$ and conjunction, gives the syntactically co-safe fragment
+$\mathrm{sc\mbox{-}LTL}(AP)$ in positive normal form.}
 \end{definition}
 
 Other task operators, including conjunction, implication, always, and
-eventually, are derived from these primitives in the standard way; see
-Chapter~5 of \citet{baier2008principles}. LTL semantics is defined over
-infinite words on $2^{AP}$, whose symbols record the propositions true at each
-discrete instant.
+eventually, derive from these primitives; see
+Chapter~5 of \citet{baier2008principles}.
+\rev{In particular, $\Diamond\psi$ abbreviates $\top\,\mathsf{U}\,\psi$.}
+LTL semantics is defined over infinite words on $2^{AP}$, whose symbols record
+the propositions true at each discrete instant.
 
 \begin{definition}
 \label{ch02:def:word_semantics}
 An infinite word over $2^{AP}$ is a sequence
 $\sigma \triangleq S_0 S_1 S_2 \cdots$, where
 $S_k \in 2^{AP}$ for every $k \geq 0$. The satisfaction relation
-$(\sigma,k) \models \varphi$ is defined recursively by
+$(\sigma,k) \models \varphi$ is defined recursively by:
 \begin{equation}
 \begin{aligned}
 (\sigma,k) \models a
@@ -351,18 +300,8 @@ $\square \neg \psi$, ordered visitation as
 $\Diamond(\psi_1 \wedge \Diamond(\psi_2 \wedge \Diamond \psi_3))$, response as
 $\square(\psi_1 \Rightarrow \Diamond \psi_2)$, and persistent surveillance as
 $\square \Diamond \psi$. \begin{revision}
-The set of LTL formulas over $AP$ is denoted by $\mathrm{LTL}(AP)$.
-The syntactically co-safe fragment, denoted by $\mathrm{sc\mbox{-}LTL}(AP)$,
-is generated in positive normal form by
-\[
-\psi ::= \top\mid\bot\mid a\mid\neg a
-\mid\psi_1\wedge\psi_2\mid\psi_1\vee\psi_2
-\mid\bigcirc\psi\mid\psi_1\mathsf{U}\psi_2,
-\]
-where $a\in AP$; $\Diamond\psi$ is shorthand for
-$\top\,\mathsf{U}\,\psi$. Negation is restricted to atomic propositions.
-Every sc-LTL formula is an LTL formula and retains the infinite-word
-semantics of Definition~\ref{ch02:def:word_semantics}.
+Sc-LTL retains the infinite-word semantics of
+Definition~\ref{ch02:def:word_semantics}.
 Its distinguishing property is that every satisfying infinite word has a
 finite good prefix: a finite word $u$ such that $uv\models\psi$ for
 every infinite continuation $v$. The notation $u\models\psi$ for a finite
@@ -374,16 +313,16 @@ preserves the witnessed visits. In contrast, no finite prefix certifies
 persistent surveillance $\square\Diamond a$.
 For finite-plan synthesis of sc-LTL tasks, the automaton is chosen so that
 a finite word reaches an accepting state exactly when it is a good prefix,
-and every accepting state is absorbing. Under B\"uchi acceptance, this
-construction recognizes the same infinite-word language as the task.
+and every accepting state is absorbing. With B\"uchi acceptance, the automaton recognizes the infinite-word language
+of the task.
 \end{revision}
 
 \subsection{Problem formulation}
 \label{ch02:sec:single-problem}
 
 The preceding semantics determines whether an infinite path satisfies a task
-formula. Synthesis additionally requires computing a concrete path that can be
-executed through a continuous control law of the form \eqref{ch02:eq:control}.
+formula. Synthesis requires a concrete path executable under the continuous control law
+\eqref{ch02:eq:control}.
 The path is therefore represented in prefix-suffix, or lasso,
 form~\citep{schuppan2005shortest}, with a transient part executed once and a
 recurrent part repeated indefinitely:
@@ -458,7 +397,7 @@ Its tuple is
 where $Q$ is a finite set of automaton states, $2^{AP}$ is the input alphabet,
 $\delta : Q \times 2^{AP} \to 2^{Q}$ is the transition map,
 $Q_0 \subseteq Q$ is the set of initial states, and
-$\mathcal{F} \subseteq Q$ is the set of accepting states.
+$\mathcal{F} \subseteq Q$ are accepting states.
 \end{revision}
 \end{definition}
 
@@ -515,11 +454,10 @@ language is $\texttt{Words}(\varphi)$.}
 
 \begin{revision}
 The original task automaton $\mathcal{A}_{\varphi}$ satisfies the language
-equivalence in Lemma~\ref{ch02:lem:LTL-BA}. Primed and tilde automata
-defined as relaxations in Section~\ref{ch02:sec:task_relaxation} use the language
-guarantees established for those constructions.
+equivalence in Lemma~\ref{ch02:lem:LTL-BA}. The primed and tilde relaxations in
+Section~\ref{ch02:sec:task_relaxation} use their own
+language guarantees.
 \end{revision}
-
 The LTL-to-B\"uchi translation is worst-case exponential in formula size
 \citep{baier2008principles}, although optimized procedures often yield much
 smaller automata. \rev{A common construction is given by~\citet{gastin2001fast}.}
@@ -549,10 +487,8 @@ single model whose accepting runs encode satisfying robot behaviors.
 
 \begin{definition}
 \label{ch02:def:product}
-The weighted product B\"uchi automaton of $\mathcal{T}_c$ and
-$\mathcal{A}_{\varphi}$ is denoted by
-$\mathcal{A}_{p} \triangleq \mathcal{T}_c \otimes \mathcal{A}_{\varphi}$ and
-defined by:
+For $\mathcal{T}_c$ and $\mathcal{A}_{\varphi}$, the weighted product B\"uchi automaton
+$\mathcal{A}_{p} \triangleq \mathcal{T}_c \otimes \mathcal{A}_{\varphi}$ is
 \begin{equation}
 \mathcal{A}_{p}
 \triangleq
@@ -579,15 +515,15 @@ w_p\bigl(\langle \pi_i,q_m \rangle,\langle \pi_j,q_n \rangle\bigr)
 w_c(\pi_i,\pi_j),
 \label{ch02:eq:product_weight}
 \end{equation}
-\rev{where this weight is assigned to every enabled transition in
+\rev{with the weight assigned to every enabled transition in
 \eqref{ch02:eq:product_transition}.}
 \end{definition}
 
-Equation~\eqref{ch02:eq:product_transition} enables a product transition only
-when the robot can move from $\pi_i$ to $\pi_j$ and the task automaton can move
-from $q_m$ to $q_n$ under the label at $\pi_i$. The weight assignment in
-\eqref{ch02:eq:product_weight} preserves the motion cost from $\mathcal{T}_c$.
-Thus satisfaction and optimality can be analyzed directly on the product.
+Equation~\eqref{ch02:eq:product_transition} allows a product edge only if the robot can
+move from $\pi_i$ to $\pi_j$ and the task automaton can move
+from $q_m$ to $q_n$ under the label at $\pi_i$. The weights in
+\eqref{ch02:eq:product_weight} preserve motion costs from
+$\mathcal{T}_c$. The product thus supports satisfaction and optimality analysis.
 
 \begin{definition}
 \label{ch02:def:projection}
@@ -636,9 +572,9 @@ Definition~\ref{ch02:def:path-satisfy}.
 \subsection{Optimal accepting run search}
 \label{ch02:subsec:optimality}
 
-Problem~\ref{ch02:prob:nominal} requires prefix-suffix structure. Since the
-product automaton is finite, accepting behaviors admit ultimately periodic
-representations, so the search may be restricted to lasso-shaped runs.
+Problem~\ref{ch02:prob:nominal} requires prefix-suffix structure. The finite product
+admits ultimately periodic accepting runs, so the search can use
+lasso-shaped runs.
 
 \begin{lemma}
 \label{ch02:lem:prefix-suffix}
@@ -655,8 +591,8 @@ $\sigma \in \mathcal{L}_{\omega}(\mathcal{A}_{\varphi})$. Therefore,
 $\sigma$ induces an accepting run of $\mathcal{A}_{\varphi}$. \begin{revision}
 Pairing $\tau$ with an accepting automaton run through
 \eqref{ch02:eq:product_transition} yields an accepting run of the finite
-product graph. Some accepting product state is therefore reachable and
-lies on a nonempty cycle. A finite path to that state followed by infinite
+product graph. A reachable accepting product state lies on a nonempty cycle. A finite
+path to that state followed by infinite
 repetition of the cycle gives the required accepting prefix-suffix run.
 The original nondeterministic run need not itself be ultimately periodic.
 \end{revision}
@@ -754,15 +690,12 @@ $\tau_{\textup{opt}} \triangleq R_{\textup{opt}}|_{\Pi}$.
 \caption{Optimal accepting run search, \texttt{OptRun}().}
 \label{ch02:alg:optimal}
 \DontPrintSemicolon
-\KwIn{\rev{$\mathcal{A}_p$ with nonnegative weights, $S'\subseteq Q'$, $\gamma\geq 0$}}
+\KwIn{\rev{$\mathcal{A}_p$, $S'\subseteq Q'$, $\gamma\geq 0$}}
 \KwOut{$R_{\textup{opt}}$ or failure}
 
-\If{$S'=\emptyset$ or $\mathcal{F}'=\emptyset$}{
-  \Return{failure}\;
-}
+\lIf{$S'=\emptyset$ or $\mathcal{F}'=\emptyset$}{\Return{failure}}
 
-$J^\star \leftarrow +\infty$\;
-$R_{\textup{opt}} \leftarrow \emptyset$\;
+$J^\star \leftarrow +\infty$; $R_{\textup{opt}} \leftarrow \emptyset$\;
 
 \ForEach{$q_f' \in \mathcal{F}'$}{
   $(d_{\textup{suf}}(q_f'),\, R_{\textup{suf}}(q_f'))
@@ -781,18 +714,14 @@ $R_{\textup{opt}} \leftarrow \emptyset$\;
       $J \leftarrow d_{\textup{pre}}(q_s',q_f')
       + \gamma\, d_{\textup{suf}}(q_f')$\;
       \If{$J < J^\star$}{
-        $J^\star \leftarrow J$\;
-        $R_{\textup{opt}} \leftarrow
-        R_{\textup{pre}}(q_s',q_f')
-        \bigl[R_{\textup{suf}}(q_f')\bigr]^{\omega}$\;
+        $J^\star \leftarrow J$; $R_{\textup{opt}} \leftarrow R_{\textup{pre}}(q_s',q_f')
+          \bigl[R_{\textup{suf}}(q_f')\bigr]^{\omega}$\;
       }
     }
   }
 }
 
-\If{$R_{\textup{opt}}=\emptyset$}{
-  \Return{failure}\;
-}
+\lIf{$R_{\textup{opt}}=\emptyset$}{\Return{failure}}
 \Return{$R_{\textup{opt}}$}\;
 \end{algorithm}
 %==============================
@@ -819,7 +748,7 @@ The output of Algorithm~\ref{ch02:alg:optimal} is a symbolic accepting run that
 must be realized in the continuous workspace by the controller in
 Definition~\ref{ch02:def:transition}. The hybrid controller activates the
 appropriate local controller for each consecutive region pair in the projected
-plan. Let the optimal accepting run be written as
+plan. Let the optimal accepting run be written as:
 \begin{equation}
 R_{\textup{opt}}
 \triangleq
@@ -841,7 +770,7 @@ associated with the resulting edge.}
 
 \begin{revision}
 Execution starts once the estimated state is confirmed in $X_{\pi_0}$.
-At the $k$th decision event, the supervisor activates the controller stored
+At the $k$-th decision event, the supervisor activates the controller stored
 with the edge $(\pi_k,\pi_{k+1})$. The supervisor advances when the active
 controller completes and the estimated state is confirmed in
 $X_{\pi_{k+1}}$. This target set is also the admissible start set for
@@ -872,14 +801,15 @@ $R_{\textup{past}} = [\;]$,
 $\tau_{\textup{past}} = [\;]$\;
 \rev{Wait for confirmation of the initial state in $X_{\pi_{\textup{next}}}$.}\;
 \While{\textup{\texttt{True}}}{
-  \If{\rev{initial entry or controller completion in $X_{\pi_{\textup{next}}}$ is confirmed}}{
+  \If{\rev{initial entry or controller completion in $X_{\pi_{\textup{next}}}$ is
+    confirmed}}{
     $q_{\textup{cur}}' = q_{\textup{next}}'$\;
-    append $q_{\textup{cur}}'$ to $R_{\textup{past}}$\;
-    append $\pi_{\textup{next}}$ to $\tau_{\textup{past}}$\;
+    append $q_{\textup{cur}}'$ to $R_{\textup{past}}$; append $\pi_{\textup{next}}$ to
+      $\tau_{\textup{past}}$\;
     $q_{\textup{next}}' =
     \texttt{NextGoal}(q_{\textup{cur}}',R_{\textup{opt}})$\;
-    $\pi_{\textup{cur}} = q_{\textup{cur}}'|_{\Pi}$\;
-    $\pi_{\textup{next}} = q_{\textup{next}}'|_{\Pi}$\;
+    $\pi_{\textup{cur}} = q_{\textup{cur}}'|_{\Pi}$; $\pi_{\textup{next}} =
+      q_{\textup{next}}'|_{\Pi}$\;
   }
   $u(t) =
   \mathcal{U}\bigl(x(t),\pi_{\textup{cur}},\pi_{\textup{next}}\bigr)$\;
@@ -892,14 +822,6 @@ $\tau_{\textup{past}} = [\;]$\;
 \subsection{Complexity discussion}
 \label{ch02:sssec:complexity_on_the_fly}
 
-\begin{revision}
-The task-automaton size bounds quantify the effect of translating the LTL
-formula. The search-time and memory bounds below take the task automaton
-and finite motion abstraction as inputs. The reported product-construction
-times likewise concern the symbolic product. Workspace decomposition,
-continuous reachability analysis, controller synthesis, localization, and
-low-level tracking are outside these bounds.
-\end{revision}
 
 The computational burden is determined mainly by the task automaton and product
 automaton sizes. Let $n_{\varphi} \triangleq |\varphi|$ denote the size of the
@@ -913,6 +835,14 @@ constructed product automaton satisfies:
 $|Q'| = |\Pi|\,|Q|$ and $|\delta'| = \mathcal{O}\bigl(|\longrightarrow_c|\,|\delta|\bigr)$,
 where $|\Pi|$ and $|\longrightarrow_c|$ denote the numbers of states and
 transitions in $\mathcal{T}_c$.
+\begin{revision}
+The task-automaton size bounds quantify the effect of translating the LTL
+formula. The search-time and memory bounds below take the task automaton
+and finite motion abstraction as inputs. The reported construction of product automaton
+is related to only the symbolic part. The workspace decomposition,
+continuous reachability analysis, controller synthesis, localization, and
+the low-level tracking are outside these bounds.
+\end{revision}
 
 Under on-the-fly construction, only the portion of the product graph that is
 actually visited during search is generated. Let
@@ -943,6 +873,7 @@ construction, since the search may visit the entire product graph. In practice,
 it is often more efficient because many product states are unreachable or
 irrelevant, especially in adaptive settings where the transition system is
 updated repeatedly.
+
 
 \begin{example}
 \label{ch02:exam:complexity}
@@ -1035,9 +966,9 @@ therefore unsuitable beyond small teams.
 \includegraphics[width=0.92\linewidth]{figures/ch02/multi_robot_complexity_plot.pdf}
 \caption{
 Centralized growth for identical robots with $|\Pi_i|=25$ and a fixed
-$75$-state B\"uchi automaton. Top: exact growth of
-$|\Pi_{\textup{team}}|$ and $|Q'_{\textup{team}}|$. Bottom: extrapolated full
-product-construction and optimal-run synthesis times based on
+$75$-state B\"uchi automaton. Top: exact
+$|\Pi_{\textup{team}}|$ and $|Q'_{\textup{team}}|$. Bottom: extrapolated full product
+construction and optimal synthesis times from
 Example~\ref{ch02:exam:complexity}.
 }
 \label{fig:ch02:multi_robot_complexity}
@@ -1082,7 +1013,6 @@ $L_c(r_5)=\{\textsf{r5},\textsf{rball}\}$, and
 $L_c(r_6)=\{\textsf{r6}\}$.
 The cost of a transition between adjacent regions is taken as the Euclidean
 distance between their centers.
-
 The platform is TIAGo. At the abstraction level, execution is represented by
 $\mathcal{T}_c$; low-level realization is handled by the platform-specific
 motion and action interface in Section~\ref{ch02:subsec:tiago_execution}. The
@@ -1092,32 +1022,25 @@ and action stack. The resulting $\mathcal{T}_c$ has $9$ states and
 $16$ transitions; simulation adds Gaussian actuation perturbations to model
 execution noise.
 
+
 \begin{revision}
-% AUTHOR QUESTION AQ2: Quantitative recurring benchmark
-% Should the recurring nine-region service example become an experimental benchmark across the
-% applicable methods? Which code, common robot model, task instances, and logs should be used? The
-% added example is explanatory; there are no fabricated measurements or cross-method rankings.
-\noindent\phantomsection%
 \label{ch02:subsec:recurring-example}%
-\label{ch01:subsec:recurring-example}%
-\textbf{Recurring service-task example.}
-The same layout supports a service-task example used in the later chapters.
+The layout also supports a recurring service-task example.
 Let $A=r_3$, $D=r_5$, and $E=r_6$, with a base at $r_1$.
 For one capable robot, the nominal visitation task is
 $\psi\triangleq\Diamond(a\wedge\Diamond d)\wedge\Diamond e$,
 where $a$, $d$, and $e$ abbreviate the location propositions
 $\textsf{r3}$, $\textsf{r5}$, and $\textsf{r6}$, respectively.
-The task automaton tracks the remaining visits, and $\mathcal{T}_c$ determines
-the feasible corridor routes. The service variant adds action-completion
-propositions and capability requirements: inspection at $A$ must finish before
-delivery at $D$ starts, while service at $E$ is independent of this order.
-
-With prescribed local tasks, robot~1 is assigned the inspection and delivery,
-and robot~2 is assigned service at $E$. With a global task, the planner chooses
-the assignments subject to the service order and robot capabilities.
+The automaton tracks task progress, and $\mathcal{T}_c$ encodes feasible
+corridor routes. The service variant adds action-completion propositions and
+capability constraints: inspection at $A$ must finish before delivery at $D$
+starts; service at $E$ has no ordering constraint.
+Under prescribed local tasks, robot~1 handles inspection and delivery, and
+robot~2 serves $E$. Under a global task, the planner assigns these services
+subject to this order and robot capabilities.
 Chapters~\ref{chap:bottom-up}--\ref{chap:uncertainty} revisit the setting with
 blocked routes, delayed communication, stochastic motion, moving service
-locations, and timed formations. These variants illustrate the modeling and
+locations, and timed formations. The variants illustrate the modeling and
 planning differences; quantitative comparisons require matched task inputs,
 execution assumptions, and performance measures.
 \end{revision}
@@ -1150,7 +1073,7 @@ Case II, associated with $\varphi_2$.
 \label{ch02:fig:case_tasks12}
 \end{figure}
 
-\emph{Case I.}
+\emph{\textbf{Case I.}}
 The robot must pick up the red ball, deliver it to a basket, and then remain in
 $r_1$:
 $\varphi_1 \triangleq
@@ -1162,9 +1085,8 @@ $r_1\,c_1\,c_2\,r_5\,c_2\,r_2\,c_2\,c_1\,r_1\,(r_1)^\omega$.
 The prefix cost is $581$, and the suffix cost is $1$.
 Algorithm~\ref{ch02:alg:hybrid} then executes this plan by hybrid control.
 
-\emph{Case II.}
-The delivery task is extended to two objects, with the constraint that the
-robot may not carry both simultaneously:
+\emph{\textbf{Case II.}}
+The robot must deliver two objects without carrying both simultaneously:
 \begin{equation}
 \label{ch02:eq:case_two_delivery}
 \begin{aligned}
@@ -1219,7 +1141,7 @@ Case IV, associated with $\varphi_4$.
 \label{ch02:fig:case_tasks34}
 \end{figure}
 
-\emph{Case III.}
+\emph{\textbf{Case III.}}
 The previous task is refined by assigning each object to a different basket:
 the red ball to $r_2$ and the green ball to $r_4$:
 \begin{equation}
@@ -1341,13 +1263,17 @@ execution stack; see \citep{guo_tiago_ltl_flexbe} for implementation details.
 \section{Summary}
 \label{ch02:sec:ch02_summary}
 
-
 \begin{revision}
 This chapter established the nominal single-robot planning framework.
 Robot motion was abstracted as a control-driven weighted transition system,
-and LTL tasks were synthesized through automaton construction, product search,
-and hybrid execution. These nominal methods provide the basis for the task
-relaxation, online adaptation, and collaborative knowledge transfer developed
-in Section~\ref{ch03:sec:task_relaxation_adaptation} of
-Chapter~\ref{chap:bottom-up}.
+and LTL tasks were handled through automaton construction, product search,
+and hybrid execution. Chapter~\ref{chap:bottom-up} extends these constructions
+to task relaxation, online adaptation, and collaboration under prescribed
+local tasks. Chapter~\ref{chap:top-down} develops coordinated planning under
+global specifications through task decomposition and robot assignment.
+Chapter~\ref{chap:communication} addresses partial knowledge and limited
+communication, while Chapter~\ref{chap:uncertainty} incorporates stochastic
+motion and dynamic or bounded-time tasks. These extensions build on the
+connections established here between task progress, motion feasibility,
+and plan execution.
 \end{revision}

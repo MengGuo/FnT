@@ -12,8 +12,8 @@ coordination. Addressing the limitations exposed by more complex task structures
 teams, and deployment settings requires methodological development alongside algorithmic
 improvements. The open questions concern scalability, continual adaptation, semantic
 incompleteness, data-driven modeling, and system-level validation.}
-This chapter organizes these questions by their distinct sources of
-difficulty. Section~\ref{sec:ch07_research_challenges} groups five research
+This chapter organizes the questions by source of difficulty.
+Section~\ref{sec:ch07_research_challenges} groups five research
 challenges and open problems. Section~\ref{sec:ch07_scalability} focuses on
 computational and structural scale: when and how temporal-task problems can be
 decomposed without losing the dependencies that make the specification
@@ -63,11 +63,11 @@ When a global specification is decomposed into local tasks, the planner must
 specify what each local solution promises to the rest of the system and what
 assumptions it requires in return. These contracts may involve temporal
 ordering, resource availability, communication events, safety margins, or
-capability constraints. The challenge becomes sharper for heterogeneous
-teams, where robots differ in sensing, mobility, endurance, and access to
-task-relevant actions. A general notion of compositional soundness remains
-missing across symbolic decomposition, task assignment, communication-aware
-coordination, and continuous trajectory coupling.
+capability constraints. Heterogeneity sharpens this challenge through differences in
+sensing, mobility,
+endurance, and task-relevant actions. Compositional soundness across symbolic
+decomposition, task assignment,
+communication-aware coordination, and continuous trajectory coupling remains unresolved.
 
 (III) \emph{Cross-layer abstraction and refinement.}
 A related challenge concerns the interaction among planning layers. Discrete
@@ -89,8 +89,8 @@ separate difficulty arises when the planning problem changes during execution.
 Here the relevant model class may still be known, but targets move,
 communication conditions vary, resources are consumed, risks change, or new
 requests arrive while the team is already committed to ongoing actions.
-Several chapters point in this direction, especially through online task
-updates, intermittent communication, and dynamic constraints. \rev{The open problem is to include revision in the formal coordination problem.}
+Earlier chapters address online task updates, intermittent communication, and dynamic
+constraints. \rev{The challenge is to formalize coordination with revision.}
 
 (I) \emph{Persistent obligations and online task arrival.}
 Many missions do not end after a single specification has been satisfied. New
@@ -108,10 +108,9 @@ Some changes can be handled by local trajectory repair, others require task
 reassignment, and still others invalidate the current symbolic plan. Treating
 all changes by full replanning is usually too expensive, while treating all
 changes locally can miss global conflicts. Future coordination methods need
-criteria that distinguish these cases. Such criteria should depend on the
-location of the change, the temporal role of the affected task, the available
-team redundancy, and the coupling between the affected component and the remaining
-mission.
+criteria that distinguish these cases. These criteria should depend on the change
+location, the temporal role of the affected
+task, available team redundancy, and coupling to the remaining mission.
 
 (III) \emph{Guarantees over adaptation sequences.}
 Repeated adaptation changes the meaning of performance and correctness. A
@@ -133,10 +132,9 @@ Nonstationarity concerns changes within an identifiable modeling framework.
 \rev{In open-world planning, the relevant states, propositions, objects, or constraints
 may not be fully known when planning begins.} A nonstationary problem asks
 how to react when known quantities change; an open-world problem asks how to
-reason when the symbolic description itself is provisional. In realistic
-multi-robot missions, maps may be incomplete, task-relevant objects may be
-discovered during execution, and the meaning of a proposition may depend on
-context or newly acquired information.
+reason when the symbolic description itself is provisional. In multi-robot missions,
+maps may be incomplete, task-relevant objects discovered during
+execution, and proposition meanings dependent on context or new information.
 
 (I) \emph{Provisional symbolic models.}
 Many formal planning frameworks assume that the proposition set and state
@@ -144,10 +142,9 @@ abstraction are fixed before synthesis. In exploration, inspection, or search
 missions, this assumption is often too strong. The team may discover new
 regions, revise traversability, or add task-relevant entities after execution
 has started. The planner therefore needs symbolic models that can be expanded
-and corrected while retaining a traceable relation to earlier decisions. This
-requires mechanisms for recording which commitments were made under which
-model assumptions, and for identifying when a model update preserves,
-weakens, or invalidates those commitments.
+and corrected while retaining a traceable relation to earlier decisions. This requires
+recording commitments and their model assumptions, then identifying
+whether an update preserves, weakens, or invalidates them.
 
 (II) \emph{Semantic status of task propositions.}
 \rev{Temporal logic often treats a proposition as an atomic truth value. In robotic
@@ -233,20 +230,21 @@ which its formal claims are meaningful.
 
 (II) \emph{Human-supervised temporal-task execution.}
 \rev{Human operators design tasks and often continue to supervise their execution.} They may add requests, change priorities, override autonomous
-decisions, or ask for explanations during execution. Future temporal-task
-frameworks should model supervisory authority explicitly: which decisions can
+decisions, or ask for explanations during execution. Future temporal-task frameworks
+should specify supervisory authority: which decisions can
 be overridden, how intervention affects existing commitments, and how the
-planner explains the consequences of a requested change. \rev{The goal is to integrate human supervision into the coordination problem while
-preserving formal consistency.}
+planner explains the consequences of a requested change. \rev{The goal is formally
+consistent integration of human supervision into coordination.}
 
 (III) \emph{Benchmarks and deployment metrics.}
 Progress in this area also requires better evaluation practice. Correctness,
 completion rate, and computation time remain useful metrics, but they do not
 capture long-horizon behavior under uncertainty, communication limits,
-revision, and supervision. Benchmark suites should therefore measure
+revision, and supervision. Benchmarks should measure
 coordination stability, adaptation cost, communication burden, recoverability,
-interpretability, and cumulative mission quality. \rev{Shared scenarios should support direct comparisons of symbolic, optimization-based,
-and learning-augmented methods.}
+interpretability, and cumulative mission quality. \rev{Shared scenarios should compare
+symbolic, optimization-based, and learning-augmented
+methods.}
 
 %==============================
 \section{Concluding Perspective}

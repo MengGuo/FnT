@@ -21,9 +21,9 @@ The set-based R-poset operations below use the exclusion-guard fragment of
 Definition~\ref{ch04:def:subtasks}. They generate candidate residual schedules,
 not a certificate for arbitrary Boolean self-loop guards. Before adoption,
 the fixed executed prefix followed by the proposed timed continuation is
-checked on every applicable mission automaton. A failed check rejects the
-candidate; a guard outside the set representation remains in the full
-automaton and is not approximated by an exclusion set.
+checked on every applicable mission automaton. A failed check rejects the candidate;
+guards outside the set representation remain
+unapproximated in the full automaton.
 \end{revision}
 
 \subsection{Online product of R-posets}
@@ -48,8 +48,7 @@ the empty word.
 
 \begin{definition}
 \label{ch04:def:product_of_r_posets}
-Given a finite executed word $w_0$, the product of two R-posets
-$P_1$ and $P_2$ is a set of R-posets defined as:
+Given an executed finite word $w_0$, the product set of R-posets $P_1$ and $P_2$ is
 \begin{equation}
 \label{ch04:eq:product_of_r_posets}
 \mathcal{P}^{r} \triangleq P_1 \otimes_{w_0} P_2,
@@ -120,8 +119,7 @@ second stage is then triggered.
 
 (II) \emph{Calculation of partial relations}.
 Given a candidate subtask set $\Omega'$ and the corresponding mapping
-$M_{\Omega}$, the precedence relation is first initialized by inheriting the
-precedence constraints from both input R-posets:
+$M_{\Omega}$, initialize precedence from both input R-posets:
 \begin{equation}
 \label{ch04:eq:inherit_precedence}
 \preceq \triangleq
@@ -175,10 +173,10 @@ labels of $\omega_i$ are updated by:
 \sigma_i^s \leftarrow \sigma_i^s \cup \hat{\sigma}_i,
 \end{equation}
 \rev{where the set unions combine the component requirements before executing} $\omega_i$.
-After this update, further precedence constraints may still be necessary. If
+Further precedence constraints may be necessary. If
 $\sigma_j$ conflicts with the self-loop requirement $\sigma_i^s$ of another
 subtask $\omega_i$, and $(\omega_i,\omega_j)\notin\preceq$, then $\omega_i$
-must precede $\omega_j$. This yields the augmentation below:
+must precede $\omega_j$. Thus augment:
 \begin{equation}
 \label{ch04:eq:neq_update}
 \preceq \leftarrow
@@ -193,8 +191,7 @@ must precede $\omega_j$. This yields the augmentation below:
 Equations~\eqref{ch04:eq:new_partial_order} and
 \eqref{ch04:eq:omega_task_update} are reapplied if necessary; final acceptance
 still requires the original-automaton trace check.}
-For subtasks that remain unordered in $\preceq$, the opposition
-relation is obtained by mapping the opposition sets of $P_2$ into $\Omega'$:
+For subtasks unordered in $\preceq$, map the opposition sets of $P_2$ into $\Omega'$:
 \begin{equation}
 \label{ch04:eq:neq_calculate}
 \neq \triangleq
@@ -233,10 +230,9 @@ $\overline{\mathcal{N}}=\{\mathcal{N}_1,\cdots,\mathcal{N}_{K^\star}\}$ be the
 current team formation, and let
 $\Gamma_k=(\omega_k^1,\omega_k^2,\cdots,\omega_k^{L_k})$ be the task sequence
 assigned to team $\mathcal{N}_k$. For each team, the corresponding robot-level
-task sequence is induced by \eqref{ch04:eq:robot-plan}. Online adaptation is
-then organized around three components: execution of the current plan,
-receding-horizon replanning, and status updates for the next planning
-cycle.
+task sequence is induced by \eqref{ch04:eq:robot-plan}. Online adaptation combines
+current-plan execution, receding-horizon replanning, and
+status updates for the next cycle.
 
 \subsubsection{Online execution of the current team plans}
 \label{ch04:subsubsec:online_exec_model}
@@ -297,10 +293,10 @@ currently executing task. The state update in
 \eqref{ch04:eq:rolling_state} ensures that the next team-formation and
 assignment cycle remains consistent with the executed prefix of the current
 plan.
-The horizon length $H$, redundancy margin $\alpha_j$, and replanning threshold
-control the tradeoff between look-ahead efficiency and responsiveness. The
-mechanism preserves the executed prefix, avoids preemption of ongoing tasks, and
-keeps each replanning step finite.
+The horizon $H$, redundancy margin $\alpha_j$, and replanning threshold balance
+look-ahead efficiency and responsiveness. The mechanism preserves the executed prefix,
+avoids task preemption, and keeps
+replanning finite.
 
 
 
@@ -349,11 +345,11 @@ $\varphi_\ell \in \Phi_t$ is an active mission to be removed.
 $\kappa_3(t) \triangleq \{(\varphi_\ell,d_\ell^\star,\varpi_\ell^\star)\}$,
 where $\varphi_\ell \in \Phi_t$, $d_\ell^\star > 0$ is the revised deadline,
 and $\varpi_\ell^\star > 0$ is the revised priority weight.
-(IV) A robot-reassignment request is
+(IV) Robot reassignment uses
 $\kappa_4(t) \triangleq \{(\mathcal{N}_\ell,\varphi_\ell)\}$, where
 $\mathcal{N}_\ell \subseteq \mathcal{N}$ is the robot subset designated for
 mission $\varphi_\ell \in \Phi_t$.
-The set of active requests at time $t$ is denoted by:
+The active requests at time $t$ form the set
 \begin{equation}
 \label{ch04:eq:request_set}
 \mathcal{U}(t) \triangleq
@@ -400,6 +396,6 @@ consistent with the current execution status.
 Conflicting requests may make the online problem infeasible, for example when a
 high-priority mission is combined with a reassignment that removes the required
 capabilities. Such infeasibility is detected at the online-product, abstract-
-assignment, or concrete team-formation stage. The planner then preserves the
-current non-preemptive prefix and reports that $\mathcal{U}(t)$ is inconsistent
+assignment, or concrete team-formation stage. The planner preserves the non-preemptive
+prefix and reports that $\mathcal{U}(t)$ is inconsistent
 with the active mission and capacity constraints.

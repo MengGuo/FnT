@@ -32,14 +32,11 @@ autonomous robots are deployed in $\mathcal{A}$. Let
 $\mathcal{N} \triangleq \{1,\cdots,N\}$ denote the robot index set, and let
 $\mathcal{T} \triangleq \{\texttt{h}\} \cup \mathcal{N}$ denote the overall
 operator-fleet system, where $\texttt{h}$ is the human operator. Each robot
-$i \in \mathcal{N}$ is equipped with sensing devices such as IMU, LiDAR, and
-RGB-D cameras, together with the actuators required for mobility in the
-workspace. These capabilities support simultaneous localization and mapping, as
-formalized below.
+$i \in \mathcal{N}$ has sensors such as IMU, LiDAR, and RGB-D cameras and actuators for
+workspace mobility. These support simultaneous localization and mapping (SLAM).
 
 \begin{definition}
-Each robot is capable of simultaneous localization and mapping with collision
-avoidance, namely:
+Each robot supports SLAM with collision avoidance:
 \begin{equation}
 \bigl(M_i^+,\, p_i^+,\, \boldsymbol{\tau}_i\bigr) \triangleq
 \texttt{SLAM}\bigl(p_i,\, p_{\texttt{g}},\, M_i,\, \mathcal{A}\bigr),
@@ -91,12 +88,13 @@ operator data $D_{\texttt{h}}$. For any entity
 $x \in \mathcal{N} \cup \{\texttt{h}\}$, let
 $\mathcal{C}_x(t) \subseteq \mathcal{N} \cup \{\texttt{h}\}$ denote the set of
 entities that can communicate with $x$ at time $t$ according to
-\eqref{ch05:eq:com}. To maintain reliable access between the operator and a
-remote robot over a nonzero time interval, a communication chain is introduced.
+\eqref{ch05:eq:com}. A communication chain maintains reliable access between the
+operator and a remote robot
+over a nonzero interval.
 
 \begin{definition}
-A \emph{communication chain} from robot $i_0 \in \mathcal{N}$ to the operator
-$\texttt{h}$ at time $t \geq 0$ is a sequence below:
+A \emph{communication chain} from robot $i_0 \in \mathcal{N}$ to $\texttt{h}$ at $t \geq
+0$ is
 \begin{equation}
 \overline{i\texttt{h}} \triangleq i_0 i_1 \cdots i_\ell \cdots i_L \texttt{h},
 \label{ch05:eq:chain}
@@ -210,14 +208,14 @@ terminal time $\overline{T}$.
 
 \begin{problem}
 \label{ch05:prob:intermittent-exploration}
-Given the initially unknown workspace $\mathcal{A}$, the operator-fleet system
+Given the initially unknown workspace $\mathcal{A}$, operator-fleet system
 $\mathcal{T}$, the SLAM and communication models in
-\eqref{ch05:eq:slam}--\eqref{ch05:eq:com}, and the online request set
+\eqref{ch05:eq:slam}--\eqref{ch05:eq:com}, and online requests
 $\Xi(t)$ in \eqref{ch05:eq:requests}, synthesize a joint
 communication-aware plan
 $\widehat{\Gamma} \triangleq
 \{\Gamma_i\}_{i \in \mathcal{N}} \cup \{\Gamma_{\texttt{h}}\}$
-and a terminal time $\overline{T} > 0$ such that:
+and terminal time $\overline{T} > 0$ satisfying
 \begin{subequations}
 \begin{align}
 & \min_{\widehat{\Gamma},\, \overline{T}} \; \overline{T},
@@ -247,9 +245,9 @@ time.
 
 Problem~\ref{ch05:prob:intermittent-exploration} gives the mission-level
 specification. \rev{Since the map, communication opportunities, robot observations, operator motion,
-and request set are revealed incrementally, the method pursues the objective through
-online feasible decisions that maintain exploration progress, propagate information to
-the operator, and satisfy active requests over the current communication structure.}
+and request set are revealed incrementally, the method makes feasible online decisions
+to advance exploration, propagate information
+to the operator, and satisfy active requests over the current communication structure.}
 
 
 
@@ -326,9 +324,9 @@ $\mathcal{E}_{\texttt{h}} \triangleq
 a static wheel graph. A wheel-like union of edges is not by itself a latency
 certificate: their activation times and the data carried by them must also
 be feasible. The guarantee below requires committed time-respecting delivery
-routes, retained until their replacement has been certified.} The embedded graph
-$\mathcal{G}^{\texttt{w}}$ is maintained distributively through local
-coordination at intermittent events.
+routes, retained until their replacement has been certified.} The graph
+$\mathcal{G}^{\texttt{w}}$ is maintained by distributed coordination at
+intermittent events.
 
 (I) \emph{Initialization}.
 The vertex embedding records the local coordination state:
@@ -367,8 +365,8 @@ $x(i) \triangleq (p_i(t), D_i(t))$ and
 $x(\texttt{h}) \triangleq (p_{\texttt{h}}(t), D_{\texttt{h}}(t))$.
 
 \rev{For a stationary operator, continued exchange while co-located provides
-an initial fallback. A departure is admitted only after a feasible committed
-delivery continuation replaces that fallback.}
+an initial fallback. Departure requires a feasible committed delivery continuation
+replacing that fallback.}
 
 (II) \emph{Pairwise coordination}.
 At a communication event $\mathbf{c}_{ij}$, robots $i$ and $j$ read their
@@ -391,7 +389,7 @@ uncommitted tails; completed events and deliveries promised to other robots
 remain fixed. Let
 $\underline\chi_{ij}\triangleq\min_k\chi_{ij}(k)$ and
 $d_{ij}\triangleq\underline\chi_{ij}+T_{\texttt h}$.
-The earliest return after a candidate tail is
+A candidate tail gives the earliest return
 \begin{equation}
 \label{ch05:eq:estret}
 t_{\texttt h\ell}^\star\triangleq
@@ -399,7 +397,7 @@ t_{\texttt h\ell}^\star\triangleq
  (p_\ell^{L_\ell},\widehat p_{\texttt h}),
 \end{equation}
 where $\ell\in\{i,j\}$ and the navigation time is a feasible upper bound.
-A timely return after those tails is feasible only if
+Timely return requires
 \begin{equation}
 \label{ch05:eq:return_cond}
 \min_{\ell\in\{i,j\}}t_{\texttt h\ell}^\star\le d_{ij},
@@ -420,8 +418,7 @@ $\Gamma_i^{+} \triangleq \tau_i^{+}\mathbf{c}_{ij}^{+}$ and
 $\Gamma_j^{+} \triangleq \tau_j^{+}\mathbf{c}_{ij}^{+}$, where
 $\tau_i^{+}$ and $\tau_j^{+}$ are the optimized task sequences and
 $\mathbf{c}_{ij}^{+}$ is the next communication event by the two robots.
-The schedule of $\mathbf{c}_{ij}^{+}$ is denoted by
-$(t_{ij}^{+}, p_{ij}^{+})$ and must satisfy the local latency condition:
+The schedule of $\mathbf{c}_{ij}^{+}$ is $(t_{ij}^{+}, p_{ij}^{+})$ and must satisfy
 \begin{revision}
 \begin{equation}
 \label{ch05:eq:pairing_cond}
@@ -457,8 +454,7 @@ $\widehat{\Gamma}_i = \Gamma_i^{-}\Gamma_i^{+}$ and
 $\widehat{\Gamma}_j = \Gamma_j^{-}\Gamma_j^{+}$. The latency vectors are
 updated by information exchange as
 $\widehat{\chi}_i \triangleq \widehat{\chi}_j \triangleq \chi_{ij}$, where
-$\chi_{ij}$ is defined in \eqref{ch05:eq:chi-merge}. The local embedding update
-is then given by:
+$\chi_{ij}$ is defined in \eqref{ch05:eq:chi-merge}. The embedding becomes
 \begin{equation}
 \begin{aligned}
 \sigma_{\mathcal{V}}(i) &\leftarrow
@@ -489,9 +485,9 @@ from an arbitrary infeasible state.
 \end{lemma}
 \begin{proof}
 Each failed candidate removes an uncommitted task. Once none remains, the
-routine checks the fallback and exits. The accepted replacement is feasible
-by its route and deadline checks; retaining the prior certified continuation
-preserves its commitments. No late return is declared feasible.
+routine checks the fallback and exits. Route and deadline checks certify the
+replacement; retaining the prior certified
+continuation preserves its commitments. Late returns remain infeasible.
 \end{proof}
 
 \begin{theorem}
@@ -520,24 +516,20 @@ is reported as infeasibility rather than covered by this theorem.
 $\texttt{IntmCoord}(\cdot)$}
 \label{ch05:alg:coordination}
 \LinesNumbered
-\KwIn{Local plans, merged stamps, map, uncommitted tasks, and committed
-source-wise delivery reservations.}
+\KwIn{Plans, merged stamps, map, uncommitted tasks, and reserved source-wise deliveries.}
 \KwOut{Certified revised plans, the retained continuation, or failure.}
 Store the existing certified continuation as the fallback.\;
 Compute candidate return times by \eqref{ch05:eq:estret}.\;
 \While{\eqref{ch05:eq:return_cond} fails and uncommitted tasks remain}{
   Defer an uncommitted task and recompute the return times.\;
 }
-\If{\eqref{ch05:eq:return_cond} fails}{
-  \Return the certified fallback, or failure if none exists.\;
-}
+\lIf{\eqref{ch05:eq:return_cond} fails}{\Return the certified fallback, or failure if none
+  exists.}
 Reserve the feasible return as a fallback for the pair.\;
 Generate candidate task tails and a meeting using $\texttt{TSP-Path}$
 and $\texttt{SelComm}$.\;
 \While{the local meeting inequality or an affected delivery certificate fails}{
-  \If{no uncommitted task remains}{
-    \Return the certified fallback.\;
-  }
+  \lIf{no uncommitted task remains}{\Return the certified fallback.}
   Defer an uncommitted task and recompute the candidate.\;
 }
 Update plans and embeddings by \eqref{ch05:eq:embed-update}, retaining

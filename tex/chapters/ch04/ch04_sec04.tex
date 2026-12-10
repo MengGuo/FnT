@@ -276,9 +276,9 @@ supports persistent online arrivals, the simultaneous decomposition and
 assignment stage controls the combinatorial growth of the planning
 problem, the team-formation layer enables bounded parallel execution,
 and the three local coordination modes absorb task uncertainty at the
-team level. In combination, these mechanisms yield a scalable and
-computationally efficient coordination architecture for large-scale
-heterogeneous fleets under sustained mission demand.
+team level. Together, these mechanisms yield scalable, computationally efficient
+coordination for
+large heterogeneous fleets under sustained demand.
 
 
 %==============================%==============================
@@ -308,9 +308,9 @@ injured personnel, and chemical leaks, as shown in
 Figure~\ref{ch04:fig:hardware_validation_architecture}.
 The validation instance uses $8$
 robots, including $2$ UAVs, $4$ UGVs, and $2$ legged robots, supervised
-by $3$ tablet-equipped operators. The task set contains four event
-classes: fire suppression, casualty handling, chemical containment, and
-equipment protection. Representative mission fragments are given by:
+by $3$ tablet-equipped operators. The four event classes are fire suppression, casualty
+handling, chemical containment, and
+equipment protection. Representative mission fragments include:
 \begin{align*}
 \varphi_{\mathrm{af}}
 &=\Diamond(\mathrm{af}\wedge
@@ -372,11 +372,10 @@ provide it. A subtask is released only when the selected group satisfies
 these counts and has the required resource. The cloud layer maintains the
 mission DAG, priorities, and shared resource state; the edge layer solves
 local subtask allocation under precedence and skill-count constraints; and
-the robot layer executes platform-specific primitives. In implementation,
-cloud and edge programs run on a workstation operated through tablets,
-while ROS1 UAVs/UGVs and ROS2 legged robots communicate through dedicated
-TCP/UDP bridges and execute their own perception, localization, and motion
-planning stacks.
+the robot layer executes platform-specific primitives. Cloud and edge programs run on a
+tablet-operated workstation; ROS1 UAVs/UGVs and ROS2
+legged robots use dedicated TCP/UDP bridges and execute their own perception,
+localization, and motion planning stacks.
 
 
 \begin{figure}[t!]

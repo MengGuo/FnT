@@ -31,7 +31,7 @@ action knowledge, which improves modularity and reuse when the workspace or
 specification changes \citep{van2008handbook}.}
 
 (I) \emph{Mobility abstraction}.
-\rev{The robot's mobility is represented by the weighted transition system}
+\rev{The weighted transition system for robot mobility is}
 {\color{blue}
 \begin{equation}
 \label{ch03:eq:M}
@@ -88,9 +88,8 @@ activate the corresponding action proposition. Workspace properties are treated
 as external inputs and are not modified by \texttt{Eff}.
 
 \begin{definition}
-Given $\Psi_p$, $\Psi_s$, $\Psi_b$, $\Sigma_{\mathcal{B}}$,
-$\texttt{Cond}$ from \eqref{ch03:eq:cond}, and $\texttt{Eff}$ from
-\eqref{ch03:eq:eff}, define the action map by:
+For $\Psi_p$, $\Psi_s$, $\Psi_b$, $\Sigma_{\mathcal{B}}$, $\texttt{Cond}$ in
+\eqref{ch03:eq:cond}, and $\texttt{Eff}$ in \eqref{ch03:eq:eff}, the action map is
 \begin{equation}
 \label{ch03:eq:B}
 \mathcal{B} \triangleq
@@ -189,9 +188,9 @@ while task transitions use the corresponding weight from $W_{\mathcal{B}}$.
 \end{definition}
 
 
-Note that during a mobility transition, the auxiliary action $\sigma_{\mathcal{B},0}$ is
-applied automatically, meaning that no task-level action is active during
-motion. The composition in \eqref{ch03:eq:R} attaches a copy of the action map
+During a mobility transition, the auxiliary action $\sigma_{\mathcal{B},0}$ applies
+automatically, so no task-level action is active. The composition in \eqref{ch03:eq:R}
+attaches a copy of the action map
 to each region, whose workspace properties determine the enabled action
 transitions.
 
@@ -205,8 +204,7 @@ locations \citep{bhatia2010sampling,kloetzer2010automatic,smith2011optimal}. For
 example, executing ``drop \textsf{A}'' at region \textsf{1} infinitely often is
 expressed as $\varphi = \square \Diamond (\Psi_{r,1} \wedge \Psi_{b,2})$, while
 preconditions enforce where \textsf{A} may be picked up.
-Finally, the planning problem for hybrid control strategy
-addressed in this subsection is stated as follows.
+The hybrid control planning problem is as follows.
 
 \begin{problem}
 \label{ch03:pro:full}
@@ -265,9 +263,8 @@ specification affect only the mobility abstraction or synthesis step.
 \subsection{Multi-robot systems with dependent local tasks}
 \label{ch03:sec:collaborative}
 
-The previous subsection considered independent local tasks. The next setting
-allows the completion of one robot's task to require assistance from others, for
-a heterogeneous team indexed by
+The preceding tasks were independent. The next setting allows tasks to require
+assistance from other robots in a heterogeneous team indexed by
 $i \in \mathcal{N} \triangleq \{1,2,\cdots,N\}$.
 
 (I) \emph{Mobility abstraction}.
@@ -315,8 +312,8 @@ used to schedule collaborations, obtained from the motion model or estimated
 from execution data. The weights $w_c$ and $W_{\mathcal{M}}$ can encode a general
 nonnegative motion cost. The complete functionality model in
 \eqref{ch03:eq:R} records action labels to distinguish navigation and task
-controllers. The conditional action map in \eqref{ch03:eq:B} uses external
-workspace valuations to determine which actions are enabled.
+controllers. The conditional action map in \eqref{ch03:eq:B} uses external workspace
+valuations to enable actions.
 \end{revision}
 Each robot $i$ is also associated with a set of neighboring robots
 $\mathcal{N}_i \subseteq \mathcal{N}$. Messages can be exchanged directly
@@ -356,8 +353,8 @@ $\texttt{Dura}_i(\sigma_0)=T_0>0$. The dependence function
 $\texttt{Depd}_i : \Sigma_i \rightarrow 2^{\Sigma_h^{\sim i}}$ lists the
 assisting actions required by each action. Local and assisting actions have
 empty dependence sets, whereas collaborative actions may depend on elements of
-$\Sigma_h^{\sim i}$. Because dependencies are defined over actions rather than
-robot identities, the assisting robot need not be fixed in advance.
+$\Sigma_h^{\sim i}$. Action-based dependencies allow the assisting robot to be chosen
+later.
 
 \begin{definition}
 \label{ch03:done}
@@ -546,7 +543,7 @@ Let $\pi_{\mathcal{R},t}^i \in \Pi_{\mathcal{R}}^i$ denote the current state of
 robot $i$ at time $t$, and suppose that
 $\pi_{\mathcal{R},t}^i=\tau_{\mathcal{R},\textup{init}}^i[\ell]$ for some
 index $\ell$. Each robot is assigned a finite planning horizon
-$0 < H_i < \infty$, which specifies how far ahead the robot examines its plan.
+$0 < H_i < \infty$, specifying the look-ahead interval.
 \begin{revision}
 The segment of the initial plan expected to be reached within this horizon is
 denoted by $\tau_{\mathcal{R},H}^i$ and is defined by
@@ -597,12 +594,12 @@ may alter later plan segments.}
 \label{ch03:alg:request}
 \DontPrintSemicolon
 
-\KwIn{\rev{$\tau_{\mathcal{R},\textup{init}}^i$, $\pi_{\mathcal{R},t}^i$, $H_i$, current time $t$}}
+\KwIn{\rev{$\tau_{\mathcal{R},\textup{init}}^i$, $\pi_{\mathcal{R},t}^i$, $H_i$, current
+  time $t$}}
 \KwOut{$\tau_{\mathcal{R},H}^i$, $\textbf{Request}^i$}
 
-Find $\ell$ such that
-$\tau_{\mathcal{R},\textup{init}}^i[\ell]=\pi_{\mathcal{R},t}^i$\;
-\rev{Set $k=\ell$, $T=0$, and $\textbf{Request}^i=\emptyset$.}\;
+Find $\ell$ such that $\tau_{\mathcal{R},\textup{init}}^i[\ell]=\pi_{\mathcal{R},t}^i$;
+  \rev{Set $k=\ell$, $T=0$, and $\textbf{Request}^i=\emptyset$.}\;
 
 \tcc{\rev{Request the first assistance needed within the lookahead horizon.}}
 \While{\rev{$k$ is before the last index of $\tau_{\mathcal{R},\textup{init}}^i$}}{
@@ -610,17 +607,13 @@ $\tau_{\mathcal{R},\textup{init}}^i[\ell]=\pi_{\mathcal{R},t}^i$\;
   T_{\mathcal{R}}^i\!\left(
   \tau_{\mathcal{R},\textup{init}}^i[k],
   \tau_{\mathcal{R},\textup{init}}^i[k+1]\right)$.}\;
-  \If{\rev{$T_{\textup{next}}>H_i$}}{
-    \rev{\textbf{break}}\;
-  }
-  \rev{Set $k=k+1$ and $T=T_{\textup{next}}$.}\;
-  $\langle \pi_v,\sigma_m \rangle=
-  \tau_{\mathcal{R},\textup{init}}^i[k]$\;
+  \lIf{\rev{$T_{\textup{next}}>H_i$}}{\rev{\textbf{break}}}
+  \rev{Set $k=k+1$ and $T=T_{\textup{next}}$.} $\langle \pi_v,\sigma_m \rangle=
+    \tau_{\mathcal{R},\textup{init}}^i[k]$\;
 
   \If{$\textup{\textbf{Request}}^i=\emptyset$ and $\sigma_m \in \Sigma_c^i$}{
-    \ForAll{$\sigma_d \in \textup{\texttt{Depd}}_i(\sigma_m)$}{
-      \rev{Add $(\sigma_d,\pi_v,t+T)$ to $\textbf{Request}^i$.}\;
-    }
+    \lForAll{$\sigma_d \in \textup{\texttt{Depd}}_i(\sigma_m)$}{\rev{Add
+      $(\sigma_d,\pi_v,t+T)$ to $\textbf{Request}^i$.}}
   }
 }
 
@@ -660,8 +653,8 @@ Let
 $S_d \triangleq
 \{q_p \in Q_{p,j} \mid
   q_p|_{\Pi_{\mathcal{R}}^j}=\langle \pi_v,\sigma_d \rangle\}$,
-which is the set of product states associated with the requested assisting
-action. \rev{A candidate revised run has the structure}
+the product states associated with the requested assisting action. \rev{A candidate run
+is}
 \begin{equation}
 \color{blue}
 \label{ch03:segment}
@@ -707,9 +700,8 @@ $\textbf{Reply}_i^j=\emptyset$, $\widehat{P}=\emptyset$\;
 \tcc{\rev{Reject new requests while committed; otherwise test assistance individually.}}
 \rev{Release expired reservations and clear completed or cancelled commitments.}\;
 \If{\rev{$\overline{T}_j>0$ or another request has a live reservation}}{
-  \ForAll{$(\sigma_d,\pi_v,T_m) \in \textbf{Request}_j^i$}{
-    add $(\sigma_d,\bot,0)$ to $\textbf{Reply}_i^j$\;
-  }
+  \lForAll{$(\sigma_d,\pi_v,T_m) \in \textbf{Request}_j^i$}{add $(\sigma_d,\bot,0)$ to
+    $\textbf{Reply}_i^j$}
   \Return{$\textbf{Reply}_i^j$, $\widehat{P}$}\;
 }
 
@@ -718,12 +710,10 @@ $\textbf{Reply}_i^j=\emptyset$, $\widehat{P}=\emptyset$\;
   \widehat{R}_{p,-}^j,(\pi_v,\sigma_d,T_m),\mathcal{A}_{p,j},t)$}\;
 
   \If{$b_d^j=\top$}{
-    $\widehat{P}(\sigma_d)=\widehat{R}_{p,+}^j$\;
-    add $(\sigma_d,\top,t_d^j)$ to $\textbf{Reply}_i^j$\;
+    $\widehat{P}(\sigma_d)=\widehat{R}_{p,+}^j$; add $(\sigma_d,\top,t_d^j)$ to
+      $\textbf{Reply}_i^j$\;
   }
-  \Else{
-    add $(\sigma_d,\bot,0)$ to $\textbf{Reply}_i^j$\;
-  }
+  \lElse{add $(\sigma_d,\bot,0)$ to $\textbf{Reply}_i^j$}
 }
 
 \If{\rev{at least one reply is feasible}}{
@@ -744,8 +734,8 @@ reverse searches.}
 
 
 \rev{Algorithm~\ref{ch03:adapt} generates candidate detours using forward
-and reverse Dijkstra searches.} The routine \texttt{DijksTA}($\cdot$) computes
-shortest paths from a source to a target set while avoiding specified states.
+and reverse Dijkstra searches.} The routine \texttt{DijksTA}($\cdot$) finds shortest
+paths to a target set while avoiding specified states.
 \begin{revision}
 The set of product states with collaborative or assisting actions is
 \begin{equation}
@@ -780,17 +770,16 @@ for $\sigma_d$, including its action duration.}
 \begin{proof}
 \begin{revision}
 The forward segment of $\widehat{R}_{p,+}^j$ avoids $S_c\setminus S_d$ and
-terminates at its first state in $S_d$. Every preceding step therefore
-consists of motion or a local action that robot $j$ can execute independently.
+terminates at its first state in $S_d$. All preceding motion and local actions can be
+executed independently by robot $j$.
 The duration to the selected state $q_{p,r}^{j,\star}$ is $C_1(q_{p,r}^{j,\star})$.
-Adding current time $t$ gives the completion timestamp $t_d^j$.
+Adding time $t$ gives the completion timestamp $t_d^j$.
 \end{revision}
 \end{proof}
 
 
 (IV) \emph{Confirmation and assignment}.
-Based on the replies from the neighbors, robot $i$ sends confirmation messages
-of the form:
+From the neighbor replies, robot $i$ sends confirmations:
 \begin{equation}
 \label{ch03:eq:confirm}
 \textbf{Confirm}_j^i \triangleq
@@ -826,8 +815,8 @@ $\texttt{Depd}_i(\sigma_m)=\{\sigma_1,\cdots,\sigma_{N_2}\}$. The assignment is
 \end{aligned}
 \end{equation}
 where $(\sigma_d,b_d^j,t_d^j) \in \textbf{Reply}_i^j$ from
-\eqref{ch03:eq:reply}. Any standard integer-programming solver can be used once
-\eqref{ch03:integer} has been formed.
+\eqref{ch03:eq:reply}. A standard integer-programming solver can solve
+\eqref{ch03:integer}.
 \begin{revision}
 If \eqref{ch03:integer} is feasible, robot $i$ proposes $f_m$ to the selected
 helpers and releases the others. Each selected helper rechecks its reservation
@@ -846,15 +835,14 @@ $|\mathcal{N}_i| \cdot |\texttt{Depd}_i(\sigma_m)|$ Boolean variables.
 \label{ch03:adapt}
 \DontPrintSemicolon
 
-\KwIn{\rev{$\widehat{R}_{p,-}^j$, $(\pi_v,\sigma_d,T_m)$, $\mathcal{A}_{p,j}$, current time $t$}}
+\KwIn{\rev{$\widehat{R}_{p,-}^j$, $(\pi_v,\sigma_d,T_m)$, $\mathcal{A}_{p,j}$, current
+  time $t$}}
 \KwOut{$\widehat{R}_{p,+}^j$, $b_d^j$, $t_d^j$}
 
 $q_{p,t}^j=\widehat{R}_{p,-}^j[1]$,
 $q_{p,f}^j=\widehat{R}_{p,-}^j[\text{-1}]$\;
 
-Compute $S_d$ and $S_c$\;
-
-$\bar{c}=\texttt{Cost}(\widehat{R}_{p,-}^j,\mathcal{A}_{p,j})$\;
+Compute $S_d$ and $S_c$; $\bar{c}=\texttt{Cost}(\widehat{R}_{p,-}^j,\mathcal{A}_{p,j})$\;
 
 \tcc{\rev{End each forward detour at its first assisting target.}}
 \rev{$(P_1,C_1)=\texttt{DijksTA}
@@ -875,9 +863,8 @@ $(P_2,C_2)=\texttt{DijksTA}
 both paths.}\;
 
 \If{$q_{p,r}^{j,\star} \neq \emptyset$}{
-  $P=P_1(q_{p,r}^{j,\star})+
-  \texttt{Reverse}(P_2(q_{p,r}^{j,\star}))$\;
-  \Return{\rev{$P$, $\top$, $t+C_1(q_{p,r}^{j,\star})$}}\;
+  $P=P_1(q_{p,r}^{j,\star})+ \texttt{Reverse}(P_2(q_{p,r}^{j,\star}))$; \Return{\rev{$P$,
+    $\top$, $t+C_1(q_{p,r}^{j,\star})$}}\;
 }
 
 \Return{$\emptyset$, $\bot$, $0$}\;
@@ -901,8 +888,9 @@ $\varphi_i=\top$ and remains available for assistance.
 \label{ch03:tm}
 Suppose \eqref{ch03:integer} is feasible, every selected helper acknowledges
 an executable detour aligned with $f_m$, and the requester has validated its
-own schedule. If all participants execute those schedules with the nominal
-durations and without failure, $\sigma_m$ is completed at timestamp $f_m$.
+own schedule. If all participants execute those schedules with nominal durations and no
+failures,
+$\sigma_m$ completes at $f_m$.
 \end{theorem}
 
 \begin{proof}
@@ -910,8 +898,8 @@ The constraint $c_d^j\le b_d^j$ excludes infeasible helpers. The remaining
 constraints assign every role to a distinct helper. Each acknowledged detour
 performs the assisting action at $\pi_v$ for its required duration and
 aligns its completion with $f_m$. The requester performs $\sigma_m$ there
-for its required duration under the validated schedule. Thus the conditions
-of Definition~\ref{ch03:done} hold at $f_m$.
+for its required duration under the validated schedule. Thus Definition~\ref{ch03:done}
+holds at $f_m$.
 \end{proof}
 \end{revision}
 
@@ -927,8 +915,8 @@ j\text{ available for }\sigma_d}}t_d^j,
 \end{equation}
 where only neighbors with a feasible current reply and availability for
 $\sigma_d$ are eligible. The replacement is confirmed using a newly validated
-$f_m$, allowing the other participants to acknowledge the revised schedule. If no replacement is
-available, the requester follows the delay and retry rule above.
+$f_m$, so the other participants can acknowledge the revision. Without a replacement, the
+requester follows the delay and retry rule above.
 \end{revision}
 
 \begin{revision}
@@ -952,7 +940,8 @@ no earlier than $\max\{t,T_m\}+D_i$.
 \label{ch03:alg:delay}
 \DontPrintSemicolon
 
-\KwIn{\rev{$\widehat{R}_{p,-}^i$, $(\pi_v,\sigma_m,T_m)$, $D_i>0$, $\mathcal{A}_{p,i}$, current time $t$}}
+\KwIn{\rev{$\widehat{R}_{p,-}^i$, $(\pi_v,\sigma_m,T_m)$, $D_i>0$, $\mathcal{A}_{p,i}$,
+  current time $t$}}
 \KwOut{\rev{$\widehat{R}_{p,+}^i$ or failure}}
 
 $q_{p,t}^i=\widehat{R}_{p,-}^i[1]$,
@@ -974,10 +963,8 @@ $(P_2,C_2)=\texttt{DijksTA}
 
 \ForAll{$q_{p,d}^i \in S_d$}{
   \If{\rev{$P_1((q_{p,d}^i,L))$ and $P_2(q_{p,d}^i)$ exist}}{
-    \rev{$\widehat{R}_{p,+}^i=
-    P_1((q_{p,d}^i,L))|_{Q_{p,i}}+
-    \texttt{Reverse}(P_2(q_{p,d}^i))$}\;
-    \Return{$\widehat{R}_{p,+}^i$}\;
+    \rev{$\widehat{R}_{p,+}^i= P_1((q_{p,d}^i,L))|_{Q_{p,i}}+
+      \texttt{Reverse}(P_2(q_{p,d}^i))$}; \Return{$\widehat{R}_{p,+}^i$}\;
   }
 }
 \Return{\rev{failure}}\;
@@ -1010,8 +997,8 @@ Suppose the station has a reserved pair with feasible detours for those roles.
 If both helpers are released within $B$ of the request and the requester
 receives their feasible replies within a further $D$, the assignment
 is feasible by $t_m+B+D$. With uniform bounds $B$ and $D$, this gives
-$T=B+D$ for such requests. The scheduled execution time is determined
-separately by $f_m$ in \eqref{ch03:integer}.
+$T=B+D$ for such requests. The execution time is separately set by $f_m$ in
+\eqref{ch03:integer}.
 
 If a single robot is the only available helper for both roles, the request
 has no feasible assignment while that situation persists. A persistent route
@@ -1041,7 +1028,6 @@ collaboration, Assumption~\ref{ch03:assump:loose} bounds the time to a
 feasible assignment. The retry and confirmation conditions let the robot
 use that assignment, and the confirmed collaboration also finishes in
 finite time. Thus every step of the finite continuation is completed in
-finite time. Its accepting trace fulfills the robot's local task, which
-contradicts the supposition.
+finite time. Its accepting trace satisfies the local task, a contradiction.
 \end{proof}
 \end{revision}

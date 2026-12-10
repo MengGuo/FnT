@@ -5,32 +5,29 @@
 \input{chapters/ch02/ch02_task_relaxation}
 \input{chapters/ch02/ch02_online_adaptation}
 
-\subsection{\rev{Collaborative knowledge transfer}}
+\subsection{Collaborative knowledge transfer}
 \label{ch03:sec:multi-partial}
 
-\begin{revision}
-Each robot in this subsection retains its own local task and motion model.
-The single-robot sensing and plan-update routine in
-Section~\ref{ch03:sec:partial} supplies the local adaptation mechanism.
-The coordination problem is to exchange task-relevant region labels and
+\rev{Each robot in this subsection retains its own local task and motion model.}
+\rev{The single-robot sensing and plan-update routine in
+Section~\ref{ch03:sec:partial} supplies the local adaptation mechanism.}
+\rev{The coordination problem is to exchange task-relevant region labels and
 use them to update each robot's own model and plan, without constructing
-a centralized team product automaton. Motion feasibility and transition
-costs remain specific to each robot.
-\end{revision}
+a centralized team product automaton.} \rev{Motion feasibility and transition
+costs remain specific to each robot.}
 
 
-Consider a team of autonomous robots indexed by
-$i \in \mathcal{N} \triangleq \{1,\, 2,\, \cdots,\, N\}$, all operating in the
-same partially known workspace~$\mathcal{W}$.
+\rev{Consider robots indexed by
+$i \in \mathcal{N} \triangleq \{1,\, 2,\, \cdots,\, N\}$, in a shared partially known
+workspace~$\mathcal{W}$.}
 \rev{The motion of robot~$i$ is represented by the weighted transition system}
-{\color{blue}
 \begin{equation}
 \mathcal{T}_i^t \triangleq
 (\Pi_i,\, \longrightarrow_i^t,\, \Pi_{i,0},\, AP_i,\, L_i^t,\, W_i^t),
 \label{ch03:eq:Tk}
 \end{equation}
-where the components follow the order of Definition~\ref{ch02:def:FTS},
-as in the single-robot model in \eqref{ch03:eq:t-FTS}. The superscript $t$
+\rev{where the components follow the order of Definition~\ref{ch02:def:FTS},
+as in the single-robot model in \eqref{ch03:eq:t-FTS}.} \rev{The superscript $t$
 marks the transition relation, labeling map, and weights available at time
 $t \geq 0$.} Each
 robot~$i$ is assigned a local task of the form
@@ -40,33 +37,31 @@ where the hard and soft components have the same interpretation as in
 \eqref{ch03:eq:spec}. The local tasks are assumed to be independent in the
 sense that $\varphi_i$ depends only on propositions in~$AP_i$.
 
-\begin{revision}
 \begin{problem}
-Given the local models $\{\mathcal{T}_i^0\}$, local hard--soft tasks
+\rev{Given the local models $\{\mathcal{T}_i^0\}$, local hard--soft tasks
 $\{\varphi_i\}$, time-varying neighbor sets $\{\mathcal{N}_i^t\}$,
 and robot-indexed sensing records $\{\textbf{Sense}_i^t\}$ from
 \eqref{ch03:eq:sense-info}, determine the task-relevant messages sent to
-current neighbors and the local plan updates after sensing or communication.
+current neighbors and the local plan updates after sensing or communication.}
 \label{ch03:prob:knowledge-transfer}
-Each robot must maintain a valid plan satisfying its hard specification on
-its current model, with continuations compatible with the executed history.
-Exact resynthesis minimizes the local relaxed cost in
+\rev{Each robot must maintain a valid plan satisfying its hard specification on
+its current model, with continuations compatible with the executed history.}
+\rev{Exact resynthesis minimizes the local relaxed cost in
 \eqref{ch03:eq:prod-cost3} over these accepting continuations; local repair
-need not minimize this cost. Assume that every robot initially admits a
+need not minimize this cost.} \rev{Assume that every robot initially admits a
 safe accepting run and that each model update admits a safe accepting
-continuation compatible with the executed history. The guarantee concerns
+continuation compatible with the executed history.} \rev{The guarantee concerns
 uninterrupted execution in which every required search or revision succeeds
-before the affected symbolic transition is executed.
+before the affected symbolic transition is executed.}
 \end{problem}
 
-This formulation does not impose a global task or a common map on the
-robots. The shared information concerns region labels; the sender's
+\rev{This formulation does not impose a global task or a common map on the
+robots.} \rev{The shared information concerns region labels; the sender's
 motion feasibility is not transferred to a receiver with different
-capabilities. Correctness is relative to each current symbolic model,
-and does not imply knowledge of unobserved workspace properties.
-\end{revision}
+capabilities.} \rev{Correctness is relative to each current symbolic model,
+and does not imply knowledge of unobserved workspace properties.}
 
-\subsubsection{\rev{Initial synthesis}}
+\subsubsection{Initial synthesis}
 
 At time $t = 0$, each robot~$i \in \mathcal{N}$ synthesizes its own initial
 plan by the framework of Section~\ref{ch03:sec:soft-hard}, using
@@ -80,7 +75,7 @@ respectively. Even when the soft component of $\varphi_i$ is initially
 infeasible, Theorem~\ref{ch03:theo:safety} guarantees that $\tau_i^0$ is valid
 and safe with respect to $\mathcal{T}_i^0$.
 
-\subsubsection{\rev{Knowledge transfer protocol}}
+\subsubsection{Knowledge transfer protocol}
 \label{ch03:subsec:know-transfer}
 
 Knowledge transfer uses the team communication network. Under fixed-topology
@@ -132,11 +127,9 @@ Initialize $\textbf{Reply}_{i,j}^t = \emptyset$ for all $j \in \mathcal{N}_i^t$\
   \If{$j \in \mathcal{N}_i^t$}{
     \ForAll{$((\pi,\, S,\, S_{\neg}),\, E,\, E_{\neg})
             \in \textbf{Sense}_i^t$}{
-      $S' = S \cap (\varphi_j|_{AP_j})$\;
-      $S_{\neg}' = S_{\neg} \cap (\varphi_j|_{AP_j})$\;
-      \If{$S' \neq \emptyset$ or $S_{\neg}' \neq \emptyset$}{
-        add $(\pi,\, S',\, S_{\neg}')$ to $\textbf{Reply}_{i,j}^t$\;
-      }
+      $S' = S \cap (\varphi_j|_{AP_j})$; $S_{\neg}' = S_{\neg} \cap (\varphi_j|_{AP_j})$\;
+      \lIf{$S' \neq \emptyset$ or $S_{\neg}' \neq \emptyset$}{add $(\pi,\, S',\,
+        S_{\neg}')$ to $\textbf{Reply}_{i,j}^t$}
     }
   }
 }
@@ -148,7 +141,7 @@ subscription-based, while replies are event-driven and carry only new
 subscriber-relevant information. The mechanism can be implemented over
 multicast or unicast communication.
 
-\subsubsection{\rev{Online plan verification and adaptation}}
+\subsubsection{Online plan verification and adaptation}
 \label{ch03:subsec:multi-revise}
 
 After receiving $\textbf{Sense}_i^t$ and replies
@@ -171,30 +164,27 @@ $t - T_i \geq T_i^{\textup{call}}$, the optimal search is called on
 $\tilde{\mathcal{A}}_{r,i}^t$ from the compatible product-state set
 $Q'_{i,\tau_{\textup{past}}}$, after which $\Upsilon_i^t$ and $T_i$ are reset.
 
-\subsubsection{\rev{Overall structure}}\label{ch03:subsec:structure}
+\subsubsection{Overall structure}\label{ch03:subsec:structure}
 
-\begin{revision}
-Algorithm~\ref{ch03:alg:scheme} starts from a safe accepting run for each robot.
-Here $Q'_{i,0}$ is the initial state set of $\tilde{\mathcal{A}}_{r,i}^{0}$.
-The initial state is confirmed in its admissible set before the first
-controller is dispatched.
-During execution, the robot exchanges task-relevant information and checks
-its run against the updated model. It then resynthesizes the run, repairs it
-locally, or retains it. On confirmed completion in the admissible target
-set, the robot records the executed step and selects the next goal.
-If an update invalidates the active edge or its controller, the robot
-cancels that command and reports an execution interruption. The supervisor
-then invokes the platform-specific interruption procedure. Restarting
+\rev{Algorithm~\ref{ch03:alg:scheme} starts from a safe accepting run for each robot.}
+\rev{Here $Q'_{i,0}$ is the initial state set of $\tilde{\mathcal{A}}_{r,i}^{0}$.}
+\rev{The initial state is confirmed in its admissible set before the first
+controller is dispatched.}
+\rev{During execution, the robot exchanges task-relevant information and checks
+its run against the updated model.} \rev{It then resynthesizes the run, repairs it
+locally, or retains it.} \rev{On confirmed completion in the admissible target
+set, the robot records the executed step and selects the next goal.}
+\rev{If an update invalidates the active edge or its controller, the robot
+cancels that command and reports an execution interruption.} \rev{The supervisor
+then invokes the platform-specific interruption procedure.} \rev{Restarting
 requires a confirmed admissible state and a continuation consistent
-with the recorded execution history.
-Here $e_i$ denotes the dispatched edge awaiting completion, or
-$\varnothing$ when no edge is active.
-The updated transition system and product
-automaton are carried forward to the next iteration.
-\end{revision}
+with the recorded execution history.}
+\rev{Here $e_i$ denotes the dispatched edge awaiting completion, or
+$\varnothing$ when no edge is active.}
+\rev{The updated transition system and product
+automaton are carried forward to the next iteration.}
 
 \begin{algorithm}[tp]
-\color{blue}
 \caption{Cooperative online planning for each robot $i \in \mathcal{N}$}
 \label{ch03:alg:scheme}
 \DontPrintSemicolon
@@ -203,11 +193,10 @@ automaton are carried forward to the next iteration.
 \KwOut{\rev{$R_i^t$, $\tau_i^t$, $\Upsilon_i^t$, $T_i$, or an execution interruption}}
 
 \rev{$R_i^0 = \texttt{OptRun}(\tilde{\mathcal{A}}_{r,i}^{0},Q'_{i,0},\gamma)$}\;
-$q'_{i,\textup{cur}} = q'_{i,\textup{next}} = R_{i,[\textup{pre},1]}^0$\;
-$\pi_{i,\textup{next}} = q'_{i,\textup{next}}|_{\Pi_i}$\;
-$R_{i,\textup{past}} = [\,]$, $\tau_{i,\textup{past}} = [\,]$\;
-$\Upsilon_i^0 = 0$, $T_i = 0$\;
-\rev{$e_i=\varnothing$}\;
+$q'_{i,\textup{cur}} = q'_{i,\textup{next}} = R_{i,[\textup{pre},1]}^0$;
+  $\pi_{i,\textup{next}} = q'_{i,\textup{next}}|_{\Pi_i}$\;
+$R_{i,\textup{past}} = [\,]$, $\tau_{i,\textup{past}} = [\,]$; $\Upsilon_i^0 = 0$, $T_i =
+  0$; \rev{$e_i=\varnothing$}\;
 \rev{Wait for confirmation of the initial state in $X_{\pi_{i,\textup{next}}}$.}\;
 
 \While{\textup{\texttt{True}}}{
@@ -219,10 +208,8 @@ $\Upsilon_i^0 = 0$, $T_i = 0$\;
   $\textbf{Request}_{j,i}^{t_0}$, and incoming
   $\textbf{Reply}_{h,i}^t$\;
 
-  $\textbf{Reply}_{i,j}^t =
-  \texttt{TranKnow}(\textbf{Sense}_i^t,\, \mathcal{S}_i^t)$\;
-
-  send $\textbf{Reply}_{i,j}^t$ to reachable subscribers $j$\;
+  $\textbf{Reply}_{i,j}^t = \texttt{TranKnow}(\textbf{Sense}_i^t,\, \mathcal{S}_i^t)$;
+    send $\textbf{Reply}_{i,j}^t$ to reachable subscribers $j$\;
 
   \rev{$(\mathcal{T}_i^{t^+},\, \widetilde{\Pi}_i^t,\, \widehat{\Pi}_i^t,\,
   \texttt{interrupted}) =
@@ -231,7 +218,7 @@ $\Upsilon_i^0 = 0$, $T_i = 0$\;
 
   \If{\rev{\texttt{interrupted}}}{
     \rev{Cancel the active command and report an execution interruption.}\;
-    \Return{\rev{execution interruption}}\;
+    \rev{\Return{execution interruption}}\;
   }
 
   $\tilde{\mathcal{A}}_{r,i}^{t^+} =
@@ -242,11 +229,8 @@ $\Upsilon_i^0 = 0$, $T_i = 0$\;
   \texttt{ValidRun}(\tilde{\mathcal{A}}_{r,i}^{t^+},\, R_i^t,\,
   \widetilde{\Pi}_i^t)$\;
 
-  $\Upsilon_i^t = \Upsilon_i^t + |\widehat{\Pi}_i^t|$\;
-
-  $Q'_{i,\tau_{\textup{past}}} =
-  \texttt{CorProd}(\tilde{\mathcal{A}}_{r,i}^{t^+},\,
-  \tau_{i,\textup{past}})$\;
+  $\Upsilon_i^t = \Upsilon_i^t + |\widehat{\Pi}_i^t|$; $Q'_{i,\tau_{\textup{past}}} =
+    \texttt{CorProd}(\tilde{\mathcal{A}}_{r,i}^{t^+},\, \tau_{i,\textup{past}})$\;
 
 \tcc{\rev{Resynthesize, repair, or retain the current run.}}
   \If{$\Upsilon_i^t \geq N_i^{\textup{call}}$ or
@@ -261,17 +245,14 @@ $\Upsilon_i^0 = 0$, $T_i = 0$\;
     \texttt{Revise}(\Xi_i^t,\, \aleph_i^t,\, R_i^t,\,
     \tilde{\mathcal{A}}_{r,i}^{t^+},\, Q'_{i,\tau_{\textup{past}}},\gamma)$}\;
   }
-  \Else{
-    $R_i^{t^+} = R_i^t$\;
-  }
+  \lElse{$R_i^{t^+} = R_i^t$}
 
 \tcc{\rev{Record confirmed arrival and advance the goal.}}
-  \If{\rev{initial entry or controller completion in $X_{\pi_{i,\textup{next}}}$ is confirmed}}{
+  \If{\rev{initial entry or controller completion in $X_{\pi_{i,\textup{next}}}$ is
+    confirmed}}{
     $q'_{i,\textup{cur}} = q'_{i,\textup{next}}$\;
-    $\tau_{i,\textup{past}} =
-    \tau_{i,\textup{past}} + q'_{i,\textup{next}}|_{\Pi_i}$\;
-    $R_{i,\textup{past}} =
-    R_{i,\textup{past}} + q'_{i,\textup{next}}$\;
+    $\tau_{i,\textup{past}} = \tau_{i,\textup{past}} + q'_{i,\textup{next}}|_{\Pi_i}$;
+      $R_{i,\textup{past}} = R_{i,\textup{past}} + q'_{i,\textup{next}}$\;
     $q'_{i,\textup{next}} =
     \texttt{NextGoal}(q'_{i,\textup{cur}},\, R_i^{t^+})$\;
   }
@@ -279,11 +260,10 @@ $\Upsilon_i^0 = 0$, $T_i = 0$\;
   \rev{$\mathcal{T}_i^t \leftarrow \mathcal{T}_i^{t^+}$,
   $\tilde{\mathcal{A}}_{r,i}^t \leftarrow \tilde{\mathcal{A}}_{r,i}^{t^+}$}\;
   $R_i^t = R_i^{t^+}$, $\tau_i^t = R_i^t|_{\Pi_i}$\;
-  $\pi_{i,\textup{cur}} = q'_{i,\textup{cur}}|_{\Pi_i}$\;
-  $\pi_{i,\textup{next}} = q'_{i,\textup{next}}|_{\Pi_i}$\;
+  $\pi_{i,\textup{cur}} = q'_{i,\textup{cur}}|_{\Pi_i}$; $\pi_{i,\textup{next}} =
+    q'_{i,\textup{next}}|_{\Pi_i}$\;
   \If{\rev{$(\pi_{i,\textup{cur}},\pi_{i,\textup{next}})\notin\longrightarrow_i^t$}}{
-    \rev{Report an execution interruption.}\;
-    \Return{\rev{execution interruption}}\;
+    \rev{Report an execution interruption. \Return{execution interruption}}\;
   }
   \rev{Dispatch $u_i = \mathcal{U}(x_i(t),\, \pi_{i,\textup{cur}},\,
   \pi_{i,\textup{next}})$ and set $e_i = (\pi_{i,\textup{cur}},\pi_{i,\textup{next}})$.}\;
@@ -291,19 +271,17 @@ $\Upsilon_i^0 = 0$, $T_i = 0$\;
 \end{algorithm}
 
 \begin{theorem}\label{ch03:theo:improvement}
-\begin{revision}
-Consider an uninterrupted execution of Algorithm~\ref{ch03:alg:scheme}.
-Assume that every model update admits a safe accepting continuation
+\rev{Consider an uninterrupted execution of Algorithm~\ref{ch03:alg:scheme}.}
+\rev{Assume that every model update admits a safe accepting continuation
 compatible with the executed history, and that each required search or
-revision succeeds before the affected symbolic transition is executed.
-For each robot $i \in \mathcal{N}$ and each time $t \geq 0$, the plan
-$\tau_i^t$ produced by Algorithm~\ref{ch03:alg:scheme} is valid and safe with
-respect to the current transition system $\mathcal{T}_i^t$ and the local hard
-specification $\varphi_i^{\textup{hard}}$. Moreover, for any $t' \geq 0$,
+revision succeeds before the affected symbolic transition is executed.}
+\rev{For each robot $i \in \mathcal{N}$ and each time $t \geq 0$, the plan
+$\tau_i^t$ produced by Algorithm~\ref{ch03:alg:scheme} is valid and safe for the current
+transition system $\mathcal{T}_i^t$ and the local hard
+specification $\varphi_i^{\textup{hard}}$.} Moreover, for any $t' \geq 0$,
 there exists some $t \in [t',\, t' + T_i^{\textup{call}}]$ such that
 $\tau_i^t$ is induced by a safe accepting run of
 $\tilde{\mathcal{A}}_{r,i}^t$.
-\end{revision}
 \end{theorem}
 
 \begin{proof}
@@ -320,7 +298,7 @@ $Q'_{i,\tau_{\textup{past}}}$, so the induced plan is again valid and safe.
 For the second part, the time-trigger condition
 $t - T_i \geq T_i^{\textup{call}}$ guarantees that
 Algorithm~\ref{ch02:alg:optimal} is invoked at least once within any interval
-of length $T_i^{\textup{call}}$. At each such invocation, the resulting plan is
-induced by a safe accepting run of the current product automaton. This proves
-the claimed recurrence property.
+of length $T_i^{\textup{call}}$. \rev{Each invocation yields a plan induced by a safe
+accepting run of the current product
+automaton, proving the recurrence property.}
 \end{proof}

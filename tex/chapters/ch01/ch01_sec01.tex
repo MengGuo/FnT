@@ -19,8 +19,9 @@ and manipulation capabilities over a large workspace, while preserving the
 ability to act locally when conditions change~\citep{arai2002advances, parker2008multiple}.}
 \rev{The collective behavior of multi-robot systems depends on interactions among local
 decisions through shared space, shared resources, communication constraints, and task
-dependencies.} \rev{The system-level question is how multiple robots coordinate their motion and action
-decisions coherently and reliably~\citep{arai2002advances, parker2008multiple,
+dependencies.} \rev{The system-level question is how robots coordinate motion and action
+coherently and
+reliably~\citep{arai2002advances, parker2008multiple,
 torreno2017cooperative}.}
 
 
@@ -87,9 +88,8 @@ encode safety, reachability, recurrence, and precedence within a single formal
 framework~\citep{baier2008principles,belta2007symbolic,tabuada2006linear}. Once
 multiple robots are involved, these requirements often become relational. One
 robot may depend on another for synchronized assistance, resource handoff,
-temporary formation, or conflict-free access to a shared workspace. Even when
-each robot is assigned a local task, the resulting motion and action plans are
-rarely independent.
+temporary formation, or conflict-free access to a shared workspace. Local tasks
+generally yield coupled motion and action plans.
 
 \subsection{Open challenges and methodological gap}
 \label{sec:ch01:background:gap}
@@ -131,5 +131,6 @@ patterns. Similarly, methods that adapt well online do not always support
 expressive task semantics or rigorous task-level guarantees.
 \rev{These limitations motivate frameworks that combine high-level temporal-task
 semantics with computationally manageable coordination mechanisms while accommodating
-partial knowledge, online task evolution, and contingent collaboration.} This gap motivates the literature
-review in Section~\ref{ch01:sec:related_work} and the technical development in the later chapters.
+partial knowledge, online task evolution, and contingent collaboration.} This gap
+motivates the review in Section~\ref{ch01:sec:related_work} and the later
+technical chapters.

@@ -27,7 +27,7 @@ and collaborative requirements needed for global-task synthesis.
 \subsubsection{Team model}
 \label{ch04:subsubsec:team_model}
 
-Consider a team of $N$ robots operating in a workspace
+Consider $N$ robots in a workspace
 $\mathcal{W} \subset \mathbb{R}^{3}$. Let
 $\mathbb{W} \triangleq \{W_{1}, W_{2}, \cdots, W_{M}\}$ be the finite set of
 regions of interest. For each robot $n \in \mathcal{N} \triangleq
@@ -51,17 +51,17 @@ behaviors available to the team. Each behavior
 $C_{k} \triangleq \{a_{k,1}, a_{k,2}, \cdots, a_{k,\ell_{k}}\}$ is a finite set
 of collaborative actions, where $\ell_{k} > 0$ and
 $a_{k,j} \in \mathcal{A}^{\mathrm{c}}$ for all
-$j \in \{1, \cdots, \ell_{k}\}$. The duration of behavior $C_{k}$ is denoted by
+$j \in \{1, \cdots, \ell_{k}\}$. Behavior $C_{k}$ has duration
 $d_{c}(C_{k}) \in \mathbb{R}_{>0}$.
 
-\rev{A collaborative behavior is characterized by required action capabilities, allowing
-any feasible robot or coalition to be selected later.} \rev{Representative examples include formation, herding, consensus, and
+\rev{A collaborative behavior specifies required action capabilities; a feasible robot or
+coalition is selected later.} \rev{Representative examples include formation, herding,
+consensus, and
 coverage behaviors
 \citep{chen2005formation, pan2007multi, li2009consensus, mesbahi2010graph}.}
-Compared with Chapter~\ref{chap:bottom-up}, this abstraction omits the detailed
-execution logic of local and assisting actions and describes collaboration only
-through capability requirements and execution durations, which is sufficient for
-global-task decomposition and assignment.
+Compared with Chapter~\ref{chap:bottom-up}, this abstraction omits detailed local and
+assisting action logic, using capabilities and durations for global-task decomposition
+and assignment.
 
 \subsubsection{Global task specification}
 \label{ch04:subsubsec:global_task_spec}
@@ -89,8 +89,7 @@ where $\mathrm{sc\mbox{-}LTL}(AP)$ is the syntactically co-safe fragment
 of $\mathrm{LTL}(AP)$ defined in Section~\ref{ch02:subsec:syntax},
 here with $AP=\mathbf{p}\cup\mathbf{a}\cup\mathbf{c}$.
 The set $AP$ contains the location, local-action, and collaborative-behavior
-propositions defined above.
-Finite completion uses the good-prefix convention of that section.
+propositions above. Finite completion uses the same good-prefix convention.
 \end{revision}
 To state the synthesis problem precisely, the output object is introduced next.
 
@@ -117,12 +116,12 @@ T_{\varphi} \triangleq t_{f} - t_{0},
 \end{equation}
 \begin{revision}
 where $T_{\varphi}$ is finite for a feasible satisfying team execution,
-because sc-LTL satisfaction has a finite good-prefix witness. Membership
-in the fragment alone does not guarantee feasibility for the given fleet.
+because sc-LTL satisfaction has a finite good-prefix witness. The fragment alone does
+not ensure fleet feasibility.
 \end{revision} The objective is to minimize the team completion time in
-\eqref{ch04:eq:completion_time}. This criterion differs from minimizing the sum
-of all robot execution times, which does not capture the benefit of concurrent
-task execution.
+\eqref{ch04:eq:completion_time}. Minimizing the sum of robot execution times would miss
+the benefit of concurrent
+execution.
 
 \begin{problem}
 \label{ch04:prob:global_task_assignment}
@@ -137,8 +136,8 @@ satisfies $\varphi$ and the completion time $T_{\varphi}$ in
 \rev{Problem~\ref{ch04:prob:global_task_assignment} is computationally difficult: it
 already contains NP-hard makespan minimization for multi-stage scheduling
 \citep{hochba1997approximation, bovet1994introduction}, with additional mobility,
-temporal-logic, and collaboration constraints.} Approximate multi-robot
-allocation and scheduling methods address related aspects of this difficulty
+temporal-logic, and collaboration constraints.} Related difficulties arise in
+approximate multi-robot allocation and scheduling
 \citep{khamis2015multi,hoos2004stochastic}.
 
 
@@ -191,9 +190,9 @@ group of robots that can jointly realize the required collaborative action.
 Second, a state is removed if it is unreachable from the initial set, or if
 it cannot reach an accepting state that is itself reachable from that state.
 Such a state cannot belong to any accepting run. \rev{Third, candidate simultaneity transitions may be replaced by paths
-through intermediate states, subject to the retained-path test below.
-This reduction preserves graph reachability, but does not assert equality
-of the accepted word languages or completeness for constrained team motion.}
+through intermediate states, subject to the test below.
+Graph reachability is preserved; accepted-language equality and completeness for
+constrained team motion are not claimed.}
 
 \begin{definition}
 \label{ch04:def:decomposable-transition}
@@ -207,8 +206,7 @@ q_k\in\delta(q_i,\sigma_{ik}),\quad
 q_j\in\delta(q_k,\sigma_{kj}),\quad
 q_j\in\delta(q_i,\sigma_{ik}\cup\sigma_{kj}),
 \end{equation}
-where the first two transitions form a path that does not use the direct
-transition being considered for removal.
+where the two-step path excludes the direct transition considered for removal.
 \end{revision}
 \end{definition}
 
@@ -293,9 +291,9 @@ in the automaton; that seed is not expanded by the set-based procedure.}
 Each subtask records its index, transition label, and self-loop label. The
 index distinguishes repeated occurrences of the same proposition set;
 $\sigma_{\ell}$ specifies what must hold for the transition, and
-$\sigma_{\ell}^{s}$ specifies what must remain inactive before it. The induced
-order of the accepting run is correct but often too restrictive, so two partial
-relations are introduced to recover admissible concurrency.
+$\sigma_{\ell}^{s}$ specifies what must remain inactive before it. The accepting-run
+order is correct but often too restrictive; two partial relations
+recover admissible concurrency.
 
 \begin{example}
 \label{ch04:example:subtask}
@@ -339,9 +337,9 @@ instantaneous action satisfaction, where a single precedence relation often
 suffices
 \citep{kantaros2020stylus, guo2015multi, tumova2016multi, luo2021abstraction, luo2022temporal, sahin2019multirobot, jones2019scratchs}, the present model must distinguish start-order constraints,
 finish-before-start constraints, mutual exclusion, and full parallelism.} The
-construction contains the decomposable-state abstraction of
-\citet{schillinger2018simultaneous} as a special case, while allowing independent
-subtasks within the same accepting-run segment.
+construction generalizes the decomposable-state abstraction of
+\citet{schillinger2018simultaneous} and allows independent subtasks in one accepting-run
+segment.
 
 \begin{definition}
 \label{ch04:def:poset}
@@ -365,9 +363,9 @@ For later use, the full precedence relation is
 \mathbb{F}\triangleq
 \{(i,j)\mid i,j\in\{1,\cdots,L\},\,i<j\},
 \]
-\rev{where the index pairs encode the seed order. Fewer retained relations
-allow more candidate concurrency.} The language of an R-poset is defined next as the set of
-timed subtask words that satisfy these partial constraints.}
+\rev{where the index pairs encode the seed order. Fewer relations allow more candidate
+concurrency.} The R-poset language comprises the timed subtask words satisfying these
+constraints.}
 
 \begin{definition}
 \label{ch04:def:language-poset}
@@ -424,8 +422,8 @@ This inverse image is a set of letters, whereas $\sigma_\ell^s$ is a set
 of propositions. Their updates must therefore preserve these types.
 \end{revision}
 
-\begin{algorithm}
-\color{blue}[t!]
+\begin{algorithm}[t!]
+\color{blue}
 \caption{Anytime generation of candidate R-posets
 $\texttt{compute\_poset}(\cdot)$}
 \label{ch04:alg:compute-poset}
@@ -458,13 +456,12 @@ at the first accepting state.}\;
             Pop one word $w$ from $Que$.\;
 
             \For{$i=1,2,\cdots,|w|-1$}{
-                Let $\omega_{1}=w[i]$ and $\omega_{2}=w[i+1]$.\;
-                Obtain $w'$ by switching $\omega_{1}$ and $\omega_{2}$ in
-                $w$.\label{ch04:alg1:switch}\;
+                Let $\omega_{1}=w[i]$ and $\omega_{2}=w[i+1]$. Obtain $w'$ by switching
+                  $\omega_{1}$ and $\omega_{2}$ in $w$.\label{ch04:alg1:switch}\;
 
                 \eIf{$w'$ is accepting\label{ch04:alg1:waccepting}}{
-                    Add $(\omega_{1},\omega_{2})$ to $I_{1}$.\;
-                    Add $w'$ to $Que$ and $\mathcal W_P$ if $w' \notin \mathcal W_P$.\;
+                    Add $(\omega_{1},\omega_{2})$ to $I_{1}$. Add $w'$ to $Que$ and
+                      $\mathcal W_P$ if $w' \notin \mathcal W_P$.\;
                     \label{ch04:alg1:add-w}
                 }{
                     Add $(\omega_{1},\omega_{2})$ to $I_{2}$.\;
@@ -484,10 +481,8 @@ at the first accepting state.}\;
             $\bigcup_{\omega_{i}\in\widehat{\omega}}\omega_{i}$.\;
             \label{ch04:alg1:word-neq}
 
-            \If{$w'$ is accepting\label{ch04:alg1:waccepting-neq}}{
-                Remove $\widehat{\omega}$ from $\neq_{\varphi}$.\;
-                \label{ch04:alg-line:remove_neq}
-            }
+            \lIf{$w'$ is accepting\label{ch04:alg1:waccepting-neq}}{Remove
+              $\widehat{\omega}$ from $\neq_{\varphi}$. \label{ch04:alg-line:remove_neq}}
         }
 
         \For{$w\in \mathcal W_P$}{
@@ -513,8 +508,9 @@ at the first accepting state.}\;
 local visited sets~\citep{sedgewick2001algorithms}. Adjacent switches and
 concurrency tests propose relaxations of each seed order. The stored tested
 words are not identified with the entire language generated by the relaxed
-relations. A complete team schedule is accepted only after its actual
-proposition trace has been checked on the original automaton.}
+relations. A complete team schedule is accepted only after checking its actual
+proposition trace on
+the original automaton.}
 
 \begin{example}
 \label{ch04:example:r_poset}
@@ -632,8 +628,7 @@ valid lower bounds; it is not completeness for the original mission.}
 \rev{The main components are node expansion, branching, and upper and lower bounds.}
 
 (I) \emph{Node expansion.}
-Each node of the search tree represents one partial assignment of subtasks,
-written as:
+Each search node represents a partial subtask assignment:
 \begin{equation}
 \label{ch04:eq:node}
 \nu \triangleq (\tau_{1},\tau_{2},\cdots,\tau_{N}),
@@ -674,14 +669,13 @@ Once a node has been expanded, the branching rule determines the order in which
 its child nodes are visited. Standard choices such as breadth-first search,
 depth-first search, and $A^{\star}$ search are all possible. Here,
 $A^{\star}$-type branching is used, since its evaluation order is naturally
-compatible with the lower bounds introduced below. The child nodes are therefore
-prioritized according to the lower-bound estimate of the makespan that can
-still be achieved from them.
+compatible with the lower bounds introduced below. Child nodes are therefore prioritized
+by a lower-bound estimate of their attainable
+makespan.
 
 (III) \emph{Upper and lower bounds.}
-The upper bound is used to update the best feasible assignment found so far,
-while the lower bound is used to determine whether a branch can still improve
-the current incumbent. For a node $\nu$, the upper bound is computed by a greedy
+The upper bound updates the best feasible assignment, while the lower bound tests
+whether a branch can improve it. For a node $\nu$, the upper bound is computed by a greedy
 completion policy:
 \begin{equation}
 \label{ch04:eq:upper-bound}
@@ -734,9 +728,9 @@ predictable during the search.
 
 Algorithm~\ref{ch04:alg:BnB} summarizes the resulting anytime search. The root
 is the empty assignment, the queue stores unvisited nodes with lower-bound keys,
-and each selected node is greedily completed to update the incumbent. Children
-whose lower bounds exceed the current best makespan are discarded, and the
-search stops when the queue is empty or the time budget is exhausted.
+and each selected node is greedily completed to update the incumbent. Children with
+lower bounds exceeding the best makespan are discarded. The search stops
+at an empty queue or the time limit.
 
 \begin{algorithm}[t]
 \color{blue}
@@ -749,9 +743,8 @@ search stops when the queue is empty or the time budget is exhausted.
 times $T_{\Omega}^{\star}$.}
 
 Initialize the root node $\nu_{0}$ and queue
-$Q=\{(\nu_{0},0)\}$.\label{ch04:algline:init-start}\;
-Set $T^{\star}=\infty$, $J^{\star}=()$, and
-$T_{\Omega}^{\star}=()$.\label{ch04:algline:init-end}\;
+  $Q=\{(\nu_{0},0)\}$.\label{ch04:algline:init-start} Set $T^{\star}=\infty$,
+  $J^{\star}=()$, and $T_{\Omega}^{\star}=()$.\label{ch04:algline:init-end}\;
 
 \While{$Q\neq\emptyset$ and $\mathrm{time}<t_{0}$}{
     Remove from $Q$ the node $\nu$ with smallest lower-bound key.\;
@@ -776,11 +769,8 @@ $T_{\Omega}^{\star}=()$.\label{ch04:algline:init-end}\;
         = \texttt{lower\_bound}(\nu^{+},P_{\varphi})$.\;
         \label{ch04:algline:lower}
 
-        \If{$\underline{T}_{\nu^{+}}\leq T^{\star}$
-        \label{ch04:algline:store1}}{
-            Add $(\nu^{+},\underline{T}_{\nu^{+}})$ to $Q$.\;
-            \label{ch04:algline:store2}
-        }
+        \lIf{$\underline{T}_{\nu^{+}}\leq T^{\star}$ \label{ch04:algline:store1}}{Add
+          $(\nu^{+},\underline{T}_{\nu^{+}})$ to $Q$. \label{ch04:algline:store2}}
     }
 }
 \rev{If $T^\star=\infty$, return failure within the budget.}\;
@@ -789,8 +779,8 @@ $T_{\Omega}^{\star}=()$.\label{ch04:algline:init-end}\;
 
 \begin{lemma}
 \label{ch04:lemma:BnB-satisfying}
-Any task assignment $J^{\star}$ returned by
-Algorithm~\ref{ch04:alg:BnB} satisfies the temporal relations in
+Every assignment $J^{\star}$ from Algorithm~\ref{ch04:alg:BnB} satisfies the temporal
+relations in
 $P_{\varphi}$.
 \end{lemma}
 
