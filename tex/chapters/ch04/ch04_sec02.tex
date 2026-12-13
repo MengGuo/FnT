@@ -68,8 +68,9 @@ $\omega_{m,k}\triangleq(S_{m,k},\eta_{m,k},\Xi_{m,k})$.
 their precise locations, or their effective durations may be unspecified when
 the mission formula is issued, unlike models with fixed deterministic task
 alphabets~\citep{sahin2019multirobot}.} \rev{The estimator
-$\eta_{m,k}(n,a,\mathcal{N}')$ depends on the assigned subset and captures how its
-composition affects the duration and saturation
+$\eta_{m,k}(n,a,\mathcal{N}')$ accounts for how the composition of the assigned group
+affects the task duration, including cases in which additional robots provide little
+further reduction
 \citep{krizmancic2022cooperative_ag,apt2009generic,liu2024time}.}
 
 Let $t_0$ denote the initial planning time, and let $t_m^{\mathrm{f}}$ denote
@@ -140,8 +141,9 @@ For each mission $\varphi_m \in \Phi$, the associated automaton is
 (Q^m,\Sigma^m,\delta^m,Q_0^m,Q_F^m),
 \]
 where $\Sigma^m\triangleq 2^{\boldsymbol{\omega}_m}$ and the component order
-follows Definition~\ref{ch02:def:NBA}. The finite mission search uses the construction
-of Section~\ref{ch02:subsec:syntax} for recognizing good prefixes, with absorbing
+follows Definition~\ref{ch02:def:NBA}. The finite mission search follows the
+construction of Section~\ref{ch02:subsec:syntax} for recognizing good prefixes, with
+absorbing
 accepting states $Q_F^m$.
 \end{revision}
 Let
@@ -225,8 +227,8 @@ $\Gamma_k$. \rev{The necessary check of the fleet capacity is}
 \qquad \forall a^j\in\mathcal{A},
 \end{equation}
 \rev{where the left side gives the required capacity and the right side gives the available
-capacity. A node that violates this screen is discarded. A node that passes it does not
-necessarily admit a feasible disjoint team formation.}
+capacity. A node that fails this check is discarded. A concrete disjoint team formation
+must still be verified for any retained node.}
 
 \emph{(II) Expansion.}
 Each selected node $\nu_h^\star\in\mathcal{V}_P$ is expanded by assigning one
@@ -245,9 +247,8 @@ $\mathcal{B}_{\varphi_m}$. Therefore, a task symbol is eligible only if it
 \rev{enables a transition labeled by a singleton set for some mission.
 Here $\omega$ is an individual task, $\{\omega\}$ is the corresponding valuation, and
 $\Xi_\omega$ denotes its required subtask collection.}}
-\rev{This expansion searches sequences in which each event contains one task; it need not
-cover specifications requiring simultaneous distinct task events. Complete
-timed schedules are checked against the mission automata using their actual
+\rev{This expansion searches sequences in which each event contains one task. Complete
+timed schedules are checked against the mission automata through their actual
 proposition traces before they are accepted.}
 For each $\omega\in\Omega^-_{\nu_h^\star}$ and each team index
 $k\in\mathcal{K}$, a child node is constructed as:
@@ -368,8 +369,8 @@ where $T_k$ is the ending time of $\Gamma_k$, $\kappa_k$ is the estimated cost
 of $\Gamma_k$, and the last term measures the minimum distance from the current
 mission-progress set $\widehat{Q}_m$ to the accepting set $Q_F^m$. The profile
 $\zeta(\nu)$ is therefore a nonnegative vector of dimension $(2K+M)$.
-\rev{For two nodes $\nu_1$ and $\nu_2$ satisfying the continuation
-conditions below, the profile test for domination is}
+\rev{For two nodes $\nu_1$ and $\nu_2$ that satisfy the conditions below,
+the comparison of their profiles for dominance is}
 \begin{equation}
 \label{ch04:eq:dominance}
 \zeta(\nu_1)\leq \zeta(\nu_2), \qquad
@@ -388,20 +389,20 @@ defined by:
 \bigr\},
 \end{equation}
 \rev{where dominance pruning is permitted only between nodes with the same team count,
-aligned team identities, and the same continuation state.
+aligned team identities, and the same state for planning the remaining tasks.
 That state includes the sets of reachable automaton states, assigned task
 occurrences, team capability profiles, and terminal team locations.
 A time/cost profile that is componentwise smaller must also permit every future
 continuation of the dominated node, for example by admissible waiting.
-If this continuation relation has not been established, both nodes are
-retained and the profile is used only to order their exploration.}
+If this condition on the possible continuations has not been established, both nodes are
+retained and the profile determines only the order of their exploration.}
 
 \emph{(IV) Termination.}
 \rev{A finite bound $D_{\max}$ on the number of task occurrences or the search depth is
 supplied
 with the computational budget. Nodes beyond this bound are not expanded.
 The search terminates when its budget is exhausted or its finite frontier
-is empty. Cyclic automata do not by themselves imply a finite search tree.} The complete
+is empty. } The complete
 assignments among the frontier nodes are
 \begin{equation}
 \color{blue}
@@ -418,7 +419,7 @@ under
 the stated motion and duration models.
 A failed formation or execution check rejects the leaf; the search continues with other
 nodes and team counts. The capacity count in
-\eqref{ch04:eq:capacity-bound} is only a necessary screen.}
+\eqref{ch04:eq:capacity-bound} is only a necessary check.}
 The final node is selected by:
 \begin{equation}
 \label{ch04:eq:termination}
@@ -455,19 +456,15 @@ For a fixed finite mission set and a finite depth bound, every successful
 output of Algorithm~\ref{ch04:alg:ss-TaskAssign} has mission traces that pass the
 verification and a feasible concrete team formation. The selected node minimizes
 \eqref{ch04:eq:search_value} among the verified complete nodes retained
-within the search budget. An unsuccessful search does not certify the infeasibility of
-the original mission.
+within the search budget.
 \end{theorem}
 \begin{proof}
 The depth bound and finite branching make the represented search finite.
 The test in \eqref{ch04:eq:complete-nodes} excludes leaves with a failed
 mission trace or an infeasible formation MILP. The selection rule in
 \eqref{ch04:eq:termination} minimizes the stated value over the remaining
-leaves. This argument makes no completeness claim beyond the represented search that
-considers one task event at a time and respects the depth bound. Execution is correct
-only if the realized
-labels and timing respect the verified
-schedule.
+leaves.  The execution guarantee assumes that the realized labels and timing respect the
+verified schedule.
 \end{proof}
 \end{revision}
 
@@ -671,8 +668,8 @@ J_k^\ell \triangleq
 where $\mathbb{K}(x_u,x_v)$ is the set of feasible motion primitives
 connecting the states $x_u$ and $x_v$. The cost in
 \eqref{ch04:eq:augmented-cost} therefore combines subtask sequencing and
-dynamically feasible motion. \rev{The local planner can use Dubins motion
-primitives~\citep{ny2011dubins, vavna2015dubins}
+dynamically feasible motion. \rev{The local planner can combine Dubins motion primitives~\citep{ny2011dubins,
+vavna2015dubins}
 and hybrid A$^\star$ search~\citep{erke2020improved} to obtain plans
 $\widetilde{\tau}_k^\ell$ and trajectories
 $\{x_i^\ell\}_{i\in\mathcal{N}_k}$.}
@@ -767,11 +764,11 @@ The candidate must also preserve the capability requirements of every coalition.
 The first inequality prevents an increase in the global maximum, and the
 second strictly decreases the sum, while the unaffected costs remain fixed.
 Thus the aggregate objective in \eqref{ch04:eq:coalition-cost} decreases.
-The switch intents are synchronized, and the conflicting moves are serialized.
+The proposed switches are coordinated in time, and conflicting switches are performed
+one at a time.
 The connectivity of the communication graph and sufficiently fresh shared estimates are
 required to apply
-this test consistently. The target motion can change the objective between the updates,
-so the online execution does not imply convergence to a fixed optimum.
+this test consistently. The target motion can change the objective between the updates.
 \end{revision}
 
 \begin{example}
@@ -789,8 +786,8 @@ locations of moving subtasks, task completion cannot be certified reliably; such
 settings would require combining exploration with dynamic coalition updates.
 
 \rev{The local navigation and action models are assumed feasible, and the optimization must
-succeed. A failed local problem rejects the abstract candidate without an executable
-plan.}
+succeed. If the local planning fails, the candidate assignment is rejected without an
+executable plan.}
 
 \begin{theorem}
 \label{ch04:thm:local-correctness}
@@ -801,10 +798,10 @@ known case, the local makespan objective is optimized directly. In the static
 and unknown case, feasibility is preserved while the increase in execution cost
 caused by online insertions is minimized. \rev{With frozen targets and a fixed coalition
 cost function,
-synchronized feasible switches satisfying \eqref{ch04:eq:switch-condition}
+feasible switches that follow the synchronization rule and satisfy
+\eqref{ch04:eq:switch-condition}
 terminate at a partition with no improving switch.
-For moving targets, the rule provides an instantaneous improvement test,
-not convergence to a fixed locally optimal partition.}
+For moving targets, the rule provides an instantaneous improvement test.}
 \end{theorem}
 
 \begin{proof}
@@ -824,9 +821,7 @@ the exploration process.
 unaffected cost unchanged, does not increase the affected maximum, and
 strictly decreases the affected sum. Hence \eqref{ch04:eq:coalition-cost}
 strictly decreases. There are finitely many feasible partitions, so serialized
-switches terminate. This argument using strict descent over a finite set of partitions
-applies only while the cost function is
-fixed; it does not extend to the case in which the target states change.}
+switches terminate. }
 \end{proof}
 
 %==============================
@@ -838,10 +833,12 @@ nodes and expanding up to~$B \triangleq (K{+}1)\,|\Omega^-_{\nu_h^\star}|$
 children incurs $\mathcal{O}(PBK)$ for the automaton-state
 updates~$\widehat{Q}^+_m$, together with the capacity and timing
 updates in~\eqref{ch04:eq:update-constraint} and~\eqref{ch04:eq:estimated_time};
-\rev{A scan comparing a new node with $|\mathcal V|$ aligned profiles
+\rev{A scan comparing a new node with $|\mathcal V|$ profiles whose entries have
+corresponding team and mission indices
 costs $\mathcal O(|\mathcal V|(2K+M))$ once the conditions for comparing their
-continuations have been established. This is a bookkeeping bound, not a proof of safe
-pruning for arbitrary profiles. Each complete candidate also requires
+continuations have been established. This bound covers the comparisons of the stored
+profiles.
+Each complete candidate also requires
 verification of the timed traces and a MILP for forming the teams. A depth bound
 $D_{\max}$ makes the represented tree finite; these verification and
 formation costs must be included for every tested leaf.} The capacity-based

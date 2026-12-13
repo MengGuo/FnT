@@ -380,8 +380,8 @@ T_i^{\texttt{nav}}(p_{\texttt{h}},p_i^{\ell_i}),
 \qquad
 \forall i\in\mathcal{N},\ \ell_i\le L_i,
 \end{equation}
-\rev{where the inequalities test whether all indexed robots can follow
-the relocated embedding within their navigation budgets. If they hold, the
+\rev{where the inequalities compare the motion required by the relocated embedding with the
+navigation budget of each robot. If they hold, the
 embeddings are updated in place and the backbone topology is retained.} Otherwise, the relocation is realized as a
 connectivity-preserving migration. In that case,
 \texttt{TopologyMatch} instantiates an embedded star subtopology centered at
@@ -545,7 +545,7 @@ where \(\mathcal{G}^{\ell}\) is the instantiated subtopology for
 \(\xi^{\ell}\), \(\widehat{\pi}^{\ell}\) is the associated
 detachment schedule, and \(\Pi^{\ell}\) is the resulting role
 assignment, consistently with \eqref{ch05:eq:single_topologymatch}.
-\rev{For an admitted request, each assigned robot uses its detachment event from
+\rev{For an admitted request, each assigned robot detaches at its scheduled event in
 \(\widehat{\pi}^{\ell}\) and then moves to its role location under
 \(\Pi^{\ell}\).} If no
 executable instantiation exists on the remaining wheel backbone, the
@@ -706,9 +706,10 @@ drawn from the current backbone. \rev{By the assumption on
 \eqref{ch05:eq:topologymatch_trs} and
 Lemma~\ref{ch05:thm:topologymatch-exec-short},
 the call to Algorithm~\ref{ch05:alg:topologymatch} in
-Algorithm~\ref{ch05:alg:moroco} returns an executable tuple
+Algorithm~\ref{ch05:alg:moroco} returns the tuple
 \((\mathcal{G}^{\texttt{w}'},\mathcal{G}^{\xi^{\ell}},
-\widehat{\pi}^{\ell},\Pi^{\ell})\).} Replacing the current backbone by
+\widehat{\pi}^{\ell},\Pi^{\ell})\), which specifies a feasible topology transition and
+the corresponding detachment schedule and role assignment.} Replacing the current backbone by
 \(\mathcal{G}^{\texttt{w}'}\) and adding
 \(\mathcal{G}^{\xi^{\ell}}\) preserves an executable decomposition of
 the form \eqref{ch05:eq:decomposition}. Completion of a request removes

@@ -2,8 +2,9 @@
 \label{chap:outlook}
 
 \rev{The preceding chapters developed a progression of frameworks for planning and
-coordination under temporal tasks, starting from the synthesis for a single robot using
-automata reviewed in Chapter~\ref{chap:preliminaries}, extending to the coordination
+coordination under temporal tasks, starting from the automata and plan synthesis for a
+single robot reviewed in
+Chapter~\ref{chap:preliminaries}, extending to the coordination
 under local tasks and the synthesis from global specifications in
 Chapters~\ref{chap:bottom-up} and~\ref{chap:top-down}, and then addressing
 partial knowledge, limited communication, and dynamic uncertainty in
@@ -11,8 +12,8 @@ Chapters~\ref{chap:communication} and~\ref{chap:uncertainty}.} \rev{These framew
 coordination. The limitations that are exposed by more complex task structures, robot
 teams, and deployment settings require further methodological development alongside the
 algorithmic improvements. The open questions concern scalability, continual adaptation,
-semantic
-incompleteness, modeling from data, and validation of the full system.}
+incomplete knowledge of the task vocabulary and proposition meanings, modeling from
+data, and validation of the full system.}
 This chapter organizes the questions by source of difficulty.
 Section~\ref{sec:ch07_research_challenges} groups five research
 challenges and open problems. Section~\ref{sec:ch07_scalability} focuses on
@@ -163,9 +164,8 @@ vocabulary is constructed and revised during execution.}
 (III) \emph{Controlled expansion of task models.}
 The broad open problem is to formulate temporal-task planning when the model
 boundary itself can grow. New objects, propositions, agents, and constraints
-may enter the mission after planning has begun. \rev{A deployable framework must allow the expansion of the model under conditions that
-preserve
-the stability of the formal reasoning.} A useful theory must therefore specify how model growth is
+may enter the mission after planning has begun. \rev{A deployable framework must allow the expansion of the model under conditions in which
+the existing formal guarantees remain valid.} A useful theory must therefore specify how model growth is
 controlled: which additions are conservative, which require revalidation of
 past decisions, and which force a change of task interpretation. This problem
 is distinct from learning or runtime verification; it concerns the semantics
@@ -248,8 +248,8 @@ completion rate, and computation time remain useful metrics, but they do not
 capture long-horizon behavior under uncertainty, communication limits,
 revision, and supervision. Benchmarks should measure
 coordination stability, adaptation cost, communication burden, recoverability,
-interpretability, and cumulative mission quality. \rev{The shared scenarios should compare the symbolic methods, the methods that use
-optimization, and those that incorporate learning.}
+interpretability, and cumulative mission quality. \rev{The shared scenarios should compare the symbolic methods, the methods formulated as
+optimization problems, and those that incorporate learning.}
 
 %==============================
 \section{Concluding Perspective}

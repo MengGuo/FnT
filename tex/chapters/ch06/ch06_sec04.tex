@@ -3,12 +3,11 @@
 \label{ch06:sec:case}
 
 \begin{revision}
-In the variant with uncertainty in the motion of
-Section~\ref{ch02:subsec:case_workspace},
-a traversal command can reach the next region or leave the robot at the
+In the example of Section~\ref{ch02:subsec:case_workspace}, a traversal command under
+uncertain motion can reach the next region or leave the robot at the
 corridor entrance. The MDP assigns probabilities to the two outcomes.
-The outbound policy uses the observed region and the task progress
-recorded by the automaton. A return
+The outbound policy depends on the observed region and the task progress recorded by the
+automaton. A return
 request adds the requirement to reach and remain at the base with
 sufficient probability.
 A moving delivery location calls for the prediction of its motion and the reactive
@@ -348,12 +347,12 @@ abstractions and policy synthesis.
 Section~\ref{ch06:sec:ch06_uncertain} then considered reactive
 coordination under dynamic temporal tasks, emphasizing online adaptation
 to moving targets and evolving task information.
-\rev{Finally, Section~\ref{ch06:sec:ch06_stl} developed a perspective based on continuous
-trajectory optimization based on collaborative optimal
-transport, combining the robustness of tasks with bounded time windows, geometric
+\rev{Finally, Section~\ref{ch06:sec:ch06_stl} developed an approach to continuous trajectory
+optimization through collaborative optimal transport, combining the robustness of tasks
+with bounded time windows, geometric
 safety, and
 the coupling between the robots in a single objective.}
-\rev{These sections show that effective multi-robot planning under uncertainty requires
-the coordinated use of symbolic abstraction, reactive replanning, and continuous
-optimization, depending on whether the dominant challenge lies in probabilistic task
+\rev{These sections show that effective multi-robot planning under uncertainty requires a
+combination of symbolic abstraction, reactive replanning, and continuous optimization,
+depending on whether the dominant challenge lies in probabilistic task
 evolution, dynamic task geometry, or tightly coupled motion synthesis.}

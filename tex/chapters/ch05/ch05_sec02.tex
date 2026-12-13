@@ -322,10 +322,10 @@ $\ell = 1,\cdots,N$ with $k_{N+1} \triangleq k_1$, and
 $\mathcal{E}_{\texttt{h}} \triangleq
 \{(\texttt{h}, i) \mid i \in \mathcal{N}\}$.
 \rev{The term \emph{joint-wheel} denotes connectivity over time rather than
-a static wheel graph. A union of edges with the structure of a wheel is not by itself a
-latency
-certificate: their activation times and the data carried by them must also
-be feasible. The guarantee below requires committed time-respecting delivery routes that
+a static wheel graph. The latency bound depends on the activation times of the edges and
+the data
+carried by them. The guarantee below requires committed time-respecting delivery routes
+that
 are retained until their replacement has been certified.} The graph
 $\mathcal{G}^{\texttt{w}}$ is maintained by distributed coordination at
 intermittent events.
@@ -368,8 +368,7 @@ $x(\texttt{h}) \triangleq (p_{\texttt{h}}(t), D_{\texttt{h}}(t))$.
 
 \rev{For a stationary operator, the continued exchange while the robots and the operator are
 at the same location provides an initial fallback. The departure requires a feasible
-committed
-delivery continuation that replaces that fallback.}
+continuation of the committed delivery schedule that replaces that fallback.}
 
 (II) \emph{Pairwise coordination}.
 At a communication event $\mathbf{c}_{ij}$, robots $i$ and $j$ read their
@@ -386,13 +385,14 @@ Algorithm~\ref{ch05:alg:coordination}.
 
 \begin{revision}
 \textbf{Stage~I: preservation of a timely return.}
-The current committed schedule must already contain a delivery continuation
-that meets the latency deadline of each source. The pairwise replanning may change only
-the uncommitted tails; the completed events and the deliveries that are promised to
+The current committed schedule must already specify how the remaining deliveries will
+meet the latency deadline of each source. The pairwise replanning may change only
+the parts of the plans that contain no fixed commitments; the completed events and the
+deliveries that are promised to
 other robots remain fixed. The oldest time stamp is denoted by
 $\underline\chi_{ij}\triangleq\min_k\chi_{ij}(k)$, and the associated deadline is
 $d_{ij}\triangleq\underline\chi_{ij}+T_{\texttt h}$.
-A candidate tail gives the earliest return
+A proposed continuation of the plan gives the earliest return time
 \begin{equation}
 \label{ch05:eq:estret}
 t_{\texttt h\ell}^\star\triangleq
@@ -405,11 +405,12 @@ A timely return requires
 \label{ch05:eq:return_cond}
 \min_{\ell\in\{i,j\}}t_{\texttt h\ell}^\star\le d_{ij},
 \end{equation}
-where the deadline uses the information time stamp, not the proposed return
-time. If this test fails, the uncommitted tasks are deferred and the return time
-is recomputed. If even the empty uncommitted tails fail, the existing
-certified continuation is retained. Without such a continuation the routine
-reports infeasibility; appending a late return cannot repair the violation.
+where the deadline is measured from the information time stamp. If this test fails, the
+uncommitted tasks are deferred and the return time
+is recomputed. If the deadline still cannot be met after all tasks that are not
+committed have been removed, the existing
+certified continuation is retained. Without such a continuation the routine reports
+infeasibility.
 When the test succeeds, the earliest feasible return is reserved as a fallback.
 The next stage may replace it only after certifying another timely delivery.
 \end{revision}
@@ -430,12 +431,12 @@ T_\ell^{\texttt{nav}}(p_{ij}^+,\widehat p_{\texttt h})
 \le T_{\texttt h}+\chi^\star,
 \end{equation}
 where $\chi^\star$ is the oldest source time stamp covered by the committed delivery
-route of the candidate. A proposed return time is not a new
-information time stamp. The local inequality is a necessary check; the
+route of the candidate.  The local inequality is a necessary check; the
 candidate must also preserve all of the affected reserved meetings and the affected
-delivery deadlines for each source. Returns are either kept as explicit reservations or
-replaced by certified time-respecting routes. The predicted delivery is never recorded
-as an already confirmed receipt by the operator.
+delivery deadlines for each source. The planned visits to the operator are either kept
+as explicit reservations or
+replaced by certified time-respecting routes. The receipt by the operator is recorded
+when the delivery is confirmed.
 \end{revision}
 Feasible outputs $(\tau_i^{+}, \tau_j^{+}, \mathbf{c}_{ij}^{+})$ are obtained
 by an iterative TSP-based procedure. At each iteration, a traveling-salesman
@@ -475,44 +476,41 @@ return is scheduled, the corresponding hub-edge embedding remains
 $\varnothing$.
 \rev{The following statements concern executions in which the certified bounds on the
 navigation times are respected, the scheduled exchanges are reliable, and a feasible
-committed
-delivery continuation is maintained. Topology alone does not establish the latency
-bound.}
+continuation of the committed delivery schedule is maintained. }
 
 
 \begin{revision}
 \begin{lemma}
 \label{ch05:prop:exist-solution}
 With a finite set of uncommitted tasks, pairwise coordination terminates
-with a certified replacement, the retained certified continuation, or an
-explicit infeasibility report. It does not guarantee a new feasible plan
-from an arbitrary infeasible state.
+with a verified replacement plan, the previously verified continuation of the delivery
+schedule, or an explicit infeasibility report.
 \end{lemma}
 \begin{proof}
 Each failed candidate removes an uncommitted task. Once none remains, the
 routine checks the fallback and exits. The route and deadline checks certify the
-replacement; retaining the prior certified
-continuation preserves its commitments. Late returns remain infeasible.
+replacement; retaining the previously verified delivery schedule preserves its
+commitments.
 \end{proof}
 
 \begin{theorem}
 \label{ch05:prop:Ts-constraint}
 The initial committed schedule is assumed to certify the delivery from each source to
 the operator within $T_{\texttt h}$. All of the scheduled exchanges are assumed to
-succeed, and the predictions of the navigation times and the operator location that are
-used in the certificate are assumed to be respected.
+succeed, and the predictions of the navigation times and the operator location on which
+the certificate is based are assumed to be respected.
 If every update retains that continuation or replaces it with one that meets all of the
 affected deadlines for each source, then
 $\delta_{\texttt h}(t)\le T_{\texttt h}$ throughout the execution.
 \end{theorem}
 \begin{proof}
-The initial certificate provides the deadline invariant. An accepted update
+The initially verified schedule satisfies the required delivery deadlines. An accepted
+update
 preserves all unaffected commitments and explicitly checks the affected time-respecting
-delivery routes. A rejected update leaves the certificate
-unchanged. Induction over the update events preserves the deadlines for each source.
+delivery routes. A rejected update leaves the verified schedule unchanged. Induction
+over the update events preserves the deadlines for each source.
 Under the stated execution assumptions, the reserved deliveries occur before
-those deadlines, giving the claimed latency bound. A loss of the certificate
-is reported as infeasibility rather than covered by this theorem.
+those deadlines, giving the claimed latency bound.
 \end{proof}
 \end{revision}
 
@@ -534,10 +532,9 @@ Compute candidate return times by \eqref{ch05:eq:estret}.\;
   exists.}
 Reserve the feasible return as a fallback for the pair.\;
 \tcc{Meeting candidates}
-Generate candidate task tails and a meeting using $\texttt{TSP-Path}$
-and $\texttt{SelComm}$.\;
+Generate candidate sequences for the remaining tasks and a meeting through $\texttt{TSP-Path}$ and $\texttt{SelComm}$.\;
 \tcc{Delivery checks}
-\While{the local meeting inequality or an affected delivery certificate fails}{
+\While{the local meeting inequality or an affected delivery route fails verification}{
   \lIf{no uncommitted task remains}{\Return the certified fallback.}
   Defer an uncommitted task and recompute the candidate.\;
 }
@@ -552,11 +549,11 @@ all required delivery reservations.\;
 \subsubsection{Distributed detach-and-rejoin mechanism}
 \label{ch05:sec:detach-join}
 
-\rev{The flexible resizing uses a distributed procedure in which robots detach and later
+\rev{The changes in the team size are handled by a distributed procedure in which robots
+detach and later
 rejoin.
 Each proposed rewiring must preserve the affected committed delivery routes
-and deadlines before it replaces the current certificate. The preservation of the
-topology alone does not certify the latency guarantee.} Rewiring uses two
+and deadlines before it replaces the current certificate. } Rewiring uses two
 consecutive meetings so that successor robots receive consistent plan and
 adjacency updates before any robot leaves or rejoins the wheel.
 

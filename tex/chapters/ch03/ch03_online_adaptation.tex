@@ -44,8 +44,8 @@ respect to $\mathcal{T}_c^0$.
 \subsubsection{Real-time knowledge update}
 \label{ch03:subsec:knowledge-update}
 
-\rev{The robot senses workspace information during execution and uses only the local
-observations here.}
+\rev{The robot senses workspace information during execution and updates its model from the
+local observations here.}
 Let $\textbf{Sense}^t$ denote the sensing information obtained
 at time $t \geq 0$, either upon reaching a region or while traversing a
 transition:
@@ -80,7 +80,8 @@ workspace information has been identified.} \rev{The controller is stored with t
 existing edge can be reweighted while its controller remains feasible.}
 \rev{The update removes the edges in $E_{\neg}$ and signals an interruption
 if it removes the active edge or invalidates its controller.}
-\rev{The regions whose outgoing adjacency must be reconstructed form the set:}
+\rev{The regions for which the outgoing transitions in the product automaton must be rebuilt
+form the set:}
 \begin{equation}
 \widehat{\Pi} \triangleq
 \widetilde{\Pi} \cup
@@ -200,14 +201,14 @@ algorithm first attempts to repair the current run by inserting a bridging
 segment around each invalid or unsafe transition, following similar approach from
 \citet{guo2013revising}. \rev{If no bridge exists, the revision calls
 \texttt{OptRun} with the start set $Q'_{\tau_{\textup{past}}}$ and the same suffix
-weight $\gamma$ that is used in the original synthesis.}
+weight $\gamma$ as in the original synthesis.}
 \rev{The application of the penalty bound in \eqref{ch03:underalpha} to the exact
 resynthesis requires a feasible accepting continuation in the updated
 unrelaxed product $\mathcal{T}_c^{t^+}\otimes\mathcal{A}_{\varphi}$, where
 $\mathcal{A}_{\varphi}$ enforces both the hard and soft specifications.
 The continuation is computed by Algorithm~\ref{ch02:alg:optimal}, whose
 start set consists of the product states that are compatible with the
-recorded region sequence $\tau_{\textup{past}}$ in this unrelaxed product.} \rev{The motion cost of this continuation is evaluated using the same $\gamma$ as the relaxed
+recorded region sequence $\tau_{\textup{past}}$ in this unrelaxed product.} \rev{The motion cost of this continuation is evaluated with the same $\gamma$ as the relaxed
 continuation search.}
 
 \begin{algorithm}[t]
@@ -274,7 +275,7 @@ that the complete trajectory $\tau_{\textup{comp}}$ is valid and safe.
 
 Algorithm~\ref{ch03:alg:scheme} later combines the revision procedure of
 Algorithm~\ref{ch03:alg:revise} with the optimal search routine of
-Algorithm~\ref{ch02:alg:optimal}. \rev{At a confirmed admissible state, the supervisor
+Algorithm~\ref{ch02:alg:optimal}. \rev{Once the state is confirmed to lie in its admissible set, the supervisor
 selects the next target from the revised
 run.} \rev{The supervisor handles any interruption that is caused by the invalidation of the active
 controller before the symbolic execution resumes.}

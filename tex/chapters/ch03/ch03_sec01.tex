@@ -1,5 +1,5 @@
-\section[\rev{Collaborative Knowledge Transfer in Partially-known Workspaces}]
-{\rev{Collaborative Knowledge Transfer in Partially-known Workspaces}}
+\section[\rev{Collaborative Knowledge Transfer}]
+{\rev{Collaborative Knowledge Transfer}}
 \label{ch03:sec:task_relaxation_adaptation}
 
 \input{chapters/ch03/ch03_task_relaxation}
@@ -12,7 +12,7 @@
 \rev{Section~\ref{ch03:sec:partial} supplies the local adaptation mechanism through its
 routine for sensing and updating the plan of a single robot.}
 \rev{The coordination problem is to exchange region labels that are relevant to the tasks and
-use them to update the model and plan of each robot, without constructing
+update the model and plan of each robot accordingly, without constructing
 a centralized team product automaton.}
 \rev{In particular, the robots are indexed by
 $i \in \mathcal{N} \triangleq \{1,\, 2,\, \cdots,\, N\}$ and operate in
@@ -164,7 +164,8 @@ locally, or retains it.} \rev{On confirmed completion in the admissible target
 set, the robot records the executed step and selects the next goal.}
 \rev{If an update invalidates the active edge or its controller, the robot
 cancels that command and reports an execution interruption.} \rev{The supervisor
-then invokes the interruption procedure for the robot platform.} \rev{A restart requires a confirmed admissible state and a continuation
+then invokes the interruption procedure for the robot platform.} \rev{A restart requires a state that is confirmed to lie in its admissible set and a
+continuation
 that is consistent with the recorded execution history.}
 \rev{Here $e_i$ denotes the dispatched edge awaiting completion, or
 $\varnothing$ when no edge is active.}

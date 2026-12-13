@@ -55,8 +55,8 @@ Definition~\ref{ch02:def:product}, Definition~\ref{ch03:def:relaxpro} weakens
 the automaton-side transition condition and augments the transition cost. The
 weight now penalizes the distance between the observed label and the set of
 labels that would enable the desired automaton transition.
-\rev{The penalty uses the function
-$\texttt{Eval} : 2^{AP} \rightarrow \{0,\, 1\}^{K}$, which maps each symbol to its
+\rev{The penalty is computed with the function $\texttt{Eval} : 2^{AP} \rightarrow \{0,\,
+1\}^{K}$, which maps each symbol to its
 Boolean encoding under the fixed ordering $(a_1,\cdots,a_K)$, namely
 $\texttt{Eval}(l)_k\triangleq 1$ if $a_k\in l$ and $0$ otherwise, for
 $k\in\{1,\cdots,K\}$.} For $l,l' \in 2^{AP}$, define
@@ -179,7 +179,7 @@ $R_{\textup{bal}}$ of~$\mathcal{A}_r$, with induced plan
 $\tau_{\textup{bal}} \triangleq R_{\textup{bal}}|_{\Pi}$.
 \rev{If the guard for $\chi$ is represented by an ordered binary decision
 diagram, \eqref{ch03:eq:setdist} is the minimum cost of a path from the root
-to the true terminal.} \rev{Each branch costs one if its truth value differs from the
+to the terminal node labeled true.} \rev{Each branch costs one if its truth value differs from the
 corresponding value of $\texttt{Eval}(l)$ and zero otherwise.} \rev{The propositions that are skipped on the path can retain their values in
 $\texttt{Eval}(l)$.}
 
@@ -203,7 +203,7 @@ support the observed labels, yielding a relaxation in the sense of
 The parameter~$\alpha$ controls the trade-off between implementation cost and
 specification violation. \rev{In practice, Algorithm~\ref{ch02:alg:optimal} can be run for
 several $\alpha$ values.}
-\rev{The distinct runs are compared using the pair
+\rev{The distinct runs are compared in terms of the pair
 $(\texttt{cost}_{\tau},\,\texttt{dist}_{\varphi})$, and Algorithm~\ref{ch02:alg:hybrid}
 executes the selected plan.}
 
@@ -237,8 +237,8 @@ satisfies $\gamma>0$.}
 \rev{An arbitrary accepting run with a finite prefix and a repeating suffix in the standard
 product $\mathcal{A}_p$ is
 denoted by $R_{\textup{feas}}$.} \rev{The motion cost $C_{\textup{feas}}\triangleq J(R_{\textup{feas}})$
-is evaluated using \eqref{ch02:eq:prod-cost} with the same suffix weight
-$\gamma$ that is used in the relaxed objective.
+is evaluated according to \eqref{ch02:eq:prod-cost} with the same suffix weight $\gamma$
+as in the relaxed objective.
 The penalty threshold is defined as:}
 \begin{equation}
 \color{blue}
@@ -483,7 +483,8 @@ $\alpha \geq 0$.
 The weight in \eqref{ch03:eq:weight-soft} combines implementation cost with
 the violation distance of the soft specification.
 \rev{The transition relation of $\tilde{\mathcal{A}}_{\varphi}$ enforces
-the hard guards, and its B\"uchi acceptance condition requires infinitely
+the guards of the hard automaton, and its B\"uchi acceptance condition requires
+infinitely
 many visits to the accepting states of the hard automaton.} \rev{These two conditions ensure the satisfaction of the hard specification.}
 
 \begin{theorem}\label{ch03:theo:safety}
@@ -540,7 +541,7 @@ $\alpha$ and $\gamma$, $\tilde{\mathcal{A}}_{r}$ can be built explicitly or on
 the fly. Algorithm~\ref{ch02:alg:optimal} then computes
 $R_{\textup{safe}}$, and Theorem~\ref{ch03:theo:safety} guarantees that
 $\tau_{\textup{safe}}$ is valid and safe. \rev{As before, the accepting runs that are obtained by varying $\alpha$
-are compared using the pair $(\texttt{cost}_{\tau},\,
+are compared in terms of the pair $(\texttt{cost}_{\tau},\,
 \texttt{dist}_{\varphi^{\textup{soft}}})$.
 The selected plan is executed by Algorithm~\ref{ch02:alg:hybrid}.}
 
@@ -552,8 +553,9 @@ $\tau_{\textup{safe}} \models \varphi$.}
 
 \begin{proof}
 \rev{Since $\gamma>0$, the vanishing of the accumulated soft distance implies that every
-transition in $R_{\textup{safe}}$ satisfies its soft guard, including the
-closing edge of the suffix.} \rev{The hard guards hold by construction.}
+transition in $R_{\textup{safe}}$ satisfies the corresponding guard in the soft
+automaton, including the
+closing edge of the suffix.} \rev{The guards in the hard automaton hold by construction.}
 \rev{The automaton projection of $R_{\textup{safe}}$ visits
 $\mathcal{F}_1\times Q_2\times\{1\}$ infinitely often; each such visit
 switches the acceptance counter to $2$ at the next step.}

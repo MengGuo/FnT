@@ -5,7 +5,7 @@
 \begin{revision}
 In the recurring mission of
 Section~\ref{ch02:subsec:case_workspace}, a robot may discover a blocked route to $D$
-while a peer still plans to use it.
+while a peer still plans to travel along it.
 A motion plan alone does not determine when the peer learns the update.
 The scheduled exchanges or a temporary relay chain determine when the update can reach
 the peer. The
@@ -166,8 +166,8 @@ the interval from the first communication phase at
 $t=99\,\mathrm{s}$ to mission completion is only
 $56\,\mathrm{s}$, and the second communication phase occurs
 exactly $28\,\mathrm{s}$ after the first and $28\,\mathrm{s}$
-before mission completion. \rev{This temporal structure indicates that the framework uses sparse communication
-events to update the task allocation and then sustains the execution through the local
+before mission completion. \rev{This temporal structure indicates that the framework updates the task allocation at
+sparse communication events and then sustains the execution through the local
 motion and coordination.}
 The Gantt chart further shows that most robots spend the
 majority of their active time in navigation rather than idle

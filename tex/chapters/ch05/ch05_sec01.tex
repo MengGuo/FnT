@@ -552,9 +552,10 @@ $t^{\texttt b}\gets\max_i\{t_i^{\texttt f}+ \texttt A^\star(p_i^{\texttt f},p_i^
 \end{algorithm}
 
 \rev{The navigation planner supplies feasible routes and bounds on the arrival times. Each
-accepted communication configuration is checked using the full link graph
+accepted communication configuration is checked against the full link graph
 that is defined by the prescribed quality threshold. A failed initialization
-makes the calling search branch infeasible; it is not returned as an event.}
+causes the corresponding search branch to be rejected; no communication event is
+returned.}
 Algorithm~\ref{ch05:alg:comopt} addresses the optimization problem in
 \eqref{ch05:eq:comm-opt} through iterative refinement of the communication
 configuration. \rev{The procedure starts from a reference configuration and improves it without
@@ -566,12 +567,12 @@ to an exhaustive global search.
 \begin{revision}
 The initial event places all robots at $p_0$, but its time includes the route of every
 robot from its last task. Each iteration selects a robot that arrives early under the
-current positions and uses $\texttt{SelCom}$ to propose a
-local relocation toward an anchor. The anchor is a heuristic for generating candidates,
-not a connectivity certificate. The full graph and all of the arrival bounds
-are checked before an improvement is accepted. The improvement is
-measured before overwriting the incumbent time, so the first iteration is
-not skipped. The returned incumbent remains feasible if the budget expires;
+current positions and calls $\texttt{SelCom}$ to propose a
+local relocation toward an anchor. The anchor guides the generation of candidates. The
+full graph and all of the arrival bounds
+are checked before an improvement is accepted. The improvement is measured before
+replacing the best known event time. The best known communication event remains feasible
+if the budget expires;
 failure is reported if no feasible initial configuration was obtained.
 \end{revision}
 
@@ -591,7 +592,7 @@ remain interleaved. Simple synchronization rules absorb execution uncertainty:
 robots wait at collaborative tasks until all required robots arrive, and wait at
 communication events until the full team reaches the designated communication
 configuration. \rev{These waits synchronize the actual arrivals. The planned timing guarantee
-holds only while the bounds on the navigation times used to certify the event are
+holds only while the bounds on the navigation times that certify the event are
 respected; larger delays require revalidation or replanning.} At each communication event, robots exchange detected
 tasks, progress information, and plan updates; a designated robot aggregates it and
 invokes Algorithm~\ref{ch05:alg:cocoplan}. The team follows the revised plan to the next
@@ -617,11 +618,11 @@ practice, node bounds prune large parts of the tree, especially when
 \eqref{ch05:eq:adaptive_objective} separates productive sequences from
 unproductive ones early in the search.
 
-\rev{The tree bound above counts combinatorial candidates. Each communication
+\rev{The bound on the size of the search tree counts only the candidate plans. Each
+communication
 refinement also validates the navigation arrival bounds and checks the full link graph,
 requiring up to $\mathcal O(N^2)$ link evaluations per proposal.
-These checks are additional to the candidate generation; the local refinement does
-not provide an exhaustive search over the communication configurations.}
+These checks are additional to the candidate generation.}
 
 \begin{revision}
 \begin{lemma}
@@ -634,8 +635,8 @@ communication graph at that time.
 The initialization checks all of the required routes and the common configuration.
 The event time is the maximum arrival bound. Each accepted refinement
 rechecks these properties for the entire candidate configuration before
-updating the incumbent. Induction over the accepted refinements proves the
-claim. A single anchor link does not certify the connectivity.
+updating the best known communication event. Induction over the accepted
+refinements proves the claim.
 \end{proof}
 
 \begin{theorem}
@@ -643,18 +644,11 @@ claim. A single anchor link does not certify the connectivity.
 For every complete candidate in Algorithm~\ref{ch05:alg:cocoplan}, the procedure is
 assumed to check the temporal feasibility and whether the communication event succeeds.
 The best returned candidate maximizes the adaptive objective among the
-verified candidates explored during that cycle. No equivalence with the global optimum
-over an infinite horizon follows from stationarity and ergodicity
-alone.
+verified candidates explored during that cycle.
 \end{theorem}
 \begin{proof}
 The feasibility checks and Lemma~\ref{ch05:lem:alg2_graph_connect} justify
 retaining each candidate. The selection of the best retained value establishes the
-optimality within this candidate family. The communication refinement and
-a finite search budget need not enumerate all cycle plans. Furthermore,
-a cycle decision can alter subsequent states and opportunities, and the rates over the
-long run weight the cycles by their durations. The equivalence with the global optimum
-requires
-renewal and separability assumptions that are absent here.
+optimality within this candidate family.
 \end{proof}
 \end{revision}

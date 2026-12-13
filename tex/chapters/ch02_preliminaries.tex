@@ -62,8 +62,8 @@ singletons $\{a_{r,i}\}$. The motion abstraction has $N$ region states,
 each with an assigned label; constructing it does not require enumerating
 the full Boolean alphabet. The location propositions allow the LTL tasks to name
 individual regions. The propositions that describe the workspace properties may hold
-together with the location proposition. A fixed ownership rule assigns each shared
-boundary point to one region.
+together with the location proposition. A fixed convention assigns each shared boundary
+point to exactly one region.
 \end{revision}
 
 \begin{definition}
@@ -307,8 +307,8 @@ Definition~\ref{ch02:def:word_semantics}.
 Its distinguishing property is that every satisfying infinite word has a
 finite good prefix: a finite word $u$ such that $uv\models\psi$ for
 every infinite continuation $v$. The notation $u\models\psi$ for a finite
-execution in later chapters means that $u$ is such a good prefix; it does
-not introduce a separate logic defined over finite traces~\citep{kupferman2001model}.
+execution in later chapters means that $u$ is such a good prefix under the infinite-word
+semantics~\citep{kupferman2001model}.
 For $\Diamond(a\wedge\Diamond b)$, the finite word
 $u=\{a\}\,\emptyset\,\{b\}$ is a good prefix: every infinite continuation
 preserves the witnessed visits. In contrast, no finite prefix certifies
@@ -456,9 +456,9 @@ language is $\texttt{Words}(\varphi)$.}
 
 \begin{revision}
 The original task automaton $\mathcal{A}_{\varphi}$ satisfies the language
-equivalence in Lemma~\ref{ch02:lem:LTL-BA}. The primed and tilde relaxations in
-Section~\ref{ch03:sec:task_relaxation_adaptation} use their own
-language guarantees.
+equivalence in Lemma~\ref{ch02:lem:LTL-BA}. The relaxed automata in
+Section~\ref{ch03:sec:task_relaxation_adaptation} satisfy the language properties stated
+there.
 \end{revision}
 The LTL-to-B\"uchi translation is worst-case exponential in formula size
 \citep{baier2008principles}, although optimized procedures often yield much
@@ -654,8 +654,8 @@ generating all states and transitions in advance, or on the fly, by generating
 adjacency only when a state is visited. The latter is useful when much of the
 product graph is irrelevant to the optimal accepting run.
 \rev{The allowed start set is denoted by $S' \subseteq Q'$.
-The initial synthesis uses $S' \subseteq Q_0'$, and the online continuation
-uses the product states that are compatible with the executed history.}
+The initial synthesis starts from $S' \subseteq Q_0'$, and the online continuation
+starts from the product states that are compatible with the executed history.}
 For each starting state $q_s' \in S'$ and each accepting state
 $q_f' \in \mathcal{F}'$, let
 $d_{\textup{pre}}(q_s',q_f')$
@@ -783,7 +783,7 @@ $X_{\pi_{k+1}}$. This target set is also the admissible start set for
 the next edge, which makes the consecutive controllers composable.
 The logical trace is recorded at these decision events. In particular,
 $\bigcirc$ refers to the next symbolic step, not the next sensor sample;
-the arbitrary insertion of repeated labels need not preserve the formulas that use
+the arbitrary insertion of repeated labels need not preserve the formulas that contain
 $\bigcirc$. The infinite execution additionally requires a non-Zeno event
 schedule, for example through a positive minimum dwell time for repeated
 holding transitions. A tracking error or failed reachability test requires the

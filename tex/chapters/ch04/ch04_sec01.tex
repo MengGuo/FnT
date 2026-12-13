@@ -1,14 +1,5 @@
-\section{\rev{Task Decomposition and Assignment Using Partial Orders}}
+\section{\rev{Task Decomposition and Assignment via Partial Orders}}
 \label{ch04:sec:po_decomp_assignment}
-
-\rev{This section develops the synthesis and assignment procedures for a supplied global
-temporal task.}
-It introduces the team model and global task specification, prunes the task
-automaton, extracts a relaxed partial-order representation, and assigns the
-resulting subtasks to feasible robots or coalitions. The outcome is an
-assignment-oriented representation that preserves task correctness while
-allowing concurrency whenever the temporal structure permits it.
-
 
 
 %==================================================
@@ -89,10 +80,9 @@ where $\mathrm{sc\mbox{-}LTL}(AP)$ is the syntactically co-safe fragment
 of $\mathrm{LTL}(AP)$ defined in Section~\ref{ch02:subsec:syntax},
 here with $AP=\mathbf{p}\cup\mathbf{a}\cup\mathbf{c}$.
 The set $AP$ contains the propositions for the locations, local actions, and
-collaborative behaviors described above. The finite completion criterion uses the same
-convention for good prefixes.
+collaborative behaviors described above. The same convention for good prefixes defines
+the finite completion criterion.
 \end{revision}
-To state the synthesis problem precisely, the output object is introduced next.
 
 \begin{definition}
 \label{ch04:def:team_plan}
@@ -116,10 +106,7 @@ the global task is defined by:
 T_{\varphi} \triangleq t_{f} - t_{0},
 \end{equation}
 \begin{revision}
-where $T_{\varphi}$ is finite for a feasible satisfying team execution,
-because sc-LTL satisfaction has a witness given by a finite good prefix. The use of this
-fragment
-alone does not ensure the feasibility of the fleet execution.
+where $T_{\varphi}$ is finite for a feasible team execution that satisfies the task.
 \end{revision} The objective is to minimize the team completion time in
 \eqref{ch04:eq:completion_time}. Minimizing the sum of robot execution times would miss
 the benefit of concurrent
@@ -178,13 +165,13 @@ and having the structure of Definition~\ref{ch02:def:NBA}.}
 $\sigma\in\Sigma$ is a subset of $AP$.}
 \rev{During the search for a finite plan that satisfies the sc-LTL task,
 $\mathcal{B}_{\varphi}$
-uses the construction of Section~\ref{ch02:subsec:syntax} for recognizing good prefixes,
+follows the construction of Section~\ref{ch02:subsec:syntax} for recognizing good
+prefixes,
 with absorbing
 accepting states. Here, an accepting run means a finite prefix ending at
-such a state.} \rev{In the multi-robot
-setting, this automaton may contain infeasible labels, states that lie outside all
-accepting runs, and simultaneity constraints that admit equivalent sequential
-realizations.} Pruning these elements reduces the automaton used for later
+such a state.} \rev{In the multi-robot setting, this automaton may contain infeasible labels,
+states that lie outside all accepting runs, and direct transitions that have
+an alternative path through an intermediate state.} Pruning these elements reduces the automaton used for later
 decomposition and assignment.
 The pruning procedure contains three parts. \rev{First, a transition
 $q_{j} \in \delta(q_{i}, \sigma)$ is removed if the label $\sigma$ is
@@ -194,23 +181,22 @@ the required region and execute the required local action, or by a feasible
 group of robots that can jointly realize the required collaborative action.
 Second, a state is removed if it is unreachable from the initial set, or if
 it cannot reach an accepting state that is itself reachable from that state.
-Such a state cannot belong to any accepting run. \rev{Third, candidate simultaneity transitions may be replaced by paths
-through intermediate states, subject to the test below.
-The graph reachability is preserved; equality of the accepted languages and completeness
-for
-constrained team motion are not claimed.}
+Such a state cannot belong to any accepting run.
+\rev{Third, a direct transition whose label contains several propositions may be
+replaced by a path through an intermediate state, subject to the test below.
+Reachability in the automaton graph is preserved.}
 
 \begin{definition}
 \label{ch04:def:decomposable-transition}
 \begin{revision}
 A transition from $q_i$ to $q_j$ is called \emph{decomposable} if
 there is a state $q_k\notin\{q_i,q_j\}$ and nonempty, disjoint letters
-$\sigma_{ik},\sigma_{kj}\in\Sigma$ satisfying
+$\sigma_{ik},\sigma_{kj}\in\Sigma$ satisfying the following conditions:
 \begin{equation}
 \label{ch04:eq:decomposable_transition}
 q_k\in\delta(q_i,\sigma_{ik}),\quad
 q_j\in\delta(q_k,\sigma_{kj}),\quad
-q_j\in\delta(q_i,\sigma_{ik}\cup\sigma_{kj}),
+q_j\in\delta(q_i,\sigma_{ik}\cup\sigma_{kj});
 \end{equation}
 where the path with two transitions excludes the direct transition considered for
 removal.
@@ -218,11 +204,11 @@ removal.
 \end{definition}
 
 \begin{revision}
-Candidate deletions are processed one at a time. A direct transition is
+Proposed edge deletions are processed one at a time. A direct transition is
 removed only while both replacement transitions are present in the current
 automaton after the feasibility pruning. No transition or state is added.
-Each accepted deletion reduces the finite transition set, so the procedure
-terminates without recursive decomposition. The result is the automaton
+Each accepted deletion reduces the finite transition set, so the procedure terminates
+after finitely many deletions. The result is the automaton
 $\mathcal{B}_{\varphi}^{-}$.
 \end{revision}
 
@@ -241,21 +227,19 @@ original run. At each deletion, the removed edge has a replacement path with two
 transitions in the current graph. The replacement of that edge in any graph path
 preserves the
 endpoints of the path. Induction over the finite sequence of deletions therefore
-preserves the reachability from the initial states to the accepting states. This
-argument does not identify
-the original and replacement words, or establish their physical feasibility.
+preserves the reachability from the initial states to the accepting states.
 \end{proof}
 \end{revision}
 
 \begin{example}
 \label{ch04:example:prune_nba}
-\rev{For the task formula in~\ref{ch04:example:subtask}, the reported
-finite enumeration used an automaton with $707$ states and $16044$
+\rev{For the task formula in Example~\ref{ch04:example:subtask}, the reported finite
+enumeration started from an automaton with $707$ states and $16044$
 transitions, and counted more than $1.29\times10^7$ candidate accepting sequences. The
-reduced search used $2423$ transitions and counted $174469$
+reduced search retained $2423$ transitions and counted $174469$
 sequences, corresponding to reductions of $84.9\%$ and $98.6\%$ in those
-reported counts. These are finite experimental enumeration counts, not the
-cardinality of the full language of good prefixes, which can be infinite.}
+reported counts. These counts refer to the finite experimental enumeration of candidate
+sequences.}
 \end{example}
 
 \subsubsection{Task decomposition}
@@ -296,7 +280,8 @@ $q_{\ell-1}\in\delta(q_{\ell-1},\sigma)$ exactly when
 $\sigma\cap\sigma_\ell^s=\emptyset$.
 A guard with positive requirements, such as $a\wedge\neg b$, cannot in
 general be represented by an exclusion set. Its full Boolean guard remains in the
-automaton; the corresponding seed is not expanded by the procedure that operates on
+automaton; the corresponding accepting path is not expanded by the procedure that
+operates on
 these sets.}
 \end{definition}
 
@@ -373,13 +358,14 @@ Definition~\ref{ch04:def:partial}.
 whereas $\neq_{\varphi}$ is not transitive. The number of retained relations
 determines how restrictive the execution constraints are: empty relations allow an
 arbitrary arrangement, while the full relation recovers the original sequential order.
-For later use, the full precedence relation is
+The full precedence relation is defined as:
 \[
 \mathbb{F}\triangleq
 \{(i,j)\mid i,j\in\{1,\cdots,L\},\,i<j\},
 \]
-\rev{where the index pairs encode the seed order. Fewer relations allow more candidate
-concurrency.} The R-poset language comprises the timed subtask words satisfying these
+\rev{where the index pairs encode the initial subtask order. Removing relations can
+allow additional subtasks to be scheduled concurrently.} The R-poset language comprises
+the timed subtask words satisfying these
 constraints.}
 
 \begin{definition}
@@ -409,27 +395,18 @@ durations of $\omega_{\ell}$ and $\omega_{\ell'}$, respectively.
 \end{definition}
 
 \begin{revision}
-The notation $\operatorname{Trace}(w)$ denotes the proposition word that is induced by a
-timed subtask schedule, including the propositions that are present during the waiting
-and execution. The relations in $P_\varphi$ generate candidate schedules;
-satisfying those relations alone is not a general acceptance certificate.
+The relations in $P_\varphi$ generate candidate schedules.
 Each complete schedule is checked on $\mathcal{B}_\varphi$ before it can
 be returned. The set $L_{\mathrm{v}}(P)$ contains the schedules in $L(P)$ whose induced
 traces pass this check.
-
-The seed search uses simple paths from an initial state to an accepting state, with a
+The search enumerates simple paths from an initial state to an accepting state, with a
 local visited
 set and termination at the first accepting state. There are finitely many
 such paths; their number is factorial in the state count in the worst case,
-with additional choices of transition letters. This restriction does not
-enumerate all accepting runs, because cycles can generate arbitrarily long
-good prefixes. The procedure therefore makes no completeness claim for
-arbitrary sc-LTL formulas or team executions subject to motion constraints.
-For a subtask set $\Omega$, the set used in the concurrency tests is defined as
-\[
-2_{\ge2}^{\Omega}\triangleq
-\{\widehat\Omega\subseteq\Omega\mid |\widehat\Omega|\ge2\},
-\]
+with additional choices of transition letters.
+For a subtask set $\Omega$, the set for the concurrency tests is defined as
+$2_{\ge2}^{\Omega}\triangleq
+\{\widehat\Omega\subseteq\Omega\mid |\widehat\Omega|\ge2\}$,
 where each member is a candidate group of at least two subtasks.
 For the states $q,q'$, the inverse image is defined as
 $\delta^{-1}(q,q')\triangleq
@@ -449,13 +426,13 @@ $\texttt{compute\_poset}(\cdot)$}
 \Output{R-posets $\mathcal{P}_{\varphi}$ and tested words
 $\mathcal{W}_{\varphi}$.}
 
-\tcc{Seed search}
+\tcc{Accepting paths}
 Initialize $\mathcal{P}_{\varphi}=\mathcal{W}_{\varphi}=\emptyset$.\;
 \rev{Begin DFS over simple paths from $Q_0^-$ to $Q_F^-$, stopping
 at the first accepting state.}\;
 
 \While{$\mathrm{time}<t_{0}$}{
-    \rev{Skip a seed whose self-loop guards cannot be represented by exclusion sets.}\;
+    \rev{Skip an accepting path whose self-loop guards cannot be represented by exclusion sets.}\;
     Compute $\Omega$ and a word $w$ from $\rho$ according to
     Definition~\ref{ch04:def:subtasks}.\label{ch04:alg-line:decompose}\;
 
@@ -521,11 +498,12 @@ at the first accepting state.}\;
 \Return{$\mathcal{P}_{\varphi},\mathcal{W}_{\varphi}$}.\;
 \end{algorithm}
 
-\rev{Algorithm~\ref{ch04:alg:compute-poset} uses a depth-first search with
+\rev{Algorithm~\ref{ch04:alg:compute-poset} performs a depth-first search with
 local visited sets~\citep{sedgewick2001algorithms}. The adjacent switches and
-concurrency tests propose relaxations of each seed order. The stored tested
-words are not identified with the entire language generated by the relaxed
-relations. A complete schedule is accepted only if its actual trace passes the original
+concurrency tests propose relaxations of each initial subtask order. The stored words
+have been checked individually. A complete schedule is accepted only if its actual trace
+passes the
+original
 task automaton check.}
 
 \begin{example}
@@ -538,7 +516,7 @@ $\neq_{\varphi}=\{\{2,3\}\}$.
 \begin{revision}
 \begin{lemma}
 \label{ch04:lemma:accepting-poset}
-Every complete schedule retained after the automaton check has a trace
+Every complete schedule after the automaton check has a trace
 satisfying $\varphi$.
 \end{lemma}
 \begin{proof}
@@ -550,21 +528,20 @@ swap or concurrency tests produced the candidate schedule.
 
 \begin{lemma}
 \label{ch04:lemma:complete-poset}
-The verified schedule languages satisfy
+The verified schedule languages satisfy the condition below:
 \begin{equation}
 \label{ch04:eq:complete_poset_language}
 \bigcup_{P\in\mathcal{P}_\varphi}
 \{\operatorname{Trace}(w)\mid w\in L_{\mathrm{v}}(P)\}
 \subseteq L_\varphi,
 \end{equation}
-where $L_\varphi$ is the language of good prefixes of the original task.
-The candidate R-poset languages can overlap, and their union need not cover
-all accepting words.
+where $\operatorname{Trace}(w)$ denotes the proposition word induced by the timed
+subtask schedule $w$, and $L_\varphi$ is the language of the original
+task.
 \end{lemma}
 \begin{proof}
 Each trace in the union passes the acceptance check in
 Lemma~\ref{ch04:lemma:accepting-poset}. This inclusion is preserved under the union.
-No disjointness or exhaustive coverage is required for this argument.
 \end{proof}
 \end{revision}
 
@@ -577,7 +554,7 @@ Its \emph{R-poset graph} is the mixed graph
 $\mathcal{G}_{P_{\varphi}}=(\Omega,E,R,\Omega_{0})$,
 where $\Omega=\Omega_{\varphi}$ is the node set,
 $E\subseteq\Omega\times\Omega$ is the set of directed edges,
-$R\subseteq 2^{\Omega}$ is the set of undirected hyperedges, and
+$R\subseteq 2^{\Omega}$ are undirected hyperedges, and
 $\Omega_{0}\subseteq\Omega$ is the set of root nodes. A directed edge
 $(\omega_{1},\omega_{2})\in E$ exists if
 $(\omega_{1},\omega_{2})\in\preceq_{\varphi}$ and there is no
@@ -616,11 +593,6 @@ exclusion, and disconnected components indicate independent roots.
 \subsubsection{Task assignment}
 \label{ch04:subsubsec:task-assignment}
 
-\rev{The next step assigns the subtasks of each candidate R-poset to the robot team.}
-For a fixed $P_{\varphi}\in\mathcal{P}_{\varphi}$, the objective is to respect
-its temporal relations while minimizing completion time; candidate R-posets are
-then compared through the resulting assignments.
-
 \begin{problem}
 \color{blue}
 \label{ch04:prob:task_assignment}
@@ -640,9 +612,8 @@ mixed-integer formulation is possible but unsuitable for large real-time
 instances because useful intermediate assignments may not be available before
 convergence. \rev{An anytime branch-and-bound procedure searches the finite assignments
 of a selected candidate R-poset and returns progressively better verified
-solutions. Its completeness requires valid lower bounds and is limited to the
-represented assignments; it is not completeness for the original mission.}
-\rev{The main components are the node expansion, the branching, and the computation of the
+solutions. }
+\rev{The main steps are the node expansion, the branching, and the computation of the
 upper and lower bounds.}
 
 (I) \emph{Node expansion.}
@@ -720,8 +691,9 @@ $N_{\omega}$ is the number of robots participating in $\omega$. The quantity
 $T_{\nu}$ is computed under the precedence relation $\preceq_{\varphi}$, the
 opposition relation $\neq_{\varphi}$, the motion constraints induced by the
 graphs $\mathcal{G}_{n}$, and the synchronization requirements of
-collaborative subtasks. \rev{An unverified completion is not a feasible upper bound and cannot
-update the incumbent used for pruning.}
+collaborative subtasks. \rev{A complete assignment must pass the verification before its cost can provide a
+feasible upper bound or update the best known feasible solution that determines
+the pruning threshold.}
 The greedy upper-bound routine expands the child node
 with the largest value of $\eta_{\nu}$ until all subtasks are assigned.
 Moreover, the lower bound is estimated from two relaxations of the original problem.
