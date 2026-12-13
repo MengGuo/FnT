@@ -17,9 +17,11 @@ R-poset products, receding-horizon replanning, and request-driven updates.
 %==============================
 %==============================
 \begin{revision}
-The set-based R-poset operations below use the exclusion-guard fragment of
-Definition~\ref{ch04:def:subtasks}. They generate candidate residual schedules,
-not a certificate for arbitrary Boolean self-loop guards. Before adoption,
+The operations on R-posets below require guards that can be represented by exclusion
+sets, as specified in
+Definition~\ref{ch04:def:subtasks}. They generate candidate residual schedules; these
+set operations alone do not certify their acceptance for arbitrary Boolean
+self-loop guards. Before adoption,
 the fixed executed prefix followed by the proposed timed continuation is
 checked on every applicable mission automaton. A failed check rejects the candidate;
 guards outside the set representation remain
@@ -62,7 +64,7 @@ $w_0w \in L(P_1)$ and $w \in L(P_2)$.
 
 \rev{Definition~\ref{ch04:def:product_of_r_posets} specifies the intended
 preservation property for candidate continuations. The constructive
-heuristic below is followed by the original-automaton trace check; the set
+heuristic below is followed by the trace check on the original automaton; the set
 operations alone do not certify equality of the accepted languages.} The construction has two stages: subtask composition and partial-
 relation calculation.
 
@@ -159,7 +161,7 @@ S_i^2 &\triangleq
 \bigr\},
 \end{aligned}
 \end{equation}
-\rev{where $S_i^1$ and $S_i^2$ collect newly induced successors in the
+\rev{where $S_i^1$ and $S_i^2$ collect the newly induced successors in the
 component R-posets.}
 To preserve the self-loop constraints of these newly induced successors, the
 labels of $\omega_i$ are updated by:
@@ -189,8 +191,8 @@ must precede $\omega_j$. Thus augment:
 \end{equation}
 \rev{where the added pairs record conflicts with self-loop requirements.
 Equations~\eqref{ch04:eq:new_partial_order} and
-\eqref{ch04:eq:omega_task_update} are reapplied if necessary; final acceptance
-still requires the original-automaton trace check.}
+\eqref{ch04:eq:omega_task_update} are reapplied if necessary; the final acceptance still
+requires the trace check on the original automaton.}
 For subtasks unordered in $\preceq$, map the opposition sets of $P_2$ into $\Omega'$:
 \begin{equation}
 \label{ch04:eq:neq_calculate}
@@ -323,7 +325,7 @@ replanning finite.
 
 During continual operation, a human operator may insert, remove, or modify
 missions. \rev{These interventions are modeled as online task updates that change the
-active mission set or admissible fleet allocation, allowing the same R-poset
+active mission set or the admissible fleet allocation, allowing the same R-poset
 product and receding-horizon mechanisms to be reused
 \citep{dahiya2023survey, swamy2020scaledautonomy}.} Let $\Phi_t$ denote the
 active missions at time $t\geq0$; an operator request changes either $\Phi_t$ or

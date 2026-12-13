@@ -1,19 +1,9 @@
-% Existing labels are retained to preserve all manuscript cross-references.
-
-\rev{The nominal single-robot synthesis in Chapter~\ref{chap:preliminaries}
-provides the basis for the constructions below.}
-\rev{When a task is infeasible, the first construction below allows controlled
-specification violation.} \rev{The second separates hard requirements from soft
-preferences.} \rev{Both constructions concern one robot.} \rev{Their relaxed costs and hard
-acceptance constraints define the local planning models in
-Section~\ref{ch03:sec:multi-partial}, where new workspace information
-can trigger plan revision.}
-
 \subsection{Infeasible tasks}\label{ch03:sec:infeasible}
 
-\rev{Notation follows Sections~\ref{ch02:sec:system_abstraction_task_specification}
-and~\ref{ch02:sec:solution}.} Consider a robot with local task specification~$\varphi$. By
-Definition~\ref{ch02:def:feasible}, $\varphi$ may be infeasible over the
+Consider a robot with local task specification~$\varphi$,
+and the \rev{notation follows Sections~\ref{ch02:sec:system_abstraction_task_specification}
+and~\ref{ch02:sec:solution}.}
+By Definition~\ref{ch02:def:feasible}, $\varphi$ may be infeasible over the
 current abstraction~$\mathcal{T}_c$, either because the task is intrinsically
 infeasible or because the model is incomplete. When the nominal synthesis
 procedure of Section~\ref{ch02:sec:solution} fails, the objective becomes to
@@ -56,8 +46,8 @@ $\mathcal{F}' \triangleq \Pi \times \mathcal{F}$. The transition relation
 $\delta' : Q' \rightarrow 2^{Q'}$ satisfies
 $\langle \pi_j,\, q_n \rangle \in \delta'(\langle \pi_i,\, q_m \rangle)$ if and
 only if $(\pi_i,\, \pi_j) \in \longrightarrow_c$ and there exists
-$l \in 2^{AP}$ such that $q_n \in \delta(q_m,\, l)$. The function
-$W_r : Q' \times Q' \rightarrow \mathbb{R}^{+}$ is defined below.
+$l \in 2^{AP}$ such that $q_n \in \delta(q_m,\, l)$.
+\rev{The nonnegative transition weight $W_r$ is defined below on the enabled edges.}
 \end{definition}
 
 Relative to the standard product automaton in
@@ -65,15 +55,14 @@ Definition~\ref{ch02:def:product}, Definition~\ref{ch03:def:relaxpro} weakens
 the automaton-side transition condition and augments the transition cost. The
 weight now penalizes the distance between the observed label and the set of
 labels that would enable the desired automaton transition.
-\rev{To define this penalty, let
-$\texttt{Eval} : 2^{AP} \rightarrow \{0,\, 1\}^{K}$ map each symbol to its
+\rev{The penalty uses the function
+$\texttt{Eval} : 2^{AP} \rightarrow \{0,\, 1\}^{K}$, which maps each symbol to its
 Boolean encoding under the fixed ordering $(a_1,\cdots,a_K)$, namely
 $\texttt{Eval}(l)_k\triangleq 1$ if $a_k\in l$ and $0$ otherwise, for
 $k\in\{1,\cdots,K\}$.} For $l,l' \in 2^{AP}$, define
 $\rho(l,\, l') \triangleq \|\boldsymbol{\nu} - \boldsymbol{\nu}'\|_{1}$,
 where $\boldsymbol{\nu} = \texttt{Eval}(l)$ and
-$\boldsymbol{\nu}' = \texttt{Eval}(l')$. \rev{Thus $\rho$ is their Hamming distance.} \rev{For a
-nonempty set $\chi \subseteq 2^{AP}$, define}
+$\boldsymbol{\nu}' = \texttt{Eval}(l')$. \rev{Thus $\rho$ is their Hamming distance.} \rev{The distance from $l$ to a nonempty set $\chi \subseteq 2^{AP}$ is defined as:}
 \begin{equation}
 \texttt{Dist}(l,\, \chi) \triangleq
 \begin{cases}
@@ -88,8 +77,7 @@ The transition weight of the relaxed product automaton is given by:
 \begin{aligned}
 W_r(\langle \pi_i,\, q_m \rangle,\,
 \langle \pi_j,\, q_n \rangle)
-\triangleq {} & w_c(\pi_i,\, \pi_j) \\
-& {} + \alpha \cdot
+\triangleq {}w_c(\pi_i,\, \pi_j) + \alpha \cdot
 \texttt{Dist}(L_c(\pi_i),\, \chi(q_m,\, q_n)),
 \end{aligned}
 \label{ch03:eq:WR}
@@ -101,18 +89,18 @@ $\chi(q_m,\, q_n) \triangleq
 that enable the transition from $q_m$ to $q_n$ in
 $\mathcal{A}_{\varphi}$. By Definition~\ref{ch03:def:relaxpro}, this set is
 nonempty whenever the relaxed transition exists. \rev{Thus
-\eqref{ch03:eq:WR} combines implementation cost with a penalty for violating
+\eqref{ch03:eq:WR} combines the implementation cost with a penalty for violating
 the original automaton constraint; larger $\alpha$ favors the original task.}
 
-\rev{The relation $\longrightarrow_c$ determines which motions are feasible.}
+\rev{The relation $\longrightarrow_c$ in the conditions of~\eqref{ch03:eq:relaxed-pba}
+determines which motions are feasible.}
 \rev{In \eqref{ch03:eq:WR}, $\alpha$ sets the motion cost assigned to one
-proposition mismatch.} \rev{Reducing the accumulated distance by one unit offsets
+proposition mismatch.} \rev{The reduction of the accumulated distance by one unit offsets
 $\alpha$ units of accumulated motion cost.} \rev{The resulting nonnegative scalar
-edge weights allow the same prefix-suffix search as in the standard product.}
-\rev{A lexicographic objective minimizes violation first and breaks ties by motion
-cost.} \rev{A proposition-weighted distance assigns different costs to different
-proposition mismatches.} \rev{Section~\ref{ch03:sec:soft-hard} enforces hard task
-requirements through both the transition guards and the B\"uchi acceptance
+edge weights allow the same search for a prefix and a suffix as in the standard product.}
+\rev{In a lexicographic alternative, the violation distance is minimized first, and the
+motion cost resolves any ties.} \rev{The alternative assigns a separate mismatch cost to each proposition.} \rev{Section~\ref{ch03:sec:soft-hard} enforces the hard task requirements through both the
+transition guards and the B\"uchi acceptance
 condition.}
 
 \begin{example}\label{ch03:examp:dist}
@@ -132,9 +120,9 @@ $\textup{\texttt{Dist}}(\{a_2,\, a_3\},\, \chi(q_1,\, q_3))
 \subsubsection{Balanced accepting run}\label{ch03:subsec:probStatement}
 
 \rev{The relaxed product $\mathcal{A}_r$ can be searched when the standard product
-$\mathcal{A}_p$ is infeasible.}
-\rev{Different accepting runs may have different motion costs and specification
-violations, so the prefix-suffix structure in
+$\mathcal{A}_p$ has no accepting run.}
+\rev{The accepting runs may differ in their motion costs and specification distances, so the
+structure of a finite prefix followed by a repeating suffix in
 Section~\ref{ch02:subsec:optimality} is retained:}
 \[
 R \triangleq q_0' q_1' \cdots q_{f-1}'
@@ -155,7 +143,7 @@ The total cost of~$R$ in the relaxed product automaton is defined as:
 \label{ch03:eq:prod-cost2}
 \end{equation}
 where $\tau \triangleq R|_{\Pi}$ is the induced motion plan. \rev{The implementation
-cost in \eqref{ch03:eq:prod-cost2} is given by}
+cost in \eqref{ch03:eq:prod-cost2} is given by:}
 \begin{equation}
 \color{blue}
 \texttt{cost}_{\tau} \triangleq
@@ -165,22 +153,21 @@ cost in \eqref{ch03:eq:prod-cost2} is given by}
 \label{ch03:eq:cost}
 \end{equation}
 \rev{where the first sum covers the prefix and the $\gamma$-weighted term
-covers one complete suffix cycle.} \rev{The accumulated specification distance is}
+covers one complete suffix cycle.} \rev{The accumulated specification distance is:}
 \begin{equation}
 \color{blue}
 \begin{aligned}
 \texttt{dist}_{\varphi}\triangleq {}&
 \sum_{i=0}^{f-1}\texttt{Dist}(L_c(\pi_i),\chi(q_i,q_{i+1})) \\
-&+\gamma\sum_{i=f}^{n-1}\texttt{Dist}(L_c(\pi_i),\chi(q_i,q_{i+1})) \\
-&+\gamma\,\texttt{Dist}(L_c(\pi_n),\chi(q_n,q_f)),
+&+\gamma \Big(\sum_{i=f}^{n-1}\texttt{Dist}(L_c(\pi_i),\chi(q_i,q_{i+1}))
++ \texttt{Dist}(L_c(\pi_n),\chi(q_n,q_f))\Big),
 \end{aligned}
 \label{ch03:eq:dist}
 \end{equation}
 \rev{where $\gamma>0$ weights the relative importance of the transient prefix
 and the recurrent suffix.} \rev{The closing edge of the suffix is included,
-as in \eqref{ch02:eq:prod-cost}.} \rev{Positive $\gamma$ is necessary for zero accumulated
-distance to ensure satisfaction of
-the original constraint on every recurrent transition.}
+as in \eqref{ch02:eq:prod-cost}.} \rev{A positive value of $\gamma$ is required to infer that the original constraint holds on
+every recurrent transition when the accumulated distance is zero.}
 
 \begin{problem}\label{ch03:pro:balanced}
 Find an accepting run of $\mathcal{A}_r$ that minimizes the cost in
@@ -192,9 +179,9 @@ $R_{\textup{bal}}$ of~$\mathcal{A}_r$, with induced plan
 $\tau_{\textup{bal}} \triangleq R_{\textup{bal}}|_{\Pi}$.
 \rev{If the guard for $\chi$ is represented by an ordered binary decision
 diagram, \eqref{ch03:eq:setdist} is the minimum cost of a path from the root
-to the true terminal.} \rev{Each branch costs one if its bit differs from the
-corresponding bit of $\texttt{Eval}(l)$ and zero otherwise.} \rev{Propositions skipped
-on the path can retain their bits in $\texttt{Eval}(l)$.}
+to the true terminal.} \rev{Each branch costs one if its truth value differs from the
+corresponding value of $\texttt{Eval}(l)$ and zero otherwise.} \rev{The propositions that are skipped on the path can retain their values in
+$\texttt{Eval}(l)$.}
 
 
 \subsubsection{Balanced plan synthesis}\label{ch03:subsec:singleFeedback}
@@ -216,21 +203,24 @@ support the observed labels, yielding a relaxation in the sense of
 The parameter~$\alpha$ controls the trade-off between implementation cost and
 specification violation. \rev{In practice, Algorithm~\ref{ch02:alg:optimal} can be run for
 several $\alpha$ values.}
-\rev{Compare distinct runs by $(\texttt{cost}_{\tau},\,
-\texttt{dist}_{\varphi})$ and execute the selected plan with
-Algorithm~\ref{ch02:alg:hybrid}.}
+\rev{The distinct runs are compared using the pair
+$(\texttt{cost}_{\tau},\,\texttt{dist}_{\varphi})$, and Algorithm~\ref{ch02:alg:hybrid}
+executes the selected plan.}
 
 \begin{lemma}\label{ch03:lem:distanceProof}
-If $\textup{\texttt{dist}}_{\varphi} = 0$, then
-$\tau_{\textup{bal}} \models \varphi$.
+\rev{For $\gamma>0$, the condition $\textup{\texttt{dist}}_{\varphi} = 0$
+implies $\tau_{\textup{bal}} \models \varphi$.}
 \end{lemma}
 
 \begin{proof}
-By \eqref{ch03:eq:setdist}, the function $\texttt{Dist}(\cdot,\, \cdot)$ is
-nonnegative. Therefore, $\texttt{dist}_{\varphi} = 0$ implies that
+\rev{Since $\gamma>0$, every transition distance in \eqref{ch03:eq:dist}
+has a positive coefficient, including the closing edge of the suffix.}
+\rev{Each distance is nonnegative and vanishes exactly when the observed
+label enables the automaton transition.}
+\rev{Therefore, $\texttt{dist}_{\varphi} = 0$ implies that
 $q_n \in \delta(q_m,\, L_c(\pi_i))$ for every transition
 $(\langle \pi_i,\, q_m \rangle,\,
-\langle \pi_j,\, q_n \rangle)$ along $R_{\textup{bal}}$. Hence every
+\langle \pi_j,\, q_n \rangle)$ along $R_{\textup{bal}}$.} Hence every
 transition of $R_{\textup{bal}}$ also satisfies the transition condition of the
 standard product automaton $\mathcal{A}_p$ from
 Definition~\ref{ch02:def:product}. Since $\mathcal{A}_p$ and $\mathcal{A}_r$
@@ -242,12 +232,14 @@ $\tau_{\textup{bal}} \models \varphi$.
 
 
 \begin{theorem}\label{ch03:thm:balanced-feasible}
-\rev{Suppose that $\varphi$ is feasible over $\mathcal{T}_c$ and $\gamma>0$.}
-\rev{Let $R_{\textup{feas}}$ be any accepting prefix-suffix run of the standard
-product $\mathcal{A}_p$.} \rev{Evaluate its motion cost
-$C_{\textup{feas}}\triangleq J(R_{\textup{feas}})$ using
-\eqref{ch02:eq:prod-cost} with the same suffix weight $\gamma$ as in the
-relaxed objective, and define}
+\rev{The task $\varphi$ is assumed to be feasible over $\mathcal{T}_c$, and the suffix weight
+satisfies $\gamma>0$.}
+\rev{An arbitrary accepting run with a finite prefix and a repeating suffix in the standard
+product $\mathcal{A}_p$ is
+denoted by $R_{\textup{feas}}$.} \rev{The motion cost $C_{\textup{feas}}\triangleq J(R_{\textup{feas}})$
+is evaluated using \eqref{ch02:eq:prod-cost} with the same suffix weight
+$\gamma$ that is used in the relaxed objective.
+The penalty threshold is defined as:}
 \begin{equation}
 \color{blue}
 \underline{\alpha}\triangleq
@@ -255,8 +247,8 @@ relaxed objective, and define}
 \label{ch03:underalpha}
 \end{equation}
 \rev{where $\min\{1,\gamma\}$ is a lower bound on any positive accumulated distance.}
-\rev{If $\alpha>\underline{\alpha}$, every minimizing relaxed run has zero
-accumulated distance, and its projected plan satisfies $\varphi$.}
+\rev{If $\alpha>\underline{\alpha}$, every minimizing relaxed run has an accumulated distance
+of zero, and its projected plan satisfies $\varphi$.}
 \end{theorem}
 
 \begin{proof}
@@ -264,43 +256,37 @@ accumulated distance, and its projected plan satisfies $\varphi$.}
 zero accumulated distance, so its relaxed cost is $C_{\textup{feas}}$.}
 \rev{Every transition distance is a nonnegative integer.} \rev{A positive term in
 \eqref{ch03:eq:dist} contributes at least $1$ on the prefix or $\gamma$
-on the suffix.} \rev{Since motion costs are nonnegative, any run with positive
-distance costs at least $\alpha\min\{1,\gamma\}$.} \rev{For
+on the suffix.} \rev{Since the motion costs are nonnegative, any run with a positive distance costs at least
+$\alpha\min\{1,\gamma\}$.} \rev{For
 $\alpha>\underline{\alpha}$ this lower bound exceeds $C_{\textup{feas}}$.}
-\rev{Every minimizing run thus has zero distance, so its projection satisfies $\varphi$ by
-Lemma~\ref{ch03:lem:distanceProof}.}
+\rev{Hence every minimizing run has zero distance and projects to a plan that satisfies
+$\varphi$ by Lemma~\ref{ch03:lem:distanceProof}.}
 \end{proof}
 
-\rev{To construct $R_{\textup{feas}}$, find a path from an initial product state
-to an accepting state in $\mathcal{A}_p$ and a nonempty cycle through it.}
-\rev{Compute $C_{\textup{feas}}$ including the cycle's closing edge and choose
-$\alpha$ strictly above the value in \eqref{ch03:underalpha}.} \rev{At equality, a run with
-positive distance may tie with the feasible run.} \rev{A lower-cost feasible run
-gives a tighter sufficient bound.} \rev{If an exhaustive search finds no reachable
-accepting cycle, the task is infeasible.} \rev{A time-limited search that returns
-no such run leaves feasibility unresolved.}
+\rev{The run $R_{\textup{feas}}$ is constructed from a path from an initial
+product state to an accepting state in $\mathcal{A}_p$ and a nonempty
+cycle through that accepting state.}
+\rev{The cost $C_{\textup{feas}}$ includes the closing edge of the cycle,
+and $\alpha$ is chosen strictly above the value in \eqref{ch03:underalpha}.} \rev{At equality, a run with
+positive distance may tie with the feasible run.} \rev{A feasible run with a smaller motion cost gives a tighter sufficient bound.} \rev{If an exhaustive search finds no reachable
+accepting cycle, then the task is infeasible.} \rev{A search that times out before finding such a run leaves the task feasibility
+unresolved.}
 
 
 
 \begin{example}\label{ch03:examp:singleRS}
-\rev{Consider the four-region graph in Fig.~3 of \citet{guo2012infeasible}.}
-\rev{Routes from $\pi_0$ to $\pi_3$ pass through $\pi_1$ with costs $10,30$ or $\pi_2$ with
-costs $20,40$.} \rev{The self-loops at $\pi_0$ and
-$\pi_3$ each cost $5$.} \rev{The labels of $\pi_0,\pi_1,\pi_2,\pi_3$ are
-$\emptyset$, $\{a_2,a_3\}$, $\{a_2\}$, and $\{a_1\}$, respectively.}
-
-\rev{The task is $\varphi=\Diamond\Box a_1\land\Box(\neg a_2\land\neg a_3)$.}
-\rev{A two-state task automaton has an initial state $q_0$ with a self-loop guarded by $\neg
-a_2\land\neg a_3$.} \rev{Both transitions to accepting $q_1$ require $a_1\land\neg
-a_2\land\neg a_3$.}
-
-\rev{With $\gamma=5$, the balanced plans for increasing $\alpha$ are
-$[\pi_0]^\omega$, $\pi_0\pi_1[\pi_3]^\omega$, and $\pi_0\pi_2[\pi_3]^\omega$.}
-\rev{Their motion costs and accumulated distances are $(30,6)$, $(70,2)$,
-and $(90,1)$, respectively.} \rev{For the last two plans, the transition from
-$q_0$ to $q_1$ reads $\{a_1\}$ on the first self-loop at $\pi_3$, which costs
-$5$ on the prefix.} \rev{The recurrent self-loop contributes $5\gamma$ to each
-motion cost.} \rev{The plans exchange optimality at $\alpha=10$ and $\alpha=20$.}
+\rev{In this illustration, the suffix weight is $\gamma=1$, and the three candidate accepting
+runs $R_1$, $R_2$, and $R_3$ of the relaxed product are assumed to have
+the pairs of motion cost and specification distance $(10,4)$, $(30,2)$,
+and $(60,1)$, respectively.}
+\rev{By \eqref{ch03:eq:prod-cost2}, their total costs are
+$10+4\alpha$, $30+2\alpha$, and $60+\alpha$.}
+\rev{Among these candidates, $R_1$ minimizes the cost for
+$0\leq\alpha<10$, $R_2$ for $10<\alpha<30$, and $R_3$ for $\alpha>30$.}
+\rev{The first two runs tie at $\alpha=10$, and the last two tie at
+$\alpha=30$.}
+\rev{An increase in $\alpha$ therefore favors a smaller specification distance
+at the expense of a higher motion cost.}
 \end{example}
 
 
@@ -333,9 +319,10 @@ over $AP$, but now has the form
 \label{ch03:eq:spec}
 \end{equation}
 where $\varphi^{\textup{hard}}$ and $\varphi^{\textup{soft}}$ are the hard and
-soft components. \rev{Hard requirements include obstacle avoidance or recurrent charging;
-soft objectives may
-depend on incomplete workspace information.} \rev{Only the soft component permits relaxation.}
+soft components. \rev{The hard requirements can include constraints on the physical system
+or its resources, such as the avoidance of obstacles or the need for
+recurrent charging; the soft objectives may depend on the incomplete
+information that is available about the workspace.} \rev{Only the soft component permits relaxation.}
 
 \begin{problem}
 Given the specification in \eqref{ch03:eq:spec}, synthesize a motion and task
@@ -396,9 +383,9 @@ $\check{t} = \textup{\texttt{mod}}(t,\, 2) + 1$.
 Definition~\ref{ch03:def:conj} relaxes only the soft component: the actual
 alphabet must satisfy the hard transition, whereas the soft transition must
 only be enabled by some alphabet. The auxiliary variable $t \in \{1,\, 2\}$
-alternates the acceptance obligation as in the standard NBA intersection
-\citep{baier2008principles}. \rev{Let $r|_{Q_1}$ and $r|_{Q_2}$ project run~$r$ onto the hard
-and soft automata.}
+alternates the acceptance condition as in the standard NBA intersection
+\citep{baier2008principles}. \rev{The projections of the run $r$ onto the hard and soft automata are
+denoted by $r|_{Q_1}$ and $r|_{Q_2}$, respectively.}
 
 \begin{algorithm}[t]
 \DontPrintSemicolon
@@ -407,7 +394,7 @@ and soft automata.}
 \KwIn{$\mathcal{A}^{\textup{soft}}$, $\mathcal{A}^{\textup{hard}}$}
 \KwOut{$\tilde{\mathcal{A}}_{\varphi}$}
 
-\tcc{\rev{Form states and alternate the hard and soft acceptance obligations.}}
+\tcc{\rev{Product states}}
 \ForEach{$q_1 \in Q_1$, $q_2 \in Q_2$, $t \in \{1,\,2\}$}{
   $q_m = \langle q_1,\, q_2,\, t \rangle \in Q$\;
 
@@ -415,6 +402,7 @@ and soft automata.}
 
   \lIf{$q_1 \in \mathcal{F}_1$ and $t = 1$}{$q_m \in \mathcal{F}$}
 
+  \tcc{\rev{Guarded transitions}}
   \ForEach{$\check{q}_1 \in \textup{\texttt{Post}}(q_1)$,
            $\check{q}_2 \in \textup{\texttt{Post}}(q_2)$,
            $\check{t} \in \{1,\,2\}$}{
@@ -442,6 +430,7 @@ $\mathcal{L}_{\omega}(\tilde{\mathcal{A}}_{\varphi}) \subseteq
 Since $r$ is accepting, it visits the set
 $\mathcal{F} = \mathcal{F}_1 \times Q_2 \times \{1\}$ infinitely often.
 Therefore, the projection $r|_{Q_1}$ visits $\mathcal{F}_1$ infinitely often.
+\rev{Its initial state belongs to $Q_{1,0}$ because $r$ starts in $Q_0$.}
 In addition, every transition of $r$ satisfies
 $l \in \chi_1(q_1,\, \check{q}_1)$ by
 Definition~\ref{ch03:def:conj}. Hence every projected transition of $r|_{Q_1}$
@@ -477,8 +466,8 @@ $\mathcal{F}' \triangleq \Pi \times \mathcal{F}$. The transition relation
 $\delta' : Q' \rightarrow 2^{Q'}$ satisfies
 $\langle \pi_j,\, q_n \rangle \in \delta'(\langle \pi_i,\, q_m \rangle)$ if and
 only if $(\pi_i,\, \pi_j) \in \longrightarrow_c$ and
-$q_n \in \delta(q_m,\, L_c(\pi_i))$. The weight function
-$W_r : Q' \times Q' \rightarrow \mathbb{R}^{+}$ is given by:
+$q_n \in \delta(q_m,\, L_c(\pi_i))$.
+\rev{Each of the enabled transitions has a nonnegative weight $W_r$ given by:}
 \begin{equation}
 W_r(\langle \pi_i,\, q_m \rangle,\,
 \langle \pi_j,\, q_n \rangle)
@@ -495,8 +484,7 @@ The weight in \eqref{ch03:eq:weight-soft} combines implementation cost with
 the violation distance of the soft specification.
 \rev{The transition relation of $\tilde{\mathcal{A}}_{\varphi}$ enforces
 the hard guards, and its B\"uchi acceptance condition requires infinitely
-many visits to hard accepting states.} \rev{Together they ensure satisfaction of
-the hard specification.}
+many visits to the accepting states of the hard automaton.} \rev{These two conditions ensure the satisfaction of the hard specification.}
 
 \begin{theorem}\label{ch03:theo:safety}
 Assume that $R$ is an accepting run of $\tilde{\mathcal{A}}_{r}$. Then its
@@ -518,16 +506,14 @@ $\texttt{trace}(\tau) \in \texttt{Words}(\varphi^{\textup{hard}})$, which is
 equivalent to $\tau \models \varphi^{\textup{hard}}$. Hence, the resulting plan $\tau$ is safe.
 \end{proof}
 
-\rev{As in Section~\ref{ch03:sec:infeasible}, accepting runs use
+\rev{The accepting runs follow
 \eqref{ch02:eq:prefix-suffix} with $\gamma>0$.}
-\rev{Their cost is}
+\rev{Their cost is given by $\texttt{Cost}(R,\, \tilde{\mathcal{A}}_{r})
+\triangleq \texttt{cost}_{\tau} + \alpha \cdot \texttt{dist}_{\varphi^{\textup{soft}}}$,
+where the distance to the soft specification is measured by:}
 \begin{equation}
 \begin{aligned}
-\texttt{Cost}(R,\, \tilde{\mathcal{A}}_{r})
-&\triangleq
-\texttt{cost}_{\tau}
-+ \alpha \cdot \texttt{dist}_{\varphi^{\textup{soft}}}, \\
-\rev{\texttt{dist}_{\varphi^{\textup{soft}}}}&\rev{\triangleq
+&\rev{\texttt{dist}_{\varphi^{\textup{soft}}}}\rev{\triangleq
 \sum_{i=0}^{f-1}\texttt{Dist}(L_c(\pi_i),
 \chi_2(q_i'|_{Q_2},q_{i+1}'|_{Q_2}))} \\
 &\rev{\quad+\gamma\left(\sum_{i=f}^{n-1}\texttt{Dist}(L_c(\pi_i),
@@ -553,23 +539,31 @@ $\tau_{\textup{safe}} \triangleq R_{\textup{safe}}|_{\Pi}$. For fixed
 $\alpha$ and $\gamma$, $\tilde{\mathcal{A}}_{r}$ can be built explicitly or on
 the fly. Algorithm~\ref{ch02:alg:optimal} then computes
 $R_{\textup{safe}}$, and Theorem~\ref{ch03:theo:safety} guarantees that
-$\tau_{\textup{safe}}$ is valid and safe. \rev{As before, varying $\alpha$ yields runs for
-comparison through $(\texttt{cost}_{\tau},\,
-\texttt{dist}_{\varphi^{\textup{soft}}})$ and execution by
-Algorithm~\ref{ch02:alg:hybrid}.}
+$\tau_{\textup{safe}}$ is valid and safe. \rev{As before, the accepting runs that are obtained by varying $\alpha$
+are compared using the pair $(\texttt{cost}_{\tau},\,
+\texttt{dist}_{\varphi^{\textup{soft}}})$.
+The selected plan is executed by Algorithm~\ref{ch02:alg:hybrid}.}
 
 \begin{lemma}\label{ch03:lem:distanceProofsafe}
-If $\textup{\texttt{dist}}_{\varphi^{\textup{soft}}} = 0$, then
-$\tau_{\textup{safe}} \models \varphi$.
+\rev{For $\gamma>0$, the condition
+$\textup{\texttt{dist}}_{\varphi^{\textup{soft}}} = 0$ implies
+$\tau_{\textup{safe}} \models \varphi$.}
 \end{lemma}
 
 \begin{proof}
-\rev{Since $\gamma>0$, zero accumulated soft distance implies that every
-transition in $R_{\textup{safe}}$ satisfies its soft guard.} \rev{The run also satisfies all
-hard guards and the hard--soft B\"uchi acceptance condition.} \rev{Restoring the soft guards
-preserves all run edges and the initial and accepting states.}
-\rev{Thus $R_{\textup{safe}}$ is an accepting run of the unrelaxed product,
-and Lemma~\ref{ch02:lem:satisfy} gives $\tau_{\textup{safe}}\models\varphi$.}
+\rev{Since $\gamma>0$, the vanishing of the accumulated soft distance implies that every
+transition in $R_{\textup{safe}}$ satisfies its soft guard, including the
+closing edge of the suffix.} \rev{The hard guards hold by construction.}
+\rev{The automaton projection of $R_{\textup{safe}}$ visits
+$\mathcal{F}_1\times Q_2\times\{1\}$ infinitely often; each such visit
+switches the acceptance counter to $2$ at the next step.}
+\rev{A return of the acceptance counter to $1$ requires a visit to $\mathcal{F}_2$,
+so both projected automaton runs satisfy their B\"uchi acceptance conditions.}
+\rev{Both projections start in their respective initial sets and read
+$\texttt{trace}(\tau_{\textup{safe}})$.}
+\rev{By Lemma~\ref{ch02:lem:LTL-BA}, the plan satisfies both
+$\varphi^{\textup{hard}}$ and $\varphi^{\textup{soft}}$, hence
+$\tau_{\textup{safe}}\models\varphi$.}
 \end{proof}
 
 

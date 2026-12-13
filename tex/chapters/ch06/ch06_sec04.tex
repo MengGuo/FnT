@@ -3,20 +3,21 @@
 \label{ch06:sec:case}
 
 \begin{revision}
-In the uncertain-motion variant of Section~\ref{ch02:subsec:recurring-example},
+In the variant with uncertainty in the motion of
+Section~\ref{ch02:subsec:case_workspace},
 a traversal command can reach the next region or leave the robot at the
 corridor entrance. The MDP assigns probabilities to the two outcomes.
 The outbound policy uses the observed region and the task progress
 recorded by the automaton. A return
 request adds the requirement to reach and remain at the base with
 sufficient probability.
-A moving delivery location calls for prediction and reactive reassignment.
-A deadline for reaching the delivery region $D$ while maintaining formation
-can be expressed by the
-bounded-time formula
+A moving delivery location calls for the prediction of its motion and the reactive
+reassignment of the service task.
+A deadline for reaching the delivery region $D$ while maintaining the formation
+can be expressed by the formula with bounded time windows
 $\mathsf{F}_{[0,h]}\mu_D\wedge\mathsf{G}_{[0,h]}\mu_{\texttt{form}}$,
 where $h$ is the arrival deadline, $\mu_D$ is true upon reaching $D$,
-and $\mu_{\texttt{form}}$ encodes the formation requirement.
+and $\mu_{\texttt{form}}$ is the formation predicate.
 \end{revision}
 
 %==============================
@@ -189,8 +190,8 @@ Section~\ref{ch06:sec:ch06_stl}. \rev{The aim is to illustrate how the batched
 robustness evaluation, the
 sequential local transport update, and the hybrid search procedure
 operate together on bounded-time LTL tasks of moderate scale.}
-\rev{In both examples, the temporal intervals are in seconds, and robustness
-is evaluated at samples within those intervals. The robot radius is
+\rev{In both examples, the temporal intervals are in seconds, and the robustness is evaluated
+at samples within those intervals. The robot radius is
 $r=0.1\,\mathrm{m}$ and the sampling period is $\Delta t=0.1\,\mathrm{s}$.
 The 48 samples are indexed from $0$ through $T=47$, so the final sample is
 at $4.7\,\mathrm{s}$.} The workspace is defined on a
@@ -248,7 +249,8 @@ The corresponding bounded-time LTL task is
 \label{ch06:eq:case_split_merge}
 \end{equation}
 where the first two terms encode the split phase, and the last term
-imposes global connectivity during the merge-and-traverse phase.
+imposes the global connectivity during the phase in which the robots merge and traverse
+the workspace.
 \end{revision}
 Figure~\ref{ch06:fig:split-merge} shows a representative execution. The
 left panel presents the planned trajectories. The three subgroups first
@@ -326,9 +328,9 @@ Section~\ref{ch06:sec:ch06_stl}. The first emphasizes staged task logic
 together with time-dependent connectivity requirements, whereas the
 second highlights disjunctive region visitation under persistent
 coupling. \rev{In both cases, the robustness traces agree with the bounded-time LTL
-specifications, and the resulting trajectories demonstrate that the
-combined use of batched robustness evaluation, sequential local
-transport, and hybrid search yields feasible collaborative plans in
+specifications, and the resulting trajectories demonstrate that the batched robustness
+evaluation, the sequential local transport, and the hybrid search jointly yield feasible
+collaborative plans in
 geometrically nontrivial environments.}
 
 
@@ -346,10 +348,11 @@ abstractions and policy synthesis.
 Section~\ref{ch06:sec:ch06_uncertain} then considered reactive
 coordination under dynamic temporal tasks, emphasizing online adaptation
 to moving targets and evolving task information.
-\rev{Finally, Section~\ref{ch06:sec:ch06_stl} developed a continuous
-trajectory-optimization perspective based on collaborative optimal
-transport, combining bounded-time task robustness, geometric safety, and
-inter-robot coupling in a single objective.}
+\rev{Finally, Section~\ref{ch06:sec:ch06_stl} developed a perspective based on continuous
+trajectory optimization based on collaborative optimal
+transport, combining the robustness of tasks with bounded time windows, geometric
+safety, and
+the coupling between the robots in a single objective.}
 \rev{These sections show that effective multi-robot planning under uncertainty requires
 the coordinated use of symbolic abstraction, reactive replanning, and continuous
 optimization, depending on whether the dominant challenge lies in probabilistic task

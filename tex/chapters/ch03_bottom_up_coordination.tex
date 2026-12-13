@@ -2,23 +2,19 @@
 \label{chap:bottom-up}
 
 \rev{This chapter starts from temporal tasks supplied to individual robots.
-The local formulas are prescribed separately for the individual robots. Coordination is needed when robots
-share task-relevant observations or require assistance to execute
+The local formulas are prescribed separately for the individual robots. The coordination
+is needed when robots
+share observations that are relevant to the tasks or require assistance to execute
 collaborative actions. The central question is how to plan, coordinate,
-and revise local executions under incomplete workspace knowledge and
-dependencies among robots.}
-\rev{Section~\ref{ch03:sec:task_relaxation_adaptation} develops local task
-relaxation and online plan adaptation, then applies these constructions to
+and revise the local executions when the workspace is only partially known and
+dependencies exist among the robots.}
+\rev{Section~\ref{ch03:sec:task_relaxation_adaptation} develops the local task relaxation and
+the online plan adaptation, then applies these constructions to
 collaborative knowledge transfer in Section~\ref{ch03:sec:multi-partial}.}
 Section~\ref{ch03:sec:dep-local-collab} then introduces dependent local tasks
 with collaborative actions, where one robot's execution may require functional
-support from others. \rev{Together, these developments extend local planning
-with information exchange and execution-time collaboration.}
-
-\begin{revision}
-The guarantees cover the supplied local tasks or stated relaxations under the method
-assumptions. They do not establish satisfaction of a separate team-level specification.
-\end{revision}
+support from others. \rev{Together, these developments extend the local planning
+of each robot with the exchange of information and the collaboration during execution.}
 
 %==============================
 %==============================

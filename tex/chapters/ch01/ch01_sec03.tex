@@ -8,7 +8,7 @@ computationally manageable multi-robot coordination, the difficulty of
 maintaining task correctness under incomplete models and evolving requests, and
 the further complications introduced by communication limits, uncertainty, and
 dynamic task structure. \rev{The following chapter descriptions trace how these issues enter the planning
-problem, from nominal synthesis to increasingly complex coordination scenarios.}
+problem, from the nominal synthesis to increasingly complex coordination scenarios.}
 Where appropriate, the chapter descriptions also identify the published papers
 on which the corresponding technical developments are based.
 \rev{The chapters build on the preceding methods and address the gaps identified in the
@@ -63,12 +63,13 @@ initially planned in a decentralized way begin to affect one another through
 shared resources, action dependencies, missing knowledge, or temporary needs
 for assistance. \rev{In heterogeneous teams, the task of each robot depends on its capabilities and the
 information available in its local neighborhood.}
-\rev{Section~\ref{ch03:sec:task_relaxation_adaptation} first develops task
-relaxation and hard--soft synthesis in Sections~\ref{ch03:sec:infeasible}
-and~\ref{ch03:sec:soft-hard}. It then introduces online sensing and plan
-adaptation in Section~\ref{ch03:sec:partial}, which supplies the update
+\rev{Section~\ref{ch03:sec:task_relaxation_adaptation} first develops the task relaxation and
+the synthesis with hard and soft specifications in Sections~\ref{ch03:sec:infeasible}
+and~\ref{ch03:sec:soft-hard}. It then introduces the online sensing and plan adaptation
+in Section~\ref{ch03:sec:partial}, which supplies the update
 routine for collaborative knowledge transfer in
-Section~\ref{ch03:sec:multi-partial}.} \rev{The problem is to compute satisfying plans and preserve task progress when the
+Section~\ref{ch03:sec:multi-partial}.} \rev{The problem is to compute plans that satisfy the tasks and preserve the task progress
+when the
 workspace model changes during execution.} This development follows the line of
 work on plan revision, infeasible local specifications, multi-agent plan
 reconfiguration, and knowledge transfer developed by
@@ -79,8 +80,8 @@ the required support. It closes with contingent collaboration, in which
 requests are triggered during execution rather than specified exhaustively in
 advance. These mechanisms are based on the bottom-up coordination,
 heterogeneous task-and-motion coordination, and contingent formation-control
-frameworks of~\citet{guo2015bottom,guo2016task,guo2017hybrid}. \rev{Coordination arises from interactions among local plans that become apparent as
-execution unfolds.}
+frameworks of~\citet{guo2015bottom,guo2016task,guo2017hybrid}. \rev{The coordination is required when the interactions among the local plans become apparent
+during the execution.}
 
 \subsection{\rev{Coordination under global tasks}}
 \label{sec:ch01:outline:topdown}
@@ -112,7 +113,7 @@ losing its temporal structure.
 
 \rev{Even when the temporal objective is well posed and the coordination architecture is
 sound, robot teams often operate with incomplete or unevenly shared knowledge.}
-\rev{Chapter~\ref{chap:communication} incorporates information flow into the planning
+\rev{Chapter~\ref{chap:communication} incorporates the information flow into the planning
 problem.}
 The chapter first examines settings in which communication and collaboration
 must be planned jointly, following the adaptive communication and coordination
@@ -128,8 +129,8 @@ an operator may insert requests, guide decisions, or supply missing intent
 without replacing the underlying autonomous planning framework, following the
 human-oriented exploration and assistance frameworks of
 \citet{jhunjhunwala2021ihero,zhang2025flykites,tian2026bodyguards}.
-\rev{The methods account for incomplete knowledge of the environment, peer plans, and
-future communication availability.}
+\rev{The methods account for the incomplete knowledge of the environment, of the peer plans,
+and of the future communication availability.}
 
 \subsection{Dynamic uncertainty and constraints}
 \label{sec:ch01:outline:uncertainty}
@@ -150,12 +151,15 @@ coordination under dynamic temporal logic tasks, where the environment
 is dynamic and can invalidate purely offline decisions
 even when the original specification is sound, partially
 based on results from~\citet{zhao2026umbrella}.
-\rev{The final section combines collaborative optimal transport with
-finite-automaton evaluation of bounded-time task robustness.
-The formulation builds on work that couples abstract task reasoning
-with signal-based trajectory synthesis~\citep{lindemann2019coupled,zhang2026clot}.}
+\rev{The final section combines collaborative optimal transport with the evaluation of the
+task robustness using a finite automaton for tasks with bounded time windows.
+The formulation builds on the work that couples abstract task reasoning
+with trajectory synthesis that uses signal
+semantics~\citep{lindemann2019coupled,zhang2026clot}.}
 \rev{These planning problems require formal task semantics that remain applicable as the
-system model, environment, and task-relevant signals evolve during execution.}
+system model, the environment, and the signals that are relevant to the tasks evolve
+during the
+execution.}
 
 \subsection{Outlook and open problems}
 \label{sec:ch01:outline:outlook}

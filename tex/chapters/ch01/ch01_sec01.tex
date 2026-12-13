@@ -17,9 +17,10 @@ streams.
 \rev{Multi-robot systems form an important class of autonomous systems.} \rev{A team of robots can distribute mobility, sensing,
 and manipulation capabilities over a large workspace, while preserving the
 ability to act locally when conditions change~\citep{arai2002advances, parker2008multiple}.}
-\rev{The collective behavior of multi-robot systems depends on interactions among local
-decisions through shared space, shared resources, communication constraints, and task
-dependencies.} \rev{The system-level question is how robots coordinate motion and action
+\rev{The collective behavior of multi-robot systems depends on how the local decisions
+interact through the shared space, the shared resources, the communication constraints,
+and the task dependencies.} \rev{The question for the team as a whole is how the robots coordinate their motion and
+actions
 coherently and
 reliably~\citep{arai2002advances, parker2008multiple,
 torreno2017cooperative}.}
@@ -54,8 +55,9 @@ efficiency~\citep{torreno2017cooperative}.
 
 Multi-robot systems are attractive because many large-scale tasks are naturally
 parallel, geographically distributed, and heterogeneous. \rev{A team can provide
-wider coverage than a single robot, reduce completion time through concurrent
-execution, and improve resilience through redundancy~\citep{arai2002advances, parker2008multiple}.} Heterogeneous teams offer
+wider coverage than a single robot, reduce the completion time through the concurrent
+execution, and improve the resilience of the team through
+redundancy~\citep{arai2002advances, parker2008multiple}.} Heterogeneous teams offer
 an additional advantage, since sensing, mobility, communication, and
 manipulation capabilities need not be concentrated on one platform. Different
 robots can specialize and cooperate so that the team accomplishes tasks beyond
@@ -66,7 +68,7 @@ another, or request assistance without a consistent protocol, the benefits of
 parallelism can be quickly offset by conflict, delay, or deadlock. The same
 team that improves performance under proper coordination may behave
 inefficiently or unsafely when decisions are generated independently without
-accounting for inter-robot coupling. \rev{Coordination is a central part of the planning
+accounting for inter-robot coupling. \rev{The coordination of the team is a central part of the planning
 problem~\citep{parker2008multiple,torreno2017cooperative}.}
 
 
@@ -110,8 +112,9 @@ member, restore communication opportunities, satisfy a contingent request, or
 react to a revised mission priority. Such events are difficult to handle within
 a purely offline pipeline. Replanning from scratch after every change is often
 computationally expensive, while purely reactive local rules may fail to
-preserve task-level correctness. \rev{Planning must support initial synthesis and maintain coordinated task satisfaction
-as knowledge, requests, and interaction patterns evolve over time.}
+preserve task-level correctness. \rev{The planning framework must support the initial synthesis and maintain the coordinated
+satisfaction of the tasks as the available knowledge, the incoming requests, and the
+interaction patterns evolve over time.}
 
 
 Existing coordination paradigms have made substantial progress, but they often
@@ -129,8 +132,10 @@ correctness guarantees. Methods designed for static task sets do not extend
 naturally to continual requests, partial knowledge, or dynamic communication
 patterns. Similarly, methods that adapt well online do not always support
 expressive task semantics or rigorous task-level guarantees.
-\rev{These limitations motivate frameworks that combine high-level temporal-task
-semantics with computationally manageable coordination mechanisms while accommodating
-partial knowledge, online task evolution, and contingent collaboration.} This gap
+\rev{These limitations motivate frameworks that combine the semantics of temporal tasks at
+the planning level with computationally manageable coordination mechanisms while
+accommodating
+the incomplete knowledge of the workspace, the online evolution of the tasks, and the
+contingent collaboration.} This gap
 motivates the review in Section~\ref{ch01:sec:related_work} and the later
 technical chapters.

@@ -1,5 +1,5 @@
 %==============================
-\section{\rev{Topology-adaptive Fulfillment of Temporal Requests}}
+\section{\rev{Fulfillment of Temporal Requests with Adaptive Topologies}}
 \label{ch05:sec:ch05_human}
 
 
@@ -95,7 +95,7 @@ with request \(\xi\), determine the topology matching procedure:
 \mathcal{G}^{\texttt{w}},\widehat{\mathcal{G}}^{\xi},\xi
 \right),
 \end{equation}
-\rev{where the returned request-consistent transition minimizes
+\rev{where the returned transition that is consistent with the request minimizes
 \eqref{ch05:eq:match_objective}.}
 \end{problem}
 
@@ -118,11 +118,13 @@ Extract \(\mathcal{C}^{+}\) from the local plans associated with
 Initialize \(J^\star\leftarrow +\infty\); Choose an initial candidate
   \(\mathcal{G}_{1}^{\xi}\in\widehat{\mathcal{G}}^{\xi}\)\;
 
+\tcc{\rev{Topology candidates}}
 \For{\(q=1,2,\cdots,|\widehat{\mathcal{G}}^{\xi}|\)}{
   Extract \(\mathcal{N}^{\xi}\) and \(\mathbf{p}_0^{\xi}\) from \(\mathcal{G}_{q}^{\xi}\);
     \(\mathcal{G}^{\texttt{w}'}\leftarrow \mathcal{G}^{\texttt{w}}[
     \mathcal{N}^{\texttt{w}}\setminus\mathcal{N}^{\xi}]\)\;
 
+  \tcc{\rev{Detachment schedule}}
   \(\left(
   T^{\texttt{trs}}(
   \mathcal{G}^{\texttt{w}},\mathcal{G}^{\texttt{w}'}),
@@ -133,6 +135,7 @@ Initialize \(J^\star\leftarrow +\infty\); Choose an initial candidate
   \mathcal{G}^{\texttt{w}},\mathcal{N}^{\xi})\) by
   \eqref{ch05:eq:topologymatch_trs}\;
 
+  \tcc{\rev{Role assignment}}
   \If{a feasible detachment schedule is returned}{
     \(\Pi^{\xi}\leftarrow \texttt{LBAP}(
       \mathcal{N}^{\xi},\mathbf{p}_0^{\xi},\widehat{\pi}^{\xi})\) by

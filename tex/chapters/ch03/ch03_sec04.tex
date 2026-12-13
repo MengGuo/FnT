@@ -2,23 +2,11 @@
 \section{Case Study}
 \label{sec:ch03_case_study}
 
-\begin{revision}
-For the local-task assignment in Section~\ref{ch02:subsec:recurring-example},
-if robot~1 detects a blockage on a planned corridor before entering it, the method in
-Section~\ref{ch03:sec:partial} checks whether the task
-still admits a feasible continuation. If a blockage invalidates the active
-edge, Algorithm~\ref{ch03:alg:scheme} cancels the command and reports an
-execution interruption. When
-delivery requires a helper, robot~1 requests assistance at $D$ under
-Section~\ref{ch03:sec:dep-local-collab}. Robot~2 evaluates the request
-against its own task at $E$. The simulation below illustrates this
-request--reply mechanism at a larger scale.
-\end{revision}
-
 This section illustrates the local-task formulation and distributed coordination
 mechanism in a heterogeneous multi-robot simulation. \rev{The simulation shows how
-motion-and-action planning, collaborative request
-generation, reply evaluation, local assignment, and online plan adaptation interact
+the planning of motion and actions, the generation of collaborative requests, the
+evaluation
+of the replies, the local assignment, and the online plan adaptation interact
 during execution within the framework of
 Section~\ref{ch03:sec:task_relaxation_adaptation} and~\ref{ch03:sec:dep-local-collab}.}
 
@@ -29,8 +17,8 @@ Section~\ref{ch03:sec:task_relaxation_adaptation} and~\ref{ch03:sec:dep-local-co
 The simulation scenario is adapted from the large-scale coordination benchmark of
 \citet{guo2016task}. The execution statistics below are taken from the
 reproduced run shown in
-Figures~\ref{ch03:fig:case_execution_snapshots}--
-\ref{ch03:fig:case_messages_over_time}. The benchmark setup is a
+Figures~\ref{ch03:fig:case_execution_snapshots}--\ref{ch03:fig:case_messages_over_time}.
+The benchmark setup is a
 $60\,\mathrm{m} \times 60\,\mathrm{m}$ workspace with six task regions,
 three storage areas, four base locations, and obstacles, as shown in
 Figures~\ref{ch03:fig:case_two_layer}
@@ -152,7 +140,8 @@ and the vertical axis denotes the robot index used in the simulator log. The
 labels \texttt{p}, \texttt{d}, \texttt{record}, and \texttt{circle}
 denote pick, drop, record, and circle actions; labels prefixed by
 \texttt{help\_} denote assisting actions executed in support of a
-collaborative action. \rev{The timeline shows collaborative actions being requested when they enter the finite
+collaborative action. \rev{The timeline shows how the collaborative actions are requested when they enter the
+finite
 planning horizon and executed at the corresponding plan states together with the
 confirmed assisting actions.} This
 pattern is consistent with the
@@ -186,8 +175,9 @@ Normalized by the number of requests, the average communication load is about
 $17.0$ messages per request, including approximately $23.0$ messages for each
 coordinator-mediated request and $4.5$ messages for each local request. The mean
 message rate over the full run is approximately
-$782/156.2 \approx 5.01$ messages per second. \rev{These numbers show that local coordination is relatively cheap when available and
-that broader coordination is triggered by request events.} The message bursts
+$782/156.2 \approx 5.01$ messages per second. \rev{These numbers show that the local coordination has a relatively low computational cost
+when a feasible local collaboration is available and
+that the broader coordination is triggered by the request events.} The message bursts
 therefore occur primarily near the instants at which collaborative dependencies
 are requested, evaluated, and confirmed, which is precisely the behavior
 intended by the distributed online coordination scheme.
@@ -228,11 +218,11 @@ the finite planning horizon of individual robots.
 \section{Summary}
 \label{sec:ch03_summary}
 
-\rev{This chapter developed multi-robot coordination under prescribed local
-temporal tasks.}
-\rev{Section~\ref{ch03:sec:task_relaxation_adaptation} developed task
-relaxation and online plan adaptation, then applied these local constructions
-to collaborative knowledge transfer in Section~\ref{ch03:sec:multi-partial}.}
+\rev{This chapter developed a framework for multi-robot coordination under the prescribed
+local temporal tasks.}
+\rev{Section~\ref{ch03:sec:task_relaxation_adaptation} developed the task relaxation and the
+online plan adaptation, then applied these local constructions
+to collaborative knowledge transfer.}
 Section~\ref{ch03:sec:dep-local-collab} then introduced dependent local
 tasks with collaborative actions and a distributed execution-time
 coordination mechanism for request, reply, assignment, and adaptation.

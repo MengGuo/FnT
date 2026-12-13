@@ -57,9 +57,9 @@ accommodate future communication decisions and online collaborative tasks.
 
 The model retains collaborative activities and temporal relations, but the task
 set is not fixed in advance. \rev{Section~\ref{ch04:sec:online_continual_tasks}
-incorporates newly supplied mission formulas during execution. Here,
-collaborative tasks become known only after detection by the fleet and must
-then be shared through communication.} Each task is represented by
+incorporates newly supplied mission formulas during the execution. Here,
+collaborative tasks become known only after they are detected by the fleet and must then
+be shared through the communication network.} Each task is represented by
 $
 \omega_m \triangleq
 \bigl(S_m, \eta_m, \{(n_j, a_j)\}_{j=1}^{J_m}\bigr),
@@ -144,7 +144,7 @@ PL\bigl(d_{ij}(t)\bigr) \triangleq
 PL(d_0) + 10 n \log_{10}\!\left(\frac{d_{ij}(t)}{d_0}\right),
 \label{ch05:eq:path-loss}
 \end{equation}
-\rev{where the path-loss threshold induces a time-varying graph}
+\rev{where the threshold on the path loss induces a graph that changes over time}
 $G(t) \triangleq (\mathcal{N}, \mathcal{E}(t))$, where
 $\mathcal{E}(t) \triangleq
 \{e_{ij} \mid Q_{ij}(t) > \delta\}$.
@@ -324,6 +324,7 @@ collective plan $J^\star$ found.
     \KwIn{Robot team $\mathcal{N}$, detected tasks $\Omega_t$, time budget $T'$}
     \KwOut{Best collective plan $J^\star$}
 
+    \tcc{\rev{Search initialization}}
     Initialize $\mathcal{T} \gets \emptyset$ and max-heap
       $\mathcal{Q}$\label{ch05:algline:cocoplan-init-start}; Create root node $\nu_0$ with
       $J_{\nu_0} \gets \emptyset$\;
@@ -338,11 +339,13 @@ collective plan $J^\star$ found.
     $\texttt{current time} - t_{\texttt{start}} < T'$}{
         $\nu \gets \mathcal{Q}.\texttt{extractMax}()$\;
 
+        \tcc{\rev{Bound pruning}}
         \If{$UB_\nu > LB^\star$}{
             \lIf{$LB_\nu > LB^\star$}{$LB^\star \gets LB_\nu$ and $J^\star \gets J_\nu$}
 
             $\mathcal{F} \gets \texttt{GetTasks}(\nu, \Omega_t)$\;
 
+            \tcc{\rev{Task expansion}}
             \ForEach{$\omega \in \mathcal{F}$}{
                 $\nu_+ \gets \texttt{ExpNode}(\nu, \omega)$; $(LB_{\nu_+}, J_{\nu_+})
                   \gets \texttt{LowBound}(\nu_+, \Omega_t, \mathcal{N})$\;
@@ -406,7 +409,8 @@ The algorithm stops when $\mathcal{Q}$ is empty or the time budget is exhausted,
 and returns the incumbent plan $J^\star$. Because bounds and the incumbent are
 updated throughout the search, the method is anytime.
 
-\rev{The algorithm jointly optimizes task assignment and communication scheduling within
+\rev{The algorithm jointly optimizes the task assignment and the communication schedule
+within
 a single branch-and-bound framework.} Through the adaptive
 objective in \eqref{ch05:eq:adaptive_objective}, candidate collective plans are
 evaluated by the task-completion rate achieved before the next communication
@@ -514,13 +518,14 @@ task-completion rate of the collective plan.
 
 \begin{algorithm}[t]
 \begin{revision}
-\caption{Communication-event refinement, $\texttt{ComOpt}(\cdot)$}
+\caption{Refinement of the communication event, $\texttt{ComOpt}(\cdot)$}
 \label{ch05:alg:comopt}
 \SetAlgoLined
 \DontPrintSemicolon
-\KwIn{Last-task data $\{(t_i^{\texttt f},p_i^{\texttt f})\}$,
+\KwIn{Last task data $\{(t_i^{\texttt f},p_i^{\texttt f})\}$,
 map, budget $T'$, link threshold $\delta$, and tolerance $\Delta>0$.}
 \KwOut{A feasible communication event or failure.}
+\tcc{Initial rendezvous}
 Choose $i_\ell\in\arg\max_i t_i^{\texttt f}$ and $p_0\gets p_{i_\ell}^{\texttt f}$. Set
   $p_i^{\texttt c}\gets p_0$ for every $i\in\mathcal N$.\;
 \lIf{a required route to $p_0$ is infeasible or the initial graph is disconnected}{\Return
@@ -528,11 +533,13 @@ Choose $i_\ell\in\arg\max_i t_i^{\texttt f}$ and $p_0\gets p_{i_\ell}^{\texttt f
 $t^{\texttt b}\gets\max_i\{t_i^{\texttt f}+ \texttt A^\star(p_i^{\texttt f},p_i^{\texttt
   c})\}$. $t_{\texttt{start}}\gets\texttt{current time}$.\;
 \While{$\texttt{current time}-t_{\texttt{start}}<T'$}{
-  Select an early-arriving robot $i_{\texttt e}$ and a candidate
+  \tcc{Candidate relocation}
+  Select a robot $i_{\texttt e}$ that arrives early and a candidate
   $p^{\texttt c}$ by $\texttt{SelCom}$.\;
   Form the candidate positions by moving only $i_{\texttt e}$.\;
   Compute $t_+^{\texttt c}$ as the maximum navigation arrival time
   at all candidate positions.\;
+  \tcc{Feasibility checks}
   \If{all candidate routes are feasible, the full link graph at
   $t_+^{\texttt c}$ is connected, and $t_+^{\texttt c}<t^{\texttt b}$}{
     $\epsilon\gets t^{\texttt b}-t_+^{\texttt c}$. $p_{i_{\texttt e}}^{\texttt c}\gets
@@ -544,9 +551,9 @@ $t^{\texttt b}\gets\max_i\{t_i^{\texttt f}+ \texttt A^\star(p_i^{\texttt f},p_i^
 \end{revision}
 \end{algorithm}
 
-\rev{The navigation planner supplies feasible routes and arrival-time
-bounds. Each accepted communication configuration is checked using the full
-link graph with the prescribed quality threshold. A failed initialization
+\rev{The navigation planner supplies feasible routes and bounds on the arrival times. Each
+accepted communication configuration is checked using the full link graph
+that is defined by the prescribed quality threshold. A failed initialization
 makes the calling search branch infeasible; it is not returned as an event.}
 Algorithm~\ref{ch05:alg:comopt} addresses the optimization problem in
 \eqref{ch05:eq:comm-opt} through iterative refinement of the communication
@@ -557,12 +564,12 @@ coordination loop. A lightweight refinement procedure is therefore preferable
 to an exhaustive global search.
 
 \begin{revision}
-The initial event places all robots at $p_0$, but its time includes every
-robot's route from its last task. Each iteration selects an early-arriving
-robot under the current positions and uses $\texttt{SelCom}$ to propose a
-local relocation toward an anchor. The anchor is a candidate-generation
-heuristic, not a connectivity certificate. The full graph and all arrival
-bounds are checked before an improvement is accepted. The improvement is
+The initial event places all robots at $p_0$, but its time includes the route of every
+robot from its last task. Each iteration selects a robot that arrives early under the
+current positions and uses $\texttt{SelCom}$ to propose a
+local relocation toward an anchor. The anchor is a heuristic for generating candidates,
+not a connectivity certificate. The full graph and all of the arrival bounds
+are checked before an improvement is accepted. The improvement is
 measured before overwriting the incumbent time, so the first iteration is
 not skipped. The returned incumbent remains feasible if the budget expires;
 failure is reported if no feasible initial configuration was obtained.
@@ -583,8 +590,8 @@ assigned task or the next communication location, so planning and execution
 remain interleaved. Simple synchronization rules absorb execution uncertainty:
 robots wait at collaborative tasks until all required robots arrive, and wait at
 communication events until the full team reaches the designated communication
-configuration. \rev{These waits synchronize actual arrivals. The planned timing guarantee
-holds only while the navigation-time bounds used to certify the event are
+configuration. \rev{These waits synchronize the actual arrivals. The planned timing guarantee
+holds only while the bounds on the navigation times used to certify the event are
 respected; larger delays require revalidation or replanning.} At each communication event, robots exchange detected
 tasks, progress information, and plan updates; a designated robot aggregates it and
 invokes Algorithm~\ref{ch05:alg:cocoplan}. The team follows the revised plan to the next
@@ -611,10 +618,10 @@ practice, node bounds prune large parts of the tree, especially when
 unproductive ones early in the search.
 
 \rev{The tree bound above counts combinatorial candidates. Each communication
-refinement also validates navigation arrival bounds and checks a full graph,
+refinement also validates the navigation arrival bounds and checks the full link graph,
 requiring up to $\mathcal O(N^2)$ link evaluations per proposal.
-These checks are additional to candidate generation; local refinement does
-not provide an exhaustive communication-configuration search.}
+These checks are additional to the candidate generation; the local refinement does
+not provide an exhaustive search over the communication configurations.}
 
 \begin{revision}
 \begin{lemma}
@@ -624,29 +631,30 @@ by the returned event time under the navigation model and has a connected
 communication graph at that time.
 \end{lemma}
 \begin{proof}
-Initialization checks all required routes and the common configuration.
+The initialization checks all of the required routes and the common configuration.
 The event time is the maximum arrival bound. Each accepted refinement
 rechecks these properties for the entire candidate configuration before
-updating the incumbent. Induction over accepted refinements proves the
-claim. Keeping one anchor link alone would not suffice.
+updating the incumbent. Induction over the accepted refinements proves the
+claim. A single anchor link does not certify the connectivity.
 \end{proof}
 
 \begin{theorem}
 \label{ch05:thm:cocoplan_opt}
-Suppose every complete candidate in Algorithm~\ref{ch05:alg:cocoplan}
-is checked for temporal feasibility and a successful communication event.
+For every complete candidate in Algorithm~\ref{ch05:alg:cocoplan}, the procedure is
+assumed to check the temporal feasibility and whether the communication event succeeds.
 The best returned candidate maximizes the adaptive objective among the
-verified candidates explored during that cycle. No equivalence with the
-global infinite-horizon optimum follows from stationarity and ergodicity
+verified candidates explored during that cycle. No equivalence with the global optimum
+over an infinite horizon follows from stationarity and ergodicity
 alone.
 \end{theorem}
 \begin{proof}
 The feasibility checks and Lemma~\ref{ch05:lem:alg2_graph_connect} justify
-retaining each candidate. Selecting the best retained value establishes
+retaining each candidate. The selection of the best retained value establishes the
 optimality within this candidate family. The communication refinement and
 a finite search budget need not enumerate all cycle plans. Furthermore,
-a cycle decision can alter subsequent states and opportunities, and long-run
-rates weight cycles by their durations. Global equivalence requires renewal and
-separability assumptions absent here.
+a cycle decision can alter subsequent states and opportunities, and the rates over the
+long run weight the cycles by their durations. The equivalence with the global optimum
+requires
+renewal and separability assumptions that are absent here.
 \end{proof}
 \end{revision}

@@ -102,9 +102,9 @@ general LTL:
 where $\varphi_{\texttt{static}}$ is the offline task, $\bar E$ is the set
 of event types, $\varphi_{\texttt{obs}}^{\bar e}$ is the trigger condition,
 and $\varphi_{\texttt{rep}}^{\bar e}$ is the corresponding response task.
-Let $\bar E_t\subseteq\bar E$ contain the triggers observed at time $t$.
+The set $\bar E_t\subseteq\bar E$ contains the triggers that are observed at time $t$.
 Each trigger releases the finite obligation
-$\Diamond\varphi_{\texttt{rep}}^{\bar e}$, evaluated from its release time.
+$\Diamond\varphi_{\texttt{rep}}^{\bar e}$, which is evaluated from its release time.
 The recurring rule in \eqref{ch06:eq:reactive-task} generally has no finite
 good prefix, even though each released obligation is sc-LTL
 \citep{baier2008principles,belta2017formal}.
@@ -124,30 +124,31 @@ is the timed sequence of actions and corresponding targets for robot
 $n \in \mathcal{N}$. Here, each action $a_n^k \in \mathcal{A}_n$ is
 executed on target $m_n^k \in \mathcal{M}$ at time $t_n^k > 0$, for
 $k \in \mathcal{K}_n \triangleq \{1,\cdots,K_n\}$. \rev{The plan in \eqref{ch06:plan} induces a finite word
-$w_\tau\in(2^{AP})^*$ of future proposition sets after the history consumed by the task
-monitor.} \begin{revision}
-At time $t$, $\varphi(t)$ is the conjunction of the residual sc-LTL
-obligations still pending; $\varphi(0)$ includes the static task and any
-initial releases. Each residual retains the progress observed since its
-instance's release. Within a finite planning call, the unindexed
+$w_\tau\in(2^{AP})^*$ of future proposition sets following the history that has already
+been consumed by the task monitor.} \begin{revision}
+At time $t$, $\varphi(t)$ is the conjunction of the residual sc-LTL obligations that are
+still pending; $\varphi(0)$ includes the static task and any
+initial releases. Each residual retains the progress observed since the release of the
+corresponding instance. Within a finite planning call, the unindexed
 $\varphi$ denotes this current formula. Its language
 $\mathcal L_{\varphi}\triangleq\{w\in(2^{AP})^*\mid
 w\text{ is a good prefix for }\varphi\}$ gives the finite satisfaction
 convention $\boldsymbol{\tau}_{\mathcal N}\models\varphi$ when
 $w_\tau\in\mathcal L_\varphi$.
-Let $\varphi_1,\cdots,\varphi_L$ be the indexed task instances released by
-$t$, including completed instances. For each instance, $T_{\varphi_\ell}$
-is the first mission time at which its trace since release is a good prefix.
+The indexed task instances that have been released by $t$, including the completed
+instances, are denoted by $\varphi_1,\cdots,\varphi_L$. For each instance,
+$T_{\varphi_\ell}$
+is the first mission time at which its trace since the release is a good prefix.
 In the counts below, $|\varphi(t)|\triangleq L$ records the number of released
-instances, not formula length.
+instances, not the formula length.
 The average completion time is
 \begin{equation}
 \label{ch06:eq:avg-makespan}
 \overline{T}_{\varphi} \triangleq
 \frac{1}{L}\sum_{\ell=1}^{L} T_{\varphi_{\ell}},
 \end{equation}
-where $L\geq1$ includes the static task. Finite completion concerns these
-individual instances. An empty pending set yields an empty assignment while
+where $L\geq1$ includes the static task. The finite completion criterion concerns these
+individual instances. An empty pending set yields an empty assignment while the
 monitoring continues. Overall termination requires that task releases end
 and all pending instances are completed.
 \end{revision}
@@ -156,13 +157,13 @@ and all pending instances are completed.
 \subsubsection{Problem statement}
 \label{ch06:subsec:prob-statement}
 
-\rev{Given the current finite obligation formula $\varphi(t)$ and the
-observations $\{Y_{0:t},V_{0:t}\}$, synthesize the team plan
-$\boldsymbol{\tau}_{\mathcal N}$ satisfying $\varphi(t)$ under the
-finite good-prefix convention, while minimizing the average completion time
-in \eqref{ch06:eq:avg-makespan}. New triggers update the planning instance
-online; completing one instance does not certify the persistent rule
-\eqref{ch06:eq:reactive-task} for all future observations.}
+\rev{For the current finite obligation formula $\varphi(t)$ and the observations
+$\{Y_{0:t},V_{0:t}\}$, the objective is to synthesize the team plan
+$\boldsymbol{\tau}_{\mathcal N}$ whose trace is a good prefix for $\varphi(t)$ and that
+minimizes the average completion time
+in \eqref{ch06:eq:avg-makespan}. The new triggers update the planning
+instance online; the completion of one instance does not certify the
+persistent rule \eqref{ch06:eq:reactive-task} for all future observations.}
 
 %==============================
 \begin{example}
@@ -194,8 +195,8 @@ and \texttt{animal}. An offline collaborative task is specified by
 \bigr),
 \end{aligned}
 \end{equation}
-\rev{where the formula combines patrol of region $\texttt{s}_1$ with
-sequential monitoring and filming of the antelope.} Ground robots must also avoid
+\rev{where the formula combines the patrol of region $\texttt{s}_1$ with the sequential
+monitoring and filming of the antelope.} Ground robots must also avoid
 obstacles in the workspace. In addition, the reactive rule
 $\texttt{poacher} \rightarrow \Diamond \texttt{arrest}$ releases an
 arrest task when a poacher is detected, whereas the rule
@@ -211,8 +212,8 @@ is observed.
 \subsection{Trajectory estimation of dynamic targets}
 \label{ch06:subsec:trajectory}
 
-\rev{The coordination problem uses instantaneous observations and target-motion
-forecasts.} The following parts define the trajectory predictor and conformal
+\rev{The coordination problem uses instantaneous observations and forecasts of the target
+motion.} The following parts define the trajectory predictor and conformal
 uncertainty regions.
 
 \subsubsection{Trajectory predictor}
@@ -263,7 +264,7 @@ $\widehat{Y}_{\mathcal{H}_t} \triangleq
 The measured maximum speed
 $\widehat v_m(t)\triangleq\max_{\varsigma\le t}|V_{\varsigma,m}|$
 is a diagnostic, not a bound on future motion. The planning bound
-$v_m^\ast$ is a separately specified valid upper bound on target speed
+$v_m^\ast$ is a separately specified valid upper bound on the target speed
 throughout the forecast and pursuit interval. If such a bound is unavailable,
 the delay expression below is only a heuristic estimate and its guarantee
 is not asserted.
@@ -272,10 +273,11 @@ is not asserted.
 \subsubsection{Conformal prediction regions}
 \label{ch06:subsec:cpr}
 
-\rev{Conformal prediction constructs uncertainty regions around the nominal
+\rev{The conformal prediction method constructs uncertainty regions around the nominal
 forecasts and provides finite-sample coverage guarantees
-\citep{Angelopoulos2021CP}. Following \citet{Lars2023CP}, the regions are built
-\rev{separately for each target; separate construction does not imply
+\citep{Angelopoulos2021CP}. In the construction of \citet{Lars2023CP}, the regions are
+built
+\rev{separately for each target; the separate construction does not imply the
 statistical independence of their coverage events.}}
 Given observations $Y_{0:t}$ at time $t$, the predictors
 $\mathbf{\Upsilon}$ generate the nominal forecasts
@@ -294,12 +296,13 @@ $G_{\mathcal{H}_t,m} \triangleq
 \Big) \geq 1 - \delta,
 \end{equation}
 \rev{where $G_{h\mid t,m}$ is the radius for target $m$ at step $h$.
-The split-conformal guarantee assumes exchangeable calibration and test trajectories and
-a predictor fixed before calibration. Coverage is marginal at a fixed forecast origin,
+The split-conformal guarantee assumes that the calibration and test trajectories are
+exchangeable and that the predictor is fixed before the calibration. The coverage is
+marginal at a fixed forecast origin,
 not conditional on every observation
-history. The union bound over forecast steps gives
-\eqref{ch06:eq:cpg}; repeated online origins require their own failure-budget
-allocation for a mission-wide guarantee.}
+history. The union bound over the forecast steps gives
+\eqref{ch06:eq:cpg}; repeated online origins require their own allocation of the failure
+budget to obtain a guarantee for the whole mission.}
 Compute these radii from the nonconformity score in
 \eqref{ch06:eq:ncs}:
 \begin{equation}
@@ -324,7 +327,7 @@ $p \triangleq
 (|D_{\texttt{cal}}^m|+1)(1-\bar{\delta})
 \right\rceil$.
 \rev{The bound $G_{h\mid t,m}$ is the $p$-th smallest score.
-For the guarantee below, nominal event estimates are rounded up to this
+For the guarantee below, the nominal event estimates are rounded up to this
 forecast grid. Events beyond the grid require a new forecast and are not
 covered by extrapolating the old radii.}
 All target prediction regions form
@@ -342,13 +345,16 @@ $G_{\mathcal{H}_t} \triangleq
       calibration dataset $D_{\texttt{cal}}^m$.}
     \Output{Prediction radii $G_{h \mid t,m}$.}
     \For{$t$ from $0$ to $T_{\varphi}-1$}{
+        \tcc{\rev{Risk allocation}}
         $\bar{\delta} \gets \delta/(T_{\varphi}-t)$; $p \gets \left\lceil
           (|D_{\texttt{cal}}^m|+1)(1-\bar{\delta}) \right\rceil$\;
         \For{$h$ from $t+1$ to $T_{\varphi}$}{
             Obtain $\widehat{Y}_{h \mid t,m}^{(i)}$ for each
             $Y^{(i)} \in D_{\texttt{cal}}^m$\;
+            \tcc{\rev{Calibration scores}}
             Compute $R_{h \mid t,m}^{(i)}$ by \eqref{ch06:eq:ncs}; $R_{h \mid
               t,m}^{(|D_{\texttt{cal}}^m|+1)} \gets \infty$\;
+            \tcc{\rev{Quantile selection}}
             Sort $R_{h \mid t,m}^{(i)}$ in non-decreasing order; $G_{h \mid t,m} \gets
               R_{h \mid t,m}^{(p)}$\;
         }
@@ -369,19 +375,21 @@ Section~\ref{ch04:subsec:task-decompose-posets}, compactly represent team-level 
 constraints. Only the ingredients needed here are recalled.
 \begin{revision}
 Here $\varphi$ denotes the current finite obligation formula $\varphi(t)$.
-Given this sc-LTL task, use the good-prefix construction of
-Section~\ref{ch02:subsec:syntax} to obtain the Nondeterministic B\"uchi automaton
+The construction of Section~\ref{ch02:subsec:syntax} for recognizing good prefixes
+yields the
+nondeterministic B\"uchi automaton for this sc-LTL task,
 $\mathcal{A}_{\varphi} \triangleq (S,\Sigma,\delta,S_0,S_F)$, where
 $S$ is the state set, $\Sigma \triangleq 2^{AP}$ is the alphabet,
 $\delta : S \times \Sigma \rightarrow 2^{S}$ is the transition
 relation, and $S_0, S_F \subseteq S$ are the initial and accepting
-state sets. Accepting states are absorbing, and finite acceptance recognizes
+state sets. The accepting states are absorbing, and the finite acceptance condition
+recognizes
 exactly the good prefixes of $\varphi$. For a finite prefix ending in $S_F$,
 Definition~\ref{ch04:def:subtasks} extracts
 the indexed subtasks $\Omega_{\varphi}$ and their temporal relations.
 \end{revision}
 \rev{The subsequent relaxation proposes candidate partial constraints
-in place of the seed order. Complete schedules must still pass the original
+in place of the seed order. The complete schedules must still pass the original
 automaton check; the partial constraints alone do not certify correctness.}
 Recall that an R-poset associated with $\varphi$ is the triple:
 \begin{equation}
@@ -502,7 +510,7 @@ predicts completion time $\widehat{T}_{\omega}$ for each assigned subtask $\omeg
 \setlength{\textfloatsep}{5pt}
 \begin{algorithm}[!t]
 \color{blue}
-    \caption{CP-based MCTS for uncertainty-aware task assignment}
+    \caption{MCTS with CP for task assignment under uncertainty}
     \label{ch06:alg:cp-mcts}
     \SetKwInOut{Input}{Input}
     \SetKwInOut{Output}{Output}
@@ -515,11 +523,13 @@ predicts completion time $\widehat{T}_{\omega}$ for each assigned subtask $\omeg
     \rev{Initialize $\nu_0$, $\Pi_{\texttt c}^\star\leftarrow\varnothing$,
     and $\eta_{\texttt c}^\star\leftarrow\infty$.}\;
     \While{$\mathrm{time} < t_b$}{
+        \tcc{Tree expansion}
         $\nu \leftarrow \texttt{Selection}(\nu_0)$; $\{\nu_{+}\} \leftarrow
           \texttt{Expansion}(\nu,P_{\varphi})$\;
         Filter the candidate nodes by $\zeta$ in
         \eqref{ch06:eq:metric} and obtain
         $\{\nu_{\texttt{s}}\}$\;
+        \tcc{Risk evaluation}
         \ForEach{$\nu_{\texttt{s}} \in \{\nu_{\texttt{s}}\}$}{
             $\Pi_{\texttt{c}} \leftarrow
             \texttt{Rollout}(\nu_{\texttt{s}},P_{\varphi},\rho,
@@ -528,10 +538,11 @@ predicts completion time $\widehat{T}_{\omega}$ for each assigned subtask $\omeg
             \texttt{Eval}(\Pi_{\texttt{c}},P_{\varphi},\rho,
             \widehat{Y}_{\mathcal{H}_t},G_{\mathcal{H}_t},x_t)$\;
             \If{\rev{$\eta_{\texttt c}<\eta_{\texttt c}^\star$ and the complete
-            plan passes the original-automaton trace check}}{
+            plan passes the trace check on the original automaton}}{
                 $\eta_{\texttt{c}}^\star \leftarrow \eta_{\texttt{c}}$;
                   $\Pi_{\texttt{c}}^\star \leftarrow \Pi_{\texttt{c}}$\;
             }
+            \tcc{Reward propagation}
             $\xi_{\texttt{c}} \leftarrow 2-\eta_{\texttt{c}}/\eta_{\texttt{c}}^\star$;
               \texttt{Backpropagate}($\nu_{\texttt{s}},\xi_{\texttt{c}}$)\;
         }
@@ -550,14 +561,14 @@ feasible robot groups. An $\epsilon$-randomized rule selects a random feasible
 group with probability $\epsilon$ and the earliest-start group otherwise. \begin{revision}
 The complete plan is evaluated using $z$ joint trajectory scenarios drawn
 from an explicitly supplied probability law $\mathbb Q_t$.
-The law describes temporal and inter-target dependence and is an input to
+The law describes the dependence across time and among the targets and is an input to
 $\texttt{Rollout}$ and $\texttt{Eval}$, with this argument suppressed below.
-Conformal regions alone do not define a distribution for these scenarios.
-The resulting CVaR is a risk measure under $\mathbb Q_t$; marginal coverage
-of the regions does not calibrate its tail probabilities.
+The conformal regions alone do not define a distribution for these scenarios.
+The resulting CVaR is a risk measure under $\mathbb Q_t$; the marginal coverage of the
+regions does not calibrate its tail probabilities.
 
-For an integrable completion-time cost $Z=\mathbf{\overline T}_{\texttt c}$
-and confidence level $\alpha\in(0,1)$, define
+The integrable cost $Z=\mathbf{\overline T}_{\texttt c}$ measures the completion time.
+For a confidence level $\alpha\in(0,1)$, the value at risk is defined as
 $\mathrm{VaR}_\alpha\triangleq
 \inf\{r\in\mathbb R\mid\mathbb Q_t(Z\le r)\ge\alpha\}$.
 The upper-tail CVaR is
@@ -570,13 +581,13 @@ where $(z)_+\triangleq\max\{z,0\}$ and $\alpha$ is a confidence level.
 This definition handles probability mass at the quantile; it is not in
 general the conditional mean given $Z\ge\mathrm{VaR}_\alpha$
 \citep{rockafellar2002cvar}.
-For scenarios $Z_1,\cdots,Z_z$, the expectation is replaced by their
+For the scenarios $Z_1,\cdots,Z_z$, the expectation is replaced by their
 empirical mean in the same minimization. The endpoint $\alpha=1$ is not
 used in this finite-sample definition.
 The plan metric is $\eta_{\texttt c}\triangleq
 \mathrm{CVaR}_\alpha(\Pi_{\texttt c})$.
-The best verified complete plan and its metric are maintained during search.
-Verification includes its actual proposition trace, as required by
+The best verified complete plan and its metric are maintained during the search.
+The verification includes a check of its actual proposition trace, as required by
 Section~\ref{ch04:subsubsec:task-decompose}.
 \end{revision}
 
@@ -619,18 +630,18 @@ $\zeta_{\nu^{+}} = \infty$. Such nodes are excluded before simulation.
 For comparison, the no-trajectory-prediction baseline NTP treats all targets
 as stationary, while the no-uncertainty baseline NU uses
 $\widehat{Y}_{\mathcal{H}_t}$ but ignores $G_{\mathcal{H}_t}$. \rev{The CVaR criterion incorporates the chosen scenario law and
-forecasts; prediction radii enter the geometric screening separately.}
+forecasts; the prediction radii enter the geometric screening separately.}
 
 
 \begin{revision}
 \begin{lemma}
 \label{ch06:lemma:key-bound}
-Fix a forecast origin $t$ and suppose \eqref{ch06:eq:cpg} holds for each
-of the $M$ targets over the full forecast grid. Suppose the selected nominal
-times lie in that grid, target speeds are bounded by $v_m^\ast$, and the
-assigned robots can execute unobstructed feasible pursuit with closing speed
-at least $\min_{n\in\mathcal I_\omega}v_n-v_m^\ast>0$.
-If the task-duration model remains valid during pursuit, then
+At a fixed forecast origin $t$, \eqref{ch06:eq:cpg} is assumed to hold for each of the
+$M$ targets over the full forecast grid. The selected nominal times are assumed to lie
+in that grid, the target speeds are assumed to be bounded by $v_m^\ast$, and the
+assigned robots are assumed to be able to execute an unobstructed feasible pursuit with
+a closing speed of at least $\min_{n\in\mathcal I_\omega}v_n-v_m^\ast>0$.
+If the model of the task duration remains valid during the pursuit, then
 \begin{equation}
 \label{ch06:eq:key-bound}
 \Pr\left(
@@ -644,15 +655,16 @@ where $m$ is the target of subtask $\omega$ and the radius is evaluated on
 the forecast grid. The guarantee is marginal at this forecast origin.
 \end{lemma}
 \begin{proof}
-For each target let $E_m$ be its simultaneous forecast-coverage event in
+For each target, $E_m$ denotes its event of simultaneous coverage by the forecast
+regions in
 \eqref{ch06:eq:cpg}. The union bound gives
-$\Pr(\bigcap_{m=1}^M E_m)\ge\max\{0,1-M\delta\}$ without independence.
-On this event every selected target and grid time is covered, including
-choices made from the same forecasts. Repeated subtasks for one target use
-the same horizon event. At the nominal arrival time the remaining distance
+$\Pr(\bigcap_{m=1}^M E_m)\ge\max\{0,1-M\delta\}$ without an independence assumption.
+On this event, the coverage holds for every selected target and grid time, including
+those that are chosen using the same forecasts. Repeated subtasks for one target use
+the same horizon event. At the nominal arrival time, the remaining distance
 is at most the corresponding radius. The assumed positive closing speed
 bounds the additional pursuit time by the displayed ratio. The stated
-duration assumption then transfers this arrival bound to completion times.
+duration assumption then transfers this arrival bound to the completion times.
 \end{proof}
 \end{revision}
 
@@ -680,16 +692,18 @@ observations $\{Y_{0:t},V_{0:t}\}$, \rev{scenario law $\mathbb Q_t$, and confide
           $\Pi^{\star},\eta^{\star} \leftarrow \texttt{CP-MCTS}(P_{\varphi},\rho,
           \widehat{Y}_{\mathcal{H}_0},G_{\mathcal{H}_0},x_0)$\;
     }
+    \tcc{Online execution}
     \While{the execution is not terminated}{
         \rev{Advance $t\leftarrow t+1$.}\;
         \rev{Each robot $n\in\mathcal N$ follows its assigned local plan,
         or waits if its assignment is empty.}\;
         Sense the team state $x_t$ and the target observation $Y_t$; Obtain the updated
           prediction $\widehat{Y}_{\mathcal{H}_t}$\;
+        \tcc{Task monitoring}
         \rev{Progress earlier obligations and new releases using the observed
           propositions.}\;
         Update $\varphi(t)$ by \eqref{ch06:eq:task-update}\;
-        \rev{Record subtask completions and formula-instance times; remove completed
+        \rev{Record subtask completions and completion times of the formula instances; remove completed
           assignments.}\;
         \rev{$\Omega_\iota\leftarrow\Omega_\iota\cup\Omega_{\texttt c}(t)$.}\;
         \If{\rev{no obligation is pending}}{
@@ -698,6 +712,7 @@ observations $\{Y_{0:t},V_{0:t}\}$, \rev{scenario law $\mathbb Q_t$, and confide
         }
         Update $P_{\varphi}$ by
         $\texttt{compute\_poset}(\varphi(t))$\;
+        \tcc{Plan adaptation}
         \If{\rev{$\bar E_t \neq \emptyset$}}{
             $\Pi^{\star},\eta^{\star} \leftarrow
             \texttt{CP-MCTS}(P_{\varphi},\rho,
@@ -736,8 +751,8 @@ The assignment method is embedded in receding-horizon execution. As in
 Chapter~\ref{chap:top-down}, the current plan is executed non-preemptively,
 and replanning is triggered only by new task information or sufficient
 assignment-quality degradation. Algorithm~\ref{ch06:alg:ta} has two stages:
-initial planning and online adaptation. \rev{A failed planning call retains a still-valid
-existing continuation or reports failure; it is not treated as a completed
+initial planning and online adaptation. \rev{A failed planning call retains an existing continuation that is still valid or reports
+failure; it is not treated as a completed
 assignment.} Robots execute local plans by moving to
 assigned targets and performing the required actions. Multi-robot actions wait
 for all collaborators, while non-collaborative actions proceed independently.
@@ -775,20 +790,20 @@ formula instances. The baseline metric is refreshed by the same evaluator:
 \texttt{Eval}(\Pi_{\mathrm{rem}}^\star,P_{\varphi(t)},\rho,
 \widehat Y_{\mathcal H_t},G_{\mathcal H_t},x_t),
 \end{equation}
-where $\Pi_{\mathrm{rem}}^\star$ is the residual assignment after confirmed
+where $\Pi_{\mathrm{rem}}^\star$ is the residual assignment after the confirmed
 completion and the evaluation uses $\mathbb Q_t$.
-Completed formula instances contribute their observed completion times;
-pending instances contribute their scenario completion times, with the same
-released-instance denominator $L$ as in \eqref{ch06:eq:avg-makespan}.
+The completed formula instances contribute their observed completion times; the pending
+instances contribute their scenario completion times, with the same denominator $L$ for
+the released instances as in \eqref{ch06:eq:avg-makespan}.
 The subtask record $\Omega_\iota$ is used only for execution bookkeeping.
-No formula count is divided by a subtask count, and the average absolute
-completion-time objective is not decremented once per clock tick.
+No formula count is divided by a subtask count, and the objective value given by the
+average absolute completion time is not decremented once per clock tick.
 \end{revision}
 Whenever replanning is activated, CP-MCTS produces a candidate plan
 $\widehat{\Pi}_t$ with associated metric $\widehat{\eta}_t$. The new
 plan is adopted only if it improves upon the current one, that is, if
-$\widehat{\eta}_t < \eta_t^{\star}$. \rev{Otherwise, the current residual plan is retained. Metric changes
-from completed instances or updated predictions need not be monotone;
+$\widehat{\eta}_t < \eta_t^{\star}$. \rev{Otherwise, the current residual plan is retained. The changes in the metric that result
+from the completed instances or the updated predictions need not be monotone;
 they are evaluated in the same objective units.} This procedure
 is repeated until the mission terminates.
 
@@ -796,16 +811,17 @@ is repeated until the mission terminates.
 
 \begin{revision}
 The $\mathcal O(J^2)$ relation bookkeeping for a seed with $J$ subtasks
-is not the complexity of constructing all R-posets. Simple-path enumeration,
-relaxation tests, and final automaton checks add their own, potentially
+is not the complexity of constructing all R-posets. The enumeration of the simple paths,
+the
+relaxation tests, and the final automaton checks add their own, potentially
 exponential, costs. For a fixed subtask set and $C$ candidate robot groups,
 a crude bound on ordered group assignments is $J!C^J$; in general
-$C\le2^N-1$, rather than $C=N$ as in single-robot assignment.
+$C\le2^N-1$, rather than $C=N$ as in the assignment to individual robots.
 A greedy rollout tests up to $JC$ group choices, in addition to its
-navigation and duration evaluations. Simulating $z$ scenarios at time step
-$\Delta t$ has the stated model-evaluation cost
-$\mathcal O(zT(J+N)/\Delta t)$ when each step uses linear work in the
-represented robots and subtasks. Empirical CVaR evaluation adds
+navigation and duration evaluations. The simulation of $z$ scenarios with a time step
+$\Delta t$ has the stated cost $\mathcal O(zT(J+N)/\Delta t)$ for evaluating the model
+when each step uses linear work in the
+represented robots and subtasks. The empirical CVaR evaluation adds
 $\mathcal O(z\log z)$ sorting work, and each retained complete schedule
 requires an automaton trace check. These are component costs; they do not
 imply a polynomial total search or general completeness.

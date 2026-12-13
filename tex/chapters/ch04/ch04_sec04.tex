@@ -3,11 +3,11 @@
 \label{sec:ch04_case_study}
 
 \begin{revision}
-In the team-task variant of Section~\ref{ch02:subsec:recurring-example},
+In the variant with a task for the team of Section~\ref{ch02:subsec:case_workspace},
 if both robots can inspect, only robot~1 can deliver, and robot~2 can
 serve $E$, the planner may assign $A$ and $E$ to robot~2 and $D$ to
-robot~1 when the routes and service order permit. The decomposition
-records both the order and the exclusion of overlap. The assignment
+robot~1 when the routes and service order permit. The decomposition records both the
+service order and the exclusion of overlap. The assignment
 determines who executes each service. The studies below illustrate these decisions at
 a larger scale.
 \end{revision}
@@ -222,7 +222,8 @@ Figure~\ref{ch04:fig:case_large_scale_states} reports the stacked state
 statistics. Each major workload injection produces a characteristic
 cycle: newly arrived tasks first appear as unassigned workload, then
 migrate into the assigned set after replanning, and finally decrease as
-the corresponding teams complete execution. \rev{This recurring arrival--replan--assign--execute pattern shows that the system
+the corresponding teams complete execution. \rev{This recurring cycle of task arrivals, replanning, assignment, and execution shows that
+the system
 prevents a persistent backlog, even when some task waves overlap temporally with later
 releases.}
 The most prominent disturbance again appears near $105.0\,\mathrm{s}$,
@@ -428,9 +429,10 @@ an injured person is detected during fire suppression; the event is
 interpreted as a higher-priority rescue mission, escalated, and reassigned
 to a more suitable group. In the second, a legged robot is dispatched to
 fix a damaged storage tank through a dedicated platform-level action
-primitive. \rev{These episodes verify the offline synthesis and online updating of the formal task
-hierarchy when new task instances, new resources, or platform-specific execution
-requirements appear.} Across
+primitive. \rev{These episodes verify the results of the offline synthesis and online updating of the
+formal task
+hierarchy when new task instances, new resources, or execution requirements that depend
+on the platform appear.} Across
 $10$ hardware trials, the framework achieves a task success rate of
 $100\%$. The average end-to-end planning time is $21.6\,\mathrm{s}$,
 and the plan consistency is $95\%$. Each trial requires about $50$ operator

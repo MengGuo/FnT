@@ -1,17 +1,18 @@
 \chapter{Outlook and Open Problems}
 \label{chap:outlook}
 
-\rev{The preceding chapters developed a progression of temporal-task planning and
-coordination frameworks, starting from the single-robot automata-based
-synthesis reviewed in Chapter~\ref{chap:preliminaries}, extending to
-coordination under local tasks and synthesis from global specifications in
+\rev{The preceding chapters developed a progression of frameworks for planning and
+coordination under temporal tasks, starting from the synthesis for a single robot using
+automata reviewed in Chapter~\ref{chap:preliminaries}, extending to the coordination
+under local tasks and the synthesis from global specifications in
 Chapters~\ref{chap:bottom-up} and~\ref{chap:top-down}, and then addressing
 partial knowledge, limited communication, and dynamic uncertainty in
 Chapters~\ref{chap:communication} and~\ref{chap:uncertainty}.} \rev{These frameworks establish a methodological foundation for formal multi-robot
-coordination. Addressing the limitations exposed by more complex task structures, robot
-teams, and deployment settings requires methodological development alongside algorithmic
-improvements. The open questions concern scalability, continual adaptation, semantic
-incompleteness, data-driven modeling, and system-level validation.}
+coordination. The limitations that are exposed by more complex task structures, robot
+teams, and deployment settings require further methodological development alongside the
+algorithmic improvements. The open questions concern scalability, continual adaptation,
+semantic
+incompleteness, modeling from data, and validation of the full system.}
 This chapter organizes the questions by source of difficulty.
 Section~\ref{sec:ch07_research_challenges} groups five research
 challenges and open problems. Section~\ref{sec:ch07_scalability} focuses on
@@ -35,7 +36,7 @@ concludes the chapter.
 \subsection{Scalability and compositional interfaces}
 \label{sec:ch07_scalability}
 
-\rev{The expressive power of temporal-task specifications incurs substantial
+\rev{The expressive power of specifications of temporal tasks incurs substantial
 computational costs.}
 Product constructions, joint transition systems, and centralized assignment
 models remain conceptually clean, but their size grows quickly with the number
@@ -53,7 +54,7 @@ that only a few robots or subtasks interact at any time. Others appear large
 but have weak effective coupling, because most interactions are irrelevant to
 feasibility or quality. In contrast, tightly synchronized specifications may
 force centralized reasoning regardless of implementation. \rev{A scalability theory should identify these regimes through structural criteria and
-worst-case complexity bounds.} Such criteria would clarify
+bounds on the complexity in the worst case.} Such criteria would clarify
 when decomposition is sound, when it is merely heuristic, and when it cannot
 preserve the intended task semantics.
 
@@ -74,9 +75,10 @@ A related challenge concerns the interaction among planning layers. Discrete
 task planning, motion planning, communication planning, and resource
 allocation are usually modeled at different resolutions and time scales. If
 these layers are connected only through case-specific interfaces, local refinements
-may invalidate decisions made elsewhere. \rev{Future methods should provide compact, refinable abstractions that expose enough
-information for symbolic reasoning and retain the geometric, resource, and communication
-constraints needed for execution.} The long-term
+may invalidate decisions made elsewhere. \rev{Future methods should provide compact, refinable abstractions that expose the
+information that is needed for the symbolic reasoning and retain the geometric,
+resource, and communication
+constraints that are needed for the execution.} The long-term
 goal is a cross-layer synthesis architecture in which local refinements do not
 force complete recomputation of the full coordination policy.
 
@@ -90,7 +92,8 @@ Here the relevant model class may still be known, but targets move,
 communication conditions vary, resources are consumed, risks change, or new
 requests arrive while the team is already committed to ongoing actions.
 Earlier chapters address online task updates, intermittent communication, and dynamic
-constraints. \rev{The challenge is to formalize coordination with revision.}
+constraints. \rev{The challenge is to formalize how the coordination is maintained when the plans are
+revised.}
 
 (I) \emph{Persistent obligations and online task arrival.}
 Many missions do not end after a single specification has been satisfied. New
@@ -99,8 +102,8 @@ revised, and interrupting an ongoing action may be costly or unsafe.
 Coordination must therefore reason over completed, active, and pending
 obligations simultaneously. This calls for specification models that can
 represent task queues, persistent mission context, and controlled priority
-revision. \rev{Feasibility should require eventual satisfaction of a new request while preserving
-the commitments already in force.}
+revision. \rev{The feasibility condition should require the eventual satisfaction of a new request
+while preserving the commitments that are already in force.}
 
 (II) \emph{Local repair, reassignment, and global revision.}
 A second open question is how to choose the appropriate scale of reaction.
@@ -129,7 +132,8 @@ constraints.
 \label{sec:ch07_open_world}
 
 Nonstationarity concerns changes within an identifiable modeling framework.
-\rev{In open-world planning, the relevant states, propositions, objects, or constraints
+\rev{In planning for an open world, the relevant states, propositions, objects, or
+constraints
 may not be fully known when planning begins.} A nonstationary problem asks
 how to react when known quantities change; an open-world problem asks how to
 reason when the symbolic description itself is provisional. In multi-robot missions,
@@ -153,14 +157,15 @@ object is relevant, a victim has been found, or a request has been fulfilled.}
 Such judgments may depend on context, evidence quality, operational
 convention, or information shared across the team. Open-world semantics should
 therefore make the status of propositions explicit, for example through
-confidence, provenance, validity conditions, or levels of commitment. \rev{The question is what temporal-task satisfaction should mean when the task
+confidence, provenance, validity conditions, or levels of commitment. \rev{The question is what the satisfaction of temporal tasks should mean when the task
 vocabulary is constructed and revised during execution.}
 
 (III) \emph{Controlled expansion of task models.}
 The broad open problem is to formulate temporal-task planning when the model
 boundary itself can grow. New objects, propositions, agents, and constraints
-may enter the mission after planning has begun. \rev{A deployable framework must allow model expansion under conditions that preserve
-the stability of formal reasoning.} A useful theory must therefore specify how model growth is
+may enter the mission after planning has begun. \rev{A deployable framework must allow the expansion of the model under conditions that
+preserve
+the stability of the formal reasoning.} A useful theory must therefore specify how model growth is
 controlled: which additions are conservative, which require revalidation of
 past decisions, and which force a change of task interpretation. This problem
 is distinct from learning or runtime verification; it concerns the semantics
@@ -215,7 +220,8 @@ notions tailored to systems whose models are partly inferred from data.
 The final set of open problems arises at the level of deployed systems.
 Planning algorithms may be correct relative to their models and still fail to
 support dependable operation when sensing, communication, human input, and
-execution constraints interact. \rev{This subsection focuses on evaluation and assurance during operation.}
+execution constraints interact. \rev{This subsection focuses on the evaluation and assurance of the methods during their
+operation.}
 
 (I) \emph{Runtime assurance and assumption monitoring.}
 Offline verification should be complemented by mechanisms that monitor the
@@ -229,12 +235,12 @@ that tracks whether the deployed system remains inside the conditions for
 which its formal claims are meaningful.
 
 (II) \emph{Human-supervised temporal-task execution.}
-\rev{Human operators design tasks and often continue to supervise their execution.} They may add requests, change priorities, override autonomous
+\rev{The human operators design the tasks and often continue to supervise their execution.} They may add requests, change priorities, override autonomous
 decisions, or ask for explanations during execution. Future temporal-task frameworks
 should specify supervisory authority: which decisions can
 be overridden, how intervention affects existing commitments, and how the
-planner explains the consequences of a requested change. \rev{The goal is formally
-consistent integration of human supervision into coordination.}
+planner explains the consequences of a requested change. \rev{The goal is to integrate the human supervision into the coordination process in a
+formally consistent way.}
 
 (III) \emph{Benchmarks and deployment metrics.}
 Progress in this area also requires better evaluation practice. Correctness,
@@ -242,15 +248,14 @@ completion rate, and computation time remain useful metrics, but they do not
 capture long-horizon behavior under uncertainty, communication limits,
 revision, and supervision. Benchmarks should measure
 coordination stability, adaptation cost, communication burden, recoverability,
-interpretability, and cumulative mission quality. \rev{Shared scenarios should compare
-symbolic, optimization-based, and learning-augmented
-methods.}
+interpretability, and cumulative mission quality. \rev{The shared scenarios should compare the symbolic methods, the methods that use
+optimization, and those that incorporate learning.}
 
 %==============================
 \section{Concluding Perspective}
 \label{sec:ch07_concluding}
 
-\rev{The open problems above concern different aspects of temporal-task planning.}
+\rev{The open problems above concern different aspects of planning under temporal tasks.}
 Scalability concerns structural decomposition; continual coordination concerns
 change over time; open-world semantics concerns incomplete symbolic models;
 learning concerns data-driven components inside the planning pipeline; and
@@ -259,6 +264,8 @@ The long-term objective is to extend the discipline of formal temporal-task
 planning without assuming away the conditions that make robotic deployment
 difficult. Future frameworks will likely combine compositional synthesis,
 adaptive abstraction, learned inference, runtime assurance, and human
-supervision. \rev{Their success should be measured by whether temporal specifications can be
-satisfied efficiently and whether correctness, robustness, and interpretability remain
-meaningful as the world, model, and coordination structure evolve during execution.}
+supervision. \rev{The success of these methods should be measured by whether the temporal specifications
+can be
+satisfied efficiently and whether the correctness, robustness, and interpretability of
+the methods remain meaningful as the world, the model, and the coordination structure
+evolve during execution.}

@@ -4,10 +4,11 @@
 
 \begin{revision}
 In the recurring mission of
-Section~\ref{ch02:subsec:recurring-example}, a robot may discover a blocked route to $D$
+Section~\ref{ch02:subsec:case_workspace}, a robot may discover a blocked route to $D$
 while a peer still plans to use it.
 A motion plan alone does not determine when the peer learns the update.
-Scheduled exchanges or a temporary relay chain supply this information constraint. The
+The scheduled exchanges or a temporary relay chain determine when the update can reach
+the peer. The
 following case studies instantiate these
 mechanisms in larger environments.
 \end{revision}
@@ -64,8 +65,8 @@ low-level motion and communication parameters, namely a
 maximum speed of $v_i^{\max}=2\,\mathrm{m/s}$, a sensing
 radius of $d_i=8\,\mathrm{m}$, and a communication range of
 $r_i=10\,\mathrm{m}$. \rev{In this setting, the robots must execute their assigned tasks and establish
-feasible communication topologies around occlusions and bottlenecks so that task
-allocation and subsequent coordination remain well-defined under severe geometric
+feasible communication topologies around occlusions and bottlenecks so that the task
+allocation and the subsequent coordination remain well defined under severe geometric
 constraints.}
 
 The mission contains four task classes with strict temporal
@@ -166,8 +167,8 @@ $t=99\,\mathrm{s}$ to mission completion is only
 $56\,\mathrm{s}$, and the second communication phase occurs
 exactly $28\,\mathrm{s}$ after the first and $28\,\mathrm{s}$
 before mission completion. \rev{This temporal structure indicates that the framework uses sparse communication
-events to update the task allocation and then sustains execution through local motion
-and coordination.}
+events to update the task allocation and then sustains the execution through the local
+motion and coordination.}
 The Gantt chart further shows that most robots spend the
 majority of their active time in navigation rather than idle
 waiting, while the communication intervals remain localized
@@ -178,7 +179,8 @@ needed to synchronize allocation and maintain team-level
 consistency, but it does not dominate the mission timeline.
 \rev{The results demonstrate that the proposed framework can coordinate a heterogeneous
 multi-robot team in a cluttered subterranean environment while handling communication
-constraints, temporal precedence constraints, and capability-matching requirements.}
+constraints, temporal precedence constraints, and the requirements for matching the
+tasks to the robot capabilities.}
 
 %==============================
 \subsection{Case study of dual-team exploration with online tasks}
