@@ -55,16 +55,16 @@ Definition~\ref{ch02:def:product}, Definition~\ref{ch03:def:relaxpro} weakens
 the automaton-side transition condition and augments the transition cost. The
 weight now penalizes the distance between the observed label and the set of
 labels that would enable the desired automaton transition.
-\rev{The penalty is computed with the function $\texttt{Eval} : 2^{AP} \rightarrow \{0,\,
+\rev{The penalty is computed with the function $\operatorname{Eval} : 2^{AP} \rightarrow \{0,\,
 1\}^{K}$, which maps each symbol to its
 Boolean encoding under the fixed ordering $(a_1,\cdots,a_K)$, namely
-$\texttt{Eval}(l)_k\triangleq 1$ if $a_k\in l$ and $0$ otherwise, for
+$\operatorname{Eval}(l)_k\triangleq 1$ if $a_k\in l$ and $0$ otherwise, for
 $k\in\{1,\cdots,K\}$.} For $l,l' \in 2^{AP}$, define
 $\rho(l,\, l') \triangleq \|\boldsymbol{\nu} - \boldsymbol{\nu}'\|_{1}$,
-where $\boldsymbol{\nu} = \texttt{Eval}(l)$ and
-$\boldsymbol{\nu}' = \texttt{Eval}(l')$. \rev{Thus $\rho$ is their Hamming distance.} \rev{The distance from $l$ to a nonempty set $\chi \subseteq 2^{AP}$ is defined as:}
+where $\boldsymbol{\nu} = \operatorname{Eval}(l)$ and
+$\boldsymbol{\nu}' = \operatorname{Eval}(l')$. \rev{Thus $\rho$ is their Hamming distance.} \rev{The distance from $l$ to a nonempty set $\chi \subseteq 2^{AP}$ is defined as:}
 \begin{equation}
-\texttt{Dist}(l,\, \chi) \triangleq
+\operatorname{Dist}(l,\, \chi) \triangleq
 \begin{cases}
 0, & \text{if } l \in \chi, \\
 \min_{l' \in \chi} \rho(l,\, l'), & \text{otherwise},
@@ -78,7 +78,7 @@ The transition weight of the relaxed product automaton is given by:
 W_r(\langle \pi_i,\, q_m \rangle,\,
 \langle \pi_j,\, q_n \rangle)
 \triangleq {}w_c(\pi_i,\, \pi_j) + \alpha \cdot
-\texttt{Dist}(L_c(\pi_i),\, \chi(q_m,\, q_n)),
+\operatorname{Dist}(L_c(\pi_i),\, \chi(q_m,\, q_n)),
 \end{aligned}
 \label{ch03:eq:WR}
 \end{equation}
@@ -109,11 +109,11 @@ to $q_3$. In this case,
 $\chi(q_1,\, q_3)
 = \{\{a_2\},\, \{a_1,\, a_2\},\, \{a_2,\, a_3\},\,
 \{a_1,\, a_2,\, a_3\}\}$. Therefore,
-$\textup{\texttt{Dist}}(\{a_1\},\, \chi(q_1,\, q_3))
+$\operatorname{Dist}(\{a_1\},\, \chi(q_1,\, q_3))
 = \rho(\{a_1\},\, \{a_1,\, a_2\}) = 1$,
-$\textup{\texttt{Dist}}(\{a_2\},\, \chi(q_1,\, q_3))
+$\operatorname{Dist}(\{a_2\},\, \chi(q_1,\, q_3))
 = \rho(\{a_2\},\, \{a_2\}) = 0$, and
-$\textup{\texttt{Dist}}(\{a_2,\, a_3\},\, \chi(q_1,\, q_3))
+$\operatorname{Dist}(\{a_2,\, a_3\},\, \chi(q_1,\, q_3))
 = \rho(\{a_2,\, a_3\},\, \{a_2,\, a_3\}) = 0$.
 \end{example}
 
@@ -137,16 +137,16 @@ where $q_0' = \langle \pi_0,\, q_0 \rangle \in Q_0'$ and
 $q_f' = \langle \pi_f,\, q_f \rangle \in \mathcal{F}'$.
 The total cost of~$R$ in the relaxed product automaton is defined as:
 \begin{equation}
-\texttt{Cost}(R,\, \mathcal{A}_r)
-\triangleq \texttt{cost}_{\tau}
-+ \alpha \cdot \texttt{dist}_{\varphi},
+\operatorname{Cost}(R,\, \mathcal{A}_r)
+\triangleq \operatorname{cost}_{\tau}
++ \alpha \cdot \operatorname{dist}_{\varphi},
 \label{ch03:eq:prod-cost2}
 \end{equation}
 where $\tau \triangleq R|_{\Pi}$ is the induced motion plan. \rev{The implementation
 cost in \eqref{ch03:eq:prod-cost2} is given by:}
 \begin{equation}
 \color{blue}
-\texttt{cost}_{\tau} \triangleq
+\operatorname{cost}_{\tau} \triangleq
 \sum_{i=0}^{f-1}w_c(\pi_i,\pi_{i+1})
 +\gamma\left(\sum_{i=f}^{n-1}w_c(\pi_i,\pi_{i+1})
 +w_c(\pi_n,\pi_f)\right),
@@ -157,10 +157,10 @@ covers one complete suffix cycle.} \rev{The accumulated specification distance i
 \begin{equation}
 \color{blue}
 \begin{aligned}
-\texttt{dist}_{\varphi}\triangleq {}&
-\sum_{i=0}^{f-1}\texttt{Dist}(L_c(\pi_i),\chi(q_i,q_{i+1})) \\
-&+\gamma \Big(\sum_{i=f}^{n-1}\texttt{Dist}(L_c(\pi_i),\chi(q_i,q_{i+1}))
-+ \texttt{Dist}(L_c(\pi_n),\chi(q_n,q_f))\Big),
+\operatorname{dist}_{\varphi}\triangleq {}&
+\sum_{i=0}^{f-1}\operatorname{Dist}(L_c(\pi_i),\chi(q_i,q_{i+1})) \\
+&+\gamma \Big(\sum_{i=f}^{n-1}\operatorname{Dist}(L_c(\pi_i),\chi(q_i,q_{i+1}))
++ \operatorname{Dist}(L_c(\pi_n),\chi(q_n,q_f))\Big),
 \end{aligned}
 \label{ch03:eq:dist}
 \end{equation}
@@ -180,8 +180,8 @@ $\tau_{\textup{bal}} \triangleq R_{\textup{bal}}|_{\Pi}$.
 \rev{If the guard for $\chi$ is represented by an ordered binary decision
 diagram, \eqref{ch03:eq:setdist} is the minimum cost of a path from the root
 to the terminal node labeled true.} \rev{Each branch costs one if its truth value differs from the
-corresponding value of $\texttt{Eval}(l)$ and zero otherwise.} \rev{The propositions that are skipped on the path can retain their values in
-$\texttt{Eval}(l)$.}
+corresponding value of $\operatorname{Eval}(l)$ and zero otherwise.} \rev{The propositions that are skipped on the path can retain their values in
+$\operatorname{Eval}(l)$.}
 
 
 \subsubsection{Balanced plan synthesis}\label{ch03:subsec:singleFeedback}
@@ -194,8 +194,8 @@ $\tau_{\textup{bal}} = R_{\textup{bal}}|_{\Pi}$. Although
 $\mathcal{A}_r$ admits more automaton transitions than $\mathcal{A}_p$, it does
 not relax the transition relation of~$\mathcal{T}_c$; hence every balanced plan
 is implementable.
-Once $R_{\textup{bal}}$ is known, $\texttt{cost}_{\tau}$ and
-$\texttt{dist}_{\varphi}$ follow from \eqref{ch03:eq:cost} and
+Once $R_{\textup{bal}}$ is known, $\operatorname{cost}_{\tau}$ and
+$\operatorname{dist}_{\varphi}$ follow from \eqref{ch03:eq:cost} and
 \eqref{ch03:eq:dist}. A relaxed automaton~$\mathcal{A}_{\varphi}'$ can also be
 obtained by adding, along $R_{\textup{bal}}$, the automaton edges needed to
 support the observed labels, yielding a relaxation in the sense of
@@ -204,11 +204,11 @@ The parameter~$\alpha$ controls the trade-off between implementation cost and
 specification violation. \rev{In practice, Algorithm~\ref{ch02:alg:optimal} can be run for
 several $\alpha$ values.}
 \rev{The distinct runs are compared in terms of the pair
-$(\texttt{cost}_{\tau},\,\texttt{dist}_{\varphi})$, and Algorithm~\ref{ch02:alg:hybrid}
+$(\operatorname{cost}_{\tau},\,\operatorname{dist}_{\varphi})$, and Algorithm~\ref{ch02:alg:hybrid}
 executes the selected plan.}
 
 \begin{lemma}\label{ch03:lem:distanceProof}
-\rev{For $\gamma>0$, the condition $\textup{\texttt{dist}}_{\varphi} = 0$
+\rev{For $\gamma>0$, the condition $\operatorname{dist}_{\varphi} = 0$
 implies $\tau_{\textup{bal}} \models \varphi$.}
 \end{lemma}
 
@@ -217,7 +217,7 @@ implies $\tau_{\textup{bal}} \models \varphi$.}
 has a positive coefficient, including the closing edge of the suffix.}
 \rev{Each distance is nonnegative and vanishes exactly when the observed
 label enables the automaton transition.}
-\rev{Therefore, $\texttt{dist}_{\varphi} = 0$ implies that
+\rev{Therefore, $\operatorname{dist}_{\varphi} = 0$ implies that
 $q_n \in \delta(q_m,\, L_c(\pi_i))$ for every transition
 $(\langle \pi_i,\, q_m \rangle,\,
 \langle \pi_j,\, q_n \rangle)$ along $R_{\textup{bal}}$.} Hence every
@@ -315,10 +315,10 @@ The robot transition system is still denoted by $\mathcal{T}_c$, as in
 Definition~\ref{ch02:def:FTS}. The task specification remains an LTL formula
 over $AP$, but now has the form
 \begin{equation}
-\varphi \triangleq \varphi^{\textup{soft}} \wedge \varphi^{\textup{hard}},
+\varphi \triangleq \varphi_{\textup{soft}} \wedge \varphi_{\textup{hard}},
 \label{ch03:eq:spec}
 \end{equation}
-where $\varphi^{\textup{hard}}$ and $\varphi^{\textup{soft}}$ are the hard and
+where $\varphi_{\textup{hard}}$ and $\varphi_{\textup{soft}}$ are the hard and
 soft components. \rev{The hard requirements can include constraints on the physical system
 or its resources, such as the avoidance of obstacles or the need for
 recurrent charging; the soft objectives may depend on the incomplete
@@ -326,8 +326,8 @@ information that is available about the workspace.} \rev{Only the soft component
 
 \begin{problem}
 Given the specification in \eqref{ch03:eq:spec}, synthesize a motion and task
-plan such that $\varphi^{\textup{hard}}$ is satisfied fully, while
-$\varphi^{\textup{soft}}$ is satisfied as much as possible.
+plan such that $\varphi_{\textup{hard}}$ is satisfied fully, while
+$\varphi_{\textup{soft}}$ is satisfied as much as possible.
 \end{problem}
 
 \subsubsection{Safety-ensured product automaton}
@@ -340,16 +340,16 @@ correctness.
 A finite or infinite path $\tau$ of $\mathcal{T}_c$ is called \emph{valid}
 if every consecutive pair of states along $\tau$ belongs to
 $\longrightarrow_c$. An infinite valid path $\tau$ is called \emph{safe} if
-$\tau \models \varphi^{\textup{hard}}$, and \emph{satisfying} if
+$\tau \models \varphi_{\textup{hard}}$, and \emph{satisfying} if
 $\tau \models \varphi$.
 \end{definition}
 
 Let
-$\mathcal{A}^{\textup{hard}}
+$\mathcal{A}_{\textup{hard}}
 = (Q_1,\, 2^{AP},\, \delta_1,\, Q_{1,0},\, \mathcal{F}_1)$ and
-$\mathcal{A}^{\textup{soft}}
+$\mathcal{A}_{\textup{soft}}
 = (Q_2,\, 2^{AP},\, \delta_2,\, Q_{2,0},\, \mathcal{F}_2)$ be the NBAs for
-$\varphi^{\textup{hard}}$ and $\varphi^{\textup{soft}}$, respectively. Define
+$\varphi_{\textup{hard}}$ and $\varphi_{\textup{soft}}$, respectively. Define
 $\chi_1(q_1,\, \check{q}_1) \triangleq
 \{\, l \in 2^{AP} \mid \check{q}_1 \in \delta_1(q_1,\, l) \,\}$ and
 $\chi_2(q_2,\, \check{q}_2) \triangleq
@@ -358,8 +358,8 @@ and soft automata. The hard component is enforced exactly, while the soft
 component is relaxed in the following intersection automaton.
 
 \begin{definition}\label{ch03:def:conj}
-The relaxed intersection of $\mathcal{A}^{\textup{hard}}$ and
-$\mathcal{A}^{\textup{soft}}$ is given by:
+The relaxed intersection of $\mathcal{A}_{\textup{hard}}$ and
+$\mathcal{A}_{\textup{soft}}$ is given by:
 \begin{equation}
 \tilde{\mathcal{A}}_{\varphi}
 \triangleq
@@ -377,7 +377,7 @@ $l \in \chi_1(q_1,\, \check{q}_1)$,
 $\chi_2(q_2,\, \check{q}_2) \neq \emptyset$, and either
 $q_t \notin \mathcal{F}_t$ with $\check{t} = t$, or
 $q_t \in \mathcal{F}_t$ with
-$\check{t} = \textup{\texttt{mod}}(t,\, 2) + 1$.
+$\check{t} = \operatorname{mod}(t,\, 2) + 1$.
 \end{definition}
 
 Definition~\ref{ch03:def:conj} relaxes only the soft component: the actual
@@ -391,7 +391,7 @@ denoted by $r|_{Q_1}$ and $r|_{Q_2}$, respectively.}
 \DontPrintSemicolon
 \caption{Construction of the relaxed intersection, \texttt{RelaxInt}()}
 \label{ch03:alg:relaxedint}
-\KwIn{$\mathcal{A}^{\textup{soft}}$, $\mathcal{A}^{\textup{hard}}$}
+\KwIn{$\mathcal{A}_{\textup{soft}}$, $\mathcal{A}_{\textup{hard}}$}
 \KwOut{$\tilde{\mathcal{A}}_{\varphi}$}
 
 \tcc{\rev{Product states}}
@@ -403,8 +403,8 @@ denoted by $r|_{Q_1}$ and $r|_{Q_2}$, respectively.}
   \lIf{$q_1 \in \mathcal{F}_1$ and $t = 1$}{$q_m \in \mathcal{F}$}
 
   \tcc{\rev{Guarded transitions}}
-  \ForEach{$\check{q}_1 \in \textup{\texttt{Post}}(q_1)$,
-           $\check{q}_2 \in \textup{\texttt{Post}}(q_2)$,
+  \ForEach{$\check{q}_1 \in \operatorname{Post}(q_1)$,
+           $\check{q}_2 \in \operatorname{Post}(q_2)$,
            $\check{t} \in \{1,\,2\}$}{
     $q_n = \langle \check{q}_1,\, \check{q}_2,\, \check{t} \rangle \in Q$\;
 
@@ -421,9 +421,9 @@ denoted by $r|_{Q_1}$ and $r|_{Q_2}$, respectively.}
 
 \begin{theorem}\label{ch03:theo:saferun}
 Given an accepting run $r$ of $\tilde{\mathcal{A}}_{\varphi}$, the projection
-$r|_{Q_1}$ is an accepting run of $\mathcal{A}^{\textup{hard}}$. Moreover,
+$r|_{Q_1}$ is an accepting run of $\mathcal{A}_{\textup{hard}}$. Moreover,
 $\mathcal{L}_{\omega}(\tilde{\mathcal{A}}_{\varphi}) \subseteq
-\mathcal{L}_{\omega}(\mathcal{A}^{\textup{hard}})$.
+\mathcal{L}_{\omega}(\mathcal{A}_{\textup{hard}})$.
 \end{theorem}
 
 \begin{proof}
@@ -434,15 +434,15 @@ Therefore, the projection $r|_{Q_1}$ visits $\mathcal{F}_1$ infinitely often.
 In addition, every transition of $r$ satisfies
 $l \in \chi_1(q_1,\, \check{q}_1)$ by
 Definition~\ref{ch03:def:conj}. Hence every projected transition of $r|_{Q_1}$
-is a valid transition of $\mathcal{A}^{\textup{hard}}$. It follows that
-$r|_{Q_1}$ is an accepting run of $\mathcal{A}^{\textup{hard}}$.
+is a valid transition of $\mathcal{A}_{\textup{hard}}$. It follows that
+$r|_{Q_1}$ is an accepting run of $\mathcal{A}_{\textup{hard}}$.
 For the language inclusion, let
 $\sigma \in \mathcal{L}_{\omega}(\tilde{\mathcal{A}}_{\varphi})$. Then
 $\sigma$ induces an accepting run $r_{\sigma}$ of
 $\tilde{\mathcal{A}}_{\varphi}$. By the first part of the proof,
 $r_{\sigma}|_{Q_1}$ is an accepting run of
-$\mathcal{A}^{\textup{hard}}$. Therefore,
-$\sigma \in \mathcal{L}_{\omega}(\mathcal{A}^{\textup{hard}})$, which proves
+$\mathcal{A}_{\textup{hard}}$. Therefore,
+$\sigma \in \mathcal{L}_{\omega}(\mathcal{A}_{\textup{hard}})$, which proves
 the desired inclusion.
 \end{proof}
 
@@ -472,7 +472,7 @@ $q_n \in \delta(q_m,\, L_c(\pi_i))$.
 W_r(\langle \pi_i,\, q_m \rangle,\,
 \langle \pi_j,\, q_n \rangle)
 \triangleq  w_c(\pi_i,\, \pi_j) + \alpha \cdot
-\textup{\texttt{Dist}}(L_c(\pi_i),\, \chi_2(q_2,\, \check{q}_2)),
+\operatorname{Dist}(L_c(\pi_i),\, \chi_2(q_2,\, \check{q}_2)),
 \label{ch03:eq:weight-soft}
 \end{equation}
 where $q_m = \langle q_1,\, q_2,\, t \rangle$,
@@ -500,30 +500,30 @@ $\tilde{\mathcal{A}}_{r}
 = \mathcal{T}_c \times \tilde{\mathcal{A}}_{\varphi}$, the trace of $\tau$ is
 accepted by $\tilde{\mathcal{A}}_{\varphi}$. By
 Theorem~\ref{ch03:theo:saferun},
-$\texttt{trace}(\tau) \in
-\mathcal{L}_{\omega}(\mathcal{A}^{\textup{hard}})$. Then, by
+$\operatorname{trace}(\tau) \in
+\mathcal{L}_{\omega}(\mathcal{A}_{\textup{hard}})$. Then, by
 Lemma~\ref{ch02:lem:LTL-BA},
-$\texttt{trace}(\tau) \in \texttt{Words}(\varphi^{\textup{hard}})$, which is
-equivalent to $\tau \models \varphi^{\textup{hard}}$. Hence, the resulting plan $\tau$ is safe.
+$\operatorname{trace}(\tau) \in \operatorname{Words}(\varphi_{\textup{hard}})$, which is
+equivalent to $\tau \models \varphi_{\textup{hard}}$. Hence, the resulting plan $\tau$ is safe.
 \end{proof}
 
 \rev{The accepting runs follow
 \eqref{ch02:eq:prefix-suffix} with $\gamma>0$.}
-\rev{Their cost is given by $\texttt{Cost}(R,\, \tilde{\mathcal{A}}_{r})
-\triangleq \texttt{cost}_{\tau} + \alpha \cdot \texttt{dist}_{\varphi^{\textup{soft}}}$,
+\rev{Their cost is given by $\operatorname{Cost}(R,\, \tilde{\mathcal{A}}_{r})
+\triangleq \operatorname{cost}_{\tau} + \alpha \cdot \operatorname{dist}_{\varphi_{\textup{soft}}}$,
 where the distance to the soft specification is measured by:}
 \begin{equation}
 \begin{aligned}
-&\rev{\texttt{dist}_{\varphi^{\textup{soft}}}}\rev{\triangleq
-\sum_{i=0}^{f-1}\texttt{Dist}(L_c(\pi_i),
+&\rev{\operatorname{dist}_{\varphi_{\textup{soft}}}}\rev{\triangleq
+\sum_{i=0}^{f-1}\operatorname{Dist}(L_c(\pi_i),
 \chi_2(q_i'|_{Q_2},q_{i+1}'|_{Q_2}))} \\
-&\rev{\quad+\gamma\left(\sum_{i=f}^{n-1}\texttt{Dist}(L_c(\pi_i),
+&\rev{\quad+\gamma\left(\sum_{i=f}^{n-1}\operatorname{Dist}(L_c(\pi_i),
 \chi_2(q_i'|_{Q_2},q_{i+1}'|_{Q_2}))
-+\texttt{Dist}(L_c(\pi_n),\chi_2(q_n'|_{Q_2},q_f'|_{Q_2}))\right),}
++\operatorname{Dist}(L_c(\pi_n),\chi_2(q_n'|_{Q_2},q_f'|_{Q_2}))\right),}
 \end{aligned}
 \label{ch03:eq:prod-cost3}
 \end{equation}
-where $\tau \triangleq R|_{\Pi}$, $\texttt{cost}_{\tau}$ is given by
+where $\tau \triangleq R|_{\Pi}$, $\operatorname{cost}_{\tau}$ is given by
 \eqref{ch03:eq:cost}, and $q_i'|_{Q_2}$ denotes the projection of the product
 state $q_i'$ onto the soft-automaton state set $Q_2$.
 
@@ -541,13 +541,13 @@ $\alpha$ and $\gamma$, $\tilde{\mathcal{A}}_{r}$ can be built explicitly or on
 the fly. Algorithm~\ref{ch02:alg:optimal} then computes
 $R_{\textup{safe}}$, and Theorem~\ref{ch03:theo:safety} guarantees that
 $\tau_{\textup{safe}}$ is valid and safe. \rev{As before, the accepting runs that are obtained by varying $\alpha$
-are compared in terms of the pair $(\texttt{cost}_{\tau},\,
-\texttt{dist}_{\varphi^{\textup{soft}}})$.
+are compared in terms of the pair $(\operatorname{cost}_{\tau},\,
+\operatorname{dist}_{\varphi_{\textup{soft}}})$.
 The selected plan is executed by Algorithm~\ref{ch02:alg:hybrid}.}
 
 \begin{lemma}\label{ch03:lem:distanceProofsafe}
 \rev{For $\gamma>0$, the condition
-$\textup{\texttt{dist}}_{\varphi^{\textup{soft}}} = 0$ implies
+$\operatorname{dist}_{\varphi_{\textup{soft}}} = 0$ implies
 $\tau_{\textup{safe}} \models \varphi$.}
 \end{lemma}
 
@@ -562,9 +562,9 @@ switches the acceptance counter to $2$ at the next step.}
 \rev{A return of the acceptance counter to $1$ requires a visit to $\mathcal{F}_2$,
 so both projected automaton runs satisfy their B\"uchi acceptance conditions.}
 \rev{Both projections start in their respective initial sets and read
-$\texttt{trace}(\tau_{\textup{safe}})$.}
+$\operatorname{trace}(\tau_{\textup{safe}})$.}
 \rev{By Lemma~\ref{ch02:lem:LTL-BA}, the plan satisfies both
-$\varphi^{\textup{hard}}$ and $\varphi^{\textup{soft}}$, hence
+$\varphi_{\textup{hard}}$ and $\varphi_{\textup{soft}}$, hence
 $\tau_{\textup{safe}}\models\varphi$.}
 \end{proof}
 

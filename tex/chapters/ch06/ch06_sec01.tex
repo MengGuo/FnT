@@ -84,8 +84,8 @@ Given $\boldsymbol{\mu} \in \overline{\boldsymbol{\mu}}$, the MDP in
 $\mathbf{R}_{\infty}$ \citep{baier2008principles}. The task satisfaction probability is
 \begin{equation}
 \label{ch06:eq:satisfy}
-\textbf{Sat}_{\mathcal{M}}^{\boldsymbol{\mu}} \triangleq
-Pr_{\mathcal{M}}^{\boldsymbol{\mu}}
+\operatorname{Sat}_{\mathcal{M}}^{\boldsymbol{\mu}} \triangleq
+\Pr_{\mathcal{M}}^{\boldsymbol{\mu}}
 \bigl(
 \{R_{\infty} \in \mathbf{R}_{\mathcal{M}}^{\boldsymbol{\mu}} \mid
 R_{\infty}|_{L} \models \varphi\}
@@ -99,7 +99,7 @@ formula.
 The outbound performance criterion is the expected mean cost:
 \begin{equation}
 \label{ch06:eq:total-cost}
-\textbf{Cost}_{\mathcal{M}}^{\boldsymbol{\mu}} \triangleq
+\operatorname{Cost}_{\mathcal{M}}^{\boldsymbol{\mu}} \triangleq
 \mathbb{E}_{\mathcal{M}}^{\boldsymbol{\mu}}
 \left[
 \limsup_{T \rightarrow \infty}
@@ -137,8 +137,8 @@ probability for
 \eqref{ch06:eq:safe-task} is
 \begin{equation}
 \label{ch06:eq:sat-return}
-\textbf{Sat}_{\mathcal{M}}^{\boldsymbol{\mu}_{\texttt{r}}} \triangleq
-Pr_{\mathcal{M}}^{\boldsymbol{\mu}_{\texttt{r}}}
+\operatorname{Sat}_{\mathcal{M}}^{\boldsymbol{\mu}_{\texttt{r}}} \triangleq
+\Pr_{\mathcal{M}}^{\boldsymbol{\mu}_{\texttt{r}}}
 \bigl(
 \{R_{\infty} \in \mathbf{R}_{\mathcal{M}}^{\boldsymbol{\mu}_{\texttt{r}}}
 \mid R_{\infty}|_{L} \models \varphi_{\texttt{r}}\}
@@ -169,7 +169,7 @@ states that are reachable with positive probability under the outbound policy. T
 recoverability at any request history is defined as
 \begin{equation}
 \label{ch06:eq:sat-return-new}
-\textbf{Safe}_{\mathcal M}^{\boldsymbol\mu_{\texttt o},
+\operatorname{Safe}_{\mathcal M}^{\boldsymbol\mu_{\texttt o},
 \boldsymbol\mu_{\texttt r}}
 \triangleq\inf_{x\in\operatorname{Reach}(\boldsymbol\mu_{\texttt o})}
 V_{\texttt r}^{\boldsymbol\mu_{\texttt r}}(x),
@@ -188,7 +188,7 @@ $\boldsymbol{\mu}_{\texttt{o}}$ is called $\chi_{\texttt{r}}$-safe if there
 exists a return policy $\boldsymbol{\mu}_{\texttt{r}}$ such that:
 \begin{equation}
 \label{ch06:eq:safe}
-\textbf{Safe}_{\mathcal{M}}^{
+\operatorname{Safe}_{\mathcal{M}}^{
 \boldsymbol{\mu}_{\texttt{o}},\boldsymbol{\mu}_{\texttt{r}}
 }
 \geq \chi_{\texttt{r}},
@@ -214,10 +214,10 @@ $\boldsymbol{\mu}_{\texttt{r}}$ such that
 \in \overline{\boldsymbol{\mu}}
 }
 \quad
-&\textbf{Cost}_{\mathcal{M}}^{\boldsymbol{\mu}_{\texttt{o}}}, \\
+&\operatorname{Cost}_{\mathcal{M}}^{\boldsymbol{\mu}_{\texttt{o}}}, \\
 \text{s.t.}\quad
-&\textbf{Sat}_{\mathcal{M}}^{\boldsymbol{\mu}_{\texttt{o}}}
-\geq \chi_{\texttt{o}}, \; \textbf{Safe}_{\mathcal{M}}^{
+&\operatorname{Sat}_{\mathcal{M}}^{\boldsymbol{\mu}_{\texttt{o}}}
+\geq \chi_{\texttt{o}}, \; \operatorname{Safe}_{\mathcal{M}}^{
 \boldsymbol{\mu}_{\texttt{o}},\boldsymbol{\mu}_{\texttt{r}}
 }
 \geq \chi_{\texttt{r}},
@@ -420,7 +420,7 @@ continuation condition.
 For an outbound policy with the accepting continuation just specified,
 \begin{equation}
 \label{ch06:eq:theo-sat-bound}
-\textbf{Sat}_{\mathcal M}^{\boldsymbol\mu_{\texttt o}}
+\operatorname{Sat}_{\mathcal M}^{\boldsymbol\mu_{\texttt o}}
 =\Pr_{\mathcal P_{\texttt o}}^{\boldsymbol\pi_{\texttt o}}
 (\tau_{\texttt o}<\infty),
 \end{equation}
@@ -440,7 +440,7 @@ If the return policy attains the maximal reachability values from every return p
 state and follows an accepting continuation after entry, then
 \begin{equation}
 \label{ch06:eq:theo-safe-bound}
-\textbf{Safe}_{\mathcal M}^{\boldsymbol\mu_{\texttt o},
+\operatorname{Safe}_{\mathcal M}^{\boldsymbol\mu_{\texttt o},
 \boldsymbol\mu_{\texttt r}^{\star}}
 =\inf_{x\in\operatorname{Reach}(\boldsymbol\mu_{\texttt o})}
 v_{\texttt r}^{\star}(\langle x,q_{\texttt r}^0\rangle),
@@ -481,9 +481,9 @@ The outbound policy is obtained from
 \label{ch06:eq:new-problem}
 \begin{aligned}
 \min_{\boldsymbol\pi_{\texttt o}}\quad
-&\textbf{Cost}_{\mathcal P_{\texttt o}}^{\boldsymbol\pi_{\texttt o}},\\
+&\operatorname{Cost}_{\mathcal P_{\texttt o}}^{\boldsymbol\pi_{\texttt o}},\\
 \text{s.t.}\quad
-&\Pr^{\boldsymbol\pi_{\texttt o}}(\tau_{\texttt o}<\infty)
+&\Pr_{\mathcal P_{\texttt o}}^{\boldsymbol\pi_{\texttt o}}(\tau_{\texttt o}<\infty)
 \ge\chi_{\texttt o},\\
 &v_{\texttt r}^{\star}(\langle x,q_{\texttt r}^0\rangle)
 \ge\chi_{\texttt r},\quad
@@ -496,7 +496,7 @@ states satisfying that inequality and removing actions with positive
 probability of leaving the subset. If the initial state is excluded, the
 instance is infeasible under this recoverability requirement.
 The outbound product and its AMECs are constructed after this restriction.
-The reachability computation and the synthesis of the prefix/suffix policies for the
+The reachability computation and the synthesis of the prefix and suffix policies for the
 mean cost can then be formulated as the standard linear programs for finite
 MDPs~\citep{altman1999constrained,bertsekas1991analysis,
 guo2018probabilistic,ding2014optimal}. The suffix policy for the mean cost must remain
@@ -786,11 +786,11 @@ parts are obtained from the constrained optimization below:
 \boldsymbol{\pi}'_{\textup{\texttt{o}},\texttt{suf}}
 }
 \quad
-&\textbf{Cost}_{\mathcal{P}'_{\textup{\texttt{o}}}}^{
+&\operatorname{Cost}_{\mathcal{P}'_{\textup{\texttt{o}}}}^{
 \boldsymbol{\pi}'_{\textup{\texttt{o}},\texttt{suf}}},
 \label{ch06:eq:abstract-prod-task-lp-objective} \\
 \text{s.t.}\quad
-&\textbf{Sat}_{\mathcal{P}'_{\textup{\texttt{o}}}}^{
+&\operatorname{Sat}_{\mathcal{P}'_{\textup{\texttt{o}}}}^{
 \boldsymbol{\pi}'_{\textup{\texttt{o}},\texttt{pre}}}
 \geq \chi_{\texttt{o}},
 \label{ch06:eq:abstract-prod-task-lp-condition}

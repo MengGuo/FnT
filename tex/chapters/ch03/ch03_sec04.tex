@@ -76,7 +76,7 @@ delivered, but they do not prescribe which helper identities must provide the
 assisting actions. Those helper identities are selected online through
 \eqref{ch03:request}, \eqref{ch03:eq:reply}, \eqref{ch03:integer}, and
 \eqref{ch03:eq:confirm}. Thus the LTL layer constrains the required temporal
-ordering, while the dependence map $\texttt{Depd}_i$ and the communication
+ordering, while the dependence map $\operatorname{Depd}_i$ and the communication
 protocol determine the concrete collaborators during execution.
 
 \begin{figure}[t!]
@@ -109,7 +109,7 @@ average number of executed actions is $7.5$ per robot, and the overall
 execution rate is approximately $150/156.2 \approx 0.96$ actions per second.
 Moreover, the ratio $64/46 \approx 1.39$ indicates that a collaborative action
 requires more than one assisting action on average, which is consistent with the
-action-level dependency relation introduced through $\texttt{Depd}_i$ in
+action-level dependency relation introduced through $\operatorname{Depd}_i$ in
 Section~\ref{ch03:sec:collaborative}.
 Figure~\ref{ch03:fig:case_execution_snapshots} shows three representative
 execution snapshots at $t=31.2\,\mathrm{s}$, $t=93.7\,\mathrm{s}$, and
@@ -206,7 +206,7 @@ constructs products only at the single-robot level, where typical local product
 automata are on the order of $10^5$ states and the reference implementation
 synthesizes a local initial policy in about $2\,\mathrm{s}$ on average. Online
 coordination is then restricted to the requesting action: the assignment problem
-has $|\mathcal{N}_i|\,|\texttt{Depd}_i(\sigma_m)|$ binary variables for a local
+has $|\mathcal{N}_i|\,|\operatorname{Depd}_i(\sigma_m)|$ binary variables for a local
 request, and only the affected plan segment is delayed or revised when the
 request cannot be confirmed. This explains the event-driven message bursts in
 Figure~\ref{ch03:fig:case_messages_over_time}: the expensive global product is

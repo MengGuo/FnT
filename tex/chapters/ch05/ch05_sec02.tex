@@ -39,10 +39,10 @@ workspace mobility. These support simultaneous localization and mapping (SLAM).
 Each robot supports SLAM with collision avoidance:
 \begin{equation}
 \bigl(M_i^+,\, p_i^+,\, \boldsymbol{\tau}_i\bigr) \triangleq
-\texttt{SLAM}\bigl(p_i,\, p_{\texttt{g}},\, M_i,\, \mathcal{A}\bigr),
+\operatorname{SLAM}\bigl(p_i,\, p_{\texttt{g}},\, M_i,\, \mathcal{A}\bigr),
 \label{ch05:eq:slam}
 \end{equation}
-where $\texttt{SLAM}(\cdot)$ is a generic SLAM module, $M_i(t) \subset
+where $\operatorname{SLAM}(\cdot)$ is a generic SLAM module, $M_i(t) \subset
 \mathcal{A}$ is the local map of robot $i$ at time $t \geq 0$,
 $p_i(t) \in M_i(t)$ is the pose of robot $i$, $p_{\texttt{g}} \in M_i(t)$ is a
 goal pose in the current local map, $\boldsymbol{\tau}_i \subset M_i(t)$ is a
@@ -70,14 +70,14 @@ such as ad-hoc networks, UWB, radio, or 5G-based links
 Two communicating entities $x, y \in \mathcal{N} \cup \{\texttt{h}\}$ can
 exchange data at time $t > 0$ if the \emph{communication quality exceeds a threshold}, i.e.,
 \begin{equation}
-\bigl(D_x^+,\, D_y^+\bigr) \triangleq \texttt{Com}(D_x, D_y),
-\quad \text{if } \texttt{Qual}(p_x, p_y, \mathcal{A}) > \underline{\delta},
+\bigl(D_x^+,\, D_y^+\bigr) \triangleq \operatorname{Com}(D_x, D_y),
+\quad \text{if } \operatorname{Qual}(p_x, p_y, \mathcal{A}) > \underline{\delta},
 \label{ch05:eq:com}
 \end{equation}
-where $\texttt{Com}(\cdot)$ is the communication module, $D_x(t), D_y(t) \in
+where $\operatorname{Com}(\cdot)$ is the communication module, $D_x(t), D_y(t) \in
 \mathcal{D}$ are the local data held by the two entities at time $t$,
 $\mathcal{D}$ includes map data, video streams, coordination messages, and
-online requests, $\texttt{Qual}(\cdot)$ evaluates the communication quality
+online requests, $\operatorname{Qual}(\cdot)$ evaluates the communication quality
 from the positions and the workspace geometry, and $\underline{\delta} > 0$ is
 the minimum admissible quality level.
 \end{definition}
@@ -146,12 +146,12 @@ $p_{\texttt{h}}^\star \in \mathcal{A}$. The request is fulfilled once the
 operator reaches $p_{\texttt{h}}^\star$;
 (iv) The fourth request, denoted by $\xi_4$, concerns remote access or
 tele-operation. It is written as
-$\xi_4 \triangleq (i^\star, p^\star, T_{i^\star})$, where
-$i^\star \in \mathcal{N}$ is the target robot, $p^\star \in \mathcal{A}$ is the
-required access location, and $T_{i^\star} > 0$ is the required duration. This
+$\xi_4 \triangleq (i_\star, p_\star, T_{i_\star})$, where
+$i_\star \in \mathcal{N}$ is the target robot, $p_\star \in \mathcal{A}$ is the
+required access location, and $T_{i_\star} > 0$ is the required duration. This
 request is fulfilled if a communication chain of the form
-\eqref{ch05:eq:chain} is established from the operator to robot $i^\star$ and
-maintained without interruption for duration $T_{i^\star}$.
+\eqref{ch05:eq:chain} is established from the operator to robot $i_\star$ and
+maintained without interruption for duration $T_{i_\star}$.
 
 (II) \emph{Robot-to-operator requests}.
 Any robot can issue two types of requests to the operator.
@@ -311,7 +311,7 @@ and edge attributes in $(\Sigma_{\mathcal{V}}, \Sigma_{\mathcal{E}})$, and
 $x : \mathcal{V} \rightarrow \boldsymbol{X}_{\mathcal{V}}$ is the geometric
 embedding.
 An embedded joint-wheel coordination graph is an embedded graph
-$\mathcal{G}^{\texttt{w}} \triangleq
+$\mathcal{G}_{\texttt{w}} \triangleq
 (\mathcal{V}, \mathcal{E}, \sigma, x)$ such that the vertex set is
 $\mathcal{V} \triangleq \mathcal{N} \cup \{\texttt{h}\}$ and the edge set is
 $\mathcal{E} \triangleq \mathcal{E}_{\texttt{r}} \cup
@@ -327,7 +327,7 @@ the data
 carried by them. The guarantee below requires committed time-respecting delivery routes
 that
 are retained until their replacement has been certified.} The graph
-$\mathcal{G}^{\texttt{w}}$ is maintained by distributed coordination at
+$\mathcal{G}_{\texttt{w}}$ is maintained by distributed coordination at
 intermittent events.
 
 (I) \emph{Initialization}.
@@ -428,9 +428,9 @@ The schedule of $\mathbf{c}_{ij}^{+}$ is $(t_{ij}^{+}, p_{ij}^{+})$ and must sat
 \label{ch05:eq:pairing_cond}
 t_{ij}^++\min_{\ell\in\{i,j\}}
 T_\ell^{\texttt{nav}}(p_{ij}^+,\widehat p_{\texttt h})
-\le T_{\texttt h}+\chi^\star,
+\le T_{\texttt h}+\chi_\star,
 \end{equation}
-where $\chi^\star$ is the oldest source time stamp covered by the committed delivery
+where $\chi_\star$ is the oldest source time stamp covered by the committed delivery
 route of the candidate.  The local inequality is a necessary check; the
 candidate must also preserve all of the affected reserved meetings and the affected
 delivery deadlines for each source. The planned visits to the operator are either kept
@@ -440,7 +440,7 @@ when the delivery is confirmed.
 \end{revision}
 Feasible outputs $(\tau_i^{+}, \tau_j^{+}, \mathbf{c}_{ij}^{+})$ are obtained
 by an iterative TSP-based procedure. At each iteration, a traveling-salesman
-problem is constructed over the remaining task locations in $\mathcal{F}^{-}$
+problem is constructed over the remaining task locations in $\mathcal{F}_{-}$
 together with the current terminal locations of robots $i$ and $j$. The edge
 weights are given by the corresponding navigation-time model. The TSP solution
 yields a joint visiting order $\mathbf{p}_{ij}$, from which
@@ -517,7 +517,7 @@ those deadlines, giving the claimed latency bound.
 \begin{algorithm}[t]
 \begin{revision}
 \caption{Intermittent pairwise coordination with latency constraints,
-$\texttt{IntmCoord}(\cdot)$}
+$\operatorname{IntmCoord}(\cdot)$}
 \label{ch05:alg:coordination}
 \LinesNumbered
 \KwIn{Plans, merged stamps, map, uncommitted tasks, and reserved deliveries for each source.}
@@ -532,7 +532,8 @@ Compute candidate return times by \eqref{ch05:eq:estret}.\;
   exists.}
 Reserve the feasible return as a fallback for the pair.\;
 \tcc{Meeting candidates}
-Generate candidate sequences for the remaining tasks and a meeting through $\texttt{TSP-Path}$ and $\texttt{SelComm}$.\;
+Generate candidate task sequences with a heuristic for the traveling salesman
+path problem and choose a candidate meeting location.\;
 \tcc{Delivery checks}
 \While{the local meeting inequality or an affected delivery route fails verification}{
   \lIf{no uncommitted task remains}{\Return the certified fallback.}
@@ -566,7 +567,7 @@ immediately. Instead, using robot $i$'s most recent knowledge of robot $k$'s
 plan $\Gamma_k$, robot $i$ computes a bypass schedule that directly connects
 $(i,k)$ through
 $\widehat{\Gamma}_i,\ \widehat{\Gamma}_k,\ \mathbf{c}_{ik}
-= \texttt{IntmCoord}(\Gamma_i,\Gamma_k)$,
+= \operatorname{IntmCoord}(\Gamma_i,\Gamma_k)$,
 and updates the edge embeddings by removing $(i,j)$ and inserting $(i,k)$, that
 is,
 $\sigma_{\mathcal{E}}(i,j) \leftarrow \emptyset,
@@ -589,14 +590,14 @@ robot $m$ on the wheel. First, robots $m$ and $j$ execute pairwise coordination
 at the operator location in order to synchronize plans and schedule the next
 event as
 $\widehat{\Gamma}_m,\ \widehat{\Gamma}_j,\ \mathbf{c}_{mj}
-= \texttt{IntmCoord}(\Gamma_m,\Gamma_j)$.
+= \operatorname{IntmCoord}(\Gamma_m,\Gamma_j)$.
 The edge embeddings are then updated by replacing the successor edge $(m,\ell)$
 with $(m,j)$, that is,
 $\sigma_{\mathcal{E}}(m,\ell) \leftarrow \emptyset,
 \sigma_{\mathcal{E}}(m,j) \leftarrow (t_{mj}, p_{mj})$,
 where $(t_{mj}, p_{mj})$ is taken from the event $\mathbf{c}_{mj}$. Second,
 robot $j$ meets robot $\ell$ in order to establish the new successor relation
-through $\texttt{IntmCoord}(\Gamma_j,\Gamma_{\ell})$, and the edge embedding
+through $\operatorname{IntmCoord}(\Gamma_j,\Gamma_{\ell})$, and the edge embedding
 $\sigma_{\mathcal{E}}(j,\ell) \leftarrow (t_{j\ell}, p_{j\ell})$ is added.
 This two-step reinsertion prevents inconsistent topology updates and restores a
 valid wheel graph.

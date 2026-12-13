@@ -14,19 +14,6 @@ structure online and updates only the portion affected by new missions, using
 R-poset products, receding-horizon replanning, and request-driven updates.
 
 
-%==============================
-%==============================
-\begin{revision}
-The operations on R-posets below require guards that can be represented by exclusion
-sets, as specified in
-Definition~\ref{ch04:def:subtasks}. They generate possible schedules for the remaining
-tasks. Before adoption,
-the fixed executed prefix followed by the proposed timed continuation is
-checked on every applicable mission automaton. A failed check rejects the candidate;
-guards outside the set representation remain
-unapproximated in the full automaton.
-\end{revision}
-
 \subsection{Online product of R-posets}
 \label{ch04:subsec:online_poset_product}
 
@@ -52,27 +39,25 @@ the empty word.
 Given an executed finite word $w_0$, the product set of R-posets $P_1$ and $P_2$ is
 \begin{equation}
 \label{ch04:eq:product_of_r_posets}
-\mathcal{P}^{r} \triangleq P_1 \otimes_{w_0} P_2,
+\mathcal{P}_{r} \triangleq P_1 \otimes_{w_0} P_2,
 \end{equation}
 \rev{where the product is required to satisfy both preservation conditions:}
 (I) if $w_0w \in L(P_1)$ and $w \in L(P_2)$, then
-$w_0w \in \bigcup_{P' \in \mathcal{P}^{r}} L(P')$;
-(II) if $w_0w \in L(P')$ for some $P' \in \mathcal{P}^{r}$, then
+$w_0w \in \bigcup_{P' \in \mathcal{P}_{r}} L(P')$;
+(II) if $w_0w \in L(P')$ for some $P' \in \mathcal{P}_{r}$, then
 $w_0w \in L(P_1)$ and $w \in L(P_2)$.
 \end{definition}
 
-\rev{Definition~\ref{ch04:def:product_of_r_posets} specifies the intended
-preservation property for proposed schedules for the remaining tasks. The constructive
-heuristic below is followed by the trace check on the original
-automaton.} The construction has two stages: subtask composition and partial-
-relation calculation.
+\rev{The above definition specifies the preservation property
+  for the proposed schedules of the remaining tasks.
+  The construction has two stages: subtask composition and partial-relation calculation.}
 
 (I) \emph{Composition of subtasks}.
 The first stage generates candidate subtask sets satisfying both $\Omega_1$ and
 $\Omega_2$. For two subtasks
-$\omega'=(j,\sigma',{\sigma'}^{s})$ and
-$\omega=(i,\sigma,\sigma^{s})$, write $\omega' \models \omega$ if
-$\sigma \subseteq \sigma'$ and $\sigma^{s}\subseteq {\sigma'}^{s}$. This means
+$\omega'=(j,\sigma',{\sigma'}_{s})$ and
+$\omega=(i,\sigma,\sigma_{s})$, write $\omega' \models \omega$ if
+$\sigma \subseteq \sigma'$ and $\sigma_{s}\subseteq {\sigma'}_{s}$. This means
 that $\omega'$ satisfies all action and self-loop requirements of $\omega$.
 The construction starts from $\Omega' \triangleq \Omega_1$. Then $\Omega'$
 trivially satisfies $\Omega_1$. A partial mapping
@@ -136,7 +121,7 @@ present in one of the original R-posets. For each subtask
 $\omega_i=(i,\sigma_i,\sigma_i^s)\in\Omega'$, let $\omega_i^1$ denote the
 subtask of $\Omega_1$ represented by $\omega_i$ whenever such a source exists,
 and let $\omega_i^2 \triangleq M_{\Omega}^{-1}(\omega_i)$ whenever
-$\omega_i \in \texttt{ran}(M_{\Omega})$. The newly induced successors of
+$\omega_i \in \operatorname{ran}(M_{\Omega})$. The newly induced successors of
 $\omega_i$ relative to $P_1$ and $P_2$ are then collected by:
 \begin{equation}
 \color{blue}
@@ -198,14 +183,14 @@ For subtasks unordered in $\preceq$, map the opposition sets of $P_2$ into $\Ome
 \neq \triangleq
 \neq_1 \cup
 \Bigl\{
-\{M_{\Omega}(\omega)\mid \omega\in\widehat{\Omega}^2\}
+\{M_{\Omega}(\omega)\mid \omega\in\widehat{\Omega}_2\}
 \ \Big|\
-\widehat{\Omega}^2\in\neq_2
+\widehat{\Omega}_2\in\neq_2
 \Bigr\},
 \end{equation}
 where the resulting product R-poset
 $P' \triangleq (\Omega',\preceq,\neq)$ is then added to the product set
-$\mathcal{P}^{r}$.
+$\mathcal{P}_{r}$.
 
 The two-stage construction is anytime: it may stop after the first feasible
 product R-poset or continue until the queue or time budget is exhausted. Repeating
@@ -227,7 +212,7 @@ preserving the executed prefix.
 
 After decomposition, team instantiation, and local coordination, the resulting
 plans are executed online. Let
-$\overline{\mathcal{N}}=\{\mathcal{N}_1,\cdots,\mathcal{N}_{K^\star}\}$ be the
+$\overline{\mathcal{N}}=\{\mathcal{N}_1,\cdots,\mathcal{N}_{K_\star}\}$ be the
 current team formation, and let
 $\Gamma_k=(\omega_k^1,\omega_k^2,\cdots,\omega_k^{L_k})$ be the task sequence
 assigned to team $\mathcal{N}_k$. For each team, the corresponding robot-level
@@ -263,15 +248,15 @@ deferred, which keeps each update finite. Replanning is triggered by sufficient
 progress, new missions, or infeasibility caused by failure or resource loss, and
 uses the current system state. The candidate pool contains assigned-but-not-
 started tasks, unassigned tasks, and newly introduced tasks; tasks already under
-execution are excluded by non-preemption. Let $\Omega^{\mathrm{ns}}$,
-$\Omega^{\mathrm{ua}}$, and $\Omega^{\mathrm{new}}$ denote these three sets. The
+execution are excluded by non-preemption. Let $\Omega_{\mathrm{ns}}$,
+$\Omega_{\mathrm{ua}}$, and $\Omega_{\mathrm{new}}$ denote these three sets. The
 replanning pool is then given by:
 \begin{equation}
 \label{ch04:eq:replanning_pool}
-\Omega^{\mathrm{rh}} \triangleq
-\Omega^{\mathrm{ns}} \cup
-\Omega^{\mathrm{ua}} \cup
-\Omega^{\mathrm{new}},
+\Omega_{\mathrm{rh}} \triangleq
+\Omega_{\mathrm{ns}} \cup
+\Omega_{\mathrm{ua}} \cup
+\Omega_{\mathrm{new}},
 \end{equation}
 where only tasks in \eqref{ch04:eq:replanning_pool} are reconsidered in the
 next assignment cycle.

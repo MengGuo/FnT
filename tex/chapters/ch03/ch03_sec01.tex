@@ -180,7 +180,7 @@ automaton are carried forward to the next iteration.}
       $\tilde{\mathcal{A}}_{r,i}^{0}$, $x_i(t)$, $\gamma>0$}}
 \KwOut{\rev{$R_i^t$, $\tau_i^t$, $\Upsilon_i^t$, $T_i$}}
 
-\rev{$R_i^0 = \texttt{OptRun}(\tilde{\mathcal{A}}_{r,i}^{0},Q'_{i,0},\gamma)$}\;
+\rev{$R_i^0 = \operatorname{OptRun}(\tilde{\mathcal{A}}_{r,i}^{0},Q'_{i,0},\gamma)$}\;
 $q'_{i,\textup{cur}} = q'_{i,\textup{next}} = R_{i,[\textup{pre},1]}^0$;
   $\pi_{i,\textup{next}} = q'_{i,\textup{next}}|_{\Pi_i}$\;
 $R_{i,\textup{past}} = [\,]$, $\tau_{i,\textup{past}} = [\,]$; $\Upsilon_i^0 = 0$, $T_i =
@@ -196,35 +196,35 @@ $R_{i,\textup{past}} = [\,]$, $\tau_{i,\textup{past}} = [\,]$; $\Upsilon_i^0 = 0
   $\textbf{Request}_{j,i}^{t_0}$, and incoming
   $\textbf{Reply}_{h,i}^t$\;
 
-  $\textbf{Reply}_{i,j}^t = \texttt{TranKnow}(\textbf{Sense}_i^t,\, \mathcal{S}_i^t)$;
+  $\textbf{Reply}_{i,j}^t = \operatorname{TranKnow}(\textbf{Sense}_i^t,\, \mathcal{S}_i^t)$;
     send $\textbf{Reply}_{i,j}^t$ to reachable subscribers $j$\;
 
   \rev{$(\mathcal{T}_i^{t^+},\, \widetilde{\Pi}_i^t,\, \widehat{\Pi}_i^t) =
-  \texttt{UpdateT}(\mathcal{T}_i^t,\,
+  \operatorname{UpdateT}(\mathcal{T}_i^t,\,
   \textbf{Sense}_i^t,\, \textbf{Reply}_{h,i}^t)$}\;
 
   $\tilde{\mathcal{A}}_{r,i}^{t^+} =
-  \texttt{AdjProd}(\mathcal{T}_i^{t^+},\, \widehat{\Pi}_i^t,\,
+  \operatorname{AdjProd}(\mathcal{T}_i^{t^+},\, \widehat{\Pi}_i^t,\,
   \tilde{\mathcal{A}}_{\varphi_i})$\;
 
   $(\aleph_i^t,\, \Xi_i^t) =
-  \texttt{ValidRun}(\tilde{\mathcal{A}}_{r,i}^{t^+},\, R_i^t,\,
+  \operatorname{ValidRun}(\tilde{\mathcal{A}}_{r,i}^{t^+},\, R_i^t,\,
   \widetilde{\Pi}_i^t)$\;
 
   $\Upsilon_i^t = \Upsilon_i^t + |\widehat{\Pi}_i^t|$; $Q'_{i,\tau_{\textup{past}}} =
-    \texttt{CorProd}(\tilde{\mathcal{A}}_{r,i}^{t^+},\, \tau_{i,\textup{past}})$\;
+    \operatorname{CorProd}(\tilde{\mathcal{A}}_{r,i}^{t^+},\, \tau_{i,\textup{past}})$\;
 
 \tcc{\rev{Plan revision}}
   \If{$\Upsilon_i^t \geq N_i^{\textup{call}}$ or
       $t - T_i \geq T_i^{\textup{call}}$}{
     \rev{$R_i^{t^+} =
-    \texttt{OptRun}(\tilde{\mathcal{A}}_{r,i}^{t^+},\,
+    \operatorname{OptRun}(\tilde{\mathcal{A}}_{r,i}^{t^+},\,
     Q'_{i,\tau_{\textup{past}}},\gamma)$}\;
     $\Upsilon_i^t = 0$, $T_i = t$\;
   }
   \ElseIf{$\aleph_i^t \neq \emptyset$ or $\Xi_i^t \neq \emptyset$}{
     \rev{$R_i^{t^+} =
-    \texttt{Revise}(\Xi_i^t,\, \aleph_i^t,\, R_i^t,\,
+    \operatorname{Revise}(\Xi_i^t,\, \aleph_i^t,\, R_i^t,\,
     \tilde{\mathcal{A}}_{r,i}^{t^+},\, Q'_{i,\tau_{\textup{past}}},\gamma)$}\;
   }
   \lElse{$R_i^{t^+} = R_i^t$}
@@ -236,7 +236,7 @@ $R_{i,\textup{past}} = [\,]$, $\tau_{i,\textup{past}} = [\,]$; $\Upsilon_i^0 = 0
     $\tau_{i,\textup{past}} = \tau_{i,\textup{past}} + q'_{i,\textup{next}}|_{\Pi_i}$;
       $R_{i,\textup{past}} = R_{i,\textup{past}} + q'_{i,\textup{next}}$\;
     $q'_{i,\textup{next}} =
-    \texttt{NextGoal}(q'_{i,\textup{cur}},\, R_i^{t^+})$\;
+    \operatorname{NextGoal}(q'_{i,\textup{cur}},\, R_i^{t^+})$\;
   }
 
   \rev{$\mathcal{T}_i^t \leftarrow \mathcal{T}_i^{t^+}$,

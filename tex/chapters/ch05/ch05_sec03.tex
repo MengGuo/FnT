@@ -36,63 +36,63 @@ topology-preserving from topology-changing realization modes.
 \label{ch05:subsubsec:request_problem}
 
 For each request \(\xi\), let
-\(\widehat{\mathcal{G}}^{\xi}\) denote the family of candidate
+\(\widehat{\mathcal{G}}_{\xi}\) denote the family of candidate
 embedded topologies that satisfy the requested robot-role structure
 and the required communication pattern. Given the current wheel
-backbone \(\mathcal{G}^{\texttt{w}}\), the task is to determine a
-resized backbone \(\mathcal{G}^{\texttt{w}'}\), a selected target
-topology \(\mathcal{G}^{\xi}\in\widehat{\mathcal{G}}^{\xi}\), a
-detachment schedule \(\widehat{\pi}^{\xi}\), and a role assignment
-\(\Pi^{\xi}\). The purpose of this topology-matching step is to convert
+backbone \(\mathcal{G}_{\texttt{w}}\), the task is to determine a
+resized backbone \(\mathcal{G}_{\texttt{w}'}\), a selected target
+topology \(\mathcal{G}_{\xi}\in\widehat{\mathcal{G}}_{\xi}\), a
+detachment schedule \(\widehat{\pi}_{\xi}\), and a role assignment
+\(\Pi_{\xi}\). The purpose of this topology-matching step is to convert
 a temporal request into an executable topology transition whose cost
 balances backbone reconfiguration and request-realization time.
 \begin{revision}
-The detachment schedule is \(\widehat{\pi}^{\xi}\triangleq
-\{\pi_r^{\xi}\}_{r\in\mathcal{N}^{\xi}}\),
-where \(\mathcal{N}^{\xi}\) is the set of robots detached from
-\(\mathcal{G}^{\texttt{w}}\) to realize \(\mathcal{G}^{\xi}\).
+The detachment schedule is \(\widehat{\pi}_{\xi}\triangleq
+\{\pi_r^{\xi}\}_{r\in\mathcal{N}_{\xi}}\),
+where \(\mathcal{N}_{\xi}\) is the set of robots detached from
+\(\mathcal{G}_{\texttt{w}}\) to realize \(\mathcal{G}_{\xi}\).
 The event \(\pi_r^{\xi}\triangleq(r,t_r,p_r)\) gives the time \(t_r\) and
 location \(p_r\) at which robot \(r\) leaves the backbone.
-The assignment \(\Pi^{\xi}\) maps each detached robot to its role location
-in \(\mathcal{G}^{\xi}\).
+The assignment \(\Pi_{\xi}\) maps each detached robot to its role location
+in \(\mathcal{G}_{\xi}\).
 \end{revision}
 The realization cost is defined by:
 \begin{equation}
 \label{ch05:eq:match_objective}
-J^{\xi}\triangleq
-T^{\texttt{trs}}\!\left(
-\mathcal{G}^{\texttt{w}},\mathcal{G}^{\texttt{w}'}
+J_{\xi}\triangleq
+T_{\texttt{trs}}\!\left(
+\mathcal{G}_{\texttt{w}},\mathcal{G}_{\texttt{w}'}
 \right)
 +
 w_{\texttt{n}}
-\max_{r\in\mathcal{N}^{\xi}}
+\max_{r\in\mathcal{N}_{\xi}}
 \left\{
-T_r^{\texttt{nav}}(\pi_r^{\xi},\Pi^{\xi})
+T_r^{\texttt{nav}}(\pi_r^{\xi},\Pi_{\xi})
 \right\},
 \end{equation}
-where \(T^{\texttt{trs}}(
-\mathcal{G}^{\texttt{w}},\mathcal{G}^{\texttt{w}'})\) is the time
+where \(T_{\texttt{trs}}(
+\mathcal{G}_{\texttt{w}},\mathcal{G}_{\texttt{w}'})\) is the time
 required to resize the wheel backbone,
-\(T_r^{\texttt{nav}}(\pi_r^{\xi},\Pi^{\xi})\) is the time needed by
+\(T_r^{\texttt{nav}}(\pi_r^{\xi},\Pi_{\xi})\) is the time needed by
 robot \(r\) to execute its detach event and reach the assigned role,
 and \(w_{\texttt{n}}>0\) weights backbone resizing against request
 realization.
 The topology-instantiation problem is therefore to minimize
 \eqref{ch05:eq:match_objective} over all admissible candidates in
-\(\widehat{\mathcal{G}}^{\xi}\).
+\(\widehat{\mathcal{G}}_{\xi}\).
 
 \begin{problem}
 \label{ch05:prob:topology_matching}
-Given the current wheel backbone \(\mathcal{G}^{\texttt{w}}\) and
-the candidate family \(\widehat{\mathcal{G}}^{\xi}\) associated
+Given the current wheel backbone \(\mathcal{G}_{\texttt{w}}\) and
+the candidate family \(\widehat{\mathcal{G}}_{\xi}\) associated
 with request \(\xi\), determine the topology matching procedure:
 \begin{equation}
 \label{ch05:eq:single_topologymatch}
 \left(
-\mathcal{G}^{\texttt{w}'},\mathcal{G}^{\xi},
-\widehat{\pi}^{\xi},\Pi^{\xi}
-\right)\triangleq \texttt{TopologyMatch}\!\left(
-\mathcal{G}^{\texttt{w}},\widehat{\mathcal{G}}^{\xi},\xi
+\mathcal{G}_{\texttt{w}'},\mathcal{G}_{\xi},
+\widehat{\pi}_{\xi},\Pi_{\xi}
+\right)\triangleq \operatorname{TopologyMatch}\!\left(
+\mathcal{G}_{\texttt{w}},\widehat{\mathcal{G}}_{\xi},\xi
 \right),
 \end{equation}
 \rev{where the returned transition that is consistent with the request minimizes
@@ -102,48 +102,48 @@ with request \(\xi\), determine the topology matching procedure:
 %==============================
 \begin{algorithm}[t!]
 \caption{Request-consistent topology instantiation
-\(\texttt{TopologyMatch}(\cdot)\)}
+\(\operatorname{TopologyMatch}(\cdot)\)}
 \label{ch05:alg:topologymatch}
 \LinesNumbered
 \SetKwInOut{Input}{Input}
 \SetKwInOut{Output}{Output}
 
-\Input{\(\mathcal{G}^{\texttt{w}}\), request \(\xi\), candidate
-family \(\widehat{\mathcal{G}}^{\xi}\), weight \(w_{\texttt{n}}\)}
-\Output{\(\mathcal{G}^{\texttt{w}'}\), \(\mathcal{G}^{\xi}\),
-\(\widehat{\pi}^{\xi}\), \(\Pi^{\xi}\)}
+\Input{\(\mathcal{G}_{\texttt{w}}\), request \(\xi\), candidate
+family \(\widehat{\mathcal{G}}_{\xi}\), weight \(w_{\texttt{n}}\)}
+\Output{\(\mathcal{G}_{\texttt{w}'}\), \(\mathcal{G}_{\xi}\),
+\(\widehat{\pi}_{\xi}\), \(\Pi_{\xi}\)}
 
-Extract \(\mathcal{C}^{+}\) from the local plans associated with
-\(\mathcal{G}^{\texttt{w}}\)\;
-Initialize \(J^\star\leftarrow +\infty\); Choose an initial candidate
-  \(\mathcal{G}_{1}^{\xi}\in\widehat{\mathcal{G}}^{\xi}\)\;
+Extract \(\mathcal{C}_{+}\) from the local plans associated with
+\(\mathcal{G}_{\texttt{w}}\)\;
+Initialize \(J_\star\leftarrow +\infty\); Choose an initial candidate
+  \(\mathcal{G}_{1}^{\xi}\in\widehat{\mathcal{G}}_{\xi}\)\;
 
 \tcc{\rev{Topology candidates}}
-\For{\(q=1,2,\cdots,|\widehat{\mathcal{G}}^{\xi}|\)}{
-  Extract \(\mathcal{N}^{\xi}\) and \(\mathbf{p}_0^{\xi}\) from \(\mathcal{G}_{q}^{\xi}\);
-    \(\mathcal{G}^{\texttt{w}'}\leftarrow \mathcal{G}^{\texttt{w}}[
-    \mathcal{N}^{\texttt{w}}\setminus\mathcal{N}^{\xi}]\)\;
+\For{\(q=1,2,\cdots,|\widehat{\mathcal{G}}_{\xi}|\)}{
+  Extract \(\mathcal{N}_{\xi}\) and \(\mathbf{p}_0^{\xi}\) from \(\mathcal{G}_{q}^{\xi}\);
+    \(\mathcal{G}_{\texttt{w}'}\leftarrow \mathcal{G}_{\texttt{w}}[
+    \mathcal{N}_{\texttt{w}}\setminus\mathcal{N}_{\xi}]\)\;
 
   \tcc{\rev{Detachment schedule}}
   \(\left(
-  T^{\texttt{trs}}(
-  \mathcal{G}^{\texttt{w}},\mathcal{G}^{\texttt{w}'}),
-  \widehat{\pi}^{\xi}
+  T_{\texttt{trs}}(
+  \mathcal{G}_{\texttt{w}},\mathcal{G}_{\texttt{w}'}),
+  \widehat{\pi}_{\xi}
   \right)
   \leftarrow
-  \texttt{MultiDetach}(
-  \mathcal{G}^{\texttt{w}},\mathcal{N}^{\xi})\) by
+  \operatorname{MultiDetach}(
+  \mathcal{G}_{\texttt{w}},\mathcal{N}_{\xi})\) by
   \eqref{ch05:eq:topologymatch_trs}\;
 
   \tcc{\rev{Role assignment}}
   \If{a feasible detachment schedule is returned}{
-    \(\Pi^{\xi}\leftarrow \texttt{LBAP}(
-      \mathcal{N}^{\xi},\mathbf{p}_0^{\xi},\widehat{\pi}^{\xi})\) by
-      \eqref{ch05:eq:role_assignment}; Evaluate \(J^{\xi}\) by
+    \(\Pi_{\xi}\leftarrow \operatorname{LBAP}(
+      \mathcal{N}_{\xi},\mathbf{p}_0^{\xi},\widehat{\pi}_{\xi})\) by
+      \eqref{ch05:eq:role_assignment}; Evaluate \(J_{\xi}\) by
       \eqref{ch05:eq:match_objective}\;
 
-    \lIf{\(J^{\xi}<J^\star\)}{Store the current solution and set \(J^\star\leftarrow
-      J^{\xi}\)}
+    \lIf{\(J_{\xi}<J_\star\)}{Store the current solution and set \(J_\star\leftarrow
+      J_{\xi}\)}
   }
 
   \lIf{unevaluated candidates remain}{Select the next candidate by
@@ -158,79 +158,79 @@ Initialize \(J^\star\leftarrow +\infty\); Choose an initial candidate
 \subsubsection{Optimization of topology instantiation}
 \label{ch05:subsubsec:request_optimization}
 
-For a candidate family \(\widehat{\mathcal{G}}^{\xi}\), the procedure evaluates
+For a candidate family \(\widehat{\mathcal{G}}_{\xi}\), the procedure evaluates
 feasible backbone-resizing schedules, assigns detached robots to target roles,
 and returns the candidate minimizing \eqref{ch05:eq:match_objective}.
 Consider a candidate
-\(\mathcal{G}^{\xi}\in\widehat{\mathcal{G}}^{\xi}\). Let
-\(\mathcal{N}^{\xi}\) be the robots assigned to this target topology.
-Removing \(\mathcal{N}^{\xi}\) from the current wheel backbone
-\(\mathcal{G}^{\texttt{w}}\) yields the resized backbone
-\(\mathcal{G}^{\texttt{w}'}\). The detachment routine in
+\(\mathcal{G}_{\xi}\in\widehat{\mathcal{G}}_{\xi}\). Let
+\(\mathcal{N}_{\xi}\) be the robots assigned to this target topology.
+Removing \(\mathcal{N}_{\xi}\) from the current wheel backbone
+\(\mathcal{G}_{\texttt{w}}\) yields the resized backbone
+\(\mathcal{G}_{\texttt{w}'}\). The detachment routine in
 Section~\ref{ch05:subsec:spread} is then invoked to compute a feasible
 timed schedule:
 \begin{equation}
 \label{ch05:eq:topologymatch_trs}
 \left(
-T^{\texttt{trs}}\!\left(
-\mathcal{G}^{\texttt{w}},\mathcal{G}^{\texttt{w}'}
+T_{\texttt{trs}}\!\left(
+\mathcal{G}_{\texttt{w}},\mathcal{G}_{\texttt{w}'}
 \right),
-\widehat{\pi}^{\xi}
+\widehat{\pi}_{\xi}
 \right)
 \triangleq
-\texttt{MultiDetach}\!\left(
-\mathcal{G}^{\texttt{w}},\mathcal{N}^{\xi}
+\operatorname{MultiDetach}\!\left(
+\mathcal{G}_{\texttt{w}},\mathcal{N}_{\xi}
 \right),
 \end{equation}
-where each \(\pi_r^{\xi}\in\widehat{\pi}^{\xi}\) has the form
+where each \(\pi_r^{\xi}\in\widehat{\pi}_{\xi}\) has the form
 \(\pi_r^{\xi}\triangleq(r,t_r,p_r)\). The quantity
-\(T^{\texttt{trs}}\) is the earliest time at which the resized
-backbone \(\mathcal{G}^{\texttt{w}'}\) is fully formed and its
+\(T_{\texttt{trs}}\) is the earliest time at which the resized
+backbone \(\mathcal{G}_{\texttt{w}'}\) is fully formed and its
 embeddings have been updated through \eqref{ch05:eq:embed-update}.
 The detached robots are next assigned to the role locations of the
 selected topology. Define
 \(\mathbf{p}_0^{\xi}\triangleq
-\{p_r^{\xi}\}_{r\in\mathcal{N}^{\xi}}\) as the set of initial role
-locations in \(\mathcal{G}^{\xi}\). An assignment
-\(\Pi^{\xi}:\mathcal{N}^{\xi}\to\mathbf{p}_0^{\xi}\) induces the
+\{p_r^{\xi}\}_{r\in\mathcal{N}_{\xi}}\) as the set of initial role
+locations in \(\mathcal{G}_{\xi}\). An assignment
+\(\Pi_{\xi}:\mathcal{N}_{\xi}\to\mathbf{p}_0^{\xi}\) induces the
 bottleneck realization time
-\(\max_{r\in\mathcal{N}^{\xi}}
-\{T_r^{\texttt{nav}}(\pi_r^{\xi},\Pi^{\xi})\}\).
-Selecting \(\Pi^{\xi}\) to minimize this bottleneck yields the
+\(\max_{r\in\mathcal{N}_{\xi}}
+\{T_r^{\texttt{nav}}(\pi_r^{\xi},\Pi_{\xi})\}\).
+Selecting \(\Pi_{\xi}\) to minimize this bottleneck yields the
 unbalanced linear bottleneck assignment problem:
 \begin{equation}
 \label{ch05:eq:role_assignment}
-\Pi^{\xi}\leftarrow
-\texttt{LBAP}\!\left(
-\mathcal{N}^{\xi},\mathbf{p}_0^{\xi},\widehat{\pi}^{\xi}
+\Pi_{\xi}\leftarrow
+\operatorname{LBAP}\!\left(
+\mathcal{N}_{\xi},\mathbf{p}_0^{\xi},\widehat{\pi}_{\xi}
 \right),
 \end{equation}
 where the LBAP formulation follows~\citet{burkard2012assignment}. A
 practical implementation can be obtained from standard optimization
 packages such as OR-Tools~\citep{gor}.
 To reduce the search cost over
-\(\widehat{\mathcal{G}}^{\xi}\), the candidates are ordered by a
+\(\widehat{\mathcal{G}}_{\xi}\), the candidates are ordered by a
 best-first surrogate. After evaluating the current candidate
 \(\mathcal{G}_{q}^{\xi}\), the next candidate is selected by:
 \begin{equation}
 \label{ch05:eq:topologymatch_next_candidate}
 \mathcal{G}_{q+1}^{\xi}
 =
-\underset{
+\argmin_{
 \mathcal{G}\in
-\widehat{\mathcal{G}}^{\xi}\setminus\{\mathcal{G}_{q}^{\xi}\}
-}{\textbf{argmin}}
+\widehat{\mathcal{G}}_{\xi}\setminus\{\mathcal{G}_{q}^{\xi}\}
+}
 \Big(
-\widetilde{T}^{\texttt{trs}}(\mathcal{G},\mathcal{C}^{+})
+\widetilde{T}_{\texttt{trs}}(\mathcal{G},\mathcal{C}_{+})
 +
 w_{\texttt{n}}\,
-\widetilde{T}^{\texttt{nav}}(\mathcal{G},\mathcal{C}^{+})
+\widetilde{T}_{\texttt{nav}}(\mathcal{G},\mathcal{C}_{+})
 \Big),
 \end{equation}
-where \(\mathcal{C}^{+}\) is the set of future meeting events
+where \(\mathcal{C}_{+}\) is the set of future meeting events
 implied by the local plans \(\{\Gamma_i\}\). The quantities
-\(\widetilde{T}^{\texttt{trs}}(\mathcal{G},\mathcal{C}^{+})\) and
-\(\widetilde{T}^{\texttt{nav}}(\mathcal{G},\mathcal{C}^{+})\) are
+\(\widetilde{T}_{\texttt{trs}}(\mathcal{G},\mathcal{C}_{+})\) and
+\(\widetilde{T}_{\texttt{nav}}(\mathcal{G},\mathcal{C}_{+})\) are
 fast predictors of the backbone-transition time and the bottleneck
 realization time for candidate \(\mathcal{G}\). Thus,
 \eqref{ch05:eq:topologymatch_next_candidate} prioritizes candidates that
@@ -244,73 +244,73 @@ transition for a given candidate family, as stated below.
 \begin{lemma}
 \label{ch05:thm:topologymatch-exec-short}
 For any request \(\xi\), suppose that there exists at least one
-candidate \(\mathcal{G}^{\xi}\in\widehat{\mathcal{G}}^{\xi}\) for
+candidate \(\mathcal{G}_{\xi}\in\widehat{\mathcal{G}}_{\xi}\) for
 which \eqref{ch05:eq:topologymatch_trs} returns a feasible detachment
-schedule for the corresponding robot set \(\mathcal{N}^{\xi}\). Then
+schedule for the corresponding robot set \(\mathcal{N}_{\xi}\). Then
 Algorithm~\ref{ch05:alg:topologymatch} terminates in finite time and returns
-\((\mathcal{G}^{\texttt{w}'},\mathcal{G}^{\xi},
-\widehat{\pi}^{\xi},\Pi^{\xi})\) with an executable detachment transition, minimizing
+\((\mathcal{G}_{\texttt{w}'},\mathcal{G}_{\xi},
+\widehat{\pi}_{\xi},\Pi_{\xi})\) with an executable detachment transition, minimizing
 \eqref{ch05:eq:match_objective} over all candidates in
-\(\widehat{\mathcal{G}}^{\xi}\).
+\(\widehat{\mathcal{G}}_{\xi}\).
 \end{lemma}
 \begin{proof}
 The proof follows directly from the finite candidate search in
 Algorithm~\ref{ch05:alg:topologymatch} and from the construction steps in
 \eqref{ch05:eq:topologymatch_trs}, \eqref{ch05:eq:role_assignment},
 and \eqref{ch05:eq:match_objective}.
-First, the candidate family \(\widehat{\mathcal{G}}^{\xi}\) is finite
+First, the candidate family \(\widehat{\mathcal{G}}_{\xi}\) is finite
 by construction. Algorithm~\ref{ch05:alg:topologymatch} examines one unevaluated
 candidate per iteration under the search ordering rule. Hence
 the outer loop executes at most
-\(|\widehat{\mathcal{G}}^{\xi}|\) times.
+\(|\widehat{\mathcal{G}}_{\xi}|\) times.
 
-For a fixed candidate \(\mathcal{G}^{\xi}\), the corresponding robot
-set \(\mathcal{N}^{\xi}\) and role locations
+For a fixed candidate \(\mathcal{G}_{\xi}\), the corresponding robot
+set \(\mathcal{N}_{\xi}\) and role locations
 \(\mathbf{p}_0^{\xi}\) are uniquely extracted in finite time. The
-resized backbone \(\mathcal{G}^{\texttt{w}'}\) is then obtained
+resized backbone \(\mathcal{G}_{\texttt{w}'}\) is then obtained
 directly from the induced subgraph operation on
-\(\mathcal{G}^{\texttt{w}}\). Next,
-\(\texttt{MultiDetach}(\mathcal{G}^{\texttt{w}},\mathcal{N}^{\xi})\)
+\(\mathcal{G}_{\texttt{w}}\). Next,
+\(\operatorname{MultiDetach}(\mathcal{G}_{\texttt{w}},\mathcal{N}_{\xi})\)
 in \eqref{ch05:eq:topologymatch_trs} either returns infeasibility or
 returns a feasible detachment schedule
-\(\widehat{\pi}^{\xi}\) together with the corresponding transition
-time \(T^{\texttt{trs}}(
-\mathcal{G}^{\texttt{w}},\mathcal{G}^{\texttt{w}'})\). By the
+\(\widehat{\pi}_{\xi}\) together with the corresponding transition
+time \(T_{\texttt{trs}}(
+\mathcal{G}_{\texttt{w}},\mathcal{G}_{\texttt{w}'})\). By the
 detachment mechanism developed in
 Section~\ref{ch05:subsec:spread}, feasibility of this subroutine is
 equivalent to executability of the backbone-resizing transition.
 Whenever a feasible detachment schedule is returned, the subsequent
-assignment \(\Pi^{\xi}\) is obtained by solving the bottleneck
+assignment \(\Pi_{\xi}\) is obtained by solving the bottleneck
 assignment problem in \eqref{ch05:eq:role_assignment}, which is a
 finite combinatorial optimization over the finite sets
-\(\mathcal{N}^{\xi}\) and \(\mathbf{p}_0^{\xi}\). Therefore each
+\(\mathcal{N}_{\xi}\) and \(\mathbf{p}_0^{\xi}\). Therefore each
 candidate evaluation terminates in finite time.
 By assumption, there exists at least one candidate in
-\(\widehat{\mathcal{G}}^{\xi}\) for which
+\(\widehat{\mathcal{G}}_{\xi}\) for which
 \eqref{ch05:eq:topologymatch_trs} is feasible. Hence, during the finite
 search, the algorithm encounters at least one executable candidate and
-updates the incumbent cost \(J^\star\). For every feasible candidate,
-the value \(J^{\xi}\) is evaluated through
+updates the incumbent cost \(J_\star\). For every feasible candidate,
+the value \(J_{\xi}\) is evaluated through
 \eqref{ch05:eq:match_objective}, which combines the backbone
 transition time and the bottleneck navigation time induced by
-\(\Pi^{\xi}\). The algorithm stores the candidate if and only if its
+\(\Pi_{\xi}\). The algorithm stores the candidate if and only if its
 objective value is smaller than the current incumbent. Since all
-candidates in \(\widehat{\mathcal{G}}^{\xi}\) are examined in finite
+candidates in \(\widehat{\mathcal{G}}_{\xi}\) are examined in finite
 time, the final stored solution attains the minimum of
 \eqref{ch05:eq:match_objective} over all executable candidates.
 
 Finally, the returned tuple
-\((\mathcal{G}^{\texttt{w}'},\mathcal{G}^{\xi},
-\widehat{\pi}^{\xi},\Pi^{\xi})\) is executable by construction:
-\(\widehat{\pi}^{\xi}\) is a feasible detach schedule realizing the
-transition from \(\mathcal{G}^{\texttt{w}}\) to
-\(\mathcal{G}^{\texttt{w}'}\), and \(\Pi^{\xi}\) assigns each detached
+\((\mathcal{G}_{\texttt{w}'},\mathcal{G}_{\xi},
+\widehat{\pi}_{\xi},\Pi_{\xi})\) is executable by construction:
+\(\widehat{\pi}_{\xi}\) is a feasible detach schedule realizing the
+transition from \(\mathcal{G}_{\texttt{w}}\) to
+\(\mathcal{G}_{\texttt{w}'}\), and \(\Pi_{\xi}\) assigns each detached
 robot to a valid role in the selected request-consistent topology
-\(\mathcal{G}^{\xi}\). Therefore
+\(\mathcal{G}_{\xi}\). Therefore
 Algorithm~\ref{ch05:alg:topologymatch} terminates in finite time and returns
 an executable topology transition that minimizes
 \eqref{ch05:eq:match_objective} over
-\(\widehat{\mathcal{G}}^{\xi}\).
+\(\widehat{\mathcal{G}}_{\xi}\).
 \end{proof}
 
 % =========================================================
@@ -325,19 +325,19 @@ latency-bounded intermittent communication is preserved.
 
 (I) \emph{Intra-fleet communication with bounded latency.}
 For the intra-fleet exploration requests \(\xi_1\), \(\xi_2\), and
-\(\xi_5^i\), the wheel backbone \(\mathcal{G}^{\texttt{w}}\) is kept
+\(\xi_5^i\), the wheel backbone \(\mathcal{G}_{\texttt{w}}\) is kept
 and no topology instantiation is required. The base request \(\xi_1\) is
 satisfied directly by the backbone itself, which guarantees
 latency-bounded information flow. The requests \(\xi_2\) and
 \(\xi_5^i\) are realized by updating the embeddings in
 \eqref{ch05:eq:embed-update} while retaining the same topology.
 For \(\xi_2\), frontiers in the prohibited region
-\(\mathcal{P}^{-}\) are excluded, while the remaining frontiers are
-prioritized toward \(\mathcal{P}^{+}\) through the evaluation:
+\(\mathcal{P}_{-}\) are excluded, while the remaining frontiers are
+prioritized toward \(\mathcal{P}_{+}\) through the evaluation:
 \begin{equation}
 \label{ch05:eq:frontier_weight}
 J(f)\triangleq
-\sum_{p\in\mathcal{P}^{+}}\|x(f)-p\|,
+\sum_{p\in\mathcal{P}_{+}}\|x(f)-p\|,
 \qquad \forall f\in\mathcal{F},
 \end{equation}
 where larger values of \(J(f)\) are assigned lower priority. For
@@ -398,10 +398,10 @@ These requests use a communication-ensured chain with anchors on the shortest pa
 with hop-by-hop quality satisfying:
 \begin{equation}
 \label{ch05:eq:cec}
-\mathbf{p}^{\xi}\triangleq p_0p_1\cdots p_C,
+\mathbf{p}_{\xi}\triangleq p_0p_1\cdots p_C,
 \qquad
-\texttt{Qual}(p_c,p_{c+1},\mathcal{M}_{\texttt{h}})
-\ge \underline{\delta}^{\texttt{c}},
+\operatorname{Qual}(p_c,p_{c+1},\mathcal{M}_{\texttt{h}})
+\ge \underline{\delta}_{\texttt{c}},
 \end{equation}
 where \(c=0,\cdots,C-1\). Assigning robots to these anchor points
 yields an embedded chain subtopology that enforces multi-hop
@@ -470,18 +470,18 @@ residual communication backbone. The embedded topology is
 \begin{equation}
 \label{ch05:eq:decomposition}
 \mathcal{G}(t) \triangleq
-\mathcal{G}^{\texttt{w}}
+\mathcal{G}_{\texttt{w}}
 \cup
-\bigcup_{j=1}^{L_{\texttt{a}}}\mathcal{G}^{j},
+\bigcup_{j=1}^{L_{\texttt{a}}}\mathcal{G}_{j},
 \end{equation}
-where \(\mathcal{G}^{\texttt{w}}\) is the current wheel backbone used
-for exploration, \(\mathcal{G}^{j}\) is the instantiated subtopology
-associated with the active request \(\xi^{j}\), and
+where \(\mathcal{G}_{\texttt{w}}\) is the current wheel backbone used
+for exploration, \(\mathcal{G}_{j}\) is the instantiated subtopology
+associated with the active request \(\xi_{(j)}\), and
 \(L_{\texttt{a}}\) is the number of active requests.
 Suppose that a robot
-\(\texttt{r}\in\mathcal{N}^{\texttt{w}}\) receives a bundle of
+\(\texttt{r}\in\mathcal{N}_{\texttt{w}}\) receives a bundle of
 \(L>0\) new requests
-\(\Xi \triangleq \{\xi^{\ell}\}_{\ell=1}^{L}\). The requests
+\(\Xi \triangleq \{\xi_{(\ell)}\}_{\ell=1}^{L}\). The requests
 \(\xi_1\), \(\xi_2\), and \(\xi_5\) preserve the wheel topology
 and are handled directly through embedding updates, as described in
 Section~\ref{ch05:subsec:requests}. The request \(\xi_3\) is
@@ -490,24 +490,24 @@ also topology-preserving when the in-place condition in
 induces a topology-changing migration. By contrast, the requests
 \(\xi_4\), \(\xi_6\), \(\xi_7^{\texttt{e}}\), and the migration case of
 \(\xi_3\) require explicit topology instantiation through candidate
-families \(\widehat{\mathcal{G}}^{\xi}\), constructed according to
+families \(\widehat{\mathcal{G}}_{\xi}\), constructed according to
 \eqref{ch05:eq:base-location}, \eqref{ch05:eq:cec}, and
 \eqref{ch05:eq:interteam_req}.
 
 For the topology-changing requests in \(\Xi\), a subset
 \(\Xi' \subseteq \Xi\) is called compatible on
-\(\mathcal{G}^{\texttt{w}}\) if the current wheel backbone can supply
+\(\mathcal{G}_{\texttt{w}}\) if the current wheel backbone can supply
 disjoint robot groups for all requests in \(\Xi'\), it holds that:
 \begin{equation}
 \label{ch05:eq:compat}
-\mathcal{N}^{\xi}\cap\mathcal{N}^{\xi'}=\emptyset,
+\mathcal{N}_{\xi}\cap\mathcal{N}_{\xi'}=\emptyset,
 \quad \forall \xi\neq\xi'\in\Xi',
 \qquad
-\bigcup_{\xi\in\Xi'}\mathcal{N}^{\xi}
+\bigcup_{\xi\in\Xi'}\mathcal{N}_{\xi}
 \subseteq
-\mathcal{N}^{\texttt{w}},
+\mathcal{N}_{\texttt{w}},
 \end{equation}
-where \(\mathcal{N}^{\xi}\) denotes the set of robots allocated to
+where \(\mathcal{N}_{\xi}\) denotes the set of robots allocated to
 fulfill request \(\xi\). The migration case of \(\xi_3\) is more
 restrictive. It is compatible only with the complete wheel backbone.
 Once the fleet has already been split into active request subtopologies,
@@ -522,32 +522,32 @@ combinatorial. The method therefore uses a sequential policy: requests are
 ordered by operator priority or first-in-first-out order and examined on the
 current wheel backbone. A topology-preserving request is retained when its
 embedding update is admissible; a topology-changing request is retained only if
-it is admissible on the residual wheel and \(\texttt{TopologyMatch}(\cdot)\)
+it is admissible on the residual wheel and \(\operatorname{TopologyMatch}(\cdot)\)
 returns an executable instantiation.
-Let \(\mathcal{G}^{\texttt{w},0}\) denote the wheel backbone before
+Let \(\mathcal{G}_{\texttt{w},0}\) denote the wheel backbone before
 the new request bundle is processed. For \(\ell=1,\cdots,L\), if the
-request \(\xi^{\ell}\) requires topology instantiation and is admissible
-on \(\mathcal{G}^{\texttt{w},\ell-1}\), then it follows that:
+request \(\xi_{(\ell)}\) requires topology instantiation and is admissible
+on \(\mathcal{G}_{\texttt{w},\ell-1}\), then it follows that:
 \begin{equation}
 \label{ch05:eq:combinatorial}
-\mathcal{G}^{\texttt{w},\ell},\,
-\mathcal{G}^{\ell},\,
-\widehat{\pi}^{\ell},\,
-\Pi^{\ell}
+\mathcal{G}_{\texttt{w},\ell},\,
+\mathcal{G}_{\ell},\,
+\widehat{\pi}_{\ell},\,
+\Pi_{\ell}
 \leftarrow
-\texttt{TopologyMatch}\!\left(
-\mathcal{G}^{\texttt{w},\ell-1},\,
-\widehat{\mathcal{G}}^{\xi^{\ell}},\,
-\xi^{\ell}
+\operatorname{TopologyMatch}\!\left(
+\mathcal{G}_{\texttt{w},\ell-1},\,
+\widehat{\mathcal{G}}_{\xi_{(\ell)}},\,
+\xi_{(\ell)}
 \right),
 \end{equation}
-where \(\mathcal{G}^{\ell}\) is the instantiated subtopology for
-\(\xi^{\ell}\), \(\widehat{\pi}^{\ell}\) is the associated
-detachment schedule, and \(\Pi^{\ell}\) is the resulting role
+where \(\mathcal{G}_{\ell}\) is the instantiated subtopology for
+\(\xi_{(\ell)}\), \(\widehat{\pi}_{\ell}\) is the associated
+detachment schedule, and \(\Pi_{\ell}\) is the resulting role
 assignment, consistently with \eqref{ch05:eq:single_topologymatch}.
 \rev{For an admitted request, each assigned robot detaches at its scheduled event in
-\(\widehat{\pi}^{\ell}\) and then moves to its role location under
-\(\Pi^{\ell}\).} If no
+\(\widehat{\pi}_{\ell}\) and then moves to its role location under
+\(\Pi_{\ell}\).} If no
 executable instantiation exists on the remaining wheel backbone, the
 request is deferred and the procedure moves to the next request in the
 priority order. After all new requests have been processed, the
@@ -571,49 +571,49 @@ found admissible.
   \While{the mission is not terminated}{
 
     \tcc{\textbf{Wheel-backbone execution}}
-    Each robot \(i\in\mathcal{N}^{\texttt{w}}\) executes \(\Gamma_i\)
+    Each robot \(i\in\mathcal{N}_{\texttt{w}}\) executes \(\Gamma_i\)
     in parallel\;
 
     \uIf{meeting event \(\mathbf{c}_{ij}\) occurs}{
       \(\Gamma_i,\Gamma_j,\mathbf{c}_{ij}^{+} \leftarrow
-        \texttt{IntmCoord}(\Gamma_i,\Gamma_j,\chi_{ij})\); Update the embeddings of
-        \(\mathcal{G}^{\texttt{w}}\)\;
+        \operatorname{IntmCoord}(\Gamma_i,\Gamma_j,\chi_{ij})\); Update the embeddings of
+        \(\mathcal{G}_{\texttt{w}}\)\;
     }
 
     \tcc{\textbf{Request processing}}
     \uIf{a request bundle \(\Xi\) is received}{
       Order the requests in \(\Xi\) by priority\;
 
-      \ForEach{request \(\xi^{\ell}\in\Xi\)}{
+      \ForEach{request \(\xi_{(\ell)}\in\Xi\)}{
 
-        \uIf{\(\xi^{\ell}\) is topology-preserving and admissible}{
+        \uIf{\(\xi_{(\ell)}\) is topology-preserving and admissible}{
           Apply the corresponding embedding update on
-          \(\mathcal{G}^{\texttt{w}}\)\;
+          \(\mathcal{G}_{\texttt{w}}\)\;
         }
 
-        \ElseIf{\(\xi^{\ell}\) is topology-changing and admissible on
-        \(\mathcal{G}^{\texttt{w}}\)}{
-          \(\widetilde{\mathcal{G}}^{\texttt{w}},\,
-          \widetilde{\mathcal{G}}^{\ell},\,
-          \widetilde{\pi}^{\ell},\,
-          \widetilde{\Pi}^{\ell}
+        \ElseIf{\(\xi_{(\ell)}\) is topology-changing and admissible on
+        \(\mathcal{G}_{\texttt{w}}\)}{
+          \(\widetilde{\mathcal{G}}_{\texttt{w}},\,
+          \widetilde{\mathcal{G}}_{\ell},\,
+          \widetilde{\pi}_{\ell},\,
+          \widetilde{\Pi}_{\ell}
           \leftarrow
-          \texttt{TopologyMatch}\!\left(
-          \mathcal{G}^{\texttt{w}},\,
-          \widehat{\mathcal{G}}^{\xi^{\ell}},\,
-          \xi^{\ell}
+          \operatorname{TopologyMatch}\!\left(
+          \mathcal{G}_{\texttt{w}},\,
+          \widehat{\mathcal{G}}_{\xi_{(\ell)}},\,
+          \xi_{(\ell)}
           \right)\)\;
 
           \uIf{an executable instantiation is returned}{
-            \(\mathcal{G}^{\texttt{w}} \leftarrow \widetilde{\mathcal{G}}^{\texttt{w}}\);
-              Add \(\widetilde{\mathcal{G}}^{\ell}\) to \(\mathcal{G}\)\;
-            \rev{Store \((\widetilde{\pi}^{\ell},\widetilde{\Pi}^{\ell})\)
-            for request \(\xi^{\ell}\).}\;
+            \(\mathcal{G}_{\texttt{w}} \leftarrow \widetilde{\mathcal{G}}_{\texttt{w}}\);
+              Add \(\widetilde{\mathcal{G}}_{\ell}\) to \(\mathcal{G}\)\;
+            \rev{Store \((\widetilde{\pi}_{\ell},\widetilde{\Pi}_{\ell})\)
+            for request \(\xi_{(\ell)}\).}\;
           }
         }
 
         \Else{
-          Defer \(\xi^{\ell}\)\;
+          Defer \(\xi_{(\ell)}\)\;
         }
       }
 
@@ -623,9 +623,9 @@ found admissible.
     }
 
     \tcc{\textbf{Active-request execution}}
-    \ForEach{active request \(\xi^{\ell}\) in parallel}{
-      All robots in the associated subgroup perform \(\xi^{\ell}\)\;
-      \lIf{\(\xi^{\ell}\) is fulfilled}{Trigger the rejoin procedure and update
+    \ForEach{active request \(\xi_{(\ell)}\) in parallel}{
+      All robots in the associated subgroup perform \(\xi_{(\ell)}\)\;
+      \lIf{\(\xi_{(\ell)}\) is fulfilled}{Trigger the rejoin procedure and update
         \(\mathcal{G}\)}
     }
   }
@@ -637,13 +637,13 @@ found admissible.
 \label{ch05:subsubsec:interaction}
 
 The interaction interface parses an operator command at time \(t\) into a
-request bundle \(\Xi \triangleq \{\xi^{\ell}\}\) with parameters and transmits
+request bundle \(\Xi \triangleq \{\xi_{(\ell)}\}\) with parameters and transmits
 it through intermittent communication. Algorithm~\ref{ch05:alg:coordination} drives
 distributed execution. Initially,
 \(\mathcal{G}=\mathcal{G}_{0}^{\texttt{w}}\) satisfies the intra-fleet latency
 bound \(T_{\texttt{h}}\), while external-demand exchange under
 \(\xi_7^{\texttt{e}}\) is subject to \(T_{\texttt{e}}\). At each meeting,
-\(\texttt{IntmCoord}(\cdot)\) fuses embeddings and data for latency-bounded propagation
+\(\operatorname{IntmCoord}(\cdot)\) fuses embeddings and data for latency-bounded propagation
 without centralized
 synchronization.
 
@@ -674,12 +674,12 @@ is deferred to the appendix.
 Consider any finite-time arrival sequence of request bundles.
 Suppose that every topology-preserving request admitted on the current
 wheel backbone can be executed through its associated embedding update,
-and that whenever a topology-changing request \(\xi^{\ell}\) becomes
+and that whenever a topology-changing request \(\xi_{(\ell)}\) becomes
 admissible under \eqref{ch05:eq:compat}, there exists at least one
-candidate \(\mathcal{G}^{\xi^{\ell}}\in
-\widehat{\mathcal{G}}^{\xi^{\ell}}\) such that
+candidate \(\mathcal{G}_{\xi_{(\ell)}}\in
+\widehat{\mathcal{G}}_{\xi_{(\ell)}}\) such that
 \eqref{ch05:eq:topologymatch_trs} returns a feasible detach-and-rejoin
-schedule for \(\mathcal{N}^{\xi^{\ell}}\). Then the following
+schedule for \(\mathcal{N}_{\xi_{(\ell)}}\). Then the following
 properties hold.
 (I) After each request activation or completion, the embedded topology
 \(\mathcal{G}(t)\) remains an executable decomposition of the form
@@ -688,7 +688,7 @@ backbone and finitely many request subtopologies.
 (II) Every request admitted by Algorithm~\ref{ch05:alg:moroco} is fulfilled
 in finite time.
 (III) There exists a finite time \(t_f\) such that
-\(\mathcal{G}(t)=\mathcal{G}^{\texttt{w}}\) for all \(t\ge t_f\),
+\(\mathcal{G}(t)=\mathcal{G}_{\texttt{w}}\) for all \(t\ge t_f\),
 that is, all request subtopologies have been removed and the complete
 wheel backbone has been restored.
 \end{theorem}
@@ -696,7 +696,7 @@ wheel backbone has been restored.
 \begin{proof}
 Property (I) follows by induction over request-activation and
 request-completion events. Initially,
-\(\mathcal{G}(t)=\mathcal{G}^{\texttt{w}}\), so
+\(\mathcal{G}(t)=\mathcal{G}_{\texttt{w}}\), so
 \eqref{ch05:eq:decomposition} holds trivially. If an admitted request
 is topology-preserving, only the embeddings of the current backbone are
 updated, so the decomposition is unchanged. If an admitted request is
@@ -707,11 +707,11 @@ drawn from the current backbone. \rev{By the assumption on
 Lemma~\ref{ch05:thm:topologymatch-exec-short},
 the call to Algorithm~\ref{ch05:alg:topologymatch} in
 Algorithm~\ref{ch05:alg:moroco} returns the tuple
-\((\mathcal{G}^{\texttt{w}'},\mathcal{G}^{\xi^{\ell}},
-\widehat{\pi}^{\ell},\Pi^{\ell})\), which specifies a feasible topology transition and
+\((\mathcal{G}_{\texttt{w}'},\mathcal{G}_{\xi_{(\ell)}},
+\widehat{\pi}_{\ell},\Pi_{\ell})\), which specifies a feasible topology transition and
 the corresponding detachment schedule and role assignment.} Replacing the current backbone by
-\(\mathcal{G}^{\texttt{w}'}\) and adding
-\(\mathcal{G}^{\xi^{\ell}}\) preserves an executable decomposition of
+\(\mathcal{G}_{\texttt{w}'}\) and adding
+\(\mathcal{G}_{\xi_{(\ell)}}\) preserves an executable decomposition of
 the form \eqref{ch05:eq:decomposition}. Completion of a request removes
 the corresponding subtopology and rejoins its robots to the backbone,
 so the same form is preserved. Hence (I) holds.
@@ -731,5 +731,5 @@ request subtopology from \eqref{ch05:eq:decomposition} and returns its
 robots to the backbone. Since only finitely many requests are admitted,
 there exists a finite time \(t_f\) after which no active request
 subtopology remains. Therefore
-\(\mathcal{G}(t)=\mathcal{G}^{\texttt{w}}\) for all \(t\ge t_f\).
+\(\mathcal{G}(t)=\mathcal{G}_{\texttt{w}}\) for all \(t\ge t_f\).
 \end{proof}

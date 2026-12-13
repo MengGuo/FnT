@@ -33,15 +33,15 @@ $\mathcal{A}_{n} \triangleq \mathcal{A}^{\mathrm{l}}_{n} \cup
 $\mathcal{A}^{\mathrm{l}}_{n}$ contains actions that can be executed
 independently and $\mathcal{A}^{\mathrm{c}}_{n}$ contains actions that require
 cooperation with other robots. Let
-$\mathcal{A}^{\mathrm{l}} \triangleq \bigcup_{n \in \mathcal{N}}
+$\mathcal{A}_{\mathrm{l}} \triangleq \bigcup_{n \in \mathcal{N}}
 \mathcal{A}^{\mathrm{l}}_{n}$ and
-$\mathcal{A}^{\mathrm{c}} \triangleq \bigcup_{n \in \mathcal{N}}
+$\mathcal{A}_{\mathrm{c}} \triangleq \bigcup_{n \in \mathcal{N}}
 \mathcal{A}^{\mathrm{c}}_{n}$. Let
 $\mathcal{C} \triangleq \{C_{1}, \cdots, C_{K}\}$ be the set of collaborative
 behaviors available to the team. Each behavior
 $C_{k} \triangleq \{a_{k,1}, a_{k,2}, \cdots, a_{k,\ell_{k}}\}$ is a finite set
 of collaborative actions, where $\ell_{k} > 0$ and
-$a_{k,j} \in \mathcal{A}^{\mathrm{c}}$ for all
+$a_{k,j} \in \mathcal{A}_{\mathrm{c}}$ for all
 $j \in \{1, \cdots, \ell_{k}\}$. Behavior $C_{k}$ has duration
 $d_{c}(C_{k}) \in \mathbb{R}_{>0}$.
 
@@ -61,10 +61,10 @@ The global mission is given by atomic propositions of three types. For each
 region $W_{m} \in \mathbb{W}$, the proposition $p_{m}$ is true whenever at
 least one robot is located in $W_{m}$. Let
 $\mathbf{p} \triangleq \{p_{m} \mid W_{m} \in \mathbb{W}\}$. For each local
-action $a \in \mathcal{A}^{\mathrm{l}}$ and each region
-$W_{m} \in \mathbb{W}$, the proposition $a^{m}$ is true whenever action $a$ is
+action $a \in \mathcal{A}_{\mathrm{l}}$ and each region
+$W_{m} \in \mathbb{W}$, the proposition $a_{m}$ is true whenever action $a$ is
 executed at $W_{m}$. Let
-$\mathbf{a} \triangleq \{a^{m} \mid a \in \mathcal{A}^{\mathrm{l}},
+$\mathbf{a} \triangleq \{a_{m} \mid a \in \mathcal{A}_{\mathrm{l}},
 \, W_{m} \in \mathbb{W}\}$. For each collaborative behavior
 $C_{k} \in \mathcal{C}$ and each region $W_{m} \in \mathbb{W}$, the proposition
 $c_{k}^{m}$ is true whenever behavior $C_{k}$ is completed at $W_{m}$. Let
@@ -418,7 +418,7 @@ of propositions. Their updates must therefore preserve these types.
 \begin{algorithm}[t!]
 \color{blue}
 \caption{Anytime generation of candidate R-posets
-$\texttt{compute\_poset}(\cdot)$}
+$\operatorname{compute\_poset}(\cdot)$}
 \label{ch04:alg:compute-poset}
 \SetKwInOut{Input}{Input}
 \SetKwInOut{Output}{Output}
@@ -532,10 +532,10 @@ The verified schedule languages satisfy the condition below:
 \begin{equation}
 \label{ch04:eq:complete_poset_language}
 \bigcup_{P\in\mathcal{P}_\varphi}
-\{\operatorname{Trace}(w)\mid w\in L_{\mathrm{v}}(P)\}
+\{\sigma_w\mid w\in L_{\mathrm{v}}(P)\}
 \subseteq L_\varphi,
 \end{equation}
-where $\operatorname{Trace}(w)$ denotes the proposition word induced by the timed
+where $\sigma_w$ denotes the proposition word induced by the timed
 subtask schedule $w$, and $L_\varphi$ is the language of the original
 task.
 \end{lemma}
@@ -645,7 +645,7 @@ Definition~\ref{ch04:def:poset-graph} have already been assigned, that is,
 \end{equation}
 where $\operatorname{Pre}(\omega)$ denotes the parent set of $\omega$ in
 $\mathcal{G}_{P_{\varphi}}$. Once such a subtask is selected, a child node
-$\nu^{+}$ is created by assigning it to a feasible robot set
+$\nu_{+}$ is created by assigning it to a feasible robot set
 $\mathcal{N}_{\omega}\subseteq\mathcal{N}$. If $\omega$ is a local subtask,
 then $|\mathcal{N}_{\omega}|=1$. If $\omega$ is associated with a
 collaborative behavior $C_{k}$, then $\mathcal{N}_{\omega}$ is admissible only
@@ -729,12 +729,12 @@ at an empty queue or the time limit.
 \SetKwInOut{Input}{Input}
 \SetKwInOut{Output}{Output}
 \Input{Robots $\mathcal{N}$, R-poset $P_{\varphi}$, and time budget $t_{0}$.}
-\Output{Best assignment $J^{\star}$, makespan $T^{\star}$, and subtask starting
+\Output{Best assignment $J_{\star}$, makespan $T_{\star}$, and subtask starting
 times $T_{\Omega}^{\star}$.}
 
 Initialize the root node $\nu_{0}$ and queue
-  $Q=\{(\nu_{0},0)\}$.\label{ch04:algline:init-start} Set $T^{\star}=\infty$,
-  $J^{\star}=()$, and $T_{\Omega}^{\star}=()$.\label{ch04:algline:init-end}\;
+  $Q=\{(\nu_{0},0)\}$.\label{ch04:algline:init-start} Set $T_{\star}=\infty$,
+  $J_{\star}=()$, and $T_{\Omega}^{\star}=()$.\label{ch04:algline:init-end}\;
 
 \While{$Q\neq\emptyset$ and $\mathrm{time}<t_{0}$}{
     Remove from $Q$ the node $\nu$ with the smallest lower bound.\;
@@ -743,38 +743,38 @@ Initialize the root node $\nu_{0}$ and queue
     $\overline{J}_{\nu},\,\overline{T}_{\nu},\,\overline{T}_{\Omega}
     = \texttt{upper\_bound}(\nu,P_{\varphi})$.\label{ch04:algline:upper}\;
 
-    \If{\rev{$\overline{T}_\nu<T^\star$ and the complete schedule passes the trace check on the original automaton}\label{ch04:algline:update1}}{
-        Set $T^{\star}=\overline{T}_{\nu}$,
-        $J^{\star}=\overline{J}_{\nu}$, and
+    \If{\rev{$\overline{T}_\nu<T_\star$ and the complete schedule passes the trace check on the original automaton}\label{ch04:algline:update1}}{
+        Set $T_{\star}=\overline{T}_{\nu}$,
+        $J_{\star}=\overline{J}_{\nu}$, and
         $T_{\Omega}^{\star}=\overline{T}_{\Omega}$.\;
         \label{ch04:algline:update2}
     }
 
 \tcc{Branch pruning}
-    Expand the child nodes $\{\nu^{+}\}$ of $\nu$.\;
+    Expand the child nodes $\{\nu_{+}\}$ of $\nu$.\;
 
-    \ForEach{$\nu^{+}\in\{\nu^{+}\}$}{
-        $\underline{T}_{\nu^{+}}
-        = \texttt{lower\_bound}(\nu^{+},P_{\varphi})$.\;
+    \ForEach{$\nu_{+}\in\{\nu_{+}\}$}{
+        $\underline{T}_{\nu_{+}}
+        = \texttt{lower\_bound}(\nu_{+},P_{\varphi})$.\;
         \label{ch04:algline:lower}
 
-        \lIf{$\underline{T}_{\nu^{+}}\leq T^{\star}$ \label{ch04:algline:store1}}{Add
-          $(\nu^{+},\underline{T}_{\nu^{+}})$ to $Q$. \label{ch04:algline:store2}}
+        \lIf{$\underline{T}_{\nu_{+}}\leq T_{\star}$ \label{ch04:algline:store1}}{Add
+          $(\nu_{+},\underline{T}_{\nu_{+}})$ to $Q$. \label{ch04:algline:store2}}
     }
 }
-\rev{If $T^\star=\infty$, return failure within the budget.}\;
-\Return{$J^{\star},T^{\star},T_{\Omega}^{\star}$}.\;
+\rev{If $T_\star=\infty$, return failure within the budget.}\;
+\Return{$J_{\star},T_{\star},T_{\Omega}^{\star}$}.\;
 \end{algorithm}
 
 \begin{lemma}
 \label{ch04:lemma:BnB-satisfying}
-Every assignment $J^{\star}$ from Algorithm~\ref{ch04:alg:BnB} satisfies the temporal
+Every assignment $J_{\star}$ from Algorithm~\ref{ch04:alg:BnB} satisfies the temporal
 relations in
 $P_{\varphi}$.
 \end{lemma}
 
 \begin{proof}
-The assignment $J^{\star}$ is obtained from the upper-bound routine at some
+The assignment $J_{\star}$ is obtained from the upper-bound routine at some
 node of the search tree. Therefore, it is sufficient to show that every
 assignment returned by \eqref{ch04:eq:upper-bound} satisfies the temporal
 relations in $P_{\varphi}$.
@@ -789,6 +789,6 @@ opposition relation $\neq_{\varphi}$, the robot-motion constraints, and the
 synchronization requirements of collaborative behaviors. Hence the complete
 assignment produced by the upper-bound routine satisfies both temporal
 relations of the R-poset.
-Since $J^{\star}$ is one such complete assignment, it satisfies the temporal
+Since $J_{\star}$ is one such complete assignment, it satisfies the temporal
 relations in $P_{\varphi}$.
 \end{proof}

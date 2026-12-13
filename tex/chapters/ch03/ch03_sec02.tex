@@ -69,18 +69,18 @@ internal robot states, and $\Psi_b$ records the single active task-level action
 under the non-concurrency assumption. Action enabledness is characterized by:
 \begin{equation}
 \label{ch03:eq:cond}
-\texttt{Cond} :
+\operatorname{Cond} :
 \Sigma_{\mathcal{B}} \times 2^{\Psi_p} \times 2^{\Psi_s}
 \longrightarrow \{\top,\bot\},
 \end{equation}
 where the value indicates whether an action is admissible under the current
 workspace properties and internal state. By definition,
-$\texttt{Cond}(\sigma_{\mathcal{B},0}, w_p, w_s)=\top$ for all
+$\operatorname{Cond}(\sigma_{\mathcal{B},0}, w_p, w_s)=\top$ for all
 $w_p \subseteq \Psi_p$ and $w_s \subseteq \Psi_s$. The action-induced state
 update is captured by:
 \begin{equation}
 \label{ch03:eq:eff}
-\texttt{Eff} :
+\operatorname{Eff} :
 \Sigma_{\mathcal{B}} \times 2^{\Psi_s} \times \Psi_b
 \longrightarrow 2^{\Psi_s} \times \Psi_b,
 \end{equation}
@@ -91,8 +91,8 @@ activate the corresponding action proposition. Workspace properties are treated
 as external inputs and are not modified by \texttt{Eff}.
 
 \begin{definition}
-For $\Psi_p$, $\Psi_s$, $\Psi_b$, $\Sigma_{\mathcal{B}}$, $\texttt{Cond}$ in
-\eqref{ch03:eq:cond}, and $\texttt{Eff}$ in \eqref{ch03:eq:eff}, the action map is
+For $\Psi_p$, $\Psi_s$, $\Psi_b$, $\Sigma_{\mathcal{B}}$, $\operatorname{Cond}$ in
+\eqref{ch03:eq:cond}, and $\operatorname{Eff}$ in \eqref{ch03:eq:eff}, the action map is
 \begin{equation}
 \label{ch03:eq:B}
 \mathcal{B} \triangleq
@@ -113,8 +113,8 @@ $\pi_{\mathcal{B}}' = (w_s',\Psi_{b,k})$, the tuple
 $(\pi_{\mathcal{B}}, \alpha_{\mathcal{B}}, w_p, \pi_{\mathcal{B}}')$ belongs
 to $\hookrightarrow_{\mathcal{B}}$ if and only if
 $\alpha_{\mathcal{B}} \in \Sigma_{\mathcal{B}}$,
-$\texttt{Cond}(\alpha_{\mathcal{B}}, w_p, w_s)=\top$, and
-$\texttt{Eff}(\alpha_{\mathcal{B}}, w_s, \Psi_{b,\ell})
+$\operatorname{Cond}(\alpha_{\mathcal{B}}, w_p, w_s)=\top$, and
+$\operatorname{Eff}(\alpha_{\mathcal{B}}, w_s, \Psi_{b,\ell})
 = (w_s', \Psi_{b,k})$. The labeling function is given by
 $L_{\mathcal{B}}(w_s,\Psi_{b,k}) \triangleq w_s \cup \{\Psi_{b,k}\}$, and
 $W_{\mathcal{B}}$ assigns a positive weight to each enabled transition
@@ -166,7 +166,7 @@ if
 $\pi_{\mathcal{M}} \longrightarrow_{\mathcal{M}} \pi_{\mathcal{M}}'$
 and
 $\pi_{\mathcal{B}}' =
-\texttt{Eff}(\sigma_{\mathcal{B},0}, w_s, \Psi_{b,\ell})$ for
+\operatorname{Eff}(\sigma_{\mathcal{B},0}, w_s, \Psi_{b,\ell})$ for
 $\pi_{\mathcal{B}} = (w_s,\Psi_{b,\ell})$.} Second, for a task action
 $\alpha_{\mathcal{B}} \in \Sigma_{\mathcal{B}}$, one has
 $\langle \pi_{\mathcal{M}}, \pi_{\mathcal{B}} \rangle
@@ -325,8 +325,8 @@ action model is given by:
 \begin{equation}
 \label{ch03:A}
 \mathcal{B}_i \triangleq
-(\Sigma_i, \Psi_{\Sigma}^i, L_{\Sigma}^i, \texttt{Cond}_i,
- \texttt{Dura}_i, \texttt{Depd}_i),
+(\Sigma_i, \Psi_{\Sigma}^i, L_{\Sigma}^i, \operatorname{Cond}_i,
+ \operatorname{Dura}_i, \operatorname{Depd}_i),
 \end{equation}
 where $\Psi_{\Sigma}^i$ is the set of atomic propositions associated with the
 active actions of robot $i$, and
@@ -336,12 +336,12 @@ $L_{\Sigma}^i(\sigma_h)=\emptyset$ for all $\sigma_h \in \Sigma_h^i$, while
 $L_{\Sigma}^i(\sigma_a)\subseteq \Psi_{\Sigma}^i$ for all
 $\sigma_a \in \Sigma_a^i$.
 The function
-$\texttt{Cond}_i : \Sigma_i \times 2^{\Psi_{\mathcal{M}}^i}
+$\operatorname{Cond}_i : \Sigma_i \times 2^{\Psi_{\mathcal{M}}^i}
 \rightarrow \{\top,\bot\}$ specifies the region properties required for an
 action to be enabled. The function
-$\texttt{Dura}_i : \Sigma_i \rightarrow \mathbb{R}^+$ assigns durations, with
-$\texttt{Dura}_i(\sigma_0)=T_0>0$. The dependence function
-$\texttt{Depd}_i : \Sigma_i \rightarrow 2^{\Sigma_h^{\sim i}}$ lists the
+$\operatorname{Dura}_i : \Sigma_i \rightarrow \mathbb{R}^+$ assigns durations, with
+$\operatorname{Dura}_i(\sigma_0)=T_0>0$. The dependence function
+$\operatorname{Depd}_i : \Sigma_i \rightarrow 2^{\Sigma_h^{\sim i}}$ lists the
 assisting actions required by each action. Local and assisting actions have
 empty dependence sets, whereas collaborative actions may depend on elements of
 $\Sigma_h^{\sim i}$. Action-based dependencies allow the assisting robot to be chosen
@@ -352,11 +352,11 @@ later.
 Let $\pi_v \in \Pi$. A local or assisting action
 $\sigma_s \in \Sigma_l^i \cup \Sigma_h^i$ is said to be done at region $\pi_v$
 if
-$\texttt{Cond}_i(\sigma_s,L_{\mathcal{M}}^i(\pi_v))=\top$ and $\sigma_s$ is
-activated for the duration $\texttt{Dura}_i(\sigma_s)$. A collaborative action
+$\operatorname{Cond}_i(\sigma_s,L_{\mathcal{M}}^i(\pi_v))=\top$ and $\sigma_s$ is
+activated for the duration $\operatorname{Dura}_i(\sigma_s)$. A collaborative action
 $\sigma_c \in \Sigma_c^i$ is said to be done at region $\pi_v$ if the same two
 conditions hold and, in addition, every assisting action in
-$\texttt{Depd}_i(\sigma_c)$ is done by other robots at the same region $\pi_v$.
+$\operatorname{Depd}_i(\sigma_c)$ is done by other robots at the same region $\pi_v$.
 \end{definition}
 
 (III) \emph{Complete robot model}.
@@ -391,7 +391,7 @@ belongs to $\longrightarrow_{\mathcal{R}}^i$ if one of the following cases
 holds. First, $\sigma_m=\sigma_n=\sigma_0$ and
 $\pi_s \longrightarrow_{\mathcal{M}}^i \pi_t$, which corresponds to a motion
 transition. \rev{Second, $\sigma_m=\sigma_0$, $\sigma_n\neq\sigma_0$,
-$\pi_s=\pi_t$, and $\texttt{Cond}_i(\sigma_n,L_{\mathcal{M}}^i(\pi_s))=\top$,
+$\pi_s=\pi_t$, and $\operatorname{Cond}_i(\sigma_n,L_{\mathcal{M}}^i(\pi_s))=\top$,
 which represents the enabled action for its duration.}
 \rev{Third, $\sigma_n=\sigma_0$ and
 $\sigma_m\in\Sigma_i\setminus\{\sigma_0\}$ with $\pi_s=\pi_t$, which
@@ -404,7 +404,7 @@ L_{\mathcal{M}}^i(\pi_s) \cup L_{\Sigma}^i(\sigma_m)$. The transition duration
 $T_{\mathcal{R}}^i : \longrightarrow_{\mathcal{R}}^i \rightarrow \mathbb{R}^+$
 is given by the corresponding motion or action duration. Motion transitions
 inherit the value of $T_{\mathcal{M}}^i$, action-start transitions use
-$\texttt{Dura}_i(\sigma_n)$, and action-completion transitions use the fixed
+$\operatorname{Dura}_i(\sigma_n)$, and action-completion transitions use the fixed
 duration $T_0$.
 \end{definition}
 
@@ -412,13 +412,13 @@ The model $\mathcal{R}_i$ is a standard finite transition system
 \citep{baier2008principles}. A finite path is written
 $\tau_i=\pi_{\mathcal{R},0}\pi_{\mathcal{R},1}\cdots\pi_{\mathcal{R},P}$,
 with trace
-$\texttt{trace}(\tau_i)\triangleq
+$\operatorname{trace}(\tau_i)\triangleq
 L_{\mathcal{R}}^i(\pi_{\mathcal{R},0})
 L_{\mathcal{R}}^i(\pi_{\mathcal{R},1}) \cdots
 L_{\mathcal{R}}^i(\pi_{\mathcal{R},P})$. \rev{The local task $\varphi_i$ is an
 sc-LTL formula over $\Psi_{\mathcal{R}}^i$, and may constrain the motion, the local
 actions, and the collaborative actions.}
-\rev{A finite path fulfills $\varphi_i$ if $\texttt{trace}(\tau_i)$ is a good
+\rev{A finite path fulfills $\varphi_i$ if $\operatorname{trace}(\tau_i)$ is a good
 prefix in the sense of Section~\ref{ch02:subsec:syntax}; the case
 $\varphi_i \triangleq \top$ represents a robot that only provides assistance.}
 
@@ -493,7 +493,7 @@ $(q_{p,\ell}^i,q_{p,\ell+1}^i) \in \delta_{p,i}$ for all
 $\ell=0,1,\cdots,P-1$. Its cost is defined by
 \begin{equation}
 \label{ch03:eq:init-cost}
-\texttt{Cost}(R_p^i,\mathcal{A}_{p,i}) \triangleq
+\operatorname{Cost}(R_p^i,\mathcal{A}_{p,i}) \triangleq
 \sum_{\ell=0}^{P-1} W_{p,i}(q_{p,\ell}^i,q_{p,\ell+1}^i),
 \end{equation}
 \rev{where the sum accumulates the edge weights along $R_p^i$.} The notation
@@ -546,14 +546,14 @@ T_{\mathcal{R}}^i\!\left(
 \right)
 \le H_i$.
 The pair $\langle \pi_v,\sigma_m \rangle$ denotes the first future state in the segment
-for which $\sigma_m \in \Sigma_c^i$ and $\texttt{Depd}_i(\sigma_m)\ne\emptyset$.
+for which $\sigma_m \in \Sigma_c^i$ and $\operatorname{Depd}_i(\sigma_m)\ne\emptyset$.
 If such a state exists, robot $i$ broadcasts the following request to its neighbors.
 \end{revision}
 \begin{equation}
 \label{ch03:request}
-\textbf{Request}^i \triangleq
+\textbf{Request}_i \triangleq
 \{(\sigma_d,\pi_v,T_m) \mid
-  \sigma_d \in \texttt{Depd}_i(\sigma_m)\},
+  \sigma_d \in \operatorname{Depd}_i(\sigma_m)\},
 \end{equation}
 \begin{revision}
 where $\pi_v$ is the region at which the collaborative action will be executed,
@@ -582,10 +582,10 @@ $\textbf{Request}_j^i$ is sent to each neighbor.}
 
 \KwIn{\rev{$\tau_{\mathcal{R},\textup{init}}^i$, $\pi_{\mathcal{R},t}^i$, $H_i$, current
   time $t$}}
-\KwOut{$\tau_{\mathcal{R},H}^i$, $\textbf{Request}^i$}
+\KwOut{$\tau_{\mathcal{R},H}^i$, $\textbf{Request}_i$}
 
 Find $\ell$ such that $\tau_{\mathcal{R},\textup{init}}^i[\ell]=\pi_{\mathcal{R},t}^i$;
-  \rev{Set $k=\ell$, $T=0$, and $\textbf{Request}^i=\emptyset$.}\;
+  \rev{Set $k=\ell$, $T=0$, and $\textbf{Request}_i=\emptyset$.}\;
 
 \tcc{\rev{Horizon search}}
 \While{\rev{$k$ is before the last index of $\tau_{\mathcal{R},\textup{init}}^i$}}{
@@ -598,16 +598,16 @@ Find $\ell$ such that $\tau_{\mathcal{R},\textup{init}}^i[\ell]=\pi_{\mathcal{R}
     \tau_{\mathcal{R},\textup{init}}^i[k]$\;
 
   \tcc{\rev{Assistance request}}
-  \If{$\textup{\textbf{Request}}^i=\emptyset$ and $\sigma_m \in \Sigma_c^i$}{
-    \lForAll{$\sigma_d \in \textup{\texttt{Depd}}_i(\sigma_m)$}{\rev{Add
-      $(\sigma_d,\pi_v,t+T)$ to $\textbf{Request}^i$.}}
+  \If{$\textup{\textbf{Request}}_i=\emptyset$ and $\sigma_m \in \Sigma_c^i$}{
+    \lForAll{$\sigma_d \in \operatorname{Depd}_i(\sigma_m)$}{\rev{Add
+      $(\sigma_d,\pi_v,t+T)$ to $\textbf{Request}_i$.}}
   }
 }
 
 $\tau_{\mathcal{R},H}^i=
 \tau_{\mathcal{R},\textup{init}}^i[\ell\!:\!k]$\;
 
-\Return{$\tau_{\mathcal{R},H}^i$, $\textup{\textbf{Request}}^i$}\;
+\Return{$\tau_{\mathcal{R},H}^i$, $\textup{\textbf{Request}}_i$}\;
 \end{algorithm}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -652,20 +652,21 @@ q_{p,1}^j\cdots q_{p,r}^j\cdots q_{p,K}^j,
 \end{equation}
 \rev{where $q_{p,1}^j$ is the current product state, $q_{p,K}^j$ is accepting,
 and $r$ is the position of the first state in $S_d$.}
-\rev{The balanced cost of $\widehat{R}_{p,+}^j$ is defined by:}
+\rev{The balanced cost of the candidate segment $\widehat{R}_{p,+}^j$ is denoted
+by $J_d^j$ and is given by:}
 \begin{equation}
 \color{blue}
 \label{ch03:balanced}
 \begin{aligned}
-\texttt{BalCost}(\widehat{R}_{p,+}^j,T_m,\mathcal{A}_{p,j},t)
+J_d^j
 \triangleq\;&
 \left|
 t+\sum_{s=1}^{r-1} W_{p,j}\big(\widehat{R}_{p,+}^j[s],\widehat{R}_{p,+}^j[s+1]\big)
 - T_m
 \right| \\
 & + \alpha_j \big(
-\texttt{Cost}(\widehat{R}_{p,+}^j,\mathcal{A}_{p,j})
--\texttt{Cost}(\widehat{R}_{p,-}^j,\mathcal{A}_{p,j})
+\operatorname{Cost}(\widehat{R}_{p,+}^j,\mathcal{A}_{p,j})
+-\operatorname{Cost}(\widehat{R}_{p,-}^j,\mathcal{A}_{p,j})
 \big),
 \end{aligned}
 \end{equation}
@@ -696,7 +697,7 @@ $\textbf{Reply}_i^j=\emptyset$, $\widehat{P}=\emptyset$\;
 
 \tcc{\rev{Reply evaluation}}
 \ForAll{$(\sigma_d,\pi_v,T_m) \in \textup{\textbf{Request}}_j^i$}{
-  \rev{$(\widehat{R}_{p,+}^j,b_d^j,t_d^j)=\texttt{EvalReq}(
+  \rev{$(\widehat{R}_{p,+}^j,b_d^j,t_d^j)=\operatorname{EvalReq}(
   \widehat{R}_{p,-}^j,(\pi_v,\sigma_d,T_m),\mathcal{A}_{p,j},t)$}\;
 
   \If{$b_d^j=\top$}{
@@ -770,21 +771,21 @@ From the neighbor replies, robot $i$ sends confirmations:
 \label{ch03:eq:confirm}
 \textbf{Confirm}_j^i \triangleq
 \{(\sigma_d,c_d^j,f_m) \mid
-  \sigma_d \in \texttt{Depd}_i(\sigma_m)\},
+  \sigma_d \in \operatorname{Depd}_i(\sigma_m)\},
 \end{equation}
 where $c_d^j \in \{\top,\bot\}$ indicates confirmation and $f_m$ is the
 scheduled finishing time. Each assisting action must be assigned to exactly one
 robot, each neighbor may support at most one assisting action for this
 collaboration, and the finishing time is minimized. Let
-$|\mathcal{N}_i|=N_1$, $|\texttt{Depd}_i(\sigma_m)|=N_2$,
+$|\mathcal{N}_i|=N_1$, $|\operatorname{Depd}_i(\sigma_m)|=N_2$,
 $\mathcal{N}_i=\{1,\cdots,N_1\}$, and
-$\texttt{Depd}_i(\sigma_m)=\{\sigma_1,\cdots,\sigma_{N_2}\}$. The assignment is given by:
+$\operatorname{Depd}_i(\sigma_m)=\{\sigma_1,\cdots,\sigma_{N_2}\}$. The assignment is given by:
 \begin{equation}
 \color{blue}
 \label{ch03:integer}
 \begin{aligned}
-\textbf{minimize} \quad & f_m, \\
-\textbf{subject to} \quad
+\min \quad & f_m, \\
+\text{s.t.} \quad
 & f_m \ge T_m; \\
 & f_m \ge c_d^j t_d^j,
   \quad \forall j \in \{1,\cdots,N_1\},\;
@@ -815,7 +816,7 @@ proposal, or a missed acknowledgement cancels the proposal, releases its reserva
 and triggers a fresh request.
 \end{revision} The optimization is local to robot
 $i$ and contains
-$|\mathcal{N}_i| \cdot |\texttt{Depd}_i(\sigma_m)|$ Boolean variables.
+$|\mathcal{N}_i| \cdot |\operatorname{Depd}_i(\sigma_m)|$ Boolean variables.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{algorithm}[t]
@@ -830,15 +831,15 @@ $|\mathcal{N}_i| \cdot |\texttt{Depd}_i(\sigma_m)|$ Boolean variables.
 $q_{p,t}^j=\widehat{R}_{p,-}^j[1]$,
 $q_{p,f}^j=\widehat{R}_{p,-}^j[\text{-1}]$\;
 
-Compute $S_d$ and $S_c$; $\bar{c}=\texttt{Cost}(\widehat{R}_{p,-}^j,\mathcal{A}_{p,j})$\;
+Compute $S_d$ and $S_c$; $\bar{c}=\operatorname{Cost}(\widehat{R}_{p,-}^j,\mathcal{A}_{p,j})$\;
 
 \tcc{\rev{Forward detours}}
-\rev{$(P_1,C_1)=\texttt{DijksTA}
+\rev{$(P_1,C_1)=\operatorname{DijksTA}
 (\mathcal{A}_{p,j},q_{p,t}^j,S_d,S_c\setminus S_d)$}\;
 
 \tcc{\rev{Return paths}}
-$(P_2,C_2)=\texttt{DijksTA}
-(\texttt{Reverse}(\mathcal{A}_{p,j}),q_{p,f}^j,S_d,\emptyset)$\;
+$(P_2,C_2)=\operatorname{DijksTA}
+(\operatorname{Reverse}(\mathcal{A}_{p,j}),q_{p,f}^j,S_d,\emptyset)$\;
 
 \tcc{\rev{Cost comparison}}
 \ForAll{$q_{p,r}^j \in S_d$}{
@@ -853,7 +854,7 @@ $(P_2,C_2)=\texttt{DijksTA}
 both paths.}\;
 
 \If{$q_{p,r}^{j,\star} \neq \emptyset$}{
-  $P=P_1(q_{p,r}^{j,\star})+ \texttt{Reverse}(P_2(q_{p,r}^{j,\star}))$; \Return{\rev{$P$,
+  $P=P_1(q_{p,r}^{j,\star})+ \operatorname{Reverse}(P_2(q_{p,r}^{j,\star}))$; \Return{\rev{$P$,
     $\top$, $t+C_1(q_{p,r}^{j,\star})$}}\;
 }
 
@@ -947,17 +948,17 @@ $S_d=
 
 \tcc{\rev{Delayed forward search}}
 \rev{Construct $\overline{\mathcal{A}}_{p,i}$, $L$, and $F$ as above.}\;
-\rev{$(P_1,C_1)=\texttt{DijksTA}
+\rev{$(P_1,C_1)=\operatorname{DijksTA}
 (\overline{\mathcal{A}}_{p,i},(q_{p,t}^i,0),S_d\times\{L\},F)$}\;
 
 \tcc{\rev{Return paths}}
-$(P_2,C_2)=\texttt{DijksTA}
-(\texttt{Reverse}(\mathcal{A}_{p,i}),q_{p,f}^i,S_d,\emptyset)$\;
+$(P_2,C_2)=\operatorname{DijksTA}
+(\operatorname{Reverse}(\mathcal{A}_{p,i}),q_{p,f}^i,S_d,\emptyset)$\;
 
 \ForAll{$q_{p,d}^i \in S_d$}{
   \If{\rev{$P_1((q_{p,d}^i,L))$ and $P_2(q_{p,d}^i)$ exist}}{
     \rev{$\widehat{R}_{p,+}^i= P_1((q_{p,d}^i,L))|_{Q_{p,i}}+
-      \texttt{Reverse}(P_2(q_{p,d}^i))$}; \Return{$\widehat{R}_{p,+}^i$}\;
+      \operatorname{Reverse}(P_2(q_{p,d}^i))$}; \Return{$\widehat{R}_{p,+}^i$}\;
   }
 }
 \Return{\rev{failure}}\;

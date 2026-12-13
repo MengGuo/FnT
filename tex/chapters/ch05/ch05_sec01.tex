@@ -161,11 +161,11 @@ $\mathbf{C} \triangleq \{\mathbf{c}_i\}_{i \in \mathcal{N}}$,
 where $\mathbf{c}_i \triangleq (t_i^{\texttt{c}}, p_i^{\texttt{c}})$ denotes
 the communication time and communication position assigned to robot $i$. The
 team-wise event occurs when all robots reach their designated communication
-positions at a common time $t^{\texttt{c}}$, that is,
-$t^{\texttt{c}} = t_i^{\texttt{c}}$ for all $i \in \mathcal{N}$, and the graph
+positions at a common time $t_{\texttt{c}}$, that is,
+$t_{\texttt{c}} = t_i^{\texttt{c}}$ for all $i \in \mathcal{N}$, and the graph
 satisfies
 \begin{equation}
-G(t^{\texttt{c}}) \in \mathcal{G}_{\texttt{c}},
+G(t_{\texttt{c}}) \in \mathcal{G}_{\texttt{c}},
 \label{ch05:eq:comm-graph}
 \end{equation}
 where $\mathcal{G}_{\texttt{c}}$ is the set of connected communication graphs
@@ -240,10 +240,10 @@ detected task set $\Omega_t$, the framework jointly optimizes the future local
 plans $J \triangleq \{\tau_i\}_{i \in \mathcal{N}}$ together with the next
 communication event. Since the team-wise intermittent communication protocol
 restores global information exchange at each event, the tasks assigned in the
-interval $[t, t^{\texttt{c}}]$ are completed before the next replanning phase
-at time $t^{\texttt{c}}$. The long-run rate $\eta(J)$ in
+interval $[t, t_{\texttt{c}}]$ are completed before the next replanning phase
+at time $t_{\texttt{c}}$. The long-run rate $\eta(J)$ in
 \eqref{ch05:eq:objective} is therefore approximated locally by the task
-completion rate over the interval $[t, t^{\texttt{c}}]$.
+completion rate over the interval $[t, t_{\texttt{c}}]$.
 
 At a communication event at time $t$, let $\omega_i^\ell$ denote the $\ell$th
 task assigned to robot $i$ after time $t$ under the candidate plan $\tau_i$.
@@ -254,23 +254,23 @@ feasibility constraints induced by the temporal relations in
 The adaptive optimization problem is formulated as:
 \begin{equation}
 \begin{aligned}
-\max_{\{\tau_i\},\, t^{\texttt{c}}} \quad &
+\max_{\{\tau_i\},\, t_{\texttt{c}}} \quad &
 \frac{
 \left|
 \left\{
-\omega_m \in \Omega_t \mid t_m^{\texttt{f}} \leq t^{\texttt{c}}
+\omega_m \in \Omega_t \mid t_m^{\texttt{f}} \leq t_{\texttt{c}}
 \right\}
 \right|
 }{
-t^{\texttt{c}} - t
+t_{\texttt{c}} - t
 },
 \\
 \text{s.t.} \quad &
-G(t^{\texttt{c}}) \in \mathcal{G}_{\texttt{c}},
+G(t_{\texttt{c}}) \in \mathcal{G}_{\texttt{c}},
 \quad \mathcal{C}_t \text{ holds},
 \\
 &
-t < t_{i,\ell}^{\texttt{f}} \leq t^{\texttt{c}},
+t < t_{i,\ell}^{\texttt{f}} \leq t_{\texttt{c}},
 \quad \forall i \in \mathcal{N},
 \\
 &
@@ -282,7 +282,7 @@ t_{i,\ell+1}^{\texttt{s}}
 \label{ch05:eq:adaptive_objective}
 \end{equation}
 where $t_m^{\texttt{f}}$ is the completion time of task $\omega_m$, and
-$t^{\texttt{c}}$ is the scheduled time of the next communication event.
+$t_{\texttt{c}}$ is the scheduled time of the next communication event.
 The objective in \eqref{ch05:eq:adaptive_objective} favors sequences with high
 completion rate before the next communication event. It filters candidate sequences
 without an explicit model of future task arrivals and
@@ -311,56 +311,58 @@ objective in \eqref{ch05:eq:adaptive_objective}.
 Algorithm~\ref{ch05:alg:cocoplan} performs branch-and-bound search over joint
 task assignment and communication scheduling. Each node is scored by
 \eqref{ch05:eq:adaptive_objective}, equipped with bounds $LB_\nu$ and $UB_\nu$,
-and pruned whenever $UB_\nu \leq LB^\star$. The procedure stops when all nodes
+and pruned whenever $UB_\nu \leq LB_\star$. The procedure stops when all nodes
 are resolved or the computation budget is exhausted, and returns the best
-collective plan $J^\star$ found.
+collective plan $J_\star$ found.
 
 \begin{algorithm}[!t]
-    \caption{$\texttt{CoCoPlan}(\cdot)$}
+    \caption{$\operatorname{CoCoPlan}(\cdot)$}
     \label{ch05:alg:cocoplan}
     \SetAlgoLined
     \SetAlgoNlRelativeSize{-1}
     \DontPrintSemicolon
     \KwIn{Robot team $\mathcal{N}$, detected tasks $\Omega_t$, time budget $T'$}
-    \KwOut{Best collective plan $J^\star$}
+    \KwOut{Best collective plan $J_\star$}
 
     \tcc{\rev{Search initialization}}
     Initialize $\mathcal{T} \gets \emptyset$ and max-heap
       $\mathcal{Q}$\label{ch05:algline:cocoplan-init-start}; Create root node $\nu_0$ with
       $J_{\nu_0} \gets \emptyset$\;
-    $(LB_{\nu_0}, J_{\nu_0}) \gets \texttt{LowBound}(\nu_0, \Omega_t, \mathcal{N})$;
-      $UB_{\nu_0} \gets \texttt{UpBound}(\nu_0, \Omega_t, \mathcal{N})$\;
-    $\mathcal{T} \gets \mathcal{T} \cup \{\nu_0\}$; $\mathcal{Q}.\texttt{insert}(\nu_0,
+    $(LB_{\nu_0}, J_{\nu_0}) \gets \operatorname{LowBound}(\nu_0, \Omega_t, \mathcal{N})$;
+      $UB_{\nu_0} \gets \operatorname{UpBound}(\nu_0, \Omega_t, \mathcal{N})$\;
+    $\mathcal{T} \gets \mathcal{T} \cup \{\nu_0\}$; $\mathcal{Q}.\operatorname{insert}(\nu_0,
       UB_{\nu_0})$\;
-    $LB^\star \gets LB_{\nu_0}$ and $J^\star \gets J_{\nu_0}$; $t_{\texttt{start}} \gets
+    $LB_\star \gets LB_{\nu_0}$ and $J_\star \gets J_{\nu_0}$; $t_{\texttt{start}} \gets
       \texttt{current time}$\label{ch05:algline:cocoplan-init-end}\;
 
     \While{$\mathcal{Q} \neq \emptyset$ \textbf{and}
     $\texttt{current time} - t_{\texttt{start}} < T'$}{
-        $\nu \gets \mathcal{Q}.\texttt{extractMax}()$\;
+        $\nu \gets \mathcal{Q}.\operatorname{extractMax}()$\;
 
         \tcc{\rev{Bound pruning}}
-        \If{$UB_\nu > LB^\star$}{
-            \lIf{$LB_\nu > LB^\star$}{$LB^\star \gets LB_\nu$ and $J^\star \gets J_\nu$}
+        \If{$UB_\nu > LB_\star$}{
+            \lIf{$LB_\nu > LB_\star$}{$LB_\star \gets LB_\nu$ and $J_\star \gets J_\nu$}
 
-            $\mathcal{F} \gets \texttt{GetTasks}(\nu, \Omega_t)$\;
+            \rev{Determine the feasible task set
+            $\mathcal F\subseteq\Omega_t\setminus\Omega_\nu$ under $\mathcal C_t$.}\;
 
             \tcc{\rev{Task expansion}}
             \ForEach{$\omega \in \mathcal{F}$}{
-                $\nu_+ \gets \texttt{ExpNode}(\nu, \omega)$; $(LB_{\nu_+}, J_{\nu_+})
-                  \gets \texttt{LowBound}(\nu_+, \Omega_t, \mathcal{N})$\;
-                $UB_{\nu_+} \gets \texttt{UpBound}(\nu_+, \Omega_t, \mathcal{N})$;
+                \rev{Obtain the child $\nu_+$ by inserting $\omega$ into the eligible
+                local plans before the next communication event.} $(LB_{\nu_+}, J_{\nu_+})
+                  \gets \operatorname{LowBound}(\nu_+, \Omega_t, \mathcal{N})$\;
+                $UB_{\nu_+} \gets \operatorname{UpBound}(\nu_+, \Omega_t, \mathcal{N})$;
                   $\mathcal{T} \gets \mathcal{T} \cup \{\nu_+\}$\;
 
-                \lIf{$LB_{\nu_+} > LB^\star$}{$LB^\star \gets LB_{\nu_+}$ and $J^\star
+                \lIf{$LB_{\nu_+} > LB_\star$}{$LB_\star \gets LB_{\nu_+}$ and $J_\star
                   \gets J_{\nu_+}$}
 
-                \lIf{$UB_{\nu_+} > LB^\star$}{$\mathcal{Q}.\texttt{insert}(\nu_+,
+                \lIf{$UB_{\nu_+} > LB_\star$}{$\mathcal{Q}.\operatorname{insert}(\nu_+,
                   UB_{\nu_+})$}
             }
         }
     }
-    \Return $J^\star$\;
+    \Return $J_\star$\;
 \end{algorithm}
 \setlength{\textfloatsep}{5pt}
 
@@ -371,42 +373,44 @@ the max-heap and incumbent pair, and record the timer for the computation
 budget $T'$.
 (II) \emph{Selection}.
 At each iteration, the node with the largest upper bound is extracted from
-$\mathcal{Q}$. Nodes with $UB_\nu \leq LB^\star$ are discarded because neither
+$\mathcal{Q}$. Nodes with $UB_\nu \leq LB_\star$ are discarded because neither
 they nor their descendants can improve the incumbent plan.
 (III) \emph{Expansion}.
-For each surviving node, $\texttt{GetTasks}$ identifies feasible tasks under
-$\mathcal{C}_t$, and $\texttt{ExpNode}$ inserts each such task into eligible
-local plans before the next communication event. Thus allocation and
+\rev{For each surviving node $\nu$, the set
+$\mathcal F\subseteq\Omega_t\setminus\Omega_\nu$ contains the unassigned tasks
+that are feasible under $\mathcal C_t$.
+A child $\nu_+$ is obtained by inserting a task from $\mathcal F$ into the
+eligible local plans before the next communication event.} Thus allocation and
 communication scheduling remain coupled within one search tree.
 (IV) \emph{Bounding}.
 Each child has its bounds refined iteratively. At iteration $k$, a task
-$\omega^{(k)} \in \Omega_t \setminus \Omega_{\nu^{(k)}}$ is assigned to an eligible group
+$\omega_{(k)} \in \Omega_t \setminus \Omega_{\nu_{(k)}}$ is assigned to an eligible group
 $\mathcal{A} \in \mathcal{A}_k$ by solving:
 \begin{equation}
 \min_{\mathcal{A} \in \mathcal{A}_k}
 \left\{
 \max_{i \in \mathcal{A}}
-T_{\text{travel}}(p_i^{\texttt{f}}, \omega^{(k)})
+T_{\text{travel}}(p_i^{\texttt{f}}, \omega_{(k)})
 \right\},
 \label{ch05:eq:task-assign}
 \end{equation}
 where $\mathcal{A}_k$ is the set of eligible robot groups at iteration $k$,
 and $p_i^{\texttt{f}}$ is the current final planned position of robot $i$.
-This step yields an updated plan $J^{(k)}$ for node $\nu^{(k)}$. Its
+This step yields an updated plan $J_{(k)}$ for node $\nu_{(k)}$. Its
 completion time is then evaluated in two phases. First, the non-communication
 tasks are scheduled by minimizing the makespan
-$\max_{\omega_m \in \Omega_{\nu^{(k)}}} t_m^{\texttt{f}}$ with a standard
+$\max_{\omega_m \in \Omega_{\nu_{(k)}}} t_m^{\texttt{f}}$ with a standard
 linear-programming solver such as OR-Tools~\citep{glop}, while temporarily
-ignoring communication decisions. Second, the routine $\texttt{ComOpt}$
+ignoring communication decisions. Second, the routine $\operatorname{ComOpt}$
 optimizes the communication events and returns the corresponding communication
 time $t_{(k)}^{\texttt{c}}$. The resulting candidate rate is
-$b^{(k)} \triangleq |\Omega_{\nu^{(k)}}| / t_{(k)}^{\texttt{c}}$. Tasks are
-added as long as $b^{(k)}$ improves, and the lower bound is then set to
-$LB_{\nu_+} = \max_j b^{(j)}$. The upper bound $UB_{\nu_+}$ is computed by the
+$b_{(k)} \triangleq |\Omega_{\nu_{(k)}}| / t_{(k)}^{\texttt{c}}$. Tasks are
+added as long as $b_{(k)}$ improves, and the lower bound is then set to
+$LB_{\nu_+} = \max_j b_{(j)}$. The upper bound $UB_{\nu_+}$ is computed by the
 same procedure under the optimistic assumption of instantaneous robot motion.
 (V) \emph{Termination}.
 The algorithm stops when $\mathcal{Q}$ is empty or the time budget is exhausted,
-and returns the incumbent plan $J^\star$. Because bounds and the incumbent are
+and returns the incumbent plan $J_\star$. Because bounds and the incumbent are
 updated throughout the search, the method is anytime.
 
 \rev{The algorithm jointly optimizes the task assignment and the communication schedule
@@ -471,7 +475,7 @@ Let $t_i^{\texttt{f}}$ denote the completion time of the last
 non-communication task assigned to robot $i$ in the local plan $\tau_i$. Let
 $p_i^{\texttt{f}} \in \mathcal{W}$ denote the corresponding robot position at
 time $t_i^{\texttt{f}}$. The subsequent communication event must occur at a
-time $t^{\texttt{c}} > \max_{i \in \mathcal{N}} t_i^{\texttt{f}}$, with robots
+time $t_{\texttt{c}} > \max_{i \in \mathcal{N}} t_i^{\texttt{f}}$, with robots
 located at positions $\{p_i^{\texttt{c}}\}_{i \in \mathcal{N}}$, where
 $p_i^{\texttt{c}} \in \mathcal{W}_i$, such that the induced communication graph
 satisfies the connectivity requirement in \eqref{ch05:eq:comm-graph}. The event must
@@ -486,14 +490,14 @@ or more robots finish early and then wait excessively long for the remaining
 robots. The resulting optimization problem is given by:
 \begin{equation}
 \begin{aligned}
-\min_{t^{\texttt{c}},\, \{p_i^{\texttt{c}}\}} \quad &
-\max_{i \in \mathcal{N}} \bigl(t^{\texttt{c}} - t_i^{\texttt{f}}\bigr), \\
+\min_{t_{\texttt{c}},\, \{p_i^{\texttt{c}}\}} \quad &
+\max_{i \in \mathcal{N}} \bigl(t_{\texttt{c}} - t_i^{\texttt{f}}\bigr), \\
 \text{s.t.} \quad &
-t^{\texttt{c}} \geq t_i^{\texttt{f}} +
+t_{\texttt{c}} \geq t_i^{\texttt{f}} +
 T_{\text{travel}}(p_i^{\texttt{f}}, p_i^{\texttt{c}}),
 \quad \forall i \in \mathcal{N}, \\
 &
-G(t^{\texttt{c}}) \in \mathcal{G}_{\texttt{c}},
+G(t_{\texttt{c}}) \in \mathcal{G}_{\texttt{c}},
 \end{aligned}
 \label{ch05:eq:comm-opt}
 \end{equation}
@@ -518,7 +522,7 @@ task-completion rate of the collective plan.
 
 \begin{algorithm}[t]
 \begin{revision}
-\caption{Refinement of the communication event, $\texttt{ComOpt}(\cdot)$}
+\caption{Refinement of the communication event, $\operatorname{ComOpt}(\cdot)$}
 \label{ch05:alg:comopt}
 \SetAlgoLined
 \DontPrintSemicolon
@@ -530,24 +534,24 @@ Choose $i_\ell\in\arg\max_i t_i^{\texttt f}$ and $p_0\gets p_{i_\ell}^{\texttt f
   $p_i^{\texttt c}\gets p_0$ for every $i\in\mathcal N$.\;
 \lIf{a required route to $p_0$ is infeasible or the initial graph is disconnected}{\Return
   failure.}
-$t^{\texttt b}\gets\max_i\{t_i^{\texttt f}+ \texttt A^\star(p_i^{\texttt f},p_i^{\texttt
+$t_{\texttt b}\gets\max_i\{t_i^{\texttt f}+ \texttt A^\star(p_i^{\texttt f},p_i^{\texttt
   c})\}$. $t_{\texttt{start}}\gets\texttt{current time}$.\;
 \While{$\texttt{current time}-t_{\texttt{start}}<T'$}{
   \tcc{Candidate relocation}
-  Select a robot $i_{\texttt e}$ that arrives early and a candidate
-  $p^{\texttt c}$ by $\texttt{SelCom}$.\;
+  Select a robot $i_{\texttt e}$ that arrives early and a candidate local
+  position $p_{\texttt c}$ toward an anchor.\;
   Form the candidate positions by moving only $i_{\texttt e}$.\;
   Compute $t_+^{\texttt c}$ as the maximum navigation arrival time
   at all candidate positions.\;
   \tcc{Feasibility checks}
   \If{all candidate routes are feasible, the full link graph at
-  $t_+^{\texttt c}$ is connected, and $t_+^{\texttt c}<t^{\texttt b}$}{
-    $\epsilon\gets t^{\texttt b}-t_+^{\texttt c}$. $p_{i_{\texttt e}}^{\texttt c}\gets
-      p^{\texttt c}$, $t^{\texttt b}\gets t_+^{\texttt c}$.\;
+  $t_+^{\texttt c}$ is connected, and $t_+^{\texttt c}<t_{\texttt b}$}{
+    $\epsilon\gets t_{\texttt b}-t_+^{\texttt c}$. $p_{i_{\texttt e}}^{\texttt c}\gets
+      p_{\texttt c}$, $t_{\texttt b}\gets t_+^{\texttt c}$.\;
     \lIf{$\epsilon<\Delta$}{\textbf{break}.}
   }
 }
-\Return $\mathbf C_t=\{(t^{\texttt b},p_i^{\texttt c})\mid i\in\mathcal N\}$.\;
+\Return $\mathbf C_t=\{(t_{\texttt b},p_i^{\texttt c})\mid i\in\mathcal N\}$.\;
 \end{revision}
 \end{algorithm}
 
@@ -566,9 +570,8 @@ to an exhaustive global search.
 
 \begin{revision}
 The initial event places all robots at $p_0$, but its time includes the route of every
-robot from its last task. Each iteration selects a robot that arrives early under the
-current positions and calls $\texttt{SelCom}$ to propose a
-local relocation toward an anchor. The anchor guides the generation of candidates. The
+robot from its last task. Each iteration selects a robot that arrives early under the current
+positions and proposes a local relocation toward an anchor. The anchor guides the generation of candidates. The
 full graph and all of the arrival bounds
 are checked before an improvement is accepted. The improvement is measured before
 replacing the best known event time. The best known communication event remains feasible

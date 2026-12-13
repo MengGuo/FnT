@@ -90,14 +90,14 @@ penalized by state-dependent costs associated with obstacle avoidance,
 inter-robot separation, and task satisfaction.
 \rev{The term for obstacle avoidance is defined as
 $g_{\texttt{obs}}\big(\mathbf{p}_i(t)\big)\triangleq
-\max\{0,r_{\texttt{o}}-\texttt{MSD}(\mathcal{A}_i(t),\mathcal{O})\}$,
+\max\{0,r_{\texttt{o}}-\operatorname{MSD}(\mathcal{A}_i(t),\mathcal{O})\}$,
 where $r_{\texttt{o}}>0$ is a safety margin and
-$\texttt{MSD}(\cdot,\cdot)$ is the minimum signed distance between two
+$\operatorname{MSD}(\cdot,\cdot)$ is the minimum signed distance between two
 manifolds~\citep{schulman2014motion}.}
 For inter-robot collision avoidance, define
 $g_{\texttt{int}}\big(\mathbf{p}_i(t),\mathbf{p}_j(t)\big)\triangleq
 \max\{0,r_{\texttt{s}}-
-\texttt{MSD}(\mathcal{A}_i(t),\mathcal{A}_j(t))\}$,
+\operatorname{MSD}(\mathcal{A}_i(t),\mathcal{A}_j(t))\}$,
 where $r_{\texttt{s}}>0$ is the required pairwise safety margin.
 Both penalties vanish at the required clearance.
 
@@ -126,31 +126,31 @@ at some $j\in t\oplus I$ and $\phi_1$ holds at every sample from $t$
 through $j-1$. The operators $\mathsf{F}_I$ and $\mathsf{G}_I$ are
 derived from $\mathsf{U}_I$ as in the untimed case.
 The satisfaction at sample $t$ is denoted by $(\mathbf{s},t)\models\phi$.
-The spatial robustness $\rho^\phi(\mathbf{s},t)$ in the trajectory objective follows the
+The spatial robustness $\rho_\phi(\mathbf{s},t)$ in the trajectory objective follows the
 recursion
 \begin{equation}
 \label{ch06:eq:stl-robustness}
 \begin{aligned}
-\rho^\top(\mathbf{s},t)
+\rho_\top(\mathbf{s},t)
 &\triangleq +\infty, \\
-\rho^\mu(\mathbf{s},t)
+\rho_\mu(\mathbf{s},t)
 &\triangleq f_\mu(\mathbf{s}(t)), \\
-\rho^{\lnot\phi}(\mathbf{s},t)
-&\triangleq -\rho^\phi(\mathbf{s},t), \\
-\rho^{\phi_1\wedge\phi_2}(\mathbf{s},t)
+\rho_{\lnot\phi}(\mathbf{s},t)
+&\triangleq -\rho_\phi(\mathbf{s},t), \\
+\rho_{\phi_1\wedge\phi_2}(\mathbf{s},t)
 &\triangleq \min\big\{
-\rho^{\phi_1}(\mathbf{s},t),\rho^{\phi_2}(\mathbf{s},t)\big\}, \\
-\rho^{\phi_1\vee\phi_2}(\mathbf{s},t)
+\rho_{\phi_1}(\mathbf{s},t),\rho_{\phi_2}(\mathbf{s},t)\big\}, \\
+\rho_{\phi_1\vee\phi_2}(\mathbf{s},t)
 &\triangleq \max\big\{
-\rho^{\phi_1}(\mathbf{s},t),\rho^{\phi_2}(\mathbf{s},t)\big\}, \\
-\rho^{\mathsf{G}_I\phi}(\mathbf{s},t)
-&\triangleq \min_{t'\in t\oplus I}\rho^\phi(\mathbf{s},t'), \\
-\rho^{\mathsf{F}_I\phi}(\mathbf{s},t)
-&\triangleq \max_{t'\in t\oplus I}\rho^\phi(\mathbf{s},t'), \\
-\rho^{\phi_1\mathsf{U}_I\phi_2}(\mathbf{s},t)
+\rho_{\phi_1}(\mathbf{s},t),\rho_{\phi_2}(\mathbf{s},t)\big\}, \\
+\rho_{\mathsf{G}_I\phi}(\mathbf{s},t)
+&\triangleq \min_{t'\in t\oplus I}\rho_\phi(\mathbf{s},t'), \\
+\rho_{\mathsf{F}_I\phi}(\mathbf{s},t)
+&\triangleq \max_{t'\in t\oplus I}\rho_\phi(\mathbf{s},t'), \\
+\rho_{\phi_1\mathsf{U}_I\phi_2}(\mathbf{s},t)
 &\triangleq \max_{t'\in t\oplus I}
-\min\Big\{\rho^{\phi_2}(\mathbf{s},t'),
-\min_{t''\in [t,t')}\rho^{\phi_1}(\mathbf{s},t'')\Big\},
+\min\Big\{\rho_{\phi_2}(\mathbf{s},t'),
+\min_{t''\in [t,t')}\rho_{\phi_1}(\mathbf{s},t'')\Big\},
 \end{aligned}
 \end{equation}
 where the extrema are taken over integer indices and
@@ -168,7 +168,7 @@ Two classes of atomic predicates are used.
 Given a region $\mathcal{W}_k\subset\mathcal{W}$, let
 $\mu_A^k\triangleq
 -\max_{i=1,\cdots,N}\big(
-\texttt{MSD}(\mathcal{A}_i(t),\mathcal{W}_k)+2r\big)\geq 0$,
+\operatorname{MSD}(\mathcal{A}_i(t),\mathcal{W}_k)+2r\big)\geq 0$,
 where $r$ is the robot radius.
 The predicate $\mu_A^k$ is satisfied when all robots lie inside
 $\mathcal{W}_k$ at time $t$.
@@ -201,13 +201,13 @@ This global condition is distinct from pairwise spacing.
 
 \rev{A collaborative task is a bounded-time LTL formula $\phi$ over the
 regional and collaborative predicates in $\mu\triangleq \{\mu_A^k,\mu_B^k\}$.}
-Its trajectory penalty combines robustness $\rho^\phi(\mathbf{Z}(T),0)$ with the
+Its trajectory penalty combines robustness $\rho_\phi(\mathbf{Z}(T),0)$ with the
 geometric costs above, giving the state-dependent cost
 \begin{equation}
 \label{ch06:eq:state-cost}
 \begin{aligned}
 c_{\texttt{tsk}}\big(\mathbf{Z}(T)\big)\triangleq
-&-\rho^\phi\big(\mathbf{Z}(T),0\big) \\
+&-\rho_\phi\big(\mathbf{Z}(T),0\big) \\
 &+\sum_{t=0}^{T}
 \Bigg(
 \sum_{i\in\mathcal{N}} g_{\texttt{obs}}\big(\mathbf{p}_i(t)\big)
@@ -245,10 +245,10 @@ conditions and dynamics in \eqref{ch06:eq:robot-model}:
 \begin{equation}
 \label{ch06:eq:prob}
 \begin{aligned}
-\underset{\mathbf{Z}(T)}{\textbf{min}}\quad
+\min_{\mathbf{Z}(T)}\quad
 & c_{\texttt{tsk}}\big(\mathbf{Z}(T)\big)
 + \sum_{i\in\mathcal{N}} c_{\texttt{ctr}}\big(\mathbf{Z}_i(T)\big), \\
-\textbf{s.t.}\quad
+\text{s.t.}\quad
 & \mathbf{x}(0)=\mathbf{x}_{\texttt{s}}, \mathbf{x}(T)=\mathbf{x}_{\texttt{g}}, \\
 & \mathbf{p}_i(t+1)=\mathbf{p}_i(t)+\mathbf{v}_i(t)\Delta t,
 \quad \forall i\in\mathcal{N},\ \forall t\in\{0,\cdots,T-1\},
@@ -293,14 +293,14 @@ subformulas with Boolean and temporal operators
 The formula tree represents this structure as
 \begin{equation}
 \label{ch06:eq:stl-tree}
-\mathcal{T}^{\phi}\triangleq
+\mathcal{T}_{\phi}\triangleq
 \big(\widehat{\mathcal{T}},\mathcal{I},\circ\big),
 \end{equation}
 where
 $\widehat{\mathcal{T}}\triangleq
-[\mathcal{T}^{\phi_1},\cdots,\mathcal{T}^{\phi_K}]$
+[\mathcal{T}_{\phi_1},\cdots,\mathcal{T}_{\phi_K}]$
 is the list of $K\geq 1$ child subtrees,
-$\mathcal{I}\triangleq [I^{\phi_1},\cdots,I^{\phi_K}]$
+$\mathcal{I}\triangleq [I_{\phi_1},\cdots,I_{\phi_K}]$
 collects the associated time intervals, and
 $\circ\in\{\wedge,\vee\}$ specifies the Boolean composition at the
 current node.
@@ -341,7 +341,7 @@ thresholds and across candidate trajectories.
 
 The threshold test on a minimum gives a conjunction, and the threshold test on a maximum
 gives a disjunction. The application of these identities to the expanded tree shows
-that the automaton accepts exactly when $\rho^\phi(\mathbf{s},0)\geq\lambda$.
+that the automaton accepts exactly when $\rho_\phi(\mathbf{s},0)\geq\lambda$.
 For a formula tree that has not simplified to a constant, this robustness is the largest
 accepted threshold
 among its distinct leaf margins, which can be found by binary search.
@@ -352,7 +352,7 @@ simplified to the constant true, and the search returns failure if it has simpli
 the constant false, as specified after
 \eqref{ch06:eq:state-cost}.
 A single pass with strictly positive margins in the letters tests
-$\rho^\phi(\mathbf{s},0)>0$ for the final verification.
+$\rho_\phi(\mathbf{s},0)>0$ for the final verification.
 \end{revision}
 
 %%===================
@@ -360,50 +360,48 @@ $\rho^\phi(\mathbf{s},0)>0$ for the final verification.
 \label{ch06:subsec:stl-robustness}
 
 \rev{The robustness recursion evaluates the predicate margins at the leaves of
-$\mathcal{T}^{\phi}$ and propagates $\min$ and $\max$ through the conjunction and
+$\mathcal{T}_{\phi}$ and propagates $\min$ and $\max$ through the conjunction and
 disjunction nodes.} For perturbation-based optimization, this rule can be
 locally insensitive: if the perturbed child of a conjunction is not the
 minimizer, its effect is masked. A surrogate perturbed robustness is therefore
 used to retain sensitivity while preserving the formula tree.
-Let $\widehat{\mathbf{Z}}_{t^\star}(T)$ denote a trajectory obtained by
-perturbing only the $t^\star$-th waypoint of $\mathbf{Z}(T)$.
-For a fixed time index $t^\star$, let
-$\widehat{\boldsymbol{\mathcal{Z}}}_{t^\star}\triangleq
-[\widehat{\mathbf{Z}}_{t^\star}^{(1)}(T),\cdots,
-\widehat{\mathbf{Z}}_{t^\star}^{(M)}(T)]$
+Let $\widehat{\mathbf{Z}}_{t_\star}(T)$ denote a trajectory obtained by
+perturbing only the $t_\star$-th waypoint of $\mathbf{Z}(T)$.
+For a fixed time index $t_\star$, let
+$\widehat{\boldsymbol{\mathcal{Z}}}_{t_\star}\triangleq
+[\widehat{\mathbf{Z}}_{t_\star}^{(1)}(T),\cdots,
+\widehat{\mathbf{Z}}_{t_\star}^{(M)}(T)]$
 be the batch of perturbed trajectories generated along the $M$ probing
 directions used by the local transport step.
 Compute the leaf predicate values in parallel for every element of
-$\widehat{\boldsymbol{\mathcal{Z}}}_{t^\star}$.
+$\widehat{\boldsymbol{\mathcal{Z}}}_{t_\star}$.
 \begin{revision}
 The mask that selects the margins affected by a perturbation follows the same sample
 indices as the exact semantics.
 At a parent sample $t$, a window $I$ contributes the indices $t\oplus I$.
 Each nested window has offsets relative to the sample index at which its enclosing
 operator is evaluated. Thus a
-leaf is affected precisely when its assigned sample index equals $t^\star$.
+leaf is affected precisely when its assigned sample index equals $t_\star$.
 At a conjunction directly above the leaves, the surrogate takes the minimum
 over the affected children, or over all children if none are affected.
 The other conjunctions take the mean of their child values, and disjunctions take the
 maximum.
 \end{revision}
-Accordingly, the perturbed robustness of a single perturbed trajectory is
-defined as:
+\rev{The perturbed robustness of a single perturbed trajectory is defined as:}
 \begin{equation}
+\color{blue}
 \label{ch06:eq:perturbed-robustness}
-\widehat{\rho}^{\phi}\big(\widehat{\mathbf{Z}}_{t^\star}(T)\big)
-\triangleq
-\texttt{Eval}_{\mathcal{T}^{\phi}}
-\Big(
-\big\{f_i^k\big(\widehat{\mathbf{z}}(t)\big)\big\},
-\{\max,\min,\operatorname{mean}\}
-\Big),
+\widehat{\rho}_{\phi}\big(\widehat{\mathbf{Z}}_{t_\star}(T)\big)
+\triangleq \widehat r_{\mathrm{root}},
 \end{equation}
-where $\widehat{\mathbf{z}}(t)$ is the state of the perturbed trajectory
-at time $t$, and $f_i^k$ denotes the predicate-robustness function
-associated with the corresponding leaf node.
+\rev{where $\widehat r_{\mathrm{root}}$ is the root value obtained by applying
+the recursion above to the formula tree $\mathcal T_\phi$, starting from the
+leaf values $f_i^k(\widehat{\mathbf z}(t))$.
+The vector $\widehat{\mathbf z}(t)$ is the state of the perturbed trajectory
+at time $t$, and $f_i^k$ is the predicate robustness function of the
+corresponding leaf.}
 The same recursion is then applied elementwise to the batch
-$\widehat{\boldsymbol{\mathcal{Z}}}_{t^\star}$, so that the perturbed
+$\widehat{\boldsymbol{\mathcal{Z}}}_{t_\star}$, so that the perturbed
 robustness values for all probing directions are obtained in a single
 bottom-up traversal.
 The construction retains the formula-tree interpretation, improves local sensitivity,
@@ -516,7 +514,7 @@ c_{\texttt{tsk}}^{i_\ell}\big(\mathbf{Z}_{i_\ell}(T)\big)
 g_{\texttt{int}}
 \big(\mathbf{p}_{i_\ell}(t),\mathbf{p}_{j}(t)\big)
 + g_{\texttt{obs}}\big(\mathbf{p}_{i_\ell}(t)\big)
-\Bigg)-\widehat{\rho}^{\phi}\big(\mathbf{Z}^{\mathrm{p}}_\ell(T)\big),
+\Bigg)-\widehat{\rho}_{\phi}\big(\mathbf{Z}^{\mathrm{p}}_\ell(T)\big),
 \end{aligned}
 \end{equation}
 where the clearance terms depend on the preceding trajectories and the obstacles,
@@ -530,7 +528,7 @@ Combining \eqref{ch06:eq:state-cost-sequential} and the control cost in
 \begin{equation}
 \label{ch06:eq:local-problem}
 \mathbf{Z}_{i_\ell}^\star(T)\triangleq
-\underset{\mathbf{Z}_{i_\ell}(T)}{\textbf{argmin}}
+\argmin_{\mathbf{Z}_{i_\ell}(T)}
 \Big\{
 c_{\texttt{tsk}}^{i_\ell}\big(\mathbf{Z}_{i_\ell}(T)\big)
 +
@@ -602,9 +600,7 @@ The transport weights are obtained by solving the regularized \emph{optimal
 transport problem}
 \begin{equation}
 \label{ch06:eq:OT}
-OT_{\lambda}(\boldsymbol{n},\boldsymbol{m})\triangleq
-\underset{\boldsymbol{W}\in U(\boldsymbol{n},\boldsymbol{m})}
-{\textbf{min}}
+\min_{\boldsymbol{W}\in U(\boldsymbol{n},\boldsymbol{m})}
 \Big\{
 \langle \boldsymbol{W},\boldsymbol{C}\rangle
 -\lambda H(\boldsymbol{W})
@@ -631,7 +627,7 @@ Using the optimizer $\boldsymbol{W}_\lambda^\star$ of
 \mathbf{Z}_{i_\ell}^{k}(T)
 +
 \alpha_k\,
-\big(\texttt{diag}(\boldsymbol{n})^{-1}\big)
+\big(\operatorname{diag}(\boldsymbol{n})^{-1}\big)
 \boldsymbol{W}_\lambda^\star
 \boldsymbol{D}_{\mathcal{P}},
 \end{equation}
@@ -739,15 +735,15 @@ $\mathcal{N}_{\nu_0}^{\texttt{ext}}\triangleq \mathcal{N}$ is used so
 that the search can start from any robot.
 \begin{revision}
 Once a robot
-$i^\star\in\mathcal{N}_{\nu_h^\star}^{\texttt{ext}}$ is chosen, the
+$i_\star\in\mathcal{N}_{\nu_h^\star}^{\texttt{ext}}$ is chosen, the
 local Sinkhorn step in Algorithm~\ref{ch06:alg:sinkhorn} is run from
 multiple initial trajectories that are sampled from the prior, giving the set
 \[
-\Pi_{i^\star}\triangleq
-\{\boldsymbol{\tau}_{i^\star}^1,\cdots,
-\boldsymbol{\tau}_{i^\star}^K\},
+\Pi_{i_\star}\triangleq
+\{\boldsymbol{\tau}_{i_\star}^1,\cdots,
+\boldsymbol{\tau}_{i_\star}^K\},
 \]
-where $\boldsymbol{\tau}_{i^\star}^k$ is the candidate from initialization $k$.
+where $\boldsymbol{\tau}_{i_\star}^k$ is the candidate from initialization $k$.
 \end{revision}
 Each candidate defines a child node.
 This expansion is written below as:
@@ -755,8 +751,8 @@ This expansion is written below as:
 \label{ch06:eq:expand}
 \nu_k^+\triangleq
 \big(
-\mathcal{N}_{\nu_h^\star}\cup\{i^\star\},
-\Gamma_{\nu_h^\star}\cup\{\boldsymbol{\tau}_{i^\star}^k\}
+\mathcal{N}_{\nu_h^\star}\cup\{i_\star\},
+\Gamma_{\nu_h^\star}\cup\{\boldsymbol{\tau}_{i_\star}^k\}
 \big),
 \end{equation}
 where an edge
@@ -771,16 +767,16 @@ branch is not expanded further.
 (III) \emph{Back-propagation}.
 After expansion, the feedback term in \eqref{ch06:eq:value} is updated
 along the ancestor chain of each new node.
-For a new node $\nu^+$ and ancestor $\nu\in\mathcal{V}_{\nu^+}^-$, update by
+For a new node $\nu_+$ and ancestor $\nu\in\mathcal{V}_{\nu_+}^-$, update by
 \begin{equation}
 \label{ch06:eq:propagation}
 \psi(\nu)\leftarrow
-\psi(\nu)+\psi(\nu^+)\gamma^{d(\nu,\nu^+)},
+\psi(\nu)+\psi(\nu_+)\gamma^{d(\nu,\nu_+)},
 \end{equation}
-where $\mathcal{V}_{\nu^+}^-\subset\mathcal{V}$ is the set of ancestors
-of $\nu^+$, $d(\nu,\nu^+)$ is the path length between $\nu$ and $\nu^+$
+where $\mathcal{V}_{\nu_+}^-\subset\mathcal{V}$ is the set of ancestors
+of $\nu_+$, $d(\nu,\nu_+)$ is the path length between $\nu$ and $\nu_+$
 in the search tree, and $\gamma\in(0,1)$ is a decay factor.
-The value $\psi(\nu^+)$ of each newly accepted node is initialized by a
+The value $\psi(\nu_+)$ of each newly accepted node is initialized by a
 positive score, so feasible expansions reinforce the priorities of the
 ancestor nodes from which they originate.
 This mechanism biases later selections toward branches that repeatedly
@@ -790,23 +786,25 @@ lead to successful continuations.
 The cycle of selection, expansion, and back-propagation is repeated
 until the prescribed search budget is exhausted.
 \begin{revision}
-The final ranking includes only the nodes that have trajectories for all robots and
-pass the verification in Section~\ref{ch06:subsubsec:execute}.
+The final ranking includes only the nodes that have trajectories for all robots
+and pass the verification conditions below.
 The set of such nodes is
 \[
-\overline{\mathcal{V}}^\star\triangleq
+\overline{\mathcal{V}}_\star\triangleq
 \{\nu\in\mathcal{V}\mid
-\mathcal{N}_\nu=\mathcal{N},\ \texttt{Verify}(\Gamma_\nu)\},
+\mathcal{N}_\nu=\mathcal{N},\ b_\nu=1\},
 \]
-where $\texttt{Verify}$ checks the complete team trajectory.
+where $b_\nu\in\{0,1\}$ equals $1$ exactly when the complete team trajectory
+$\Gamma_\nu$ passes all checks in Section~\ref{ch06:subsubsec:execute};
+otherwise, $b_\nu=0$.
 If this set is empty, the search reports that no verified trajectory was
 found within the budget. Otherwise, it selects
 \[
-\overline{\nu}^\star\triangleq
-\operatorname*{argmax}_{\nu\in\overline{\mathcal{V}}^\star}\chi(\nu),
+\overline{\nu}_\star\triangleq
+\argmax_{\nu\in\overline{\mathcal{V}}_\star}\chi(\nu),
 \]
 where $\chi$ is the node score in \eqref{ch06:eq:value}, and
-$\Gamma_{\overline{\nu}^\star}$ is the associated collective trajectory.
+$\Gamma_{\overline{\nu}_\star}$ is the associated collective trajectory.
 \end{revision}
 In this way, the search layer evaluates multiple candidate planning
 orders while preserving the continuous local refinement of the
@@ -852,7 +850,7 @@ convergence.
     cost functions $c_{\texttt{ctr}}(\cdot)$ and
     $c_{\texttt{tsk}}(\cdot)$.
   }
-  \KwOut{\rev{Verified collective trajectory $\Gamma_{\overline{\nu}^\star}$
+  \KwOut{\rev{Verified collective trajectory $\Gamma_{\overline{\nu}_\star}$
   or a failure report.}}
 
   \rev{Expand $\phi$ on the sample grid and simplify the constant subformulas.}\;
@@ -879,11 +877,11 @@ convergence.
       }
 
       \If{$\mathcal{N}_{\nu_h^\star}^{\texttt{ext}}\neq\emptyset$}{
-        Choose $i^\star\in
+        Choose $i_\star\in
         \mathcal{N}_{\nu_h^\star}^{\texttt{ext}}$\;
-        \rev{Generate $\Pi_{i^\star}$ by running Algorithm~\ref{ch06:alg:sinkhorn}
+        \rev{Generate $\Pi_{i_\star}$ by running Algorithm~\ref{ch06:alg:sinkhorn}
         from the sampled initializations.}\;
-        \ForEach{$\boldsymbol{\tau}_{i^\star}^k\in \Pi_{i^\star}$}{
+        \ForEach{$\boldsymbol{\tau}_{i_\star}^k\in \Pi_{i_\star}$}{
           \If{\rev{the local motion and clearance checks pass}}{
             Generate $\nu_k^+$ by \eqref{ch06:eq:expand}; Update $\mathcal{V}$ and
               $\rightarrow$\;
@@ -897,13 +895,14 @@ convergence.
   }
 
 
-  \rev{$\overline{\mathcal{V}}^\star\gets
-  \{\nu\in\mathcal{V}\mid
-  \mathcal{N}_\nu=\mathcal{N},\ \texttt{Verify}(\Gamma_\nu)\}$}\;
-  \lIf{\rev{$\overline{\mathcal{V}}^\star=\varnothing$}}{\rev{\textbf{return} failure.}}
-  $\overline{\nu}^\star\gets
-    \operatorname*{argmax}_{\nu\in\overline{\mathcal{V}}^\star}\chi(\nu)$; \Return
-    $\Gamma_{\overline{\nu}^\star}$\;
+  \rev{Evaluate $b_\nu$ for every complete node by the checks in
+  Section~\ref{ch06:subsubsec:execute}; set
+  $\overline{\mathcal{V}}_\star\gets
+  \{\nu\in\mathcal{V}\mid \mathcal{N}_\nu=\mathcal{N},\ b_\nu=1\}$.}\;
+  \lIf{\rev{$\overline{\mathcal{V}}_\star=\varnothing$}}{\rev{\textbf{return} failure.}}
+  $\overline{\nu}_\star\gets
+    \argmax_{\nu\in\overline{\mathcal{V}}_\star}\chi(\nu)$; \Return
+    $\Gamma_{\overline{\nu}_\star}$\;
 \end{algorithm}
 %==========
 
@@ -923,11 +922,12 @@ orders. The following parts cover verification, execution, and dominant costs.
 \label{ch06:subsubsec:execute}
 
 \begin{revision}
-For a complete plan $\Gamma_\nu$, $\texttt{Verify}$ checks the endpoints and the sampled
-dynamics in \eqref{ch06:eq:prob} and the prescribed obstacle and
-pairwise clearances at each sample. It then runs $\mathcal{A}_\phi$ with letters that
-are formed from strictly positive signed margins to check that the exact robustness is
-positive under \eqref{ch06:eq:stl-robustness}. Every check evaluates the optimized
+For a complete plan $\Gamma_\nu$, the indicator $b_\nu$ equals $1$ exactly when
+all boundary conditions and sampled dynamics in \eqref{ch06:eq:prob} hold,
+the prescribed obstacle and pairwise clearances hold at every sample, and the
+exact task robustness is positive under \eqref{ch06:eq:stl-robustness}.
+The finite automaton $\mathcal{A}_\phi$ checks the last condition with letters
+formed from strictly positive signed margins. Otherwise, $b_\nu=0$. Every check evaluates the optimized
 trajectories of all robots. The surrogate robustness guides the search and
 the exact
 checks determine which complete plans can be returned.
@@ -975,8 +975,8 @@ Sinkhorn--Knopp scaling
 \citep{cuturi2013sinkhorn,peyre2019computational,le2023accelerating}.}
 The constraints imposed by the task are evaluated through the expanded formula tree at a
 cost of
-$O\big(M|\mathcal{T}^\phi|\big)$ per robot, where $M$ is the number of
-probing directions and $|\mathcal{T}^\phi|$ is the number of nodes in
+$O\big(M|\mathcal{T}_\phi|\big)$ per robot, where $M$ is the number of
+probing directions and $|\mathcal{T}_\phi|$ is the number of nodes in
 the expanded formula tree.
 \end{revision}
 The remaining bookkeeping operations of the search tree are of lower

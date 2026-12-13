@@ -52,11 +52,11 @@ target trajectories are assumed to follow an unknown distribution
 $\mathcal{D}$, namely $(Y_0,Y_1,\cdots) \sim \mathcal{D}$. This
 distribution is assumed to be independent of the robot-team state $x_t$.
 A total of $\bar{K}$ independent trajectory samples
-$Y^{(i)} \triangleq (Y_0^{(i)},Y_1^{(i)},\cdots)$ are available. These
+$Y_{(i)} \triangleq (Y_0^{(i)},Y_1^{(i)},\cdots)$ are available. These
 samples are partitioned into the calibration set
-$D_{\texttt{cal}} \triangleq \{Y^{(1)},\cdots,Y^{(K)}\}$ and the
+$D_{\texttt{cal}} \triangleq \{Y_{(1)},\cdots,Y_{(K)}\}$ and the
 training set
-$D_{\texttt{tra}} \triangleq \{Y^{(K+1)},\cdots,Y^{(\bar{K})}\}$. The
+$D_{\texttt{tra}} \triangleq \{Y_{(K+1)},\cdots,Y_{(\bar{K})}\}$. The
 datasets are independently drawn from $\mathcal{D}$
 \citep{Lars2023CP,Matthew2024CP}. Perfect observations of target
 positions and velocities are assumed to be available throughout
@@ -225,7 +225,7 @@ target using the training dataset $D_{\texttt{tra}}$. For target
 $m \in \mathcal{M}$, let
 $D_{\texttt{tra}}^m \subset D_{\texttt{tra}}$ denote the subset of
 training trajectories associated with target $m$. For each
-$Y^{(i)} \in D_{\texttt{tra}}^m$, write
+$Y_{(i)} \in D_{\texttt{tra}}^m$, write
 $Y_{0:T_{\varphi},m}^{(i)} \triangleq
 (Y_{0,m}^{(i)},\cdots,Y_{t,m}^{(i)},Y_{t+1,m}^{(i)},\cdots,
 Y_{T_{\varphi},m}^{(i)})$.
@@ -309,9 +309,9 @@ R_{h \mid t,m}^{(i)} \triangleq
 Y_{h,m}^{(i)} - \widehat{Y}_{h \mid t,m}^{(i)}
 \right\|,
 \end{equation}
-where $Y^{(i)} \in D_{\texttt{cal}}^m$ is a calibration trajectory and
+where $Y_{(i)} \in D_{\texttt{cal}}^m$ is a calibration trajectory and
 $D_{\texttt{cal}}^m$ is the calibration dataset associated with target
-$m$. For every $Y^{(i)} \in D_{\texttt{cal}}^m$, the predictor produces
+$m$. For every $Y_{(i)} \in D_{\texttt{cal}}^m$, the predictor produces
 $\widehat{Y}_{h \mid t,m}^{(i)}$, and the score
 $R_{h \mid t,m}^{(i)}$ is then evaluated using
 \eqref{ch06:eq:ncs}. Let
@@ -346,7 +346,7 @@ $G_{\mathcal{H}_t} \triangleq
           (|D_{\texttt{cal}}^m|+1)(1-\bar{\delta}) \right\rceil$\;
         \For{$h$ from $t+1$ to $T_{\varphi}$}{
             Obtain $\widehat{Y}_{h \mid t,m}^{(i)}$ for each
-            $Y^{(i)} \in D_{\texttt{cal}}^m$\;
+            $Y_{(i)} \in D_{\texttt{cal}}^m$\;
             \tcc{\rev{Calibration scores}}
             Compute $R_{h \mid t,m}^{(i)}$ by \eqref{ch06:eq:ncs}; $R_{h \mid
               t,m}^{(|D_{\texttt{cal}}^m|+1)} \gets \infty$\;
@@ -415,7 +415,7 @@ Lemma~\ref{ch04:lemma:accepting-poset}, every accepting R-poset returned by
 Algorithm~\ref{ch04:alg:compute-poset} satisfies
 $L(P_{\varphi}) \subseteq \mathcal{L}_{\varphi}$. In practice,
 $P_{\varphi}$ is computed by
-$\texttt{compute\_poset}(\cdot)$ and retains the precedence and
+$\operatorname{compute\_poset}(\cdot)$ and retains the precedence and
 synchronization relations needed for assignment and execution.
 
 
@@ -483,23 +483,23 @@ where $\operatorname{Pre}(\omega)$ is the set of predecessors of
 $\omega$ in the R-poset. Equation~\eqref{ch06:eq:admissible} is the
 same structural feasibility condition used in Chapter~\ref{chap:top-down}.
 Once a subtask $\omega \in \Omega_{\nu}^{\texttt{a}}$ is selected, a
-child node $\nu^{+}$ is created by assigning $\omega$ to a feasible
+child node $\nu_{+}$ is created by assigning $\omega$ to a feasible
 robot group $\mathcal{I}_{\omega}$ and appending it to the local plan
 of each robot in that group. For the child, define the key subtasks by
 \begin{equation}
 \label{ch06:eq:key-subtasks}
-\Omega_{\nu^{+}}^{\texttt{s}} \triangleq
+\Omega_{\nu_{+}}^{\texttt{s}} \triangleq
 \Bigl\{
-\omega \in \Omega_{\nu^{+}}
+\omega \in \Omega_{\nu_{+}}
 \;\Bigm|\;
 \exists n \in \mathcal{N} \text{ such that } \omega=\tau_n[0],
 \ \omega \notin \tau_{n'}[1:] \text{ for all } n' \in \mathcal{N}
 \Bigr\},
 \end{equation}
-where $\Omega_{\nu^{+}}^{\texttt{s}}$ contains the predicted first subtasks across the
+where $\Omega_{\nu_{+}}^{\texttt{s}}$ contains the predicted first subtasks across the
 robots. Stepwise simulation using the nominal trajectories $\widehat{Y}_{\mathcal{H}_t}$
 predicts completion time $\widehat{T}_{\omega}$ for each assigned subtask $\omega \in
-\Omega_{\nu^{+}}$.
+\Omega_{\nu_{+}}$.
 
 %=======================================
 \setlength{\textfloatsep}{5pt}
@@ -519,18 +519,18 @@ predicts completion time $\widehat{T}_{\omega}$ for each assigned subtask $\omeg
     and $\eta_{\texttt c}^\star\leftarrow\infty$.}\;
     \While{$\mathrm{time} < t_b$}{
         \tcc{Tree expansion}
-        $\nu \leftarrow \texttt{Selection}(\nu_0)$; $\{\nu_{+}\} \leftarrow
-          \texttt{Expansion}(\nu,P_{\varphi})$\;
+        $\nu \leftarrow \operatorname{Selection}(\nu_0)$; $\{\nu_{+}\} \leftarrow
+          \operatorname{Expansion}(\nu,P_{\varphi})$\;
         Filter the candidate nodes by $\zeta$ in
         \eqref{ch06:eq:metric} and obtain
         $\{\nu_{\texttt{s}}\}$\;
         \tcc{Risk evaluation}
         \ForEach{$\nu_{\texttt{s}} \in \{\nu_{\texttt{s}}\}$}{
             $\Pi_{\texttt{c}} \leftarrow
-            \texttt{Rollout}(\nu_{\texttt{s}},P_{\varphi},\rho,
+            \operatorname{Rollout}(\nu_{\texttt{s}},P_{\varphi},\rho,
             \widehat{Y}_{\mathcal{H}_t},x_t)$\;
             $\eta_{\texttt{c}} \leftarrow
-            \texttt{Eval}(\Pi_{\texttt{c}},P_{\varphi},\rho,
+            \operatorname{Eval}(\Pi_{\texttt{c}},P_{\varphi},\rho,
             \widehat{Y}_{\mathcal{H}_t},G_{\mathcal{H}_t},x_t)$\;
             \If{\rev{$\eta_{\texttt c}<\eta_{\texttt c}^\star$ and the complete
             plan passes the trace check on the original automaton}}{
@@ -557,28 +557,28 @@ group with probability $\epsilon$ and the earliest-start group otherwise. \begin
 The complete plan is evaluated over $z$ joint trajectory scenarios drawn
 from an explicitly supplied probability law $\mathbb Q_t$.
 The law describes the dependence across time and among the targets and is an input to
-$\texttt{Rollout}$ and $\texttt{Eval}$, with this argument suppressed below.
+$\operatorname{Rollout}$ and $\operatorname{Eval}$, with this argument suppressed below.
 The scenario distribution is supplied separately from the conformal regions. The
 resulting CVaR measures the risk under $\mathbb Q_t$.
 
 The integrable cost $Z=\mathbf{\overline T}_{\texttt c}$ measures the completion time.
 For a confidence level $\alpha\in(0,1)$, the value at risk is defined as
-$\mathrm{VaR}_\alpha\triangleq
+$\operatorname{VaR}_\alpha\triangleq
 \inf\{r\in\mathbb R\mid\mathbb Q_t(Z\le r)\ge\alpha\}$.
 The upper-tail CVaR is
 \[
-\mathrm{CVaR}_\alpha\triangleq
+\operatorname{CVaR}_\alpha\triangleq
 \min_{r\in\mathbb R}
 \left\{r+\frac{\mathbb E_{\mathbb Q_t}[(Z-r)_+]}{1-\alpha}\right\},
 \]
 where $(z)_+\triangleq\max\{z,0\}$ and $\alpha$ is a confidence level.
 This definition handles probability mass at the quantile; it is not in
-general the conditional mean given $Z\ge\mathrm{VaR}_\alpha$
+general the conditional mean given $Z\ge\operatorname{VaR}_\alpha$
 \citep{rockafellar2002cvar}.
 For the scenarios $Z_1,\cdots,Z_z$, the expectation is replaced by their
 empirical mean in the same minimization.
 The evaluation value of a plan is $\eta_{\texttt c}\triangleq
-\mathrm{CVaR}_\alpha(\Pi_{\texttt c})$.
+\operatorname{CVaR}_\alpha(\Pi_{\texttt c})$.
 The best verified complete plan and its evaluation value are maintained during the
 search.
 The verification includes a check of its actual proposition trace, as required by
@@ -595,14 +595,14 @@ from the selected node back to the root. The screening metric used
 after expansion is defined below:
 \begin{equation}
 \label{ch06:eq:metric}
-\zeta_{\nu^{+}} \triangleq
+\zeta_{\nu_{+}} \triangleq
 \frac{
-\sum_{i=1}^{|\Omega_{\nu^{+}}|}\widehat{T}_{\omega_i}
+\sum_{i=1}^{|\Omega_{\nu_{+}}|}\widehat{T}_{\omega_i}
 +
-\sum_{j=1}^{|\Omega_{\nu^{+}}^{\texttt{s}}|}
+\sum_{j=1}^{|\Omega_{\nu_{+}}^{\texttt{s}}|}
 \widehat{T}_{\omega_j}^{\texttt{e}}
 }{
-|\Omega_{\nu^{+}}|
+|\Omega_{\nu_{+}}|
 },
 \end{equation}
 where
@@ -612,15 +612,15 @@ G_{\widehat{T}_{\omega_j},m}/
 uncertainty-induced delay estimate. Equation~\eqref{ch06:eq:metric}
 approximates the average completion time of the currently assigned
 subtasks after uncertainty adjustment. After expansion, the child node
-with smallest $\zeta_{\nu^{+}}$ for each candidate next subtask is sent
+with smallest $\zeta_{\nu_{+}}$ for each candidate next subtask is sent
 to simulation, and the retained nodes form the filtered set
 $\{\nu_{\texttt{s}}\}$. If
 $\min_{n \in \mathcal{I}_{\omega}} v_n \leq v_m^{\ast}$
-for some key subtask $\omega \in \Omega_{\nu^{+}}^{\texttt{s}}$, the
+for some key subtask $\omega \in \Omega_{\nu_{+}}^{\texttt{s}}$, the
 assigned robots may fail to close the distance to the target. In that
 case, the node is treated as infeasible by setting
 $\widehat{T}_{\omega} = \infty$, which yields
-$\zeta_{\nu^{+}} = \infty$. Such nodes are excluded before simulation.
+$\zeta_{\nu_{+}} = \infty$. Such nodes are excluded before simulation.
 For comparison, the no-trajectory-prediction baseline NTP treats all targets
 as stationary, while the no-uncertainty baseline NU uses
 $\widehat{Y}_{\mathcal{H}_t}$ but ignores $G_{\mathcal{H}_t}$. \rev{The CVaR criterion depends on the chosen distribution of the trajectory scenarios and
@@ -643,7 +643,7 @@ If the model of the task duration remains valid during the pursuit, then
 T_\omega\le\widehat T_\omega+
 \frac{G_{\widehat T_\omega,m}}
 {\min_{n\in\mathcal I_\omega}v_n-v_m^\ast},\quad
-\forall\omega\in\Omega_{\nu^+}^{\texttt s}
+\forall\omega\in\Omega_{\nu_+}^{\texttt s}
 \right)\ge\max\{0,1-M\delta\},
 \end{equation}
 where $m$ is the target of subtask $\omega$ and the radius is evaluated on
@@ -676,15 +676,15 @@ duration assumption then transfers this arrival bound to the completion times.
 $\mathbf{\Upsilon}$, prediction regions $G_{\mathcal{H}_t}$, initial state $x_0$,
 observations $\{Y_{0:t},V_{0:t}\}$, \rev{scenario distribution $\mathbb Q_t$, and confidence level
   $\alpha$.}}
-    \Output{Assignment $\Pi^{\star}$.}
+    \Output{Assignment $\Pi_{\star}$.}
     \rev{Initialize $t\leftarrow0$ and $\Omega_\iota\leftarrow\emptyset$.}\;
     \rev{Progress the static task and initial releases according to the initial propositions to obtain $\varphi(0)$.}\;
     \If{\rev{no obligation is pending}}{
-        \rev{Set $\Pi^\star=\emptyset$ and $\eta^\star=\overline T_\varphi$.}\;
+        \rev{Set $\Pi_\star=\emptyset$ and $\eta_\star=\overline T_\varphi$.}\;
     }
     \Else{
-        \rev{$P_\varphi\leftarrow\texttt{compute\_poset}(\varphi(0))$.} Initialize
-          $\Pi^{\star},\eta^{\star} \leftarrow \texttt{CP-MCTS}(P_{\varphi},\rho,
+        \rev{$P_\varphi\leftarrow\operatorname{compute\_poset}(\varphi(0))$.} Initialize
+          $\Pi_{\star},\eta_{\star} \leftarrow \operatorname{CP-MCTS}(P_{\varphi},\rho,
           \widehat{Y}_{\mathcal{H}_0},G_{\mathcal{H}_0},x_0)$\;
     }
     \tcc{Online execution}
@@ -701,30 +701,30 @@ observations $\{Y_{0:t},V_{0:t}\}$, \rev{scenario distribution $\mathbb Q_t$, an
           assignments.}\;
         \rev{$\Omega_\iota\leftarrow\Omega_\iota\cup\Omega_{\texttt c}(t)$.}\;
         \If{\rev{no obligation is pending}}{
-            \rev{Set $\Pi^\star=\emptyset$ and $\eta^\star=\overline T_\varphi$; continue
+            \rev{Set $\Pi_\star=\emptyset$ and $\eta_\star=\overline T_\varphi$; continue
               monitoring.} \rev{\textbf{continue}}\;
         }
         Update $P_{\varphi}$ by
-        $\texttt{compute\_poset}(\varphi(t))$\;
+        $\operatorname{compute\_poset}(\varphi(t))$\;
         \tcc{Plan adaptation}
         \If{\rev{$\bar E_t \neq \emptyset$}}{
-            $\Pi^{\star},\eta^{\star} \leftarrow
-            \texttt{CP-MCTS}(P_{\varphi},\rho,
+            $\Pi_{\star},\eta_{\star} \leftarrow
+            \operatorname{CP-MCTS}(P_{\varphi},\rho,
             \widehat{Y}_{\mathcal{H}_t},G_{\mathcal{H}_t},x_t)$\;
         }
         \Else{
             \rev{Retain the comparison value until a revised plan is adopted or a subtask is completed.}\;
-            \lIf{$\Omega_{\texttt{c}}(t) \neq \emptyset$}{\rev{Refresh $\eta^\star$ by
+            \lIf{$\Omega_{\texttt{c}}(t) \neq \emptyset$}{\rev{Refresh $\eta_\star$ by
               \eqref{ch06:eq:update_eta}.}}
             $\eta_t^{\star} \leftarrow
-            \texttt{Eval}(\Pi^{\star},P_{\varphi},\rho,
+            \operatorname{Eval}(\Pi_{\star},P_{\varphi},\rho,
             \widehat{Y}_{\mathcal{H}_t},G_{\mathcal{H}_t},x_t)$\;
-            \If{$\eta_t^{\star} > (1+\gamma)\eta^{\star}$}{
+            \If{$\eta_t^{\star} > (1+\gamma)\eta_{\star}$}{
                 $\widehat{\Pi}_t,\widehat{\eta}_t \leftarrow
-                \texttt{CP-MCTS}(P_{\varphi},\rho,
+                \operatorname{CP-MCTS}(P_{\varphi},\rho,
                 \widehat{Y}_{\mathcal{H}_t},G_{\mathcal{H}_t},x_t)$\;
                 \If{$\widehat{\eta}_t < \eta_t^{\star}$}{
-                    $\Pi^{\star} \leftarrow \widehat{\Pi}_t$; $\eta^{\star} \leftarrow
+                    $\Pi_{\star} \leftarrow \widehat{\Pi}_t$; $\eta_{\star} \leftarrow
                       \widehat{\eta}_t$\;
                 }
             }
@@ -772,9 +772,9 @@ of earlier instances is retained when $P_\varphi$ is updated.
 Replanning is triggered in either of two situations. \rev{The first is the
 release of a new reactive task, namely $\bar E_t\neq\emptyset$.} The second is a significant
 degradation in the quality of the current plan, namely
-$\eta_t^{\star} > (1+\gamma)\eta^{\star}$, where
+$\eta_t^{\star} > (1+\gamma)\eta_{\star}$, where
 $\gamma \in (0,1)$ is the replanning threshold. The quantity
-$\eta_t^{\star}$ is obtained from $\texttt{Eval}(\cdot)$ using the
+$\eta_t^{\star}$ is obtained from $\operatorname{Eval}(\cdot)$ using the
 latest state and target information. \begin{revision}
 A completion changes the residual plan rather than the number of released
 formula instances. The comparison baseline is refreshed by the same
@@ -782,7 +782,7 @@ evaluator:
 \begin{equation}
 \label{ch06:eq:update_eta}
 \eta_+^\star\triangleq
-\texttt{Eval}(\Pi_{\mathrm{rem}}^\star,P_{\varphi(t)},\rho,
+\operatorname{Eval}(\Pi_{\mathrm{rem}}^\star,P_{\varphi(t)},\rho,
 \widehat Y_{\mathcal H_t},G_{\mathcal H_t},x_t),
 \end{equation}
 where $\Pi_{\mathrm{rem}}^\star$ is the remaining assignment after the confirmed

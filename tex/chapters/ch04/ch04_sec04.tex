@@ -2,16 +2,6 @@
 \section{Case Study}
 \label{sec:ch04_case_study}
 
-\begin{revision}
-For the global task in the example of Section~\ref{ch02:subsec:case_workspace},
-if both robots can inspect, only robot~1 can deliver, and robot~2 can
-serve $E$, the planner may assign $A$ and $E$ to robot~2 and $D$ to
-robot~1 when the routes and service order permit. The decomposition records both the
-service order and the exclusion of overlap. The assignment
-determines who executes each service. The studies below illustrate these decisions at
-a larger scale.
-\end{revision}
-
 \rev{This section illustrates synthesis and coordination under global tasks
 through two representative studies.} The first is a large-scale
 continual mission with heterogeneous robots, intended to show how
@@ -271,15 +261,6 @@ reorganization.
 \label{ch04:fig:case_large_scale_sankey}
 \end{figure}
 
-\rev{The results confirm the practical role of the methods developed in
-Section~\ref{ch04:subsec:task}.} The uncertain mission model
-supports persistent online arrivals, the simultaneous decomposition and
-assignment stage controls the combinatorial growth of the planning
-problem, the team-formation layer enables bounded parallel execution,
-and the three local coordination modes absorb task uncertainty at the
-team level. Together, these mechanisms yield scalable, computationally efficient
-coordination for
-large heterogeneous fleets under sustained demand.
 
 
 %==============================%==============================
@@ -287,18 +268,10 @@ large heterogeneous fleets under sustained demand.
 scenario}
 \label{ch04:subsec:hardware_validation}
 
-To complement the simulation study, a hardware validation was conducted
-in a realistic industrial emergency-response scenario. The purpose is to
-verify that the hierarchical coordination framework developed in
-Section~\ref{ch04:subsec:task} can be implemented on a heterogeneous
-physical system under real sensing, communication, and execution
-constraints. In particular, the deployment instantiates the uncertain
-mission model of Section~\ref{ch04:subsec:uncertain_mission}, the
-simultaneous decomposition-and-assignment mechanism of
-Section~\ref{ch04:subsubsec:simultaneous_assignment}, the
-team-formation logic of
-Section~\ref{ch04:subsubsec:team_formation}, and the local
-coordination procedures of Section~\ref{ch04:subsec:local_coordination}.
+\rev{Hardware validation in an industrial emergency-response scenario
+complements the simulations. The deployment evaluates the hierarchical
+coordination framework on a heterogeneous robot team under practical sensing,
+communication, and execution constraints.}
 
 %==============================
 %==============================
@@ -306,7 +279,7 @@ coordination procedures of Section~\ref{ch04:subsec:local_coordination}.
 The experimental site measures $16\,\mathrm{m} \times 18\,\mathrm{m}$ and
 emulates an industrial plant with pipelines, storage tanks, fire events,
 injured personnel, and chemical leaks, as shown in
-Figure~\ref{ch04:fig:hardware_validation_architecture}.
+Figure~\ref{ch04:fig:hardware_validation_results}.
 The validation instance uses $8$
 robots, including $2$ UAVs, $4$ UGVs, and $2$ legged robots, supervised
 by $3$ tablet-equipped operators. The four event classes are fire suppression, casualty
@@ -357,41 +330,28 @@ when resources do not conflict. The corresponding collaboration
 requirements are encoded as skill-count constraints, e.g.,
 $
 \mathcal{C}_{\mathrm{af}}
-=\{(\mathrm{inspect},\allowbreak 2),\allowbreak (\mathrm{operate},\allowbreak 1),\allowbreak 
-(\mathrm{liquid\_spray},\allowbreak 1),\allowbreak (\mathrm{monitor},\allowbreak 2)\},\allowbreak 
+=\{(\mathrm{inspect},\allowbreak 2),\allowbreak (\mathrm{operate},\allowbreak 1),\allowbreak
+(\mathrm{liquid\_spray},\allowbreak 1),\allowbreak (\mathrm{monitor},\allowbreak 2)\},\allowbreak
 \mathcal{C}_{\mathrm{tp}}
-=\{(\mathrm{inspect},\allowbreak 2),\allowbreak (\mathrm{clean\_up},\allowbreak 2),\allowbreak 
-(\mathrm{rescue},\allowbreak 1),\allowbreak (\mathrm{monitor},\allowbreak 2)\},\allowbreak 
+=\{(\mathrm{inspect},\allowbreak 2),\allowbreak (\mathrm{clean\_up},\allowbreak 2),\allowbreak
+(\mathrm{rescue},\allowbreak 1),\allowbreak (\mathrm{monitor},\allowbreak 2)\},\allowbreak
 \mathcal{C}_{\mathrm{h2s}}
-=\{(\mathrm{inspect},\allowbreak 2),\allowbreak (\mathrm{ignite},\allowbreak 1),\allowbreak 
-(\mathrm{solid\_spray},\allowbreak 1)$,\allowbreak 
+=\{(\mathrm{inspect},\allowbreak 2),\allowbreak (\mathrm{ignite},\allowbreak 1),\allowbreak
+(\mathrm{solid\_spray},\allowbreak 1)$,\allowbreak
 $(\mathrm{monitor},\allowbreak 2)\},\allowbreak \mathcal{C}_{\mathrm{tank}}
-=\{(\mathrm{liquid\_spray},\allowbreak 1),\allowbreak (\mathrm{monitor},\allowbreak 2),\allowbreak 
-(\mathrm{fix},\allowbreak 1)\}$,\allowbreak 
+=\{(\mathrm{liquid\_spray},\allowbreak 1),\allowbreak (\mathrm{monitor},\allowbreak 2),\allowbreak
+(\mathrm{fix},\allowbreak 1)\}$,\allowbreak
 where each pair gives a required skill and the number of robots that must
 provide it. A subtask is released only when the selected group satisfies
 these counts and has the required resource. The cloud layer maintains the
 mission DAG, priorities, and shared resource state; the edge layer solves
 local subtask allocation under precedence and skill-count constraints; and
-the robot layer executes platform-specific primitives. Cloud and edge programs run on a
-tablet-operated workstation; ROS1 UAVs/UGVs and ROS2
-legged robots use dedicated TCP/UDP bridges and execute their own perception,
-localization, and motion planning stacks.
+the robot layer executes platform-specific primitives.
+\rev{Cloud and edge programs run on a tablet-operated workstation.
+The UAVs, UGVs, and legged robots communicate through dedicated
+TCP and UDP bridges and execute their own perception, localization, and motion
+planning stacks.}
 
-
-\begin{figure}[t!]
-\centering
-\includegraphics[width=0.9\linewidth]%
-{figures/ch04/hardware_validation_architecture.png}
-\caption{
-Hardware-validation platform and deployment architecture. The figure
-illustrates the industrial emergency-response environment, the
-heterogeneous robot fleet, and the cloud--edge--end implementation used
-to support mission-level coordination, local task allocation, and
-robot-side execution.
-}
-\label{ch04:fig:hardware_validation_architecture}
-\end{figure}
 
 \begin{figure}[t!]
 \centering
@@ -408,7 +368,7 @@ reallocation and physical intervention by heterogeneous robots.
 
 
 %==============================
-% Experimental provenance: see AUTHOR_QUESTIONS.md for code/log checks.
+% Experimental provenance: see AUTHOR_QUESTIONS.md for code and log checks.
 \subsubsection{Experimental results}
 The hardware trial lasts approximately $11$ minutes and contains $8$
 tasks with $33$ subtasks in total. As shown in Figure~\ref{ch04:fig:hardware_validation_results},
