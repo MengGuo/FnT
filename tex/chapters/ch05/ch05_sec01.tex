@@ -56,8 +56,9 @@ accommodate future communication decisions and online collaborative tasks.
 \label{ch05:subsec:task-spec}
 
 The model retains collaborative activities and temporal relations, but the task
-set is not fixed in advance. \rev{Section~\ref{ch04:sec:online_continual_tasks}
-incorporates newly supplied mission formulas during the execution. Here,
+set is not fixed in advance.
+\rev{The planner in Section~\ref{ch04:sec:online_continual_tasks}
+incorporates new mission formulas during execution. Here,
 collaborative tasks become known only after they are detected by the fleet and must then
 be shared through the communication network.} Each task is represented by
 $
@@ -163,7 +164,7 @@ the communication time and communication position assigned to robot $i$. The
 team-wise event occurs when all robots reach their designated communication
 positions at a common time $t_{\texttt{c}}$, that is,
 $t_{\texttt{c}} = t_i^{\texttt{c}}$ for all $i \in \mathcal{N}$, and the graph
-satisfies
+satisfies:
 \begin{equation}
 G(t_{\texttt{c}}) \in \mathcal{G}_{\texttt{c}},
 \label{ch05:eq:comm-graph}
@@ -179,7 +180,7 @@ $N_T(J) \triangleq
 \left|\left\{\omega_m \in \Omega_T\;\middle|\;t_m^{\texttt{f}}(J) \leq T\right\}
 \right|$
 be the number of tasks completed by time $T$ under $J$. The associated long-run
-average completion rate is
+average completion rate is given by:
 \begin{equation}
 \color{blue}\label{ch05:eq:objective}
   \eta(J) \triangleq \lim_{T \to \infty} \frac{N_T(J)}{T},
@@ -348,8 +349,9 @@ collective plan $J_\star$ found.
 
             \tcc{\rev{Task expansion}}
             \ForEach{$\omega \in \mathcal{F}$}{
-                \rev{Obtain the child $\nu_+$ by inserting $\omega$ into the eligible
-                local plans before the next communication event.} $(LB_{\nu_+}, J_{\nu_+})
+                \rev{Obtain the child $\nu_+$ by inserting $\omega$ into
+                  local plans before the next event.}\;
+                $(LB_{\nu_+}, J_{\nu_+})
                   \gets \operatorname{LowBound}(\nu_+, \Omega_t, \mathcal{N})$\;
                 $UB_{\nu_+} \gets \operatorname{UpBound}(\nu_+, \Omega_t, \mathcal{N})$;
                   $\mathcal{T} \gets \mathcal{T} \cup \{\nu_+\}$\;
@@ -401,9 +403,10 @@ completion time is then evaluated in two phases. First, the non-communication
 tasks are scheduled by minimizing the makespan
 $\max_{\omega_m \in \Omega_{\nu_{(k)}}} t_m^{\texttt{f}}$ with a standard
 linear-programming solver such as OR-Tools~\citep{glop}, while temporarily
-ignoring communication decisions. Second, the routine $\operatorname{ComOpt}$
-optimizes the communication events and returns the corresponding communication
-time $t_{(k)}^{\texttt{c}}$. The resulting candidate rate is
+ignoring communication decisions.
+\rev{Second, the iterative refinement in Section~\ref{ch05:subsec:comm-event}
+determines the meeting positions and the time $t_{(k)}^{\texttt{c}}$ of the
+next communication event.} The resulting candidate rate is
 $b_{(k)} \triangleq |\Omega_{\nu_{(k)}}| / t_{(k)}^{\texttt{c}}$. Tasks are
 added as long as $b_{(k)}$ improves, and the lower bound is then set to
 $LB_{\nu_+} = \max_j b_{(j)}$. The upper bound $UB_{\nu_+}$ is computed by the
@@ -454,9 +457,9 @@ is feasible at the time limit.
 \label{ch05:subsec:comm-event}
 
 Once a candidate non-communication task sequence has been fixed, the next fleet-wise
-communication event must be optimized explicitly. The two parts below define the event
-model and the refinement routine that reduces
-waiting time while preserving connectivity.
+communication event must be optimized explicitly. \rev{The iterative refinement
+seeks to shorten the longest interval from task completion to the next
+communication event while preserving connectivity.}
 
 \subsubsection{Fleet-wise communication events}
 \label{ch05:subsubsec:comm-event-opt}
@@ -467,10 +470,9 @@ This step is necessary because the adaptive coordination framework in
 Section~\ref{ch05:subsec:coord-framework} evaluates a collective plan only up
 to the next communication time. Consequently, after the task sequence before
 that event has been determined, the corresponding communication positions and
-the synchronized communication time must also be optimized. The purpose of this
-subsection is therefore to refine the communication event associated with the
-candidate collective plan, so that the fleet can re-establish global
-connectivity with small waiting time.
+the synchronized communication time must also be optimized.
+\rev{The robots must reach their assigned positions in time to form a connected
+communication graph.}
 Let $t_i^{\texttt{f}}$ denote the completion time of the last
 non-communication task assigned to robot $i$ in the local plan $\tau_i$. Let
 $p_i^{\texttt{f}} \in \mathcal{W}$ denote the corresponding robot position at
@@ -483,11 +485,9 @@ satisfy motion and communication constraints: each robot must reach its
 assigned position after its last task, and the resulting fleet configuration must be
 connected at the common event time.
 
-The communication-event optimization is formulated so as to reduce the largest
-idle delay between the completion of the last assigned task and the next
-communication event. In this way, the fleet avoids configurations in which one
-or more robots finish early and then wait excessively long for the remaining
-robots. The resulting optimization problem is given by:
+\rev{For each robot, the interval from the end of its last task to the communication
+event includes travel to the meeting position and any waiting after arrival. The
+objective is to minimize the longest such interval.} The resulting optimization problem is given by:
 \begin{equation}
 \begin{aligned}
 \min_{t_{\texttt{c}},\, \{p_i^{\texttt{c}}\}} \quad &
@@ -520,70 +520,24 @@ task-completion rate of the collective plan.
 \subsubsection{Optimization by iterative refinement}
 \label{ch05:subsubsec:comm-event-algorithm}
 
-\begin{algorithm}[t]
 \begin{revision}
-\caption{Refinement of the communication event, $\operatorname{ComOpt}(\cdot)$}
-\label{ch05:alg:comopt}
-\SetAlgoLined
-\DontPrintSemicolon
-\KwIn{Last task data $\{(t_i^{\texttt f},p_i^{\texttt f})\}$,
-map, budget $T'$, link threshold $\delta$, and tolerance $\Delta>0$.}
-\KwOut{A feasible communication event or failure.}
-\tcc{Initial rendezvous}
-Choose $i_\ell\in\arg\max_i t_i^{\texttt f}$ and $p_0\gets p_{i_\ell}^{\texttt f}$. Set
-  $p_i^{\texttt c}\gets p_0$ for every $i\in\mathcal N$.\;
-\lIf{a required route to $p_0$ is infeasible or the initial graph is disconnected}{\Return
-  failure.}
-$t_{\texttt b}\gets\max_i\{t_i^{\texttt f}+ \texttt A^\star(p_i^{\texttt f},p_i^{\texttt
-  c})\}$. $t_{\texttt{start}}\gets\texttt{current time}$.\;
-\While{$\texttt{current time}-t_{\texttt{start}}<T'$}{
-  \tcc{Candidate relocation}
-  Select a robot $i_{\texttt e}$ that arrives early and a candidate local
-  position $p_{\texttt c}$ toward an anchor.\;
-  Form the candidate positions by moving only $i_{\texttt e}$.\;
-  Compute $t_+^{\texttt c}$ as the maximum navigation arrival time
-  at all candidate positions.\;
-  \tcc{Feasibility checks}
-  \If{all candidate routes are feasible, the full link graph at
-  $t_+^{\texttt c}$ is connected, and $t_+^{\texttt c}<t_{\texttt b}$}{
-    $\epsilon\gets t_{\texttt b}-t_+^{\texttt c}$. $p_{i_{\texttt e}}^{\texttt c}\gets
-      p_{\texttt c}$, $t_{\texttt b}\gets t_+^{\texttt c}$.\;
-    \lIf{$\epsilon<\Delta$}{\textbf{break}.}
-  }
-}
-\Return $\mathbf C_t=\{(t_{\texttt b},p_i^{\texttt c})\mid i\in\mathcal N\}$.\;
-\end{revision}
-\end{algorithm}
-
-\rev{The navigation planner supplies feasible routes and bounds on the arrival times. Each
-accepted communication configuration is checked against the full link graph
-that is defined by the prescribed quality threshold. A failed initialization
-causes the corresponding search branch to be rejected; no communication event is
-returned.}
-Algorithm~\ref{ch05:alg:comopt} addresses the optimization problem in
-\eqref{ch05:eq:comm-opt} through iterative refinement of the communication
-configuration. \rev{The procedure starts from a reference configuration and improves it without
-enumerating all feasible communication positions.} This design is appropriate in the present framework because the
-communication-event optimization is invoked repeatedly inside the higher-level
-coordination loop. A lightweight refinement procedure is therefore preferable
-to an exhaustive global search.
-
-\begin{revision}
-The initial event places all robots at $p_0$, but its time includes the route of every
-robot from its last task. Each iteration selects a robot that arrives early under the current
-positions and proposes a local relocation toward an anchor. The anchor guides the generation of candidates. The
-full graph and all of the arrival bounds
-are checked before an improvement is accepted. The improvement is measured before
-replacing the best known event time. The best known communication event remains feasible
-if the budget expires;
-failure is reported if no feasible initial configuration was obtained.
+The initial configuration for \eqref{ch05:eq:comm-opt} places all robots
+at the final task position of a robot that finishes last. The event time is
+the latest of the arrival bounds computed by the $\texttt{A}^\star$ planner
+for all robots. If any route is infeasible or the communication graph is
+disconnected at that time, the search rejects the branch.
+Each iteration selects a robot that would arrive early and shifts its
+proposed meeting position toward a reference point. The new position is
+accepted only if all routes remain feasible, the latest arrival bound
+decreases, and the full communication graph is connected at the new event
+time. The best feasible event is retained when the time budget $T'$ expires
+or an accepted step reduces the event time by less than the tolerance
+$\Delta>0$.
 \end{revision}
 
 \subsection{Overall analysis}
 \label{ch05:subsec:online}
 
-The preceding constructions define a closed online coordination loop. The next
-paragraphs describe its execution and computational scaling.
 
 \subsubsection{Online execution}
 \label{ch05:subsubsec:online-execution}
@@ -621,37 +575,29 @@ practice, node bounds prune large parts of the tree, especially when
 \eqref{ch05:eq:adaptive_objective} separates productive sequences from
 unproductive ones early in the search.
 
-\rev{The bound on the size of the search tree counts only the candidate plans. Each
-communication
-refinement also validates the navigation arrival bounds and checks the full link graph,
-requiring up to $\mathcal O(N^2)$ link evaluations per proposal.
-These checks are additional to the candidate generation.}
 
 \begin{revision}
-\begin{lemma}
-\label{ch05:lem:alg2_graph_connect}
-Every successful output of Algorithm~\ref{ch05:alg:comopt} is reachable
-by the returned event time under the navigation model and has a connected
-communication graph at that time.
-\end{lemma}
-\begin{proof}
-The initialization checks all of the required routes and the common configuration.
-The event time is the maximum arrival bound. Each accepted refinement
-rechecks these properties for the entire candidate configuration before
-updating the best known communication event. Induction over the accepted
-refinements proves the claim.
-\end{proof}
-
 \begin{theorem}
 \label{ch05:thm:cocoplan_opt}
-For every complete candidate in Algorithm~\ref{ch05:alg:cocoplan}, the procedure is
-assumed to check the temporal feasibility and whether the communication event succeeds.
-The best returned candidate maximizes the adaptive objective among the
-verified candidates explored during that cycle.
+If Algorithm~\ref{ch05:alg:cocoplan} verifies the temporal constraints and
+the communication event for each complete candidate, the returned plan
+maximizes \eqref{ch05:eq:adaptive_objective} among the verified candidates
+in that cycle. Under the navigation model, all robots can reach their
+assigned positions by the event time and form a connected graph at that time.
 \end{theorem}
 \begin{proof}
-The feasibility checks and Lemma~\ref{ch05:lem:alg2_graph_connect} justify
-retaining each candidate. The selection of the best retained value establishes the
-optimality within this candidate family.
+The initial communication event satisfies the constraints in
+\eqref{ch05:eq:comm-opt}, since the event time is determined by the latest
+arrival bound and the communication graph is connected at that time.
+During each iteration, a new configuration is accepted only if all robots
+can reach their assigned positions by the updated event time and the
+resulting communication graph remains connected. Hence, the feasibility
+of the communication event is preserved throughout the refinement.
+For each complete candidate that satisfies the temporal and communication
+constraints, the corresponding task completion rate is evaluated according
+to \eqref{ch05:eq:adaptive_objective}. The incumbent plan $J_\star$ is
+updated whenever a feasible candidate achieves a higher rate. Consequently,
+upon termination, $J_\star$ maximizes the objective among all
+candidates that are explored during the current planning cycle.
 \end{proof}
 \end{revision}

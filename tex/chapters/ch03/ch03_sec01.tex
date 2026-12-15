@@ -100,7 +100,7 @@ Only task-relevant propositions are included in the reply, so every
 message carries information that may affect robot~$j$'s local plan.
 
 \begin{algorithm}[t]
-\caption{Transfer knowledge to subscribed robots, \texttt{TranKnow}()}
+\caption{Transfer knowledge to subscribed robots, $\operatorname{TranKnow}(\cdot)$}
 \label{ch03:alg:transferAlgo}
 \DontPrintSemicolon
 \KwIn{$\textbf{Sense}_i^t$, subscriber list $\mathcal{S}_i^t$}
@@ -155,8 +155,8 @@ $Q'_{i,\tau_{\textup{past}}}$, after which $\Upsilon_i^t$ and $T_i$ are reset.
 
 \rev{Algorithm~\ref{ch03:alg:scheme} starts from a safe accepting run for each robot.}
 \rev{Here $Q'_{i,0}$ is the initial state set of $\tilde{\mathcal{A}}_{r,i}^{0}$.}
-\rev{The initial state is confirmed in its admissible set before the first
-controller is dispatched.}
+\rev{The robot activates the first controller after confirming that its initial state lies
+in the admissible set.}
 \rev{During the execution, the robot exchanges information that is relevant to the task and
 checks
 its run against the updated model.} \rev{It then resynthesizes the run, repairs it
@@ -167,7 +167,7 @@ cancels that command and reports an execution interruption.} \rev{The supervisor
 then invokes the interruption procedure for the robot platform.} \rev{A restart requires a state that is confirmed to lie in its admissible set and a
 continuation
 that is consistent with the recorded execution history.}
-\rev{Here $e_i$ denotes the dispatched edge awaiting completion, or
+\rev{Here $e_i$ denotes the transition currently being executed, or
 $\varnothing$ when no edge is active.}
 \rev{The updated transition system and product
 automaton are carried forward to the next iteration.}
@@ -244,7 +244,7 @@ $R_{i,\textup{past}} = [\,]$, $\tau_{i,\textup{past}} = [\,]$; $\Upsilon_i^0 = 0
   $R_i^t = R_i^{t^+}$, $\tau_i^t = R_i^t|_{\Pi_i}$\;
   $\pi_{i,\textup{cur}} = q'_{i,\textup{cur}}|_{\Pi_i}$; $\pi_{i,\textup{next}} =
     q'_{i,\textup{next}}|_{\Pi_i}$\;
-  \rev{Dispatch $u_i = \mathcal{U}(x_i(t),\, \pi_{i,\textup{cur}},\,
+  \rev{Apply $u_i = \mathcal{U}(x_i(t),\, \pi_{i,\textup{cur}},\,
   \pi_{i,\textup{next}})$.}\;
 }
 \end{algorithm}

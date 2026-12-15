@@ -128,10 +128,9 @@ updated at $t=40\,\mathrm{s}$ and $t=80\,\mathrm{s}$ when new reactive
 tasks are released, in accordance with \eqref{ch06:eq:task-update}.
 Between these events, performance-triggered replanning checks are also
 carried out at $t=64\,\mathrm{s}$, $t=79\,\mathrm{s}$, and
-$t=104\,\mathrm{s}$ according to \eqref{ch06:eq:update_eta}. These
-checks invoke the planner again, but the maintained schedule is
-preserved whenever the candidate solution does not improve the predicted
-average makespan in \eqref{ch06:eq:avg-makespan}. Hence, after the
+$t=104\,\mathrm{s}$ according to \eqref{ch06:eq:update_eta}.
+\rev{At each check, the planner retains the current schedule unless the candidate
+reduces the predicted average task completion time in \eqref{ch06:eq:avg-makespan}.} Hence, after the
 initial offline synthesis, the planner is called online $5$ times, of
 which $2$ calls lead to actual assignment updates and $3$ calls retain
 the current schedule.
@@ -160,21 +159,13 @@ and the assignment is revised accordingly. When replanning is triggered
 only by degradation in the predicted quality of the current plan, the
 planner may return a candidate solution that is inferior to the
 currently maintained one; in that case, the existing schedule is
-retained. Numerically, the schedule-change ratio of online replanning is
-therefore $2/5=40\%$, while $60\%$ of the online planner calls serve as
-consistency checks that do not alter the maintained assignment. This
-behavior shows that the event-triggering mechanism is sufficiently
-responsive to evolving conditions, but does not introduce unnecessary
-plan churn.
-The system terminates at $t=136\,\mathrm{s}$ and completes all
-$10$ tasks with an average makespan of $66.9\,\mathrm{s}$. Since
-$2$ of the $10$ tasks are reactive scouting tasks, the online component
-accounts for $20\%$ of the total mission workload. \rev{Moreover, the ratio between the average makespan and the total mission duration is
-approximately $66.9/136 \approx 0.492$, indicating substantial parallelism in task
-execution.} From the Gantt chart, the busiest
-stage occurs around $t=77\,\mathrm{s}$ to $t=82\,\mathrm{s}$, where
-about $7$ UAVs are active simultaneously, including approximately
-$2$ tracking UAVs and $5$ interception UAVs. This concurrent activity
+retained. \rev{Two of the five online planning calls ($40\%$) change the assignment.
+The other three ($60\%$) leave it unchanged. The ten tasks have a reported mean
+completion time of $66.9\,\mathrm{s}$ from the start of the mission.
+The mission duration is reported as $136\,\mathrm{s}$. Two of the ten tasks ($20\%$)
+are reactive scouting tasks. The overlapping bars in
+Figure~\ref{ch06:fig:case_dynamic_tasks_timeline} show that tracking and
+interception UAVs execute tasks concurrently.} This concurrent activity
 is consistent with the objective of the proposed planner, namely to
 preserve logical feasibility while exploiting parallel execution
 whenever the task structure permits it.

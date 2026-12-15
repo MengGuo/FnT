@@ -99,9 +99,9 @@ request event.
 
 All $20$ robots complete their assigned local tasks by
 $t_f=156.2\,\mathrm{s}$. Over the full run, the simulator records
-$N_{\mathrm{req}}=46$ coordination-request events. Among them, $15$ requests
-are resolved through direct local-neighbor interaction and $31$ require
-coordinator-mediated propagation. Hence approximately $32.6\%$ of all requests
+$N_{\mathrm{req}}=46$ coordination-request events.
+\rev{The robots resolve $15$ requests directly with their neighbors and forward the
+other $31$ through the group coordinators.} Hence approximately $32.6\%$ of all requests
 are handled locally, whereas the remaining $67.4\%$ require broader
 coordination. The run contains $40$ local actions, $46$ collaborative actions,
 and $64$ assisting actions, for a total of $150$ executed actions. Thus the
@@ -165,19 +165,17 @@ stand for pick, drop, record, and circle actions, whereas labels prefixed by
 
 The communication statistics further support this interpretation.
 Figure~\ref{ch03:fig:case_messages_over_time} reports the number of messages
-exchanged over time. The total number of exchanged messages is
-$N_{\mathrm{msg}}=782$, of which $714$ belong to the coordinator-mediated route
-and $68$ belong to the direct local-neighbor route. Hence the local route
-accounts for only about $8.7\%$ of all messages even though it resolves
-$32.6\%$ of all requests. Conversely, coordinator-mediated communication
-accounts for about $91.3\%$ of the messages and $67.4\%$ of the requests.
-Normalized by the number of requests, the average communication load is about
-$17.0$ messages per request, including approximately $23.0$ messages for each
-coordinator-mediated request and $4.5$ messages for each local request. The mean
+exchanged over time.
+\rev{Of the $N_{\mathrm{msg}}=782$ messages, $714$ concern requests forwarded through
+the group coordinators and $68$ concern requests handled locally. Local exchanges
+account for $8.7\%$ of the messages and $32.6\%$ of the requests. The corresponding
+shares for the coordinators are $91.3\%$ and $67.4\%$. The average is $17.0$ messages
+per request, with $23.0$ for requests forwarded through the coordinators and $4.5$ for
+local requests.} The mean
 message rate over the full run is approximately
-$782/156.2 \approx 5.01$ messages per second. \rev{These numbers show that the local coordination has a relatively low computational cost
-when a feasible local collaboration is available and
-that the broader coordination is triggered by the request events.} The message bursts
+$782/156.2 \approx 5.01$ messages per second.
+\rev{The robots exchange fewer messages per request when they can arrange the collaboration
+locally.} The message bursts
 therefore occur primarily near the instants at which collaborative dependencies
 are requested, evaluated, and confirmed, which is precisely the behavior
 intended by the distributed online coordination scheme.

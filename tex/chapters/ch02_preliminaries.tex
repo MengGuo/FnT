@@ -690,7 +690,7 @@ $\tau_{\textup{opt}} \triangleq R_{\textup{opt}}|_{\Pi}$.
 %==============================
 %==============================
 \begin{algorithm}[t]
-\caption{Optimal accepting run search, \texttt{OptRun}().}
+\caption{Optimal accepting run search, $\operatorname{OptRun}(\cdot)$.}
 \label{ch02:alg:optimal}
 \DontPrintSemicolon
 \KwIn{\rev{$\mathcal{A}_p$, $S'\subseteq Q'$, $\gamma\geq 0$}}
@@ -794,7 +794,7 @@ the physical execution.
 %==============================
 %==============================
 \begin{algorithm}[t]
-\caption{Plan execution by hybrid control, \texttt{HybCon}().}
+\caption{Plan execution by hybrid control, $\operatorname{HybCon}(\cdot)$.}
 \label{ch02:alg:hybrid}
 \DontPrintSemicolon
 \KwIn{$R_{\textup{opt}}$, current state measurement $x(t)$}
@@ -1022,12 +1022,11 @@ $L_c(r_5)=\{\textsf{r5},\textsf{rball}\}$, and
 $L_c(r_6)=\{\textsf{r6}\}$.
 The cost of a transition between adjacent regions is taken as the Euclidean
 distance between their centers.
-The platform is TIAGo. At the abstraction level, execution is represented by
-$\mathcal{T}_c$; low-level realization is handled by the platform-specific
-motion and action interface in Section~\ref{ch02:subsec:tiago_execution}. The
-generic controller $\mathcal{U}(x(t),\pi_i,\pi_j)$ in \eqref{ch02:eq:control}
-is instantiated so adjacent-region transitions are executable by the navigation
-and action stack. The resulting $\mathcal{T}_c$ has $9$ states and
+The platform is TIAGo.
+\rev{The transitions of $\mathcal{T}_c$ represent motion between adjacent regions. On
+TIAGo, the navigation controller implements $\mathcal{U}(x(t),\pi_i,\pi_j)$ in
+\eqref{ch02:eq:control}, and the action controllers execute the tasks at the
+designated locations, as described in Section~\ref{ch02:subsec:tiago_execution}.} The resulting $\mathcal{T}_c$ has $9$ states and
 $16$ transitions; simulation adds Gaussian actuation perturbations to model
 execution noise.
 
@@ -1237,10 +1236,9 @@ mapping, and navigation monitoring.
 \label{ch02:subsec:tiago_execution}
 
 The repository \texttt{tiago\_ltl\_flexbe}~\citep{guo_tiago_ltl_flexbe}
-illustrates the nominal framework on the TIAGo platform. It shows that temporal
-logic plans need not remain abstract region sequences: they can be grounded in
-a platform-specific stack that combines navigation, supervisory behavior
-coordination, and predefined actions. Temporal tasks may therefore include both
+illustrates the nominal framework on the TIAGo platform.
+\rev{The supervisor coordinates the navigation controller and the predefined actions
+according to the temporal logic plan.} Temporal tasks may therefore include both
 motion objectives and actions such as grasping, gesturing, or inspection at
 designated locations. Figure~\ref{ch02:fig:tiago_execution} shows a
 representative execution scene in Gazebo and RViz.

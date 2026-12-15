@@ -18,11 +18,12 @@ R-poset products, receding-horizon replanning, and request-driven updates.
 \label{ch04:subsec:online_poset_product}
 
 An online product operation incorporates a new mission without rebuilding the
-entire global task structure. The new formula is translated into a B\"uchi
-automaton, converted into R-posets by
-Section~\ref{ch04:sec:po_decomp_assignment}, and merged with the current global
-R-poset so that the executed prefix is preserved and only the residual structure
-is updated.
+entire global task structure.
+\rev{The planner translates the new formula into a B\"uchi automaton and constructs
+the corresponding R-posets as described in
+Section~\ref{ch04:sec:po_decomp_assignment}. The planner merges these R-posets
+with the current global R-poset, preserving the executed prefix and updating the
+remaining subtasks and their ordering and exclusion constraints.}
 Let the current global R-poset be
 $P_1 \triangleq (\Omega_1,\preceq_1,\neq_1)$, and let the R-poset induced by
 the new mission be
@@ -210,8 +211,8 @@ preserving the executed prefix.
 \subsection{Online execution and receding-horizon adaptation}
 \label{ch04:subsec:online_execution}
 
-After decomposition, team instantiation, and local coordination, the resulting
-plans are executed online. Let
+\rev{The robots execute their local plans once the planner has decomposed the mission,
+assigned robots to teams, and coordinated their actions.} Let
 $\overline{\mathcal{N}}=\{\mathcal{N}_1,\cdots,\mathcal{N}_{K_\star}\}$ be the
 current team formation, and let
 $\Gamma_k=(\omega_k^1,\omega_k^2,\cdots,\omega_k^{L_k})$ be the task sequence
@@ -361,8 +362,9 @@ and merged with the current global R-poset through
 active set $\Phi_t$ and deletes its contribution from the currently maintained
 task structure. Since the execution process in
 Section~\ref{ch04:subsec:online_execution} is non-preemptive, tasks that are
-already under execution are not interrupted. The cancellation therefore affects
-only the residual plan and the future replanning pool.
+already under execution are not interrupted.
+\rev{The cancellation affects only tasks that have yet to start and the set of tasks
+considered at the next planning cycle.}
 (II) A deadline or priority update $\kappa_3$ changes the urgency of an existing
 mission without changing its logical specification. In the abstract assignment
 stage, this modifies the mission weight in the search-value function

@@ -136,25 +136,19 @@ inter-task couplings and the induced resource-flow structure.
 \label{ch04:subsubsec:case_large_scale_performance}
 
 The simulation completes all $30$ collaborative tasks successfully,
-yielding a task success rate of $100\%$. The final makespan is
-$154.4\,\mathrm{s}$, and the reported average task response time is
-$24.65\,\mathrm{s}$. Measured at the workload level, the effective
+yielding a task success rate of $100\%$.
+\rev{The mission ends at $154.4\,\mathrm{s}$. For each wave, the elapsed time is
+measured from the release of the tasks to the completion of the last task in that
+wave.} Measured at the workload level, the effective
 throughput is approximately $0.194$ collaborative tasks per second.
 Measured at the subtask level, the execution rate is approximately
 $2.91$ subtasks per second. These figures indicate that the proposed
 hierarchical scheme remains operational even when fleet size, task
 heterogeneity, and online release are all substantial.
-A more detailed view is obtained by grouping the response times by
-release wave. For the six task waves, the average response times are
-$24.7\,\mathrm{s}$, $24.2\,\mathrm{s}$, $22.6\,\mathrm{s}$,
-$18.9\,\mathrm{s}$, $33.1\,\mathrm{s}$, and $24.4\,\mathrm{s}$,
-respectively, with a wave-averaged value of $24.65\,\mathrm{s}$. The
-largest value occurs at the release wave around $105.0\,\mathrm{s}$,
-where the response time rises to $33.1\,\mathrm{s}$. Relative to the
-wave-averaged value, this is an increase of about $34.3\%$, which
-indicates that this stage is the most congested portion of the mission.
-Even so, the system remains feasible and eventually absorbs the arriving
-workload without leaving unresolved tasks at the end of execution.
+\rev{The six waves take $24.7$, $24.2$, $22.6$, $18.9$, $33.1$, and
+$24.4\,\mathrm{s}$, respectively, with a mean of $24.65\,\mathrm{s}$ per wave. The
+wave released at $105.0\,\mathrm{s}$ takes the longest to complete,
+$33.1\,\mathrm{s}$, about $34.3\%$ above the mean.}
 
 Online replanning is triggered $8$ times in total. The corresponding
 replanning times are
@@ -216,9 +210,9 @@ the corresponding teams complete execution. \rev{This recurring cycle of task ar
 the system
 prevents a persistent backlog, even when some task waves overlap temporally with later
 releases.}
-The most prominent disturbance again appears near $105.0\,\mathrm{s}$,
-where the rise in unassigned and assigned workload coincides with the
-largest wave-level response time. The red dashed lines in the figure
+\rev{The increase in the number of assigned and unassigned tasks near
+$105.0\,\mathrm{s}$ coincides with the release of the wave that takes the longest to
+complete.} The red dashed lines in the figure
 mark all $8$ replanning instants, including both the $6$ task-release
 updates and the additional threshold-triggered replanning events.
 
@@ -394,14 +388,10 @@ formal task
 hierarchy when new task instances, new resources, or execution requirements that depend
 on the platform appear.} Across
 $10$ hardware trials, the framework achieves a task success rate of
-$100\%$. The average end-to-end planning time is $21.6\,\mathrm{s}$,
-and the plan consistency is $95\%$. Each trial requires about $50$ operator
-interactions on average. Relative to fully manual operation, the reported
-operator workload decreases by $56\%$, from $7.5$ to $3.3$. These results
-indicate that the framework developed in this chapter transfers to the
-hardware setting without noticeable degradation in planning quality,
-while substantially reducing operator burden in a realistic multi-robot
-emergency-response environment.
+$100\%$. \rev{Planning takes an average of $21.6\,\mathrm{s}$ from start to finish.
+Each trial involves about $50$ operator interactions.}
+% Original hardware figures pending definitions of the comparison and rating scale.
+% Plan consistency was 95%. Operator workload fell from 7.5 (manual) to 3.3 (56%).
 
 %==============================
 \section{Summary}

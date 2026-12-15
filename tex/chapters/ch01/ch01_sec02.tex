@@ -352,9 +352,9 @@ protocols allow robots to operate independently and then re-establish contact th
 planned meetings or rendezvous \citep{stump2011connectivity, hollinger2013sampling,
 nikou2016cooperative}. This restores autonomy between communication events, but it also
 means that plans, maps, and dependency information may be stale. Collaborative exploration
-makes the same point. \rev{Methods that explore frontiers or maximize the information gain benefit from the shared
-maps and the timely
-mutual awareness \citep{yamauchi1997frontier, burgard2000collaborative,
+makes the same point.
+\rev{Methods that explore frontiers or maximize the information gain benefit from shared maps and timely information about the
+positions and plans of the other robots \citep{yamauchi1997frontier, burgard2000collaborative,
 sheng2006distributed}; once that assumption is weakened, the team must also decide when
 to
 reconnect, whether to deploy relays, and how to balance the map growth against the
@@ -365,9 +365,11 @@ execution.}
 These communication-aware problems differ from ordinary online replanning in an important
 respect. If every robot has immediate access to the same information, then replanning can
 be viewed mainly as a computational problem. Under intermittent communication, however,
-the location and timing of information exchange become part of the feasible behavior. A
-plan may be locally executable but globally unsafe if delayed information prevents another
-robot or the operator from updating a dependent commitment in time. \rev{Chapter~\ref{chap:communication} therefore treats the communication topology, the
+the location and timing of information exchange become part of the feasible behavior.
+\rev{A plan that one robot can execute safely on its own may put the team at risk if
+another robot or the operator learns of a change too late to revise an assigned task
+or a scheduled meeting.}
+\rev{Chapter~\ref{chap:communication} therefore treats the communication topology, the
 exploration progress, and the handling of temporal requests as a single coordination
 problem.}
 

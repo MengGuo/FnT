@@ -68,7 +68,7 @@ such as ad-hoc networks, UWB, radio, or 5G-based links
 
 \begin{definition}
 Two communicating entities $x, y \in \mathcal{N} \cup \{\texttt{h}\}$ can
-exchange data at time $t > 0$ if the \emph{communication quality exceeds a threshold}, i.e.,
+exchange data at time $t > 0$ if the \emph{communication quality exceeds a threshold}:
 \begin{equation}
 \bigl(D_x^+,\, D_y^+\bigr) \triangleq \operatorname{Com}(D_x, D_y),
 \quad \text{if } \operatorname{Qual}(p_x, p_y, \mathcal{A}) > \underline{\delta},
@@ -94,7 +94,7 @@ over a nonzero interval.
 
 \begin{definition}
 A \emph{communication chain} from robot $i_0 \in \mathcal{N}$ to $\texttt{h}$ at $t \geq
-0$ is
+0$ is defined as:
 \begin{equation}
 \overline{i\texttt{h}} \triangleq i_0 i_1 \cdots i_\ell \cdots i_L \texttt{h},
 \label{ch05:eq:chain}
@@ -117,15 +117,15 @@ tele-operation.
 
 Both the operator and the robots can issue contingent online requests as the map
 evolves and operational needs appear.
-In the single-operator setting, six operator--fleet request types are modeled,
-and an additional external-demand exchange request is introduced when the fleet
-must communicate with a remote external demand.
+\rev{The model distinguishes six types of requests between the operator and the fleet.
+A seventh request specifies when the fleet must exchange data with an external
+partner, such as another robot team.}
 
 (I) \emph{Operator-to-robot requests}.
 The operator can issue four types of requests.
-(i) The first request, denoted by $\xi_1$, is a latency constraint requiring the
-operator to obtain the local maps of all robots with delay smaller than a
-prescribed threshold $T_{\texttt{h}} > 0$ at all times. Formally,
+(i) \rev{The first request, denoted by $\xi_1$, requires the operator to
+receive each local map update within $T_{\texttt{h}}>0$ of the time at
+which the robot collects the information.} The constraint is given by:
 \begin{equation}
 \bigcup_{i \in \mathcal{N}} M_i(t)
 \subseteq M_{\texttt{h}}(t + T_{\texttt{h}}),
@@ -208,14 +208,14 @@ terminal time $\overline{T}$.
 
 \begin{problem}
 \label{ch05:prob:intermittent-exploration}
-Given the initially unknown workspace $\mathcal{A}$, operator-fleet system
+Given the initial workspace $\mathcal{A}$, operator-fleet system
 $\mathcal{T}$, the SLAM and communication models in
 \eqref{ch05:eq:slam}--\eqref{ch05:eq:com}, and online requests
 $\Xi(t)$ in \eqref{ch05:eq:requests}, synthesize a joint
 communication-aware plan
 $\widehat{\Gamma} \triangleq
 \{\Gamma_i\}_{i \in \mathcal{N}} \cup \{\Gamma_{\texttt{h}}\}$
-and terminal time $\overline{T} > 0$ satisfying
+and terminal time $\overline{T} > 0$ that solve the following problem:
 \begin{subequations}
 \begin{align}
 & \min_{\widehat{\Gamma},\, \overline{T}} \; \overline{T},
@@ -228,7 +228,7 @@ and terminal time $\overline{T} > 0$ satisfying
 & \eqref{ch05:eq:slam}\text{--}\eqref{ch05:eq:plan},
 \label{ch05:subeq:system}
 \\
-& \widehat{\Gamma} \models \Xi(\overline{T}),
+& \widehat{\Gamma} \models \Xi(\overline{T});
 \label{ch05:subeq:requests}
 \end{align}
 \label{ch05:eq:problem}
@@ -244,11 +244,12 @@ time.
 
 
 Problem~\ref{ch05:prob:intermittent-exploration} gives the mission-level
-specification. \rev{Since the map, the communication opportunities, the robot observations, the operator
+specification.
+\rev{Since the map, the communication opportunities, the robot observations, the operator
 motion, and the request set are revealed incrementally, the method makes feasible online
 decisions
 to advance the exploration, propagate the information to the operator, and satisfy the
-active requests over the current communication structure.}
+active requests.}
 
 
 
@@ -273,8 +274,8 @@ active requests over the current communication structure.}
 Timely operator-fleet information sharing is enforced through a
 latency-bounded intermittent communication backbone on an embedded joint-wheel
 graph, augmented by a distributed detach-and-rejoin mechanism for dynamic
-resizing. These components support the request-instantiation and online
-coordination layers.
+resizing. \rev{The planner coordinates the robots that handle incoming requests while the rest
+of the team continues to explore.}
 
 \subsubsection{Latency-bounded intermittent communication protocol}
 \label{ch05:subsubsec:spread-problem}
@@ -322,11 +323,12 @@ $\ell = 1,\cdots,N$ with $k_{N+1} \triangleq k_1$, and
 $\mathcal{E}_{\texttt{h}} \triangleq
 \{(\texttt{h}, i) \mid i \in \mathcal{N}\}$.
 \rev{The term \emph{joint-wheel} denotes connectivity over time rather than
-a static wheel graph. The latency bound depends on the activation times of the edges and
-the data
-carried by them. The guarantee below requires committed time-respecting delivery routes
-that
-are retained until their replacement has been certified.} The graph
+a static wheel graph. Each robot sends its map updates to the operator
+either directly or through other robots. Along a communication path, each
+relay must receive an update before forwarding it. The schedule must allow
+the operator to receive an update collected at time $t$ by $t+T_{\texttt h}$,
+as required by \eqref{ch05:eq:latency}. The scheduled exchanges remain in
+place until a replacement path has been verified.} The graph
 $\mathcal{G}_{\texttt{w}}$ is maintained by distributed coordination at
 intermittent events.
 
@@ -335,7 +337,7 @@ The vertex embedding records the local coordination state:
 \begin{equation}
 \sigma_{\mathcal{V}}(i) \triangleq (\Gamma_i, \chi_i), \qquad
 \sigma_{\mathcal{V}}(\texttt{h}) \triangleq
-(\widehat{p}_{\texttt{h}}, \chi_{\texttt{h}}),
+(\widehat{p}_{\texttt{h}}, \chi_{\texttt{h}});
 \label{ch05:eq:def-vertex-embed}
 \end{equation}
 where the communication-aware local plan $\Gamma_i$ specifies the visiting locations and
@@ -352,7 +354,7 @@ $\chi_{\texttt{h}} = \mathbf{0}$.}
 The edge embedding stores the scheduled communication events:
 \begin{equation}
 \sigma_{\mathcal{E}}(i, j) \triangleq (t_{ij}^{+}, p_{ij}^{+}),
-\quad \forall (i, j) \in \mathcal{E}_{\texttt{r}},
+\quad \forall (i, j) \in \mathcal{E}_{\texttt{r}};
 \label{ch05:eq:def-edge-embed}
 \end{equation}
 where $\sigma_{\mathcal{E}}(\texttt{h}, i) \triangleq
@@ -365,34 +367,34 @@ scheduled initially. Finally, the geometric embedding stores the physical state
 and local data of each entity, namely
 $x(i) \triangleq (p_i(t), D_i(t))$ and
 $x(\texttt{h}) \triangleq (p_{\texttt{h}}(t), D_{\texttt{h}}(t))$.
-
 \rev{For a stationary operator, the continued exchange while the robots and the operator are
-at the same location provides an initial fallback. The departure requires a feasible
-continuation of the committed delivery schedule that replaces that fallback.}
+at the same location provides an initial fallback. Before the robots depart, a verified communication
+schedule must ensure that the operator continues to receive the map updates
+within the latency bound.}
 
 (II) \emph{Pairwise coordination}.
-At a communication event $\mathbf{c}_{ij}$, robots $i$ and $j$ read their
-current geometric states $x(i)$ and $x(j)$, exchange the incident embeddings,
-and compute the fused local map $\mathcal{M}_{ij}$. The resulting information
-exchange yields the merged latency vector
+\rev{At a communication event $\mathbf{c}_{ij}$, robots $i$ and $j$
+exchange their current positions, local data, plans, time stamps,
+and the times and locations of their scheduled meetings.
+The two robots then merge their local maps into $\mathcal{M}_{ij}$.}
+The resulting information
+exchange yields the merged latency vector:
 \begin{equation}
 \chi_{ij} \triangleq \max\{\chi_i, \chi_j\},
 \label{ch05:eq:chi-merge}
 \end{equation}
-where the maximum is taken component-wise. The subsequent coordination
-computation proceeds in three stages, summarized in
-Algorithm~\ref{ch05:alg:coordination}.
+where the maximum is taken component-wise. \rev{The two robots revise their plans
+and schedule their next meeting in three stages.}
 
 \begin{revision}
 \textbf{Stage~I: preservation of a timely return.}
-The current committed schedule must already specify how the remaining deliveries will
-meet the latency deadline of each source. The pairwise replanning may change only
-the parts of the plans that contain no fixed commitments; the completed events and the
-deliveries that are promised to
-other robots remain fixed. The oldest time stamp is denoted by
+The confirmed communication schedule specifies how each pending map update
+will reach the operator by its deadline. The two robots may revise only the
+parts of their plans that leave completed events and exchanges promised to
+other robots unchanged. The oldest time stamp is denoted by
 $\underline\chi_{ij}\triangleq\min_k\chi_{ij}(k)$, and the associated deadline is
 $d_{ij}\triangleq\underline\chi_{ij}+T_{\texttt h}$.
-A proposed continuation of the plan gives the earliest return time
+A proposed continuation of the plan gives the earliest return time:
 \begin{equation}
 \label{ch05:eq:estret}
 t_{\texttt h\ell}^\star\triangleq
@@ -400,19 +402,18 @@ t_{\texttt h\ell}^\star\triangleq
  (p_\ell^{L_\ell},\widehat p_{\texttt h}),
 \end{equation}
 where $\ell\in\{i,j\}$ and the navigation time is a feasible upper bound.
-A timely return requires
+A timely return requires:
 \begin{equation}
 \label{ch05:eq:return_cond}
 \min_{\ell\in\{i,j\}}t_{\texttt h\ell}^\star\le d_{ij},
 \end{equation}
-where the deadline is measured from the information time stamp. If this test fails, the
-uncommitted tasks are deferred and the return time
-is recomputed. If the deadline still cannot be met after all tasks that are not
-committed have been removed, the existing
-certified continuation is retained. Without such a continuation the routine reports
-infeasibility.
-When the test succeeds, the earliest feasible return is reserved as a fallback.
-The next stage may replace it only after certifying another timely delivery.
+where the deadline is measured from the information time stamp. If the test fails, the robots defer one task whose schedule can still change and
+recompute the return time. They repeat this step until the test succeeds or no such
+task remains. If the robots still cannot meet the deadline, the robots retain the previously
+verified communication plan or report infeasibility if none exists. If the test
+succeeds, the robots reserve the earliest feasible return.
+The next stage may replace this return only if the alternative schedule
+allows the operator to receive the same updates by their deadlines.
 \end{revision}
 
 \textbf{Stage-II: optimize the task sequence and the next
@@ -422,7 +423,7 @@ $\Gamma_i^{+} \triangleq \tau_i^{+}\mathbf{c}_{ij}^{+}$ and
 $\Gamma_j^{+} \triangleq \tau_j^{+}\mathbf{c}_{ij}^{+}$, where
 $\tau_i^{+}$ and $\tau_j^{+}$ are the optimized task sequences and
 $\mathbf{c}_{ij}^{+}$ is the next communication event by the two robots.
-The schedule of $\mathbf{c}_{ij}^{+}$ is $(t_{ij}^{+}, p_{ij}^{+})$ and must satisfy
+The schedule of $\mathbf{c}_{ij}^{+}$ is $(t_{ij}^{+}, p_{ij}^{+})$ and must satisfy:
 \begin{revision}
 \begin{equation}
 \label{ch05:eq:pairing_cond}
@@ -430,13 +431,13 @@ t_{ij}^++\min_{\ell\in\{i,j\}}
 T_\ell^{\texttt{nav}}(p_{ij}^+,\widehat p_{\texttt h})
 \le T_{\texttt h}+\chi_\star,
 \end{equation}
-where $\chi_\star$ is the oldest source time stamp covered by the committed delivery
-route of the candidate.  The local inequality is a necessary check; the
-candidate must also preserve all of the affected reserved meetings and the affected
-delivery deadlines for each source. The planned visits to the operator are either kept
-as explicit reservations or
-replaced by certified time-respecting routes. The receipt by the operator is recorded
-when the delivery is confirmed.
+where $\chi_\star$ is the oldest time stamp among the updates that the
+proposed communication path must convey to the operator.
+In addition to \eqref{ch05:eq:pairing_cond}, the robots check that the plan
+preserves the required meetings and meets the deadline for each affected
+map update. A scheduled visit to the operator may be replaced by a sequence
+of exchanges that meets the same deadlines. The operator updates the
+corresponding entry of $\chi_{\texttt h}$ only upon receipt of the data.
 \end{revision}
 Feasible outputs $(\tau_i^{+}, \tau_j^{+}, \mathbf{c}_{ij}^{+})$ are obtained
 by an iterative TSP-based procedure. At each iteration, a traveling-salesman
@@ -445,10 +446,10 @@ together with the current terminal locations of robots $i$ and $j$. The edge
 weights are given by the corresponding navigation-time model. The TSP solution
 yields a joint visiting order $\mathbf{p}_{ij}$, from which
 $\tau_i^{+}$ and $\tau_j^{+}$ are extracted, and a candidate communication
-event $\mathbf{c}_{ij}^{+}$ is selected along $\mathbf{p}_{ij}$. \rev{The event is accepted only if \eqref{ch05:eq:pairing_cond} and the
-affected delivery reservations pass the checks above. Otherwise an
-uncommitted task is deferred. After finitely many removals the routine either
-finds a certified candidate or retains the previously certified continuation.}
+event $\mathbf{c}_{ij}^{+}$ is selected along $\mathbf{p}_{ij}$. \rev{The robots accept the event only if
+\eqref{ch05:eq:pairing_cond} holds and the affected exchanges still allow
+each map update to reach the operator on time. Otherwise, the robots defer a task whose schedule can still change. If no candidate
+passes the checks, the robots retain the verified plan from Stage~I.}
 
 \textbf{Stage-III: update the embeddings}.
 After the next communication event has been determined, the current event
@@ -458,7 +459,7 @@ $\widehat{\Gamma}_i = \Gamma_i^{-}\Gamma_i^{+}$ and
 $\widehat{\Gamma}_j = \Gamma_j^{-}\Gamma_j^{+}$. The latency vectors are
 updated by information exchange as
 $\widehat{\chi}_i \triangleq \widehat{\chi}_j \triangleq \chi_{ij}$, where
-$\chi_{ij}$ is defined in \eqref{ch05:eq:chi-merge}. The embedding becomes
+$\chi_{ij}$ is defined in \eqref{ch05:eq:chi-merge}. The embedding becomes:
 \begin{equation}
 \begin{aligned}
 \sigma_{\mathcal{V}}(i) &\leftarrow
@@ -474,78 +475,29 @@ $\chi_{ij}$ is defined in \eqref{ch05:eq:chi-merge}. The embedding becomes
 where the second line is applied only when Stage-I schedules a return. If no
 return is scheduled, the corresponding hub-edge embedding remains
 $\varnothing$.
-\rev{The following statements concern executions in which the certified bounds on the
-navigation times are respected, the scheduled exchanges are reliable, and a feasible
-continuation of the committed delivery schedule is maintained. }
-
 
 \begin{revision}
-\begin{lemma}
-\label{ch05:prop:exist-solution}
-With a finite set of uncommitted tasks, pairwise coordination terminates
-with a verified replacement plan, the previously verified continuation of the delivery
-schedule, or an explicit infeasibility report.
-\end{lemma}
-\begin{proof}
-Each failed candidate removes an uncommitted task. Once none remains, the
-routine checks the fallback and exits. The route and deadline checks certify the
-replacement; retaining the previously verified delivery schedule preserves its
-commitments.
-\end{proof}
-
 \begin{theorem}
 \label{ch05:prop:Ts-constraint}
-The initial committed schedule is assumed to certify the delivery from each source to
-the operator within $T_{\texttt h}$. All of the scheduled exchanges are assumed to
-succeed, and the predictions of the navigation times and the operator location on which
-the certificate is based are assumed to be respected.
-If every update retains that continuation or replaces it with one that meets all of the
-affected deadlines for each source, then
+The initial communication schedule is assumed to provide a path for each
+map update to reach the operator within $T_{\texttt h}$ of its acquisition.
+All scheduled exchanges are assumed to succeed, and the navigation times
+and operator location are assumed to satisfy the predictions on which the
+schedule is based.
+If each revision of the schedule preserves the deadlines for all affected
+map updates, then
 $\delta_{\texttt h}(t)\le T_{\texttt h}$ throughout the execution.
 \end{theorem}
 \begin{proof}
-The initially verified schedule satisfies the required delivery deadlines. An accepted
-update
-preserves all unaffected commitments and explicitly checks the affected time-respecting
-delivery routes. A rejected update leaves the verified schedule unchanged. Induction
-over the update events preserves the deadlines for each source.
-Under the stated execution assumptions, the reserved deliveries occur before
-those deadlines, giving the claimed latency bound.
+The initial schedule meets the deadline for each map update. Each accepted
+revision preserves the unaffected exchanges and verifies that the revised
+communication paths meet all affected deadlines. A rejected revision leaves
+the schedule unchanged. By induction, the deadlines hold after every
+revision. Under the stated execution assumptions, each update collected at
+time $t$ reaches the operator by $t+T_{\texttt h}$, which establishes the
+latency bound.
 \end{proof}
 \end{revision}
-
-\begin{algorithm}[t]
-\begin{revision}
-\caption{Intermittent pairwise coordination with latency constraints,
-$\operatorname{IntmCoord}(\cdot)$}
-\label{ch05:alg:coordination}
-\LinesNumbered
-\KwIn{Plans, merged stamps, map, uncommitted tasks, and reserved deliveries for each source.}
-\KwOut{Certified revised plans, the retained continuation, or failure.}
-\tcc{Certified fallback}
-Store the existing certified continuation as the fallback.\;
-Compute candidate return times by \eqref{ch05:eq:estret}.\;
-\While{\eqref{ch05:eq:return_cond} fails and uncommitted tasks remain}{
-  Defer an uncommitted task and recompute the return times.\;
-}
-\lIf{\eqref{ch05:eq:return_cond} fails}{\Return the certified fallback, or failure if none
-  exists.}
-Reserve the feasible return as a fallback for the pair.\;
-\tcc{Meeting candidates}
-Generate candidate task sequences with a heuristic for the traveling salesman
-path problem and choose a candidate meeting location.\;
-\tcc{Delivery checks}
-\While{the local meeting inequality or an affected delivery route fails verification}{
-  \lIf{no uncommitted task remains}{\Return the certified fallback.}
-  Defer an uncommitted task and recompute the candidate.\;
-}
-Update plans and embeddings by \eqref{ch05:eq:embed-update}, retaining
-all required delivery reservations.\;
-\Return the certified revised plans.\;
-\end{revision}
-\end{algorithm}
-%==============================
-
 
 \subsubsection{Distributed detach-and-rejoin mechanism}
 \label{ch05:sec:detach-join}
@@ -553,8 +505,9 @@ all required delivery reservations.\;
 \rev{The changes in the team size are handled by a distributed procedure in which robots
 detach and later
 rejoin.
-Each proposed rewiring must preserve the affected committed delivery routes
-and deadlines before it replaces the current certificate. } Rewiring uses two
+Before the team adopts a new topology, the robots verify that the
+communication paths for all affected map updates still meet the deadlines
+for receipt by the operator.} Rewiring uses two
 consecutive meetings so that successor robots receive consistent plan and
 adjacency updates before any robot leaves or rejoins the wheel.
 
@@ -562,21 +515,16 @@ adjacency updates before any robot leaves or rejoins the wheel.
 Consider three consecutive robots $(i,j,k)$ along the wheel, where robot $j$
 intends to detach. Let $\Gamma_{\ell}$ denote the nominal communication-aware local plan of robot
 $\ell$, and let $\widehat{\Gamma}_{\ell}$ denote the optimized plan maintained
-online. At the meeting between robots $i$ and $j$, robot $j$ does not depart
-immediately. Instead, using robot $i$'s most recent knowledge of robot $k$'s
-plan $\Gamma_k$, robot $i$ computes a bypass schedule that directly connects
-$(i,k)$ through
-$\widehat{\Gamma}_i,\ \widehat{\Gamma}_k,\ \mathbf{c}_{ik}
-= \operatorname{IntmCoord}(\Gamma_i,\Gamma_k)$,
-and updates the edge embeddings by removing $(i,j)$ and inserting $(i,k)$, that
-is,
-$\sigma_{\mathcal{E}}(i,j) \leftarrow \emptyset,
-\sigma_{\mathcal{E}}(i,k) \leftarrow (t_{ik}, p_{ik})$,
-where $(t_{ik}, p_{ik})$ is the time-location pair of the next event
-$\mathbf{c}_{ik}$. Robot $j$ then follows its original schedule to meet robot
-$k$ and forwards the bypass message so that robot $k$ adopts
-$\widehat{\Gamma}_k$ and records the updated predecessor implied by
-$\mathbf{c}_{ik}$. Only after this second meeting does robot $j$ finalize the
+online. \rev{At the meeting between robots $i$ and $j$, robot $i$ applies the
+three stages of pairwise coordination to $\Gamma_i$ and the latest available
+plan $\Gamma_k$. The resulting plans $\widehat{\Gamma}_i$ and
+$\widehat{\Gamma}_k$ specify a direct meeting $\mathbf{c}_{ik}$ at time
+$t_{ik}$ and position $p_{ik}$. Robot $i$ replaces the meeting with $j$
+by setting $\sigma_{\mathcal{E}}(i,j) \leftarrow \emptyset$ and
+$\sigma_{\mathcal{E}}(i,k) \leftarrow (t_{ik},p_{ik})$.}
+\rev{Robot $j$ follows its original schedule to meet robot $k$ and passes
+on the revised plan $\widehat{\Gamma}_k$. Robot $k$ adopts this plan and
+records robot $i$ as its new predecessor on the wheel.} Only after this second meeting does robot $j$ finalize the
 detachment and depart to its remote location. The detach event is denoted by
 $\pi_j \triangleq (j, t_{jk}, p_{jk})$, where $(t_{jk}, p_{jk})$ is the
 confirmed meeting between robots $j$ and $k$, which serves as the time and
@@ -586,19 +534,18 @@ location at which robot $j$ leaves the current coordination graph.
 To rejoin, robot $j$ first returns to the operator $\texttt{h}$ and waits until
 some team robot $m$ also arrives at the operator. Reinsertion is then completed
 through two consecutive meetings. Let $\ell$ denote the current successor of
-robot $m$ on the wheel. First, robots $m$ and $j$ execute pairwise coordination
-at the operator location in order to synchronize plans and schedule the next
-event as
-$\widehat{\Gamma}_m,\ \widehat{\Gamma}_j,\ \mathbf{c}_{mj}
-= \operatorname{IntmCoord}(\Gamma_m,\Gamma_j)$.
+robot $m$ on the wheel. \rev{At the operator location, robots $m$ and $j$ revise their
+plans $\Gamma_m$ and $\Gamma_j$ through pairwise coordination. The revised
+plans $\widehat{\Gamma}_m$ and $\widehat{\Gamma}_j$ specify their next
+meeting $\mathbf{c}_{mj}$.}
 The edge embeddings are then updated by replacing the successor edge $(m,\ell)$
 with $(m,j)$, that is,
 $\sigma_{\mathcal{E}}(m,\ell) \leftarrow \emptyset,
 \sigma_{\mathcal{E}}(m,j) \leftarrow (t_{mj}, p_{mj})$,
-where $(t_{mj}, p_{mj})$ is taken from the event $\mathbf{c}_{mj}$. Second,
-robot $j$ meets robot $\ell$ in order to establish the new successor relation
-through $\operatorname{IntmCoord}(\Gamma_j,\Gamma_{\ell})$, and the edge embedding
-$\sigma_{\mathcal{E}}(j,\ell) \leftarrow (t_{j\ell}, p_{j\ell})$ is added.
+where $(t_{mj}, p_{mj})$ is taken from the event $\mathbf{c}_{mj}$.
+\rev{Robot $j$ then meets robot $\ell$ to coordinate their plans and
+record their next meeting as
+$\sigma_{\mathcal{E}}(j,\ell) \leftarrow (t_{j\ell},p_{j\ell})$.}
 This two-step reinsertion prevents inconsistent topology updates and restores a
 valid wheel graph.
 

@@ -4,18 +4,16 @@
 
 
 The previous section established latency-bounded exploration through an embedded
-wheel backbone. Online temporal requests may, however, require more than local
-plan updates: some requests modify priorities or timing within the current
-backbone, whereas others require temporary topology reconfiguration for
-communication chains, operator relocation, or external-demand exchange.
+wheel backbone. \rev{Some requests change priorities or meeting times. Others require the robots to
+form a relay chain, accompany the operator to a new location, or exchange data with
+another team.}
 This section develops a topology-adaptive coordination layer. The wheel remains
 the nominal structure and is modified only when the request cannot be fulfilled
 within the current embedding. Then a subset of robots is detached, assigned to a
-request-consistent topology, and merged back after completion. The section first
-formulates single-request topology optimization, including resizing, role
-assignment, and realization cost, then handles multiple online requests through
-admissibility, compatibility, and
-sequential execution.
+request-consistent topology, and merged back after completion.
+\rev{The planner first selects the robots, their roles, and the times at which they
+leave the wheel for a single request. For multiple requests, it checks which can be
+served together and processes them in sequence.}
 
 %==============================
 %==============================
@@ -27,9 +25,9 @@ This subsection develops the topology-optimization layer. Starting from the
 current wheel backbone, the planner decides whether a request can be handled by
 an embedding update or requires an explicit topology change. In the latter
 case, it constructs a request-consistent topology, a resized backbone, a
-feasible detachment schedule, and a role assignment. The subsection formulates
-the instantiation cost, gives the optimization procedure, and separates
-topology-preserving from topology-changing realization modes.
+feasible detachment schedule, and a role assignment.
+\rev{The cost below accounts for the time to resize the wheel and move the selected
+robots to their assigned positions.}
 
 % =========================================================
 \subsubsection{Topology match for temporal request}
@@ -43,9 +41,8 @@ backbone \(\mathcal{G}_{\texttt{w}}\), the task is to determine a
 resized backbone \(\mathcal{G}_{\texttt{w}'}\), a selected target
 topology \(\mathcal{G}_{\xi}\in\widehat{\mathcal{G}}_{\xi}\), a
 detachment schedule \(\widehat{\pi}_{\xi}\), and a role assignment
-\(\Pi_{\xi}\). The purpose of this topology-matching step is to convert
-a temporal request into an executable topology transition whose cost
-balances backbone reconfiguration and request-realization time.
+\(\Pi_{\xi}\). \rev{The planner balances the time to resize the wheel against the longest time any
+selected robot needs to detach and reach its assigned position.}
 \begin{revision}
 The detachment schedule is \(\widehat{\pi}_{\xi}\triangleq
 \{\pi_r^{\xi}\}_{r\in\mathcal{N}_{\xi}}\),
@@ -56,7 +53,7 @@ location \(p_r\) at which robot \(r\) leaves the backbone.
 The assignment \(\Pi_{\xi}\) maps each detached robot to its role location
 in \(\mathcal{G}_{\xi}\).
 \end{revision}
-The realization cost is defined by:
+\rev{The cost of reconfiguring the team is defined by:}
 \begin{equation}
 \label{ch05:eq:match_objective}
 J_{\xi}\triangleq
@@ -70,16 +67,12 @@ w_{\texttt{n}}
 T_r^{\texttt{nav}}(\pi_r^{\xi},\Pi_{\xi})
 \right\},
 \end{equation}
-where \(T_{\texttt{trs}}(
-\mathcal{G}_{\texttt{w}},\mathcal{G}_{\texttt{w}'})\) is the time
-required to resize the wheel backbone,
-\(T_r^{\texttt{nav}}(\pi_r^{\xi},\Pi_{\xi})\) is the time needed by
-robot \(r\) to execute its detach event and reach the assigned role,
-and \(w_{\texttt{n}}>0\) weights backbone resizing against request
-realization.
-The topology-instantiation problem is therefore to minimize
-\eqref{ch05:eq:match_objective} over all admissible candidates in
-\(\widehat{\mathcal{G}}_{\xi}\).
+\rev{where \(T_{\texttt{trs}}(\mathcal{G}_{\texttt{w}},\mathcal{G}_{\texttt{w}'})\) is
+the time required to resize the wheel and
+\(T_r^{\texttt{nav}}(\pi_r^{\xi},\Pi_{\xi})\) is the time for robot \(r\) to detach
+and reach its assigned position. The weight \(w_{\texttt{n}}>0\) balances these two
+terms. The planner minimizes \eqref{ch05:eq:match_objective} over the admissible
+candidates in \(\widehat{\mathcal{G}}_{\xi}\).}
 
 \begin{problem}
 \label{ch05:prob:topology_matching}
@@ -101,8 +94,8 @@ with request \(\xi\), determine the topology matching procedure:
 
 %==============================
 \begin{algorithm}[t!]
-\caption{Request-consistent topology instantiation
-\(\operatorname{TopologyMatch}(\cdot)\)}
+\caption{\rev{Topology selection and role assignment,
+\(\operatorname{TopologyMatch}(\cdot)\)}}
 \label{ch05:alg:topologymatch}
 \LinesNumbered
 \SetKwInOut{Input}{Input}
@@ -155,7 +148,7 @@ Initialize \(J_\star\leftarrow +\infty\); Choose an initial candidate
 
 
 % =========================================================
-\subsubsection{Optimization of topology instantiation}
+\subsubsection{\rev{Topology selection and role assignment}}
 \label{ch05:subsubsec:request_optimization}
 
 For a candidate family \(\widehat{\mathcal{G}}_{\xi}\), the procedure evaluates
@@ -191,11 +184,10 @@ The detached robots are next assigned to the role locations of the
 selected topology. Define
 \(\mathbf{p}_0^{\xi}\triangleq
 \{p_r^{\xi}\}_{r\in\mathcal{N}_{\xi}}\) as the set of initial role
-locations in \(\mathcal{G}_{\xi}\). An assignment
-\(\Pi_{\xi}:\mathcal{N}_{\xi}\to\mathbf{p}_0^{\xi}\) induces the
-bottleneck realization time
-\(\max_{r\in\mathcal{N}_{\xi}}
-\{T_r^{\texttt{nav}}(\pi_r^{\xi},\Pi_{\xi})\}\).
+locations in \(\mathcal{G}_{\xi}\).
+\rev{The longest time for a robot to detach and reach its assigned position under
+\(\Pi_{\xi}:\mathcal{N}_{\xi}\to\mathbf{p}_0^{\xi}\) is
+\(\max_{r\in\mathcal{N}_{\xi}}\{T_r^{\texttt{nav}}(\pi_r^{\xi},\Pi_{\xi})\}\).}
 Selecting \(\Pi_{\xi}\) to minimize this bottleneck yields the
 unbalanced linear bottleneck assignment problem:
 \begin{equation}
@@ -228,11 +220,11 @@ w_{\texttt{n}}\,
 \Big),
 \end{equation}
 where \(\mathcal{C}_{+}\) is the set of future meeting events
-implied by the local plans \(\{\Gamma_i\}\). The quantities
-\(\widetilde{T}_{\texttt{trs}}(\mathcal{G},\mathcal{C}_{+})\) and
-\(\widetilde{T}_{\texttt{nav}}(\mathcal{G},\mathcal{C}_{+})\) are
-fast predictors of the backbone-transition time and the bottleneck
-realization time for candidate \(\mathcal{G}\). Thus,
+implied by the local plans \(\{\Gamma_i\}\).
+\rev{The estimates \(\widetilde{T}_{\texttt{trs}}(\mathcal{G},\mathcal{C}_{+})\) and
+\(\widetilde{T}_{\texttt{nav}}(\mathcal{G},\mathcal{C}_{+})\) predict the time to
+resize the wheel and the longest time to detach and reach an assigned position,
+respectively.} Thus,
 \eqref{ch05:eq:topologymatch_next_candidate} prioritizes candidates that
 are likely to admit early feasible detachment and small worst-case
 travel, without requiring full evaluation at each intermediate step.
@@ -314,21 +306,21 @@ an executable topology transition that minimizes
 \end{proof}
 
 % =========================================================
-\subsubsection{Realization modes for temporal requests}
+\subsubsection{\rev{Modeling of contingent requests}}
 \label{ch05:subsubsec:request_modes}
 
-Requests are realized either by preserving the wheel backbone and updating only
-its embeddings, or by invoking Algorithm~\ref{ch05:alg:topologymatch} to
-instantiate a request-consistent subtopology with a detach schedule and role
-assignment. In both cases, the remaining robots keep the wheel active so that
+\rev{When a change to the local plans and meeting schedules suffices, the robots
+retain the wheel topology. Otherwise, the planner selects a communication topology,
+schedules the departures, and assigns roles through
+Algorithm~\ref{ch05:alg:topologymatch}.} In both cases, the remaining robots keep the wheel active so that
 latency-bounded intermittent communication is preserved.
 
 (I) \emph{Intra-fleet communication with bounded latency.}
-For the intra-fleet exploration requests \(\xi_1\), \(\xi_2\), and
-\(\xi_5^i\), the wheel backbone \(\mathcal{G}_{\texttt{w}}\) is kept
-and no topology instantiation is required. The base request \(\xi_1\) is
-satisfied directly by the backbone itself, which guarantees
-latency-bounded information flow. The requests \(\xi_2\) and
+\rev{The robots can handle \(\xi_1\), \(\xi_2\), and \(\xi_5^i\) without changing the
+wheel topology \(\mathcal{G}_{\texttt{w}}\).} \rev{For \(\xi_1\), the exchanges scheduled
+on the wheel ensure that the operator receives each map update within
+\(T_{\texttt h}\) of its acquisition under the assumptions of
+Theorem~\ref{ch05:prop:Ts-constraint}.} The requests \(\xi_2\) and
 \(\xi_5^i\) are realized by updating the embeddings in
 \eqref{ch05:eq:embed-update} while retaining the same topology.
 For \(\xi_2\), frontiers in the prohibited region
@@ -340,20 +332,20 @@ J(f)\triangleq
 \sum_{p\in\mathcal{P}_{+}}\|x(f)-p\|,
 \qquad \forall f\in\mathcal{F},
 \end{equation}
-where larger values of \(J(f)\) are assigned lower priority. For
-\(\xi_5^i\), an immediate return opportunity is introduced for timely
-delivery of \(D_i\), and the relevant time stamps in the embeddings
-are updated accordingly. In both cases, the backbone topology is
+where larger values of \(J(f)\) are assigned lower priority.
+\rev{For \(\xi_5^i\), the plan allows robot \(i\) to return immediately
+to the operator for review of its data \(D_i\). The operator sends the
+reviewed data \(D_i^+\) back to the robot. The corresponding time stamps in
+the embeddings are updated at the exchanges.} In both cases, the backbone topology is
 unchanged.
 
-(II) \emph{External-demand exchange with bounded latency.}
-For the external-demand request \(\xi_7^{\texttt{e}}\), the fleet
-periodically exchanges compressed mission data with an external demand
-under the latency bound \(T_{\texttt{e}}\). This request is realized
-through a singleton messenger subtopology. A messenger robot detaches
+(II) \rev{\emph{Data exchange with an external partner.} For request
+\(\xi_7^{\texttt{e}}\), the fleet assigns one robot to exchange compressed mission
+data periodically with an external partner under the bound \(T_{\texttt{e}}\). The
+messenger detaches
 from the backbone, reaches an external exchange event
 \(\mathbf{c}_{\texttt{e}}\triangleq(p_{\texttt{d}},t_{\texttt{e}})\),
-performs the data exchange, and then rejoins the backbone.
+performs the data exchange, and then rejoins the backbone.}
 Consistency with the intra-fleet meeting sequence is enforced by
 selecting the messenger from the most recent meeting pair and by
 choosing the external exchange event so that:
@@ -382,20 +374,17 @@ T_i^{\texttt{nav}}(p_{\texttt{h}},p_i^{\ell_i}),
 \end{equation}
 \rev{where the inequalities compare the motion required by the relocated embedding with the
 navigation budget of each robot. If they hold, the
-embeddings are updated in place and the backbone topology is retained.} Otherwise, the relocation is realized as a
-connectivity-preserving migration. In that case,
-\texttt{TopologyMatch} instantiates an embedded star subtopology centered at
-\(\texttt{h}\), and assigns robots to relative placements that
-preserve connectivity during motion. Once the migration is completed,
+embeddings are updated in place and the backbone topology is retained.}
+\rev{Otherwise, $\operatorname{TopologyMatch}$ selects a star centered at \(\texttt{h}\) and
+assigns the robots positions relative to the operator that maintain connectivity
+during the move.} Once the migration is completed,
 the wheel backbone is restored for continued exploration.
 
-(IV) \emph{Consistent link through a communication-ensured chain.}
-Requests \(\xi_4\) and \(\xi_6^i\) require a reliable and
-consistent chain between the operator \(\texttt{h}\) and a
-designated robot at \(p_i^{\star}\), as required by~\eqref{ch05:eq:chain}.
-These requests use a communication-ensured chain with anchors on the shortest path from
-\(p_{\texttt{h}}\) to \(p_i^{\star}\)
-with hop-by-hop quality satisfying:
+(IV) \rev{\emph{Relay chain between the operator and a robot.} Requests \(\xi_4\) and
+\(\xi_6^i\) require a communication chain from the operator \(\texttt{h}\) to the
+designated robot at \(p_i^{\star}\), as defined in \eqref{ch05:eq:chain}. The planner
+places relays along the shortest path from \(p_{\texttt{h}}\) to \(p_i^{\star}\) so
+that the estimated quality of each link satisfies:}
 \begin{equation}
 \label{ch05:eq:cec}
 \mathbf{p}_{\xi}\triangleq p_0p_1\cdots p_C,
@@ -403,9 +392,9 @@ with hop-by-hop quality satisfying:
 \operatorname{Qual}(p_c,p_{c+1},\mathcal{M}_{\texttt{h}})
 \ge \underline{\delta}_{\texttt{c}},
 \end{equation}
-where \(c=0,\cdots,C-1\). Assigning robots to these anchor points
-yields an embedded chain subtopology that enforces multi-hop
-connectivity using the estimated communication map. Any robots not
+where \(c=0,\cdots,C-1\).
+\rev{The planner assigns robots to these positions based on the estimated
+communication map.} Any robots not
 allocated to the chain continue exploration within the resized wheel
 backbone.
 
@@ -448,25 +437,20 @@ backbone.
 This subsection handles multiple temporal requests. Several requests may arrive
 close in time and compete for the same robots, so the online problem is to
 incorporate them into the evolving embedded topology without violating the
-remaining communication backbone. The wheel remains the nominal structure:
-topology-preserving requests update embeddings, whereas topology-changing
-requests instantiate subtopologies by detaching robot subsets. The full topology
-is therefore the union of the residual wheel and active request subtopologies.
+remaining communication backbone.
+\rev{Some requests require only updates to the local plans and meeting schedules. For
+others, selected robots leave the wheel to form the required communication links. The
+full topology comprises the wheel formed by the remaining robots and the links for
+active requests.}
 
 % =========================================================
 \subsubsection{Compatibility and sequential request processing}
 \label{ch05:subsubsec:multi_req}
 
-At time \(t\), the embedded topology consists of two components: the
-current wheel backbone that continues to support exploration and
-latency-bounded intermittent communication, and the collection of
-request-specific subtopologies that have already been instantiated but
-have not yet completed their assigned tasks. This decomposition is
-needed because newly arriving requests are evaluated relative to the
-robots that remain available on the current backbone, rather than
-relative to the full fleet. Online requests thus act on an evolving topology determined
-by accepted requests and the
-residual communication backbone. The embedded topology is
+\rev{At time \(t\), the planner evaluates new requests against the robots still
+available on the wheel. The wheel supports exploration and scheduled communication
+with the operator while the detached robots handle previously accepted requests. The
+full topology is given by:}
 \begin{equation}
 \label{ch05:eq:decomposition}
 \mathcal{G}(t) \triangleq
@@ -474,10 +458,9 @@ residual communication backbone. The embedded topology is
 \cup
 \bigcup_{j=1}^{L_{\texttt{a}}}\mathcal{G}_{j},
 \end{equation}
-where \(\mathcal{G}_{\texttt{w}}\) is the current wheel backbone used
-for exploration, \(\mathcal{G}_{j}\) is the instantiated subtopology
-associated with the active request \(\xi_{(j)}\), and
-\(L_{\texttt{a}}\) is the number of active requests.
+\rev{where \(\mathcal{G}_{\texttt{w}}\) is the wheel that supports exploration,
+\(\mathcal{G}_{j}\) is the communication topology for the active request
+\(\xi_{(j)}\), and \(L_{\texttt{a}}\) is the number of active requests.}
 Suppose that a robot
 \(\texttt{r}\in\mathcal{N}_{\texttt{w}}\) receives a bundle of
 \(L>0\) new requests
@@ -487,12 +470,12 @@ and are handled directly through embedding updates, as described in
 Section~\ref{ch05:subsec:requests}. The request \(\xi_3\) is
 also topology-preserving when the in-place condition in
 \eqref{ch05:eq:base-location} is satisfied. Otherwise, \(\xi_3\)
-induces a topology-changing migration. By contrast, the requests
-\(\xi_4\), \(\xi_6\), \(\xi_7^{\texttt{e}}\), and the migration case of
-\(\xi_3\) require explicit topology instantiation through candidate
-families \(\widehat{\mathcal{G}}_{\xi}\), constructed according to
+induces a topology-changing migration.
+\rev{For \(\xi_4\), \(\xi_6\), \(\xi_7^{\texttt{e}}\), and the migration case of
+\(\xi_3\), the planner selects a topology from the candidate family
+\(\widehat{\mathcal{G}}_{\xi}\) defined by the applicable conditions in
 \eqref{ch05:eq:base-location}, \eqref{ch05:eq:cec}, and
-\eqref{ch05:eq:interteam_req}.
+\eqref{ch05:eq:interteam_req}.}
 
 For the topology-changing requests in \(\Xi\), a subset
 \(\Xi' \subseteq \Xi\) is called compatible on
@@ -520,14 +503,16 @@ been restored.
 Finding a maximum compatible subset of \(\Xi\) under \eqref{ch05:eq:compat} is
 combinatorial. The method therefore uses a sequential policy: requests are
 ordered by operator priority or first-in-first-out order and examined on the
-current wheel backbone. A topology-preserving request is retained when its
-embedding update is admissible; a topology-changing request is retained only if
-it is admissible on the residual wheel and \(\operatorname{TopologyMatch}(\cdot)\)
-returns an executable instantiation.
+current wheel backbone.
+\rev{If the topology stays unchanged, the planner accepts the request when the
+embedding update is admissible. Otherwise, the request must be admissible for the
+robots still on the wheel, and \(\operatorname{TopologyMatch}(\cdot)\) must find a
+feasible topology, detachment schedule, and role assignment.}
 Let \(\mathcal{G}_{\texttt{w},0}\) denote the wheel backbone before
-the new request bundle is processed. For \(\ell=1,\cdots,L\), if the
-request \(\xi_{(\ell)}\) requires topology instantiation and is admissible
-on \(\mathcal{G}_{\texttt{w},\ell-1}\), then it follows that:
+the new request bundle is processed.
+\rev{For \(\ell=1,\cdots,L\), the planner computes the following assignment if request
+\(\xi_{(\ell)}\) requires a new topology and is admissible on
+\(\mathcal{G}_{\texttt{w},\ell-1}\):}
 \begin{equation}
 \label{ch05:eq:combinatorial}
 \mathcal{G}_{\texttt{w},\ell},\,
@@ -541,134 +526,49 @@ on \(\mathcal{G}_{\texttt{w},\ell-1}\), then it follows that:
 \xi_{(\ell)}
 \right),
 \end{equation}
-where \(\mathcal{G}_{\ell}\) is the instantiated subtopology for
-\(\xi_{(\ell)}\), \(\widehat{\pi}_{\ell}\) is the associated
-detachment schedule, and \(\Pi_{\ell}\) is the resulting role
-assignment, consistently with \eqref{ch05:eq:single_topologymatch}.
+\rev{where \(\mathcal{G}_{\ell}\) is the selected topology for \(\xi_{(\ell)}\),
+\(\widehat{\pi}_{\ell}\) is the detachment schedule, and \(\Pi_{\ell}\) assigns robots
+to roles as in \eqref{ch05:eq:single_topologymatch}.}
 \rev{For an admitted request, each assigned robot detaches at its scheduled event in
 \(\widehat{\pi}_{\ell}\) and then moves to its role location under
-\(\Pi_{\ell}\).} If no
-executable instantiation exists on the remaining wheel backbone, the
-request is deferred and the procedure moves to the next request in the
-priority order. After all new requests have been processed, the
-decomposition in \eqref{ch05:eq:decomposition} is augmented by the
-newly instantiated subtopologies and by the embedding updates that were
-found admissible.
+\(\Pi_{\ell}\).} \rev{If the planner finds no feasible schedule and assignment for the available
+robots, it defers the request and considers the next one in priority order. After
+processing the bundle, the planner incorporates the selected topologies and accepted
+embedding updates into \eqref{ch05:eq:decomposition}.}
 
 %==============================
-\begin{algorithm}[t]
-  \caption{Overall online execution of the proposed coordination
-  method}
-  \label{ch05:alg:moroco}
-  \LinesNumbered
-  \SetKwInOut{Input}{Input}
-  \SetKwInOut{Output}{Output}
-
-  \Input{\(\mathcal{G}_{0}^{\texttt{w}}\), \(\{\Gamma_i\}\)}
-  \Output{Local plans \(\{\Gamma_i\}\) and evolving topology
-  \(\mathcal{G}\)}
-
-  \While{the mission is not terminated}{
-
-    \tcc{\textbf{Wheel-backbone execution}}
-    Each robot \(i\in\mathcal{N}_{\texttt{w}}\) executes \(\Gamma_i\)
-    in parallel\;
-
-    \uIf{meeting event \(\mathbf{c}_{ij}\) occurs}{
-      \(\Gamma_i,\Gamma_j,\mathbf{c}_{ij}^{+} \leftarrow
-        \operatorname{IntmCoord}(\Gamma_i,\Gamma_j,\chi_{ij})\); Update the embeddings of
-        \(\mathcal{G}_{\texttt{w}}\)\;
-    }
-
-    \tcc{\textbf{Request processing}}
-    \uIf{a request bundle \(\Xi\) is received}{
-      Order the requests in \(\Xi\) by priority\;
-
-      \ForEach{request \(\xi_{(\ell)}\in\Xi\)}{
-
-        \uIf{\(\xi_{(\ell)}\) is topology-preserving and admissible}{
-          Apply the corresponding embedding update on
-          \(\mathcal{G}_{\texttt{w}}\)\;
-        }
-
-        \ElseIf{\(\xi_{(\ell)}\) is topology-changing and admissible on
-        \(\mathcal{G}_{\texttt{w}}\)}{
-          \(\widetilde{\mathcal{G}}_{\texttt{w}},\,
-          \widetilde{\mathcal{G}}_{\ell},\,
-          \widetilde{\pi}_{\ell},\,
-          \widetilde{\Pi}_{\ell}
-          \leftarrow
-          \operatorname{TopologyMatch}\!\left(
-          \mathcal{G}_{\texttt{w}},\,
-          \widehat{\mathcal{G}}_{\xi_{(\ell)}},\,
-          \xi_{(\ell)}
-          \right)\)\;
-
-          \uIf{an executable instantiation is returned}{
-            \(\mathcal{G}_{\texttt{w}} \leftarrow \widetilde{\mathcal{G}}_{\texttt{w}}\);
-              Add \(\widetilde{\mathcal{G}}_{\ell}\) to \(\mathcal{G}\)\;
-            \rev{Store \((\widetilde{\pi}_{\ell},\widetilde{\Pi}_{\ell})\)
-            for request \(\xi_{(\ell)}\).}\;
-          }
-        }
-
-        \Else{
-          Defer \(\xi_{(\ell)}\)\;
-        }
-      }
-
-      \rev{Execute detachment schedules, route robots to assigned role locations, and
-        update
-\(\mathcal{G}\).}\;
-    }
-
-    \tcc{\textbf{Active-request execution}}
-    \ForEach{active request \(\xi_{(\ell)}\) in parallel}{
-      All robots in the associated subgroup perform \(\xi_{(\ell)}\)\;
-      \lIf{\(\xi_{(\ell)}\) is fulfilled}{Trigger the rejoin procedure and update
-        \(\mathcal{G}\)}
-    }
-  }
-\end{algorithm}
-%==============================
-
 % =========================================================
 \subsubsection{Online interaction and execution}
 \label{ch05:subsubsec:interaction}
 
 The interaction interface parses an operator command at time \(t\) into a
 request bundle \(\Xi \triangleq \{\xi_{(\ell)}\}\) with parameters and transmits
-it through intermittent communication. Algorithm~\ref{ch05:alg:coordination} drives
-distributed execution. Initially,
-\(\mathcal{G}=\mathcal{G}_{0}^{\texttt{w}}\) satisfies the intra-fleet latency
-bound \(T_{\texttt{h}}\), while external-demand exchange under
-\(\xi_7^{\texttt{e}}\) is subject to \(T_{\texttt{e}}\). At each meeting,
-\(\operatorname{IntmCoord}(\cdot)\) fuses embeddings and data for latency-bounded propagation
-without centralized
-synchronization.
+it through intermittent communication.
+\rev{The robots on the wheel execute their local plans in parallel.}
+\rev{The initial schedule on
+\(\mathcal{G}=\mathcal{G}_{0}^{\texttt{w}}\) ensures that the operator
+receives map updates within \(T_{\texttt{h}}\). The separate bound
+\(T_{\texttt{e}}\) applies to the external data exchange under
+\(\xi_7^{\texttt{e}}\). At each meeting, the two robots exchange data,
+revise their plans, and schedule their next meeting as described in
+Section~\ref{ch05:subsec:spread}.}
 
-When a new request bundle \(\Xi\) is received, the online
-coordination layer processes the requests sequentially under the
-admissibility rule described above and within the runtime summarized
-by Algorithm~\ref{ch05:alg:moroco}. As a result, the embedded topology
-\(\mathcal{G}(t)\) evolves as the union of the current wheel
-backbone and the instantiated subtopologies required by the active
-topology-changing requests. Typical examples include a singleton
-messenger subtopology for \(\xi_7^{\texttt{e}}\), a chain subtopology for
-\(\xi_4\) and \(\xi_6\), and a star subtopology for the migration
-case of \(\xi_3\). By contrast, topology-preserving requests modify
-only the embeddings of the wheel backbone and do not alter the
-decomposition in \eqref{ch05:eq:decomposition}. Robots assigned to
-instantiated subtopologies detach and execute their requests, while the
-remaining wheel backbone continues exploration and preserves
-latency-bounded intermittent connectivity. Once a request is
+\rev{The planner processes the requests in \(\Xi\) in the order specified by
+the operator or in the order of arrival.
+For each accepted request that changes the topology, the planner records
+the detachment schedule and role assignment in \eqref{ch05:eq:combinatorial}
+and updates the set of available robots before considering the next request.
+The assigned groups execute their requests in parallel.}
+\rev{The topology \(\mathcal{G}(t)\) includes the current wheel and the robots that
+have left it to serve active requests. A single robot carries data for
+\(\xi_7^{\texttt{e}}\), a relay chain supports \(\xi_4\) and \(\xi_6\), and a star
+supports group migration under \(\xi_3\). Requests that change only the embeddings
+leave the decomposition in \eqref{ch05:eq:decomposition} intact. The robots on the
+wheel continue exploring and forwarding map updates to the operator within the latency
+bound.} Once a request is
 completed, the corresponding subtopology is removed and the involved
 robots rejoin the wheel backbone, thereby restoring the fleet
 structure for continued exploration and later requests.
-The following theorem states the framework-level guarantee induced by
-the online execution policy in Algorithm~\ref{ch05:alg:moroco}. The proof
-is deferred to the appendix.
-
 \begin{theorem}
 \label{ch05:thm:moroco-complete-short}
 Consider any finite-time arrival sequence of request bundles.
@@ -685,8 +585,8 @@ properties hold.
 \(\mathcal{G}(t)\) remains an executable decomposition of the form
 \eqref{ch05:eq:decomposition}, consisting of a remaining wheel
 backbone and finitely many request subtopologies.
-(II) Every request admitted by Algorithm~\ref{ch05:alg:moroco} is fulfilled
-in finite time.
+(II) \rev{Every request admitted under the sequential policy in
+Section~\ref{ch05:subsec:online-requests} is fulfilled in finite time.}
 (III) There exists a finite time \(t_f\) such that
 \(\mathcal{G}(t)=\mathcal{G}_{\texttt{w}}\) for all \(t\ge t_f\),
 that is, all request subtopologies have been removed and the complete
@@ -706,7 +606,7 @@ drawn from the current backbone. \rev{By the assumption on
 \eqref{ch05:eq:topologymatch_trs} and
 Lemma~\ref{ch05:thm:topologymatch-exec-short},
 the call to Algorithm~\ref{ch05:alg:topologymatch} in
-Algorithm~\ref{ch05:alg:moroco} returns the tuple
+\eqref{ch05:eq:combinatorial} returns the tuple
 \((\mathcal{G}_{\texttt{w}'},\mathcal{G}_{\xi_{(\ell)}},
 \widehat{\pi}_{\ell},\Pi_{\ell})\), which specifies a feasible topology transition and
 the corresponding detachment schedule and role assignment.} Replacing the current backbone by

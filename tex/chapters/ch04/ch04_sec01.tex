@@ -670,7 +670,7 @@ completion policy:
 \label{ch04:eq:upper-bound}
 \overline{J}_{\nu},\,\overline{T}_{\nu},\,\overline{T}_{\Omega}
 \triangleq
-\texttt{upper\_bound}(\nu,P_{\varphi}),
+\operatorname{upper\_bound}(\nu,P_{\varphi}),
 \end{equation}
 where $\overline{J}_{\nu}$ is a complete assignment extending the current node,
 $\overline{T}_{\nu}$ is its makespan, and $\overline{T}_{\Omega}$ is the vector
@@ -702,7 +702,7 @@ constraints. The second retains the robot-capacity constraints and relaxes the
 temporal relations. Accordingly, the lower bound is written as:
 \begin{equation}
 \label{ch04:eq:lower-bound}
-\underline{T}_{\nu}\triangleq \texttt{lower\_bound}(\nu,P_{\varphi})
+\underline{T}_{\nu}\triangleq \operatorname{lower\_bound}(\nu,P_{\varphi})
 = \max\bigl\{\underline{T}_{\nu}^{\mathrm{ord}},
 \underline{T}_{\nu}^{\mathrm{cap}}\bigr\},
 \end{equation}
@@ -741,7 +741,7 @@ Initialize the root node $\nu_{0}$ and queue
 
 \tcc{Incumbent update}
     $\overline{J}_{\nu},\,\overline{T}_{\nu},\,\overline{T}_{\Omega}
-    = \texttt{upper\_bound}(\nu,P_{\varphi})$.\label{ch04:algline:upper}\;
+    = \operatorname{upper\_bound}(\nu,P_{\varphi})$.\label{ch04:algline:upper}\;
 
     \If{\rev{$\overline{T}_\nu<T_\star$ and the complete schedule passes the trace check on the original automaton}\label{ch04:algline:update1}}{
         Set $T_{\star}=\overline{T}_{\nu}$,
@@ -755,7 +755,7 @@ Initialize the root node $\nu_{0}$ and queue
 
     \ForEach{$\nu_{+}\in\{\nu_{+}\}$}{
         $\underline{T}_{\nu_{+}}
-        = \texttt{lower\_bound}(\nu_{+},P_{\varphi})$.\;
+        = \operatorname{lower\_bound}(\nu_{+},P_{\varphi})$.\;
         \label{ch04:algline:lower}
 
         \lIf{$\underline{T}_{\nu_{+}}\leq T_{\star}$ \label{ch04:algline:store1}}{Add
@@ -783,7 +783,7 @@ subtasks in $\mathcal{G}_{P_{\varphi}}$ have already been assigned. By
 \eqref{ch04:eq:next-task}, this guarantees that the precedence relation
 $\preceq_{\varphi}$ is respected structurally by every partial assignment
 generated in the search tree. Moreover, the routine
-$\texttt{upper\_bound}(\nu,P_{\varphi})$ computes the makespan and the subtask
+$\operatorname{upper\_bound}(\nu,P_{\varphi})$ computes the makespan and the subtask
 starting times under the precedence relation $\preceq_{\varphi}$, the
 opposition relation $\neq_{\varphi}$, the robot-motion constraints, and the
 synchronization requirements of collaborative behaviors. Hence the complete

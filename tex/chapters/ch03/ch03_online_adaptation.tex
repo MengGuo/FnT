@@ -121,8 +121,10 @@ remains valid and safe.
 $(\langle \pi_i,\, q_m \rangle,\,
 \langle \pi_j,\, q_n \rangle) \in \mathcal E_R^t$ is called
 \emph{invalid} if $(\pi_i,\, \pi_j) \notin \longrightarrow_c^{t^+}$, and
-\emph{unsafe} if
-$L_c^{t^+}(\pi_i) \notin \chi_1(q_m|_{Q_1},\, q_n|_{Q_1})$.}
+\emph{unsafe} with respect to the hard specification if
+$L_c^{t^+}(\pi_i) \notin \chi_1(q_m|_{Q_1},\, q_n|_{Q_1})$. In the latter case, the updated label of the source
+region violates the guard of the transition in the automaton for the hard
+specification.}
 \end{definition}
 
 Let $\Xi$ and $\aleph$ denote the sets of invalid and unsafe transitions of
@@ -199,7 +201,7 @@ current product state belongs to $Q'_{\tau_{\textup{past}}}$. The revision
 algorithm first attempts to repair the current run by inserting a bridging
 segment around each invalid or unsafe transition, following similar approach from
 \citet{guo2013revising}. \rev{If no bridge exists, the revision calls
-\texttt{OptRun} with the start set $Q'_{\tau_{\textup{past}}}$ and the same suffix
+$\operatorname{OptRun}$ with the start set $Q'_{\tau_{\textup{past}}}$ and the same suffix
 weight $\gamma$ as in the original synthesis.}
 \rev{The application of the penalty bound in \eqref{ch03:underalpha} to the exact
 resynthesis requires a feasible accepting continuation in the updated
@@ -211,7 +213,7 @@ recorded region sequence $\tau_{\textup{past}}$ in this unrelaxed product.} \rev
 continuation search.}
 
 \begin{algorithm}[t]
-\caption{Revise the current plan, \texttt{Revise}()}
+\caption{Revise the current plan, $\operatorname{Revise}(\cdot)$}
 \label{ch03:alg:revise}
 \DontPrintSemicolon
 \KwIn{\rev{$\Xi$, $\aleph$, $R_{t^-}$, $\tilde{\mathcal{A}}_{r}^{t^+}$,
@@ -264,7 +266,7 @@ transitions in $\Xi \cup \aleph$. Whenever such a bridge is found, the modified
 run remains consistent with the unchanged portion of the original accepting
 run.
 \rev{If no bridging path can be found for some transitions, the algorithm calls
-\texttt{OptRun} on the updated product with the set of starting states $Q'_{\tau_{\textup{past}}}$
+$\operatorname{OptRun}$ on the updated product with the set of starting states $Q'_{\tau_{\textup{past}}}$
 and the suffix weight $\gamma$.}
 \rev{By assumption, a compatible accepting run exists, so the search returns one.} \rev{In either
 case, an accepting run of $\tilde{\mathcal{A}}_{r}^{t^+}$ projects to a plan that

@@ -126,10 +126,10 @@ executed on target $m_n^k \in \mathcal{M}$ at time $t_n^k > 0$, for
 $k \in \mathcal{K}_n \triangleq \{1,\cdots,K_n\}$. \rev{The plan in \eqref{ch06:plan} induces a finite word
 $w_\tau\in(2^{AP})^*$ of future proposition sets following the history that has already
 been processed by the task monitor.} \begin{revision}
-At time $t$, $\varphi(t)$ is the conjunction of the residual sc-LTL obligations that are
-still pending; $\varphi(0)$ includes the static task and any
-initial releases. Each residual retains the progress observed since the release of the
-corresponding instance. Within a finite planning call, the symbol $\varphi$ without the
+At time $t$, $\varphi(t)$ is the conjunction of the sc-LTL formulas describing what
+remains to be satisfied for each pending task. Each formula accounts for the progress
+observed since the release of that task. The initial formula $\varphi(0)$ includes the
+static task and any tasks released at time zero. Within a finite planning call, the symbol $\varphi$ without the
 time argument denotes this current formula. Its language
 $\mathcal L_{\varphi}\triangleq\{w\in(2^{AP})^*\mid
 w\text{ is a good prefix for }\varphi\}$ defines satisfaction by a finite plan:
@@ -280,11 +280,10 @@ built
 statistical independence of their coverage events.}}
 Given observations $Y_{0:t}$ at time $t$, the predictors
 $\mathbf{\Upsilon}$ generate the nominal forecasts
-$\widehat{Y}_{\mathcal{H}_t}$. For each target
-$m \in \mathcal{M}$ and each failure probability
-$\delta \in (0,1)$, define
-$G_{\mathcal{H}_t,m} \triangleq
-(G_{t+1 \mid t,m},\cdots,G_{T_{\varphi} \mid t,m})$. Coverage satisfies
+$\widehat{Y}_{\mathcal{H}_t}$.
+\rev{For each target $m\in\mathcal M$ and miscoverage level $\delta\in(0,1)$, the
+prediction radii are denoted by $G_{\mathcal{H}_t,m}\triangleq(G_{t+1\mid
+t,m},\cdots,G_{T_{\varphi}\mid t,m})$.} Coverage satisfies
 \eqref{ch06:eq:cpg}:
 \begin{equation}
 \label{ch06:eq:cpg}
@@ -298,7 +297,7 @@ $G_{\mathcal{H}_t,m} \triangleq
 The split-conformal guarantee assumes that the calibration and test trajectories are
 exchangeable and that the predictor is fixed before the calibration. The coverage is
 marginal at a fixed forecast origin. The union bound over the forecast steps gives
-\eqref{ch06:eq:cpg}; repeated online origins require their own allocation of the failure
+\eqref{ch06:eq:cpg}; repeated online origins require their own allocation of the miscoverage
 budget to obtain a guarantee for the whole mission.}
 Compute these radii from the nonconformity score in
 \eqref{ch06:eq:ncs}:
@@ -337,8 +336,8 @@ $G_{\mathcal{H}_t} \triangleq
     \label{ch06:alg:cp}
     \SetKwInOut{Input}{Input}
     \SetKwInOut{Output}{Output}
-    \Input{Failure probability $\delta$, task horizon $T_{\varphi}$,
-      calibration dataset $D_{\texttt{cal}}^m$.}
+    \Input{\rev{Miscoverage level $\delta$, task horizon $T_{\varphi}$,
+      calibration dataset $D_{\texttt{cal}}^m$.}}
     \Output{Prediction radii $G_{h \mid t,m}$.}
     \For{$t$ from $0$ to $T_{\varphi}-1$}{
         \tcc{\rev{Risk allocation}}
@@ -539,7 +538,7 @@ predicts completion time $\widehat{T}_{\omega}$ for each assigned subtask $\omeg
             }
             \tcc{Reward propagation}
             $\xi_{\texttt{c}} \leftarrow 2-\eta_{\texttt{c}}/\eta_{\texttt{c}}^\star$;
-              \texttt{Backpropagate}($\nu_{\texttt{s}},\xi_{\texttt{c}}$)\;
+              $\operatorname{Backpropagate}(\nu_{\texttt{s}},\xi_{\texttt{c}})$\;
         }
     }
     \rev{Return failure if no verified complete plan was retained.}\;
@@ -548,9 +547,9 @@ predicts completion time $\widehat{T}_{\omega}$ for each assigned subtask $\omeg
 
 
 (II) \emph{Simulation}.
-The simulation stage completes the partial assignment by rollout, evaluates the
-resulting plan under samples from the prediction regions, and computes a risk
-metric from the induced average-makespan distribution. Rollout recursively
+\rev{The simulation stage completes the partial assignment by rollout and evaluates
+the resulting plan on sampled target trajectories. The risk metric is computed from
+the distribution of the average task completion time across these scenarios.} Rollout recursively
 chooses admissible subtasks from \eqref{ch06:eq:admissible} and assigns them to
 feasible robot groups. An $\epsilon$-randomized rule selects a random feasible
 group with probability $\epsilon$ and the earliest-start group otherwise. \begin{revision}
@@ -776,8 +775,8 @@ $\eta_t^{\star} > (1+\gamma)\eta_{\star}$, where
 $\gamma \in (0,1)$ is the replanning threshold. The quantity
 $\eta_t^{\star}$ is obtained from $\operatorname{Eval}(\cdot)$ using the
 latest state and target information. \begin{revision}
-A completion changes the residual plan rather than the number of released
-formula instances. The comparison baseline is refreshed by the same
+When a task is completed, the planner revises the plan for the remaining tasks. The number of
+released task instances stays the same. The comparison baseline is refreshed by the same
 evaluator:
 \begin{equation}
 \label{ch06:eq:update_eta}
@@ -822,7 +821,8 @@ for all explored candidates.
 \end{revision}
 Two extensions are immediate. For robot failures, CP-MCTS can be restarted
 after removing failed robots, retaining completed subtasks, and returning
-interrupted subtasks to the pending set. For task priorities, weights
-$\alpha_{\ell}$ replace the average makespan by
-$\widetilde{T}_{\varphi} \triangleq
-\sum_{\ell=1}^{|\varphi(t)|} \alpha_{\ell} T_{\varphi_{\ell}}$.
+interrupted subtasks to the pending set.
+\rev{For tasks with different priorities, the objective becomes the weighted sum of
+completion times,
+$\widetilde{T}_{\varphi}\triangleq\sum_{\ell=1}^{|\varphi(t)|}\alpha_{\ell}T_{\varphi_{\ell}}$,
+where $\alpha_{\ell}$ is the weight of task instance $\ell$.}

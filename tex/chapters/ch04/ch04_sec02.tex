@@ -152,8 +152,8 @@ partitioned into $K$ abstract teams indexed by
 $\mathcal{K} \triangleq \{1,\cdots,K\}$, where the value of $K$ is not fixed in
 advance. To avoid conflict with the collaborative behaviors $C_k$ introduced in
 Section~\ref{ch04:sec:po_decomp_assignment}, the teams are denoted here by
-$\mathcal{T}_k$. \rev{Each team is initially described by an abstract capability profile and is later
-instantiated with specific robots.} Let
+$\mathcal{T}_k$. \rev{The planner first specifies the capabilities required by each team and then assigns
+individual robots to the teams.} Let
 $\Gamma_k$ denote the local plan of team $\mathcal{T}_k$, written as a sequence
 of task symbols assigned to that team.
 
@@ -468,10 +468,9 @@ verified schedule.
 \subsection{Capacity-based and redundancy-aware team formation}
 \label{ch04:subsubsec:team_formation}
 
-Given the abstract assignment $\nu_{K_\star}^\star$, each abstract team must be
-instantiated by concrete robots. The capability profiles specify only aggregate
-action requirements, not robot identities, so this subsection determines
-disjoint concrete teams while allowing controlled redundancy.
+\rev{The assignment $\nu_{K_\star}^\star$ specifies the capabilities required by each
+team. The planner selects disjoint groups of robots that meet these requirements and
+allows extra robots to provide redundancy.}
 
 \begin{problem}
 \label{ch04:prob:team_formation}
@@ -483,13 +482,13 @@ where $\mathcal{N}_k$ is the set of robots assigned to the abstract team
 $\mathcal{T}_k$. Each team must satisfy its required capacities, and the team
 memberships must be disjoint, that is,
 $\mathcal{N}_{k_1}\cap\mathcal{N}_{k_2}=\emptyset$ for all $k_1\neq k_2$.
-The objective is to minimize the overall response time of the assigned
-missions.
+\rev{The objective is to minimize the largest estimated completion time among the
+teams.}
 \end{problem}
 
-The team-formation problem is cast as a redundancy-aware mixed-integer linear
-program with capacity constraints induced by $\{\Gamma_k\}_{k\in\mathcal{K}}$
-and a min-max response-time objective. Let $b_{ik}\in\{0,1\}$ be the binary
+\rev{The mixed-integer linear program minimizes the largest estimated completion time
+subject to the capacity and redundancy constraints for the task sequences
+$\{\Gamma_k\}_{k\in\mathcal K}$.} Let $b_{ik}\in\{0,1\}$ be the binary
 decision variable indicating whether robot
 $i\in\mathcal{N}$ is assigned to team $\mathcal{T}_k$. The capacity profile
 $\Lambda_k$ from \eqref{ch04:eq:capacity-team} specifies the minimum number
@@ -516,8 +515,8 @@ addition, concrete team memberships must remain disjoint, which is imposed by:
 where each robot can belong to at most one team.
 The margin $\alpha_j$ accounts for workload uncertainty and possible robot
 unavailability. Larger values improve robustness but reserve more robots,
-whereas smaller values increase utilization. The response-time objective is
-defined next. Let
+whereas smaller values increase utilization.
+\rev{The estimated completion time depends on the arrival times of the team members.} Let
 $S_k^1$ be the region of the first task in the local plan $\Gamma_k$. For each
 robot $i$ and team $k$, define the expected arrival time by
 $t_{ik}\triangleq
@@ -531,14 +530,13 @@ J_k \triangleq
 \max_{i\in\mathcal{N}_k}\{t_{ik}\}
 +\sum_{\omega\in\Gamma_k} T_{\mathrm{exec}}(\omega),
 \end{equation}
-where the first term is the synchronization delay of the slowest robot
-in team $k$, and the second term is the total execution time of the
-tasks in $\Gamma_k$. The overall objective is given by:
+\rev{where the first term is the latest predicted arrival time at the first task
+location and the second is the sum of the execution times of the tasks in $\Gamma_k$.} The overall objective is given by:
 \begin{equation}
 \label{ch04:eq:formation_objective}
 \min \max_{k\in\mathcal{K}} J_k,
 \end{equation}
-\rev{where the objective is the largest team response time.}
+\rev{where the maximum is taken over the estimated completion times of all teams.}
 
 With standard max linearization,
 \eqref{ch04:eq:bound_form}--\eqref{ch04:eq:formation_objective} is a mixed-
