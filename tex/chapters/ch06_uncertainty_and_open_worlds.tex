@@ -1,28 +1,20 @@
 \chapter{Dynamic Uncertainty and Constraints}
 \label{chap:uncertainty}
 
-Chapters~\ref{chap:bottom-up}, \ref{chap:top-down}, and
-\ref{chap:communication} developed coordination frameworks for temporal-task
-planning under local interactions, global specifications, and limited
-communication. This chapter considers the additional difficulty caused by
-uncertain environments and time-varying constraints: propositions may be
-stochastic, targets may move, feasible motions may change, and safety may
-require recoverability rather than state avoidance alone.
-The chapter is organized around three problem classes.
-Section~\ref{ch06:sec:ch06_safe_plan} studies probabilistic temporal tasks with
-safe-return requirements. Section~\ref{ch06:sec:ch06_uncertain} considers
-reactive coordination under dynamic temporal tasks with prediction, online
-reassignment, and moving targets. \rev{Section~\ref{ch06:sec:ch06_stl} addresses the problem of continuous multi-robot motion
-planning under bounded-time LTL specifications through collaborative optimal transport.} The resulting methods are illustrated in
-Section~\ref{ch06:sec:case}.
-
 \begin{revision}
-The first two sections address the uncertainty in the transition outcomes and the target
-forecasts, respectively. The third section addresses the timing
-and geometry of collective motion under a given task and nominal model.
-Time intervals specify deadlines and when the team must maintain the required formation
-or connectivity. The trajectory priors defined by Gaussian processes guide the
-numerical search, and the verification concerns the sampled trajectories.
+Uncertainty in the outcome of a motion command and uncertainty in the
+future position of a target affect different planning decisions.
+For stochastic transitions, the policies in Section~\ref{ch06:sec:ch06_safe_plan}
+balance the cost of the mission with the required probabilities of task
+satisfaction and safe return. For moving targets, the planner in
+Section~\ref{ch06:sec:ch06_uncertain} revises the task assignments as new
+observations and requests arrive. For a nominal motion model, the optimal
+transport method in Section~\ref{ch06:sec:ch06_stl} coordinates the robot
+trajectories under bounded-time LTL tasks. A finite automaton evaluates
+the sampled trajectories against the deadlines and the requirements for
+formation or connectivity.
+The case studies in Section~\ref{ch06:sec:case} illustrate the assignment
+and trajectory planning methods.
 \end{revision}
 
 %==============================

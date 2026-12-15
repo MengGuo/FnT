@@ -3,43 +3,21 @@
 \label{ch06:sec:ch06_stl}
 
 \begin{revision}
-Sections~\ref{ch06:sec:ch06_safe_plan} and~\ref{ch06:sec:ch06_uncertain}
-address the uncertainty in the transition outcomes and the forecasts of the moving
-targets,
-respectively. For the task and the sampled motion model, the team must find trajectories
-that meet the deadlines and the geometric constraints on the visitation, formation, and
-connectivity.
-
-The term bounded-time LTL here denotes the fragment of metric temporal logic
-with bounded future operators evaluated on a uniform sampling grid
-\citep{koymans1990specifying}. As in Chapter~\ref{chap:preliminaries},
-atomic propositions have Boolean truth values. Here those values come
-from the state predicates at each sample. For example, $\Diamond a$ expresses
-eventual visitation, while $\mathsf{F}_{[0,h]}a$ requires a visit within
-$h$ seconds. On the fixed grid, the latter is a disjunction of
-$\bigcirc^j a$ over the sample offsets $j$ with $0\le j\Delta t\le h$.
-In this expansion each next operator advances one sample
-\citep{alsmann2025metric}.
-
-\citet{maity2015motion} augment the spatial abstraction with time so
-that standard LTL planning can express requirements with bounded time windows.
-Here the optimizer computes the robustness surrogate from the predicate margins,
-which take real values. This surrogate guides the search. For the final verification, a
-finite automaton tests
-whether the exact task robustness is strictly positive.
-The robustness recursion
-follows the quantitative semantics of metric and signal temporal logic
-\citep{fainekos2009robustness,donze2010robust}.
-The method combines trajectory priors defined by Gaussian processes, batched
-robustness evaluation, sequential local optimal transport, and a hybrid
-search over planning orders.
+A team may need to visit several regions before a deadline and maintain
+communication while moving between them. The planner specifies these
+requirements in bounded-time LTL, the fragment of metric temporal logic
+with bounded future operators on a uniform sampling grid
+\citep{koymans1990specifying}. A timed abstraction can encode the deadlines
+in the states of a standard LTL planning problem \citep{maity2015motion}.
+Here the time windows select the samples at which the predicates are
+evaluated \citep{alsmann2025metric}. For example, $\mathsf{F}_{[0,h]}a$
+requires a visit to $a$ at some sample $j$ with $0\leq j\Delta t\leq h$.
+A finite automaton evaluates the robustness of each candidate trajectory
+during the optimal transport updates and checks the final team trajectory.
 \end{revision}
 
-
 %==============================
-%==============================
-%==============================
-\subsection{\rev{Motion planning for robot teams under bounded-time LTL tasks}}
+\subsection{\rev{Problem statement}}
 \label{ch06:subsec:problem_formulation}
 
 %==============================
@@ -76,7 +54,7 @@ $\mathcal{O}\subset\mathcal{W}$.
 The control effort and trajectory smoothness of robot $i$ are measured by a
 stage cost
 $h_i:\mathbb{R}^{2D}\times\mathbb{R}^{2D}\rightarrow\mathbb{R}^+$.
-Using $h_i$, the cumulative control cost over $\mathbf{Z}_i(T)$ is defined by
+\rev{The cumulative control cost for the trajectory $\mathbf{Z}_i(T)$ is given by:}
 \begin{equation}
 \label{ch06:eq:control-cost}
 c_{\texttt{ctr}}\big(\mathbf{Z}_i(T)\big)
@@ -127,7 +105,7 @@ through $j-1$. The operators $\mathsf{F}_I$ and $\mathsf{G}_I$ are
 derived from $\mathsf{U}_I$ as in the untimed case.
 The satisfaction at sample $t$ is denoted by $(\mathbf{s},t)\models\phi$.
 The spatial robustness $\rho_\phi(\mathbf{s},t)$ in the trajectory objective follows the
-recursion
+recursion:
 \begin{equation}
 \label{ch06:eq:stl-robustness}
 \begin{aligned}
@@ -162,8 +140,7 @@ formula~\citep{fainekos2009robustness,donze2010robust}.
 \end{revision}
 
 
-\rev{The term for the task is defined through the trajectory robustness.}
-Two classes of atomic predicates are used.
+\rev{The task formula combines two classes of atomic predicates.}
 (I) \emph{Regional predicates}.
 Given a region $\mathcal{W}_k\subset\mathcal{W}$, let
 $\mu_A^k\triangleq
@@ -193,7 +170,7 @@ for relative-pose formations~\citep{alonso2017multi}.
 (II) The second is \emph{connectivity maintenance}, described by
 $\mathcal{F}_{\texttt{con}}\big(\mathbf{z}(t)\big)\triangleq
 \lambda_2\big(L(t)\big)$,
-where $L(t)\in\mathbb{R}^{N\times N}$ is the Laplacian of communication graph
+where $L(t)\in\mathbb{R}^{N\times N}$ is the Laplacian of the communication graph
 $\mathcal{G}_{\texttt{c}}(t)$.
 \rev{The connectivity predicate holds exactly when
 $\lambda_2\big(L(t)\big)>0$~\citep{sabattini2013distributed}.}
@@ -201,8 +178,8 @@ This global condition is distinct from pairwise spacing.
 
 \rev{A collaborative task is a bounded-time LTL formula $\phi$ over the
 regional and collaborative predicates in $\mu\triangleq \{\mu_A^k,\mu_B^k\}$.}
-Its trajectory penalty combines robustness $\rho_\phi(\mathbf{Z}(T),0)$ with the
-geometric costs above, giving the state-dependent cost
+\rev{The state cost combines the task robustness in
+\eqref{ch06:eq:stl-robustness} with the geometric penalties:}
 \begin{equation}
 \label{ch06:eq:state-cost}
 \begin{aligned}
@@ -219,12 +196,10 @@ g_{\texttt{int}}\big(\mathbf{p}_i(t),\mathbf{p}_j(t)\big)
 \rev{where the first term promotes the satisfaction of the timed task, while the remaining
 terms penalize obstacle proximity and collisions between the robots.}
 \begin{revision}
-Before the optimization, the expanded formula tree is simplified by evaluating constant
-subformulas and applying the conventions for empty minima and maxima. If the root
-reduces to true,
-the task robustness term is zero in every evaluation of the optimization cost.
-If it reduces to false, the sampled task is infeasible and the search returns
-failure. All remaining numerical leaf margins and Sinkhorn costs are finite.
+The conventions in \eqref{ch06:eq:stl-robustness} also cover empty time
+windows. If the resulting minima and maxima reduce the task robustness
+to $+\infty$ independently of the trajectory, the optimizer omits the
+constant task term. A constant value of $-\infty$ makes the task infeasible.
 \end{revision}
 Hence, minimizing \eqref{ch06:eq:state-cost} encourages both safety and
 task fulfillment.
@@ -239,9 +214,10 @@ problem is formulated as follows.}
 
 \begin{problem}
 \label{ch06:prob:multi-robot-control}
-Find a trajectory $\mathbf{Z}(T)$ minimizing the task cost in \eqref{ch06:eq:state-cost}
-plus individual control costs in \eqref{ch06:eq:control-cost}, subject to the boundary
-conditions and dynamics in \eqref{ch06:eq:robot-model}:
+\rev{The objective is to minimize the sum of the task cost in
+\eqref{ch06:eq:state-cost} and the individual control costs in
+\eqref{ch06:eq:control-cost}, subject to the prescribed endpoints and
+the dynamics in \eqref{ch06:eq:robot-model}:}
 \begin{equation}
 \label{ch06:eq:prob}
 \begin{aligned}
@@ -265,165 +241,109 @@ sample times into Problem~\ref{ch06:prob:multi-robot-control}.
 with mixed-integer linear constraints on the trajectory variables.
 Related mixed-integer formulations for timed specifications encode the choices
 among samples and subformulas through logical variables
-\citep{sun2022multiagent,kurtz2022mixed}. The transport updates generate candidate
-trajectories from a robustness surrogate. In the final verification,
-the finite automaton checks whether a complete candidate has a strictly positive exact
-task robustness value.
+\citep{sun2022multiagent,kurtz2022mixed}. The transport updates instead compare
+candidate trajectories through the signed margins in
+\eqref{ch06:eq:stl-robustness}.
 \end{revision}
 
-
 %==============================
-%==============================
-%==============================
-%==============================
-\subsection{\rev{Batched evaluation of perturbed robustness}}
+\subsection{\rev{Exact robustness evaluation with a finite automaton}}
 \label{ch06:subsec:batch-stl}
 
-The Sinkhorn update requires efficient batch evaluation of robustness changes
-caused by perturbing one waypoint along multiple probing directions.
-
-%%===================
-\subsubsection{\rev{Formula tree}}
-\label{ch06:subsec:stl-tree}
-
 \begin{revision}
-A bounded-time LTL formula $\phi$ can be decomposed recursively into
-subformulas with Boolean and temporal operators
-\citep{fainekos2009robustness,kurtz2022mixed,leung2023backpropagation}.
-The formula tree represents this structure as
+The finite automaton answers a threshold question for a fixed formula
+$\phi$ and sampling grid. Given $\lambda\in\mathbb R$, it accepts a
+sampled trajectory $\mathbf{s}$ exactly when
+$\rho_\phi(\mathbf{s},0)\geq\lambda$. The same automaton evaluates all
+candidate trajectories in a batch.
+
+(I) \emph{Threshold conditions.}
+The bounded operators in \eqref{ch06:eq:stl-robustness} expand into
+finite minima and maxima over the specified sample indices. Each nested
+window starts at the sample where its operator is evaluated. Negation
+reverses the signs of the margins and interchanges minima and maxima.
+After these operations, each literal $\ell$ is either $\mu$ or
+$\lnot\mu$, with signed margin $m_\ell(j)=f_\mu(\mathbf{s}(j))$ or
+$m_\ell(j)=-f_\mu(\mathbf{s}(j))$, respectively. A negative literal
+has its own threshold test because $-f_\mu\geq\lambda$ and
+$f_\mu<\lambda$ need not agree. The letter at sample $j$ is given by:
 \begin{equation}
-\label{ch06:eq:stl-tree}
-\mathcal{T}_{\phi}\triangleq
-\big(\widehat{\mathcal{T}},\mathcal{I},\circ\big),
+\label{ch06:eq:threshold-letter}
+a_j(\lambda)\triangleq
+\{\ell\in\mathcal L_\phi\mid m_\ell(j)\geq\lambda\},
 \end{equation}
-where
-$\widehat{\mathcal{T}}\triangleq
-[\mathcal{T}_{\phi_1},\cdots,\mathcal{T}_{\phi_K}]$
-is the list of $K\geq 1$ child subtrees,
-$\mathcal{I}\triangleq [I_{\phi_1},\cdots,I_{\phi_K}]$
-collects the associated time intervals, and
-$\circ\in\{\wedge,\vee\}$ specifies the Boolean composition at the
-current node.
-\end{revision}
-Leaf nodes correspond to predicates evaluated at particular time
-instants, whereas internal nodes aggregate the child robustness values.
-In particular, the temporal operators $\mathsf{F}_I$ and
-$\mathsf{G}_I$ are realized through disjunctive and conjunctive
-compositions, respectively, while $\mathsf{U}_I$ induces a recursive
-combination of both.
-\rev{After the bounded temporal operators have been expanded over the samples,
-the negations are pushed to the leaves according to the laws of De Morgan, and
-the signs of the corresponding margins are reversed.}
-The representation in \eqref{ch06:eq:stl-tree} supports bottom-up evaluation of
-robustness.
+where $\mathcal L_\phi$ is the set of signed literals in the expansion.
+Only the tests indexed by $j$ affect the transition at that sample.
 
-\subsubsection{\rev{Finite automaton for exact robustness}}
-\label{ch06:subsubsec:robustness-automaton}
-\begin{revision}
-The formula $\phi$ is expanded at the initial sample over the windows $t\oplus I$, the
-negations are pushed to the leaves, and the constant subformulas are simplified. Each
-remaining leaf
-is a literal associated with a sample time. A literal $\ell$ is a predicate $\mu$ or its
-negation, with the margin $m_\ell(j)=f_\mu(\mathbf{s}(j))$ or
-$m_\ell(j)=-f_\mu(\mathbf{s}(j))$, respectively. The set $\mathcal{L}_\phi$ contains
-these signed literals. At the threshold $\lambda$, the letter
-at sample $j$ is $\{\ell\in\mathcal{L}_\phi\mid m_\ell(j)\geq\lambda\}$.
-
-The automaton $\mathcal{A}_\phi$ reads one letter per sample. Its state
-records the next sample index and the remaining Boolean formula.
-At sample $j$, it replaces the leaves tagged with $j$ by their truth
-values from the letter and simplifies the result. Because the grid and the set of
-literal valuations are finite, only finitely many remaining formulas can arise. It
-accepts if the remaining formula is true after all $T+1$ samples. The formula and sample
-grid
-fix the transitions, so the same automaton can be reused at different
-thresholds and across candidate trajectories.
-
-The threshold test on a minimum gives a conjunction, and the threshold test on a maximum
-gives a disjunction. The application of these identities to the expanded tree shows
-that the automaton accepts exactly when $\rho_\phi(\mathbf{s},0)\geq\lambda$.
-For a formula tree that has not simplified to a constant, this robustness is the largest
-accepted threshold
-among its distinct leaf margins, which can be found by binary search.
-Under \eqref{ch06:eq:stl-robustness}, a tree that reduces to true has
-robustness $+\infty$, and one that reduces to false has robustness $-\infty$.
-In the optimization, the task robustness term is set to zero if the formula has
-simplified to the constant true, and the search returns failure if it has simplified to
-the constant false, as specified after
-\eqref{ch06:eq:state-cost}.
-A single pass with strictly positive margins in the letters tests
-$\rho_\phi(\mathbf{s},0)>0$ for the final verification.
-\end{revision}
-
-%%===================
-\subsubsection{Batched evaluation of perturbed robustness}
-\label{ch06:subsec:stl-robustness}
-
-\rev{The robustness recursion evaluates the predicate margins at the leaves of
-$\mathcal{T}_{\phi}$ and propagates $\min$ and $\max$ through the conjunction and
-disjunction nodes.} For perturbation-based optimization, this rule can be
-locally insensitive: if the perturbed child of a conjunction is not the
-minimizer, its effect is masked. A surrogate perturbed robustness is therefore
-used to retain sensitivity while preserving the formula tree.
-Let $\widehat{\mathbf{Z}}_{t_\star}(T)$ denote a trajectory obtained by
-perturbing only the $t_\star$-th waypoint of $\mathbf{Z}(T)$.
-For a fixed time index $t_\star$, let
-$\widehat{\boldsymbol{\mathcal{Z}}}_{t_\star}\triangleq
-[\widehat{\mathbf{Z}}_{t_\star}^{(1)}(T),\cdots,
-\widehat{\mathbf{Z}}_{t_\star}^{(M)}(T)]$
-be the batch of perturbed trajectories generated along the $M$ probing
-directions used by the local transport step.
-Compute the leaf predicate values in parallel for every element of
-$\widehat{\boldsymbol{\mathcal{Z}}}_{t_\star}$.
-\begin{revision}
-The mask that selects the margins affected by a perturbation follows the same sample
-indices as the exact semantics.
-At a parent sample $t$, a window $I$ contributes the indices $t\oplus I$.
-Each nested window has offsets relative to the sample index at which its enclosing
-operator is evaluated. Thus a
-leaf is affected precisely when its assigned sample index equals $t_\star$.
-At a conjunction directly above the leaves, the surrogate takes the minimum
-over the affected children, or over all children if none are affected.
-The other conjunctions take the mean of their child values, and disjunctions take the
-maximum.
-\end{revision}
-\rev{The perturbed robustness of a single perturbed trajectory is defined as:}
+A minimum reaches the threshold if every argument does, and a maximum
+reaches it if at least one argument does. The corresponding Boolean
+conditions are conjunction and disjunction. For example, the condition
+for $\phi_1\mathsf U_I\phi_2$ at sample $t$ is given by:
 \begin{equation}
-\color{blue}
-\label{ch06:eq:perturbed-robustness}
-\widehat{\rho}_{\phi}\big(\widehat{\mathbf{Z}}_{t_\star}(T)\big)
-\triangleq \widehat r_{\mathrm{root}},
+\label{ch06:eq:threshold-until}
+B_{\phi_1\mathsf U_I\phi_2,t}
+=\bigvee_{j\in t\oplus I}
+\left(B_{\phi_2,j}\wedge
+\bigwedge_{k=t}^{j-1}B_{\phi_1,k}\right),
 \end{equation}
-\rev{where $\widehat r_{\mathrm{root}}$ is the root value obtained by applying
-the recursion above to the formula tree $\mathcal T_\phi$, starting from the
-leaf values $f_i^k(\widehat{\mathbf z}(t))$.
-The vector $\widehat{\mathbf z}(t)$ is the state of the perturbed trajectory
-at time $t$, and $f_i^k$ is the predicate robustness function of the
-corresponding leaf.}
-The same recursion is then applied elementwise to the batch
-$\widehat{\boldsymbol{\mathcal{Z}}}_{t_\star}$, so that the perturbed
-robustness values for all probing directions are obtained in a single
-bottom-up traversal.
-The construction retains the formula-tree interpretation, improves local sensitivity,
-and supports batching. \rev{The surrogate in
-\eqref{ch06:eq:perturbed-robustness} guides the updates; $\mathcal{A}_\phi$ checks that
-the final trajectories have positive exact robustness.}
+where $B_{\psi,j}$ denotes the threshold condition for $\psi$ at $j$
+and $B_{\ell,j}$ tests whether $\ell\in a_j(\lambda)$.
+The empty conjunction is true, so an immediate occurrence of $\phi_2$
+requires no earlier occurrence of $\phi_1$. The empty disjunction is false.
+These rules follow directly from the quantitative semantics in
+\eqref{ch06:eq:stl-robustness}
+\citep{fainekos2009robustness,donze2010robust,leung2023backpropagation}.
 
+(II) \emph{States and transitions.}
+The constants $+\infty$ and $-\infty$ reduce to $\top$ and $\bot$,
+respectively, for every finite threshold.
+The initial state of $\mathcal A_\phi$ is $(0,B_{\phi,0})$.
+In a state $(j,B)$, the automaton reads $a_j(\lambda)$, replaces every
+test tagged with $j$ by its truth value, and simplifies the resulting
+condition $B'$ before entering $(j+1,B')$. A constant condition remains
+unchanged for the remaining samples. The accepting state is $(T+1,\top)$.
+The grid covers the full horizon of $\phi$, so no test remains undecided
+after the last sample. The finite alphabet $2^{\mathcal L_\phi}$ and
+the fixed number of samples give finitely many reachable states.
 
-%==============================
-%==============================
-%==============================
-%==============================
+After $j$ transitions, the remaining condition is $B_{\phi,0}$ with
+exactly the first $j$ letters substituted. This holds initially, and the
+transition at $j$ substitutes precisely the next letter. Together with
+the threshold identities above, this gives the equivalence:
+\begin{equation}
+\label{ch06:eq:robustness-acceptance}
+a_0(\lambda)\cdots a_T(\lambda)\in L(\mathcal A_\phi)
+\quad\Longleftrightarrow\quad
+\rho_\phi(\mathbf{s},0)\geq\lambda,
+\end{equation}
+where $L(\mathcal A_\phi)$ is the language accepted by the automaton.
+
+(III) \emph{Exact value and batch evaluation.}
+For a finite robustness value, each minimum or maximum selects one of its
+arguments. The result must therefore be one of the distinct signed margins
+at the samples specified by the formula. Acceptance in
+\eqref{ch06:eq:robustness-acceptance} is monotone in the threshold, so
+a binary search over the sorted margins finds the largest accepted value
+exactly. For example, the robustness of $\mathsf F_{[0,2\Delta t]}\mu$
+for the margins $-0.4$, $0.2$, and $0.1$ is $0.2$.
+
+The transport step evaluates the $M$ perturbations of a waypoint in
+parallel. Only the margins that depend on the perturbed state need to
+be recomputed. Each candidate has its own sorted margins and threshold
+search, while the transition table is common to the batch.
+For the final check, a single pass with the strict test $m_\ell(j)>0$
+at every literal decides whether $\rho_\phi(\mathbf{s},0)>0$.
+The strict test excludes zero robustness, even when a non-strict predicate
+holds at equality.
+\end{revision}
+
 %==============================
 \subsection{Sequential local optimal transport}
 \label{ch06:sec:local}
 
-Using the batched robustness evaluation, the multi-robot problem is decomposed
-into lower-dimensional subproblems. Each stage optimizes one robot trajectory,
-treating previously planned trajectories as time-dependent constraints. This
-reduces local dimension, but the solution depends on the order: early trajectories
-restrict later feasible and
-low-cost regions.
+\rev{The planner optimizes one robot trajectory at a time. The previously
+planned trajectories constrain each subsequent robot, so the planning
+order affects the feasible paths and their costs.}
 
 %==============================
 \subsubsection{Design of planning sequence}
@@ -441,7 +361,7 @@ graph.
 For each robot $i\in\mathcal{N}$, define the neighbor set
 $\mathcal{N}_i^{\overline{\mathcal{E}}}\triangleq
 \{j\in\mathcal{N}\mid (i,j)\in\overline{\mathcal{E}},\ i\neq j\}$.
-The planning sequence is
+\rev{The planning sequence is given by:}
 \begin{equation}
 \label{ch06:eq:order}
 \kappa\triangleq [i_1,\cdots,i_N],
@@ -452,8 +372,8 @@ $\ell\in\{1,\cdots,N\}$.
 before $i_\ell$ is denoted by
 $\mathcal{N}_\ell^-\triangleq \{i_1,\cdots,i_{\ell-1}\}$,
 with $\mathcal{N}_1^-=\varnothing$.}
-The sequence $\kappa$ is called valid if every robot $i_\ell$ with
-$\ell>1$ is constrained by at least one preceding robot, namely,
+\rev{The sequence $\kappa$ is valid if each robot $i_\ell$ with
+$\ell>1$ satisfies the following dependency condition:}
 \[
 i_\ell\in
 \bigcup_{j\in\mathcal{N}_\ell^-}\mathcal{N}_j^{\overline{\mathcal{E}}},
@@ -474,8 +394,8 @@ i_\ell\in
 \mathcal{N}_j^{\overline{\mathcal{E}}_s}
 \Big),
 \]
-\rev{where the intersection requires this dependency in every}
-$\overline{\mathcal G}_s$.
+\rev{where the intersection requires this dependency in every graph
+$\overline{\mathcal G}_s$.}
 Valid sequences thus support feasible sequential decompositions; arbitrary orderings may
 produce incompatible local subproblems.
 
@@ -488,7 +408,7 @@ $\kappa=[i_1,\cdots,i_N]$.
 The sequential procedure solves one local trajectory optimization problem
 for each robot in the order prescribed by \eqref{ch06:eq:order}.
 \begin{revision}
-For each stage $\ell\in\{1,\cdots,N\}$, the previously planned trajectory set is
+For each stage $\ell\in\{1,\cdots,N\}$, the set of previously planned trajectories is given by:
 \[
 \Gamma_\ell^-\triangleq
 \{\mathbf{Z}_{i_1}^\star(T),\cdots,
@@ -501,8 +421,9 @@ During the local optimization, each robot outside this partial plan is
 represented by the mean trajectory under its Gaussian process prior, which is
 conditioned on its endpoints. These means remain fixed across the sampled perturbations.
 The resulting complete team trajectory, denoted by $\mathbf{Z}^{\mathrm{p}}_\ell(T)$,
-determines the surrogate task robustness during the search. The local cost,
-which depends on the state, is defined for robot $i_\ell$ as
+provides the sampled signal for the exact robustness evaluation in
+\eqref{ch06:eq:robustness-acceptance}. The local cost,
+which depends on the state, is defined for robot $i_\ell$ as:
 \begin{equation}
 \label{ch06:eq:state-cost-sequential}
 \begin{aligned}
@@ -514,13 +435,12 @@ c_{\texttt{tsk}}^{i_\ell}\big(\mathbf{Z}_{i_\ell}(T)\big)
 g_{\texttt{int}}
 \big(\mathbf{p}_{i_\ell}(t),\mathbf{p}_{j}(t)\big)
 + g_{\texttt{obs}}\big(\mathbf{p}_{i_\ell}(t)\big)
-\Bigg)-\widehat{\rho}_{\phi}\big(\mathbf{Z}^{\mathrm{p}}_\ell(T)\big),
+\Bigg)-\rho_\phi\big(\mathbf{Z}^{\mathrm{p}}_\ell(T),0\big),
 \end{aligned}
 \end{equation}
 where the clearance terms depend on the preceding trajectories and the obstacles,
 and the last term evaluates the complete team trajectory. At the first stage the sum
-over the
-preceding robots is empty. At the last stage, the complete team trajectory consists of
+over the preceding robots is empty. At the last stage, the complete team trajectory consists of
 the trajectories planned in earlier stages and the current candidate.
 \end{revision}
 Combining \eqref{ch06:eq:state-cost-sequential} and the control cost in
@@ -547,8 +467,8 @@ used in the optimization of the subsequent robots.
   \caption{Local Sinkhorn update for a single robot.}
   \label{ch06:alg:sinkhorn}
   \SetAlgoLined
-  \KwIn{State cost $c_{\texttt{tsk}}(\cdot)$ and control cost
-  $c_{\texttt{ctr}}(\cdot)$.}
+  \KwIn{\rev{Local state cost $c_{\texttt{tsk}}^{i_\ell}(\cdot)$ and control cost
+  $c_{\texttt{ctr}}(\cdot)$.}}
   \KwOut{Optimized trajectory $\mathbf{Z}_{i_\ell}^\star(T)$.}
   Initialize $\alpha_0$, $\lambda$, and $\mathbf{Z}_{i_\ell}^{0}(T)$\;
   \rev{Set histograms
@@ -593,11 +513,13 @@ directions are generated from a polytope
 $\mathcal{P}\subset\mathbb{R}^{2D}$.
 \rev{The evaluation of the local objective along these perturbations produces
 the cost matrix $\boldsymbol{C}\in\mathbb{R}^{(T+1)\times M}$, with
-one row for each sample from $0$ through $T$.}
+one row for each sample from $0$ through $T$. Each entry includes the
+exact task term in \eqref{ch06:eq:state-cost-sequential} evaluated for the
+corresponding perturbation.}
 (III) \emph{Weight optimization}.
 \begin{revision}
 The transport weights are obtained by solving the regularized \emph{optimal
-transport problem}
+transport problem}:
 \begin{equation}
 \label{ch06:eq:OT}
 \min_{\boldsymbol{W}\in U(\boldsymbol{n},\boldsymbol{m})}
@@ -638,7 +560,7 @@ After the Sinkhorn update has converged, the optimized trajectory
 $\mathbf{Z}_{i_\ell}^\star(T)$ is added to the current collective set,
 and the next robot in the sequence is planned using the updated
 preceding set.
-This gives the collective trajectory
+\rev{The resulting collective trajectory is given by:}
 \[
 \Gamma_\kappa\triangleq
 \{\mathbf{Z}_{i_1}^\star(T),\cdots,\mathbf{Z}_{i_N}^\star(T)\},
@@ -683,7 +605,7 @@ The search is organized as a rooted tree
 $\mathfrak{T}\triangleq (\mathcal{V},\rightarrow)$.
 Each node is denoted by
 $\nu\triangleq (\mathcal{N}_\nu,\Gamma_\nu)$, where
-$\mathcal{N}_\nu\subset\mathcal{N}$ is the set of robots that have
+$\mathcal{N}_\nu\subseteq\mathcal{N}$ is the set of robots that have
 already been planned, and
 $\Gamma_\nu\triangleq
 \{\mathbf{Z}_{i_1},\cdots,\mathbf{Z}_{i_\ell}\}$ is the associated
@@ -693,7 +615,8 @@ $\nu_0\triangleq (\emptyset,\emptyset)$.
 A child node is created by appending one additional robot to the current
 partial plan and solving the corresponding local trajectory optimization
 problem.
-Algorithm~\ref{ch06:alg:ss-MPOT} summarizes the four search stages.
+\rev{The search starts at $\nu_0$ with the automaton constructed for
+$\phi$ and proceeds in four stages.}
 
 (I) \emph{Selection}.
 At each search round, a subset of $H$ nodes is selected for parallel
@@ -710,10 +633,10 @@ These nodes are chosen according to the value function below:
 where the first term measures planning progress, the second term
 penalizes the estimated accumulated trajectory cost, and the third term
 carries feedback from previous expansions.
-Here $\eta>0$ is a weighting parameter,
-$\xi(\Gamma_\nu)$ is a surrogate of the partial trajectory cost based on
-the same local cost model used in the sequential stage, and
-$\psi(\nu)$ is initialized at zero and updated during the search.
+\rev{The weight $\eta>0$ scales the estimate $\xi(\Gamma_\nu)$ of the
+accumulated cost of the partial plan, computed from the local costs in
+\eqref{ch06:eq:local-problem}. The feedback $\psi(\nu)$ starts at zero
+and is updated during the search.}
 Nodes are therefore favored when they correspond to deeper progress,
 lower estimated cost, and stronger positive evidence from their
 descendants. \rev{The task term in $\xi$ is evaluated by completing the partial plan with the prior means,
@@ -737,7 +660,7 @@ that the search can start from any robot.
 Once a robot
 $i_\star\in\mathcal{N}_{\nu_h^\star}^{\texttt{ext}}$ is chosen, the
 local Sinkhorn step in Algorithm~\ref{ch06:alg:sinkhorn} is run from
-multiple initial trajectories that are sampled from the prior, giving the set
+multiple initial trajectories that are sampled from the prior, giving the following set:
 \[
 \Pi_{i_\star}\triangleq
 \{\boldsymbol{\tau}_{i_\star}^1,\cdots,
@@ -745,8 +668,7 @@ multiple initial trajectories that are sampled from the prior, giving the set
 \]
 where $\boldsymbol{\tau}_{i_\star}^k$ is the candidate from initialization $k$.
 \end{revision}
-Each candidate defines a child node.
-This expansion is written below as:
+\rev{Each candidate that passes the local feasibility checks defines a child node:}
 \begin{equation}
 \label{ch06:eq:expand}
 \nu_k^+\triangleq
@@ -767,7 +689,8 @@ branch is not expanded further.
 (III) \emph{Back-propagation}.
 After expansion, the feedback term in \eqref{ch06:eq:value} is updated
 along the ancestor chain of each new node.
-For a new node $\nu_+$ and ancestor $\nu\in\mathcal{V}_{\nu_+}^-$, update by
+\rev{For the new node $\nu_+$ and each ancestor
+$\nu\in\mathcal{V}_{\nu_+}^-$, the update is given by:}
 \begin{equation}
 \label{ch06:eq:propagation}
 \psi(\nu)\leftarrow
@@ -788,7 +711,7 @@ until the prescribed search budget is exhausted.
 \begin{revision}
 The final ranking includes only the nodes that have trajectories for all robots
 and pass the verification conditions below.
-The set of such nodes is
+The set of such nodes is given by:
 \[
 \overline{\mathcal{V}}_\star\triangleq
 \{\nu\in\mathcal{V}\mid
@@ -798,7 +721,7 @@ where $b_\nu\in\{0,1\}$ equals $1$ exactly when the complete team trajectory
 $\Gamma_\nu$ passes all checks in Section~\ref{ch06:subsubsec:execute};
 otherwise, $b_\nu=0$.
 If this set is empty, the search reports that no verified trajectory was
-found within the budget. Otherwise, it selects
+found within the budget. Otherwise, the selected node is given by:
 \[
 \overline{\nu}_\star\triangleq
 \argmax_{\nu\in\overline{\mathcal{V}}_\star}\chi(\nu),
@@ -837,73 +760,7 @@ convergence.
 
 
 %==========
-\begin{algorithm}[t!]
-\color{blue}
-\caption{\rev{Hybrid search with collaborative optimal transport under bounded-time
-    LTL}}
-  \label{ch06:alg:ss-MPOT}
-  \SetAlgoLined
-  \KwIn{
-    Initial state $\mathbf{x}_{\texttt{s}}$,
-    goal state $\mathbf{x}_{\texttt{g}}$,
-    \rev{task formula $\phi$},
-    cost functions $c_{\texttt{ctr}}(\cdot)$ and
-    $c_{\texttt{tsk}}(\cdot)$.
-  }
-  \KwOut{\rev{Verified collective trajectory $\Gamma_{\overline{\nu}_\star}$
-  or a failure report.}}
 
-  \rev{Expand $\phi$ on the sample grid and simplify the constant subformulas.}\;
-  \lIf{\rev{the root reduces to false}}{\rev{\textbf{return} failure.}}
-  \rev{Construct the finite automaton $\mathcal{A}_\phi$ for verification.}\;
-  Initialize $\mathfrak{T}=(\{\nu_0\},\emptyset)$\;
-
-  \While{termination condition is not met \textup{(in parallel)}}{
-    \tcc{Node selection}
-    Select $\mathcal{V}_H$ according to \eqref{ch06:eq:value}\;
-
-    \tcc{Node expansion}
-    \ForEach{$\nu_h^\star\in\mathcal{V}_H$}{
-      \eIf{$\mathcal{N}_{\nu_h^\star}=\emptyset$}{
-        $\mathcal{N}_{\nu_h^\star}^{\texttt{ext}}\gets \mathcal{N}$\;
-      }{
-        $\mathcal{N}_{\nu_h^\star}^{\texttt{ext}}\gets
-        \big(
-        \bigcup_{i\in\mathcal{N}_{\nu_h^\star}}
-        \mathcal{N}_i^{\overline{\mathcal{E}}}
-        \big)
-        \setminus
-        \mathcal{N}_{\nu_h^\star}$\;
-      }
-
-      \If{$\mathcal{N}_{\nu_h^\star}^{\texttt{ext}}\neq\emptyset$}{
-        Choose $i_\star\in
-        \mathcal{N}_{\nu_h^\star}^{\texttt{ext}}$\;
-        \rev{Generate $\Pi_{i_\star}$ by running Algorithm~\ref{ch06:alg:sinkhorn}
-        from the sampled initializations.}\;
-        \ForEach{$\boldsymbol{\tau}_{i_\star}^k\in \Pi_{i_\star}$}{
-          \If{\rev{the local motion and clearance checks pass}}{
-            Generate $\nu_k^+$ by \eqref{ch06:eq:expand}; Update $\mathcal{V}$ and
-              $\rightarrow$\;
-          }
-        }
-      }
-    }
-
-    \tcc{Score update}
-    Update $\psi(\nu)$ by \eqref{ch06:eq:propagation}\;
-  }
-
-
-  \rev{Evaluate $b_\nu$ for every complete node by the checks in
-  Section~\ref{ch06:subsubsec:execute}; set
-  $\overline{\mathcal{V}}_\star\gets
-  \{\nu\in\mathcal{V}\mid \mathcal{N}_\nu=\mathcal{N},\ b_\nu=1\}$.}\;
-  \lIf{\rev{$\overline{\mathcal{V}}_\star=\varnothing$}}{\rev{\textbf{return} failure.}}
-  $\overline{\nu}_\star\gets
-    \argmax_{\nu\in\overline{\mathcal{V}}_\star}\chi(\nu)$; \Return
-    $\Gamma_{\overline{\nu}_\star}$\;
-\end{algorithm}
 %==========
 
 
@@ -914,9 +771,6 @@ convergence.
 \subsection{Overall analyses}
 \label{ch06:subsec:overall}
 
-The pipeline links surrogate robustness computation and hybrid search over planning
-orders. The following parts cover verification, execution, and dominant costs.
-
 %==============================
 \subsubsection{Verification and execution}
 \label{ch06:subsubsec:execute}
@@ -926,17 +780,14 @@ For a complete plan $\Gamma_\nu$, the indicator $b_\nu$ equals $1$ exactly when
 all boundary conditions and sampled dynamics in \eqref{ch06:eq:prob} hold,
 the prescribed obstacle and pairwise clearances hold at every sample, and the
 exact task robustness is positive under \eqref{ch06:eq:stl-robustness}.
-The finite automaton $\mathcal{A}_\phi$ checks the last condition with letters
-formed from strictly positive signed margins. Otherwise, $b_\nu=0$. Every check evaluates the optimized
-trajectories of all robots. The surrogate robustness guides the search and
-the exact
-checks determine which complete plans can be returned.
+The automaton in \eqref{ch06:eq:robustness-acceptance} checks the
+last condition with strictly positive signed margins. All checks concern
+the planned trajectories of the full team. If any check fails, $b_\nu=0$.
 \end{revision}
 For execution, the optimized trajectories
 $\{\mathbf{Z}_i^\star(T)\}_{i\in\mathcal{N}}$ can be refined into denser
 waypoint sequences, rechecked if needed, and tracked by onboard controllers or
 model predictive control.
-
 \begin{revision}
 The verification certifies the Boolean satisfaction of the task on the sampled
 trajectory
@@ -957,9 +808,8 @@ reachable sets or safety buffers can be used instead.
 \subsubsection{Complexity analysis}
 \label{ch06:subsubsec:complexity}
 
-The dominant computational cost of
-Algorithm~\ref{ch06:alg:ss-MPOT} arises from the repeated Sinkhorn updates
-performed during node expansion.
+\rev{Each expansion incurs the cost of the Sinkhorn updates in
+Algorithm~\ref{ch06:alg:sinkhorn} and the evaluation of the task margins.}
 \begin{revision}
 \rev{According to the complexity estimate for the optimal transport step with entropy
 regularization, the cost of one such update is
@@ -973,12 +823,22 @@ expansions, $N_p$ is the number of sampled trajectories, $T+1$ is the
 number of samples per trajectory, and $\varepsilon>0$ is the tolerance for the
 Sinkhorn--Knopp scaling
 \citep{cuturi2013sinkhorn,peyre2019computational,le2023accelerating}.}
-The constraints imposed by the task are evaluated through the expanded formula tree at a
-cost of
-$O\big(M|\mathcal{T}_\phi|\big)$ per robot, where $M$ is the number of
-probing directions and $|\mathcal{T}_\phi|$ is the number of nodes in
-the expanded formula tree.
+For one candidate trajectory, let $K_\phi$ denote the number of
+literal and sample pairs in the expanded specification. The computation
+of the margins depends on the predicates. Once the margins are available,
+sorting them costs $O(K_\phi\log(K_\phi+1))$. With the transition table
+already constructed, one pass takes $T+1$ transitions and at most $K_\phi$
+comparisons to form the relevant letters. With constant time for each
+table lookup, the work for the $M$ directions at one waypoint is bounded by:
+$O\!\left(M(K_\phi+T+1)\log(K_\phi+1)\right)$,
+where $K_\phi\geq1$ for a nonconstant task. The estimate covers the
+sorting and threshold searches for one probe per direction. Additional
+samples for directional averaging require separate evaluations.
+The final strict test takes one pass without sorting. The construction
+of the transition table is a separate cost that can grow exponentially
+with the number of literal tests.
 \end{revision}
+
 The remaining bookkeeping operations of the search tree are of lower
 order compared with the repeated transport updates and robustness
 evaluations.

@@ -95,22 +95,15 @@ showing how communication-graph formation interleaves with task execution.
 \subsubsection{Execution results}
 \label{ch05:subsubsec:case_subterranean_cave_results}
 
-The execution results confirm that the proposed framework
-produces a feasible and logically consistent joint plan under
-the model of Section~\ref{ch05:sec:ch05_interm_team}. The
-observed communication reorganizations at $t=99\,\mathrm{s}$
-and $t=127\,\mathrm{s}$ are consistent with the team-wise
-connectivity condition in \eqref{ch05:eq:comm-graph} and with
-the communication-event optimization mechanism of
-Section~\ref{ch05:subsec:comm-event}, especially the
-optimization model in \eqref{ch05:eq:comm-opt}. Moreover, the
+\rev{The meetings at $t=99\,\mathrm{s}$ and $t=127\,\mathrm{s}$ satisfy
+the connectivity condition in \eqref{ch05:eq:comm-graph} and the travel
+time constraints in \eqref{ch05:eq:comm-opt}.} Moreover, the
 task timeline respects the temporal-relation constraints in
 \eqref{ch05:eq:task-constraints}, while the resulting task
 dispatch is consistent with the assignment step in
 \eqref{ch05:eq:task-assign}. The sparse use of communication
 events is also aligned with the adaptive planning objective in
-\eqref{ch05:eq:adaptive_objective}. \rev{This execution validates the
-formulation in Section~\ref{ch05:sec:ch05_interm_team}.}
+\eqref{ch05:eq:adaptive_objective}.
 
 Starting from $t=78\,\mathrm{s}$, the team first establishes a
 communication graph at $t=99\,\mathrm{s}$, that is, after an
@@ -327,18 +320,15 @@ migration, respectively.
 \section{Summary}
 \label{sec:ch05_summary}
 
-This chapter studied multi-robot coordination under partial knowledge
-and limited communication. It first considered communication-aware
-collaboration, where robot actions and information exchange are planned
-jointly to maintain task feasibility.
-\rev{The joint-wheel topology schedules exchanges so that map updates reach the
-operator within the prescribed time during exploration.} Building on this framework, the chapter introduced a
-topology-adaptive coordination layer for online temporal requests.
-Collectively, the developments in
-Sections~\ref{ch05:sec:ch05_interm_team}--
-\ref{ch05:sec:ch05_human} provide a unified framework for multi-robot
-coordination under sparse and delayed communication. In this way,
-Chapter~\ref{chap:communication} extends the earlier coordination
-frameworks of Chapters~\ref{chap:bottom-up} and~\ref{chap:top-down} to
-settings with intermittent communication, incomplete information, and
-topology adaptation.
+\begin{revision}
+When communication is intermittent, robots need to plan where and when
+to exchange information. In Section~\ref{ch05:sec:ch05_interm_team}, the
+robots planned these meetings alongside their collaborative actions.
+During exploration, the robots followed the schedule in
+Section~\ref{ch05:sec:intermittent_comm} to relay map updates to the
+operator within the prescribed time limit.
+The method in Section~\ref{ch05:sec:ch05_human} allowed robots to leave
+the wheel, carry out a new request, and rejoin the team. The case studies
+in Section~\ref{sec:ch05_case_study} illustrated these decisions in an
+underground environment and an exploration mission involving two teams.
+\end{revision}

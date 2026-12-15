@@ -77,9 +77,9 @@ Let $t_0$ denote the initial planning time, and let $t_m^{\mathrm{f}}$ denote
 the first time at which mission $\varphi_m$ is satisfied. The completion time
 of mission $\varphi_m$ is defined by
 $T_m \triangleq t_m^{\mathrm{f}}-t_0$.
-Thus, the fleet objective is to synthesize collective plans
-$\{\tau_i\}_{i\in\mathcal{N}}$ that satisfy all missions in $\Phi$ while
-minimizing the average mission completion time, i.e.,
+\rev{The collective plans $\{\tau_i\}_{i\in\mathcal N}$ must satisfy
+all missions in $\Phi$. The objective is to minimize the average mission
+completion time:}
 \begin{equation}
 \color{blue}
 \label{ch04:eq:mission_set_objective}
@@ -450,10 +450,10 @@ completeness for the fixed mission set are stated next.
 \begin{revision}
 \begin{theorem}
 \label{ch04:thm:correctness}
-For a fixed finite mission set and a finite depth bound, every successful
-output of Algorithm~\ref{ch04:alg:ss-TaskAssign} has mission traces that pass the
-verification and a feasible concrete team formation. The selected node minimizes
-\eqref{ch04:eq:search_value} among the verified complete nodes.
+For a finite mission set and depth bound,
+Algorithm~\ref{ch04:alg:ss-TaskAssign} returns, on success, a feasible
+team assignment minimizing \eqref{ch04:eq:search_value} among the complete
+nodes verified by \eqref{ch04:eq:complete-nodes}.
 \end{theorem}
 \begin{proof}
 The depth bound and finite branching make the represented search finite.
@@ -550,8 +550,8 @@ concrete team formation is recovered by
 $\mathcal{N}_k \triangleq
 \{i\in\mathcal{N}\mid b_{ik}=1\},
 \forall k\in\mathcal{K}$.
-The plan of each robot $i\in\mathcal{N}_k$ is then induced by the local plan
-$\Gamma_k$ of its team, namely
+\rev{The task sequence for robot $i\in\mathcal N_k$ follows from
+the team plan $\Gamma_k$ and is given by:}
 \begin{equation}
 \label{ch04:eq:robot-plan}
 \tau_i^{\mathrm{tsk}} \triangleq
@@ -646,8 +646,7 @@ straight-line connections give the trajectories. For non-holonomic robots,
 sequencing and motion feasibility cannot be separated.
 Each subtask location must be augmented by a feasible orientation, and
 transitions between subtasks must respect the robot dynamics. This leads to a
-joint optimization over execution sequences and motion primitives. A convenient
-formulation is
+joint optimization over execution sequences and motion primitives. \rev{The corresponding cost is given by:}
 \begin{equation}
 \label{ch04:eq:augmented-cost}
 J_k^\ell \triangleq

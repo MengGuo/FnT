@@ -2,15 +2,12 @@
 \section{\rev{Probabilistic Temporal Tasks and Constraints on Safe Return}}
 \label{ch06:sec:ch06_safe_plan}
 
-This section studies uncertain motion planning for a robot using a labeled Markov
-decision process (MDP). The nominal mission is
-specified by an LTL formula, while safety is represented by a separate
-safe-return requirement. This separation is needed because productive operation
-and permanent residence in a safe set are generally incompatible on the same
-infinite execution. \rev{The background in temporal logic presented in
-Chapter~\ref{chap:preliminaries} is consistent with
-probabilistic planning models
-\citep{guo2018probabilistic, belta2017formal, ding2014ltl}.}
+\rev{The robot follows an outbound policy until it receives a request to
+return. The outbound policy must account for the uncertainty in the
+motion of the robot and preserve its ability to return safely from every
+reachable state. The labeled Markov decision process (MDP) describes
+the motion, and separate LTL formulas specify the mission and the return
+requirement \citep{guo2018probabilistic,belta2017formal,ding2014ltl}.}
 
 %==============================================================
 \subsection{Uncertain system and probabilistic temporal task}
@@ -20,7 +17,7 @@ This subsection defines the labeled MDP, the probabilistic temporal-task
 specification, and the safe-return requirement that couples task fulfillment
 with recoverability.
 
-\subsubsection{Uncertain system as labeled MDP}
+\subsubsection{\rev{Uncertain system as a labeled MDP}}
 \label{ch06:subsec:probMDP}
 
 The robot and its environment are modeled by a finite labeled MDP. This model
@@ -56,10 +53,10 @@ labels may mark exits, victims, charging stations, or hazards.
 
 
 The nominal mission is an LTL formula $\varphi$ over the proposition set
-$AP$ from \eqref{ch06:eq:mdp}. \rev{The syntax and semantics follow
-Section~\ref{ch02:sec:LTL}; the automaton and product constructions follow
-Sections~\ref{ch02:subsec:NBA}--\ref{ch02:subsec:product}, with deterministic automata
-for probabilistic planning
+$AP$ from \eqref{ch06:eq:mdp}. \rev{The task follows the syntax in
+\eqref{ch02:eq:LTLsyntax} and the semantics in Section~\ref{ch02:sec:LTL}.
+The product construction in \eqref{ch02:eq:product} is adapted to
+the MDP with a deterministic Rabin automaton for probabilistic planning
 \citep{baier2008principles, belta2017formal}.}
 Typical tasks include persistent surveillance,
 $\varphi = (\Box \Diamond r_1) \wedge (\Box \Diamond r_2)
@@ -81,7 +78,7 @@ over admissible actions based on the observed history. The set of such policies
 is denoted by $\overline{\boldsymbol{\mu}}$.
 Given $\boldsymbol{\mu} \in \overline{\boldsymbol{\mu}}$, the MDP in
 \eqref{ch06:eq:mdp} induces a probability measure over
-$\mathbf{R}_{\infty}$ \citep{baier2008principles}. The task satisfaction probability is
+$\mathbf{R}_{\infty}$ \citep{baier2008principles}. \rev{The probability of satisfying the task is given by:}
 \begin{equation}
 \label{ch06:eq:satisfy}
 \operatorname{Sat}_{\mathcal{M}}^{\boldsymbol{\mu}} \triangleq
@@ -131,10 +128,9 @@ Equation~\eqref{ch06:eq:safe-task} requires eventual completion of the transient
 phase and, afterwards, permanent residence in the safe set
 \citep{baier2008principles,pnueli1981temporal}.
 
-Under a return policy
-$\boldsymbol{\mu}_{\texttt{r}} \in \overline{\boldsymbol{\mu}}$, the safe-return
-probability for
-\eqref{ch06:eq:safe-task} is
+\rev{For a return policy
+$\boldsymbol{\mu}_{\texttt r}\in\overline{\boldsymbol{\mu}}$, the
+probability of satisfying \eqref{ch06:eq:safe-task} is given by:}
 \begin{equation}
 \label{ch06:eq:sat-return}
 \operatorname{Sat}_{\mathcal{M}}^{\boldsymbol{\mu}_{\texttt{r}}} \triangleq
@@ -166,7 +162,7 @@ satisfying $\varphi_{\texttt r}$ when the return starts at $x$, where the return
 automaton and the controller memory are initialized.
 The set $\operatorname{Reach}(\boldsymbol\mu_{\texttt o})$ contains all of the MDP
 states that are reachable with positive probability under the outbound policy. The
-recoverability at any request history is defined as
+recoverability at any request history is defined as:
 \begin{equation}
 \label{ch06:eq:sat-return-new}
 \operatorname{Safe}_{\mathcal M}^{\boldsymbol\mu_{\texttt o},
@@ -201,10 +197,10 @@ where $\chi_{\texttt{r}} \in [0,1]$ is the prescribed safety threshold.
 
 \begin{problem}
 \label{ch06:prob:main}
-Given the labeled MDP $\mathcal{M}$ in \eqref{ch06:eq:mdp}, the task formula
-$\varphi$, and the safe-return formula $\varphi_{\texttt{r}}$, synthesize an
-outbound policy $\boldsymbol{\mu}_{\texttt{o}}$ and a return policy
-$\boldsymbol{\mu}_{\texttt{r}}$ such that
+\rev{For the MDP in \eqref{ch06:eq:mdp}, the mission $\varphi$, and the
+return task $\varphi_{\texttt r}$, the objective is to find an outbound
+policy $\boldsymbol\mu_{\texttt o}$ and a return policy
+$\boldsymbol\mu_{\texttt r}$ that solve the following problem:}
 \begin{equation}
 \color{blue}
 \label{ch06:eq:objective}
@@ -227,9 +223,9 @@ where $\chi_{\texttt{o}}, \chi_{\texttt{r}} \in [0,1]$ are prescribed lower
 bounds on task satisfaction and safe return.
 \end{problem}
 
-Problem~\ref{ch06:prob:main} above is a two-policy synthesis problem rather than a
-single-policy multi-objective problem. The outbound policy is admissible only
-if it preserves a return policy satisfying the safety constraint in~\eqref{ch06:eq:safe}.
+\rev{The two policies in Problem~\ref{ch06:prob:main} are coupled by
+\eqref{ch06:eq:safe}. The return policy must meet the safety bound
+from every state reachable under the outbound policy.}
 
 
 %=========================================================
@@ -241,7 +237,7 @@ if it preserves a return policy satisfying the safety constraint in~\eqref{ch06:
 This subsection reformulates the two constraints in
 Problem~\ref{ch06:prob:main} on product automata. The return policy is computed
 first, and the outbound policy is then synthesized under the induced
-safe-return values. \rev{The construction follows standard methods for planning temporal logic tasks on MDPs
+safe-return values. \rev{The construction follows the standard methods for planning temporal logic tasks on MDPs
 through automata
 \citep{klein2007ltl2dstar, baier2008principles, belta2017formal, guo2018probabilistic}.}
 
@@ -287,7 +283,7 @@ that \(H_{\mathcal{A}_{\psi}}^{i}\) is visited only finitely many times and
 \citep{baier2008principles}. Tools such as \texttt{ltl2dstar} construct
 \(\mathcal{A}_{\psi}\) from \(\psi\)
 \citep{klein2007ltl2dstar}.
-For the task formula \(\varphi\), let
+\rev{The deterministic Rabin automaton for \(\varphi\) is given by:}
 \begin{equation}
 \label{ch06:eq:dra-task}
 \mathcal{A}_{\textup{\texttt{o}}} \triangleq
@@ -408,23 +404,21 @@ state. Theorems~\ref{ch06:theorem:task-bound} and
 Problem~\ref{ch06:prob:main} into product-automaton quantities.
 
 \begin{revision}
-For an outbound or return product, $\tau_{\texttt o}$ or $\tau_{\texttt r}$ denotes the
-first time at which the union of its AMECs is reached, with $\inf\varnothing=\infty$. On
-entry,
-the policy commits to an accepting
-controller within the reached component. The sets and policies below satisfy this
-continuation condition.
+The first times at which the outbound and return products reach their
+respective unions of AMECs are denoted by $\tau_{\texttt o}$ and
+$\tau_{\texttt r}$, with $\inf\varnothing=\infty$. Upon entry, the
+policy follows an accepting controller in the component reached.
 
 \begin{theorem}
 \label{ch06:theorem:task-bound}
-For an outbound policy with the accepting continuation just specified,
+The probability of satisfying the outbound task is given by:
 \begin{equation}
 \label{ch06:eq:theo-sat-bound}
 \operatorname{Sat}_{\mathcal M}^{\boldsymbol\mu_{\texttt o}}
 =\Pr_{\mathcal P_{\texttt o}}^{\boldsymbol\pi_{\texttt o}}
 (\tau_{\texttt o}<\infty),
 \end{equation}
-where $\tau_{\texttt o}$ is the first hit of the union of the outbound AMECs.
+where entry at the initial state counts as $\tau_{\texttt o}=0$.
 \end{theorem}
 \begin{proof}
 In a finite product MDP, the satisfying trajectories eventually enter an
@@ -434,10 +428,19 @@ surely~\citep{baier2008principles,guo2018probabilistic}.
 The first hit is counted once, including a hit at the initial state.
 \end{proof}
 
+The maximal probability of reaching a return AMEC from $s$ is given by:
+\begin{equation}
+\label{ch06:eq:vrstar}
+v_{\texttt r}^{\star}(s)\triangleq
+\max_{\boldsymbol\pi_{\texttt r}}
+\Pr_s^{\boldsymbol\pi_{\texttt r}}(\tau_{\texttt r}<\infty),
+\end{equation}
+where $s$ is a state of the return product. A common maximizing policy
+induces the return policy $\boldsymbol\mu_{\texttt r}^{\star}$ on the MDP.
+
 \begin{theorem}
 \label{ch06:theorem:safe-bound}
-If the return policy attains the maximal reachability values from every return product
-state and follows an accepting continuation after entry, then
+The worst-case probability of safe return is given by:
 \begin{equation}
 \label{ch06:eq:theo-safe-bound}
 \operatorname{Safe}_{\mathcal M}^{\boldsymbol\mu_{\texttt o},
@@ -445,15 +448,8 @@ state and follows an accepting continuation after entry, then
 =\inf_{x\in\operatorname{Reach}(\boldsymbol\mu_{\texttt o})}
 v_{\texttt r}^{\star}(\langle x,q_{\texttt r}^0\rangle),
 \end{equation}
-where the return value is
-\begin{equation}
-\label{ch06:eq:vrstar}
-v_{\texttt r}^{\star}(s)\triangleq
-\max_{\boldsymbol\pi_{\texttt r}}
-\Pr_s^{\boldsymbol\pi_{\texttt r}}(\tau_{\texttt r}<\infty),
-\end{equation}
-where $s$ is the initial state in the return product; the policies must have accepting
-continuations.
+where the return automaton starts at $q_{\texttt r}^0$ when the request
+arrives at state $x$.
 \end{theorem}
 \begin{proof}
 The reachability problem on a finite MDP admits a policy that attains these values from
@@ -476,7 +472,7 @@ The baseline computes the return reachability values and a common maximizing pol
 \end{equation}
 where the values are computed for all states in the return product and the policy
 follows an accepting controller after the first hit.
-The outbound policy is obtained from
+The outbound policy solves the following problem:
 \begin{equation}
 \label{ch06:eq:new-problem}
 \begin{aligned}
@@ -529,9 +525,9 @@ Construct \(\mathcal{P}_{\textup{\texttt{o}}}\) and compute
 \subsection{Hierarchical abstraction and safety-ensured synthesis}
 \label{ch06:sec:solution}
 
-The baseline method in Section~\ref{ch06:sec:analysis} becomes expensive because
-both temporal constraints are enforced directly on product automata built over
-the original MDP \(\mathcal{M}\). To reduce this complexity, two feature-based
+\rev{The baseline problems in \eqref{ch06:eq:new-problem-safe} and
+\eqref{ch06:eq:new-problem} require both products over the full MDP
+\(\mathcal M\).} To reduce this complexity, two feature-based
 abstractions are introduced as semi-MDPs. One abstraction is constructed for
 the safe-return specification, and the other is constructed for the nominal
 task. \rev{Planning proceeds on these semi-MDP abstractions.}
@@ -559,8 +555,7 @@ Let
 q^{0}_{\textup{\texttt{r}}},
 \mathrm{Acc}_{\mathcal{A}_{\textup{\texttt{r}}}})\)
 be the deterministic Rabin automaton associated with
-\(\varphi_{\texttt{r}}\). The effective labels for the return task are defined
-by
+\(\varphi_{\texttt{r}}\). \rev{The set of effective labels for the return task is given by:}
 \begin{equation}
 \label{ch06:eq:effectve-safe}
 \Theta_{\textup{\texttt{r}}} \triangleq
@@ -573,8 +568,8 @@ by
 \right\},
 \end{equation}
 \rev{where the effective labels can change a state of the return automaton.}
-Using \(\Theta_{\textup{\texttt{r}}}\), a feature-based abstraction is
-constructed as the labeled semi-MDP
+\rev{The effective labels in \eqref{ch06:eq:effectve-safe}
+determine the following labeled semi-MDP:}
 \begin{equation}
 \label{ch06:eq:abstract-mdp-safe}
 \mathcal{M}'_{\textup{\texttt{r}}} \triangleq
@@ -633,8 +628,8 @@ smaller than the original MDP.
 
 
 (II) \emph{Abstract return-policy synthesis.}
-Given \(\mathcal{M}'_{\textup{\texttt{r}}}\) and the automaton
-\(\mathcal{A}_{\textup{\texttt{r}}}\), their product is
+\rev{The product of the semi-MDP in \eqref{ch06:eq:abstract-mdp-safe}
+and the return automaton $\mathcal A_{\texttt r}$ is given by:}
 \begin{equation}
 \label{ch06:eq:abstract-safe-product}
 \mathcal{P}'_{\textup{\texttt{r}}} \triangleq
@@ -857,15 +852,9 @@ Construct \(\mathcal{P}'_{\textup{\texttt{o}}}\) by \eqref{ch06:eq:abstract-task
 
 \begin{lemma}
 \label{ch06:lemma:safe}
-\rev{If every retained outbound option satisfies
-\eqref{ch06:eq:abstract-task-lp}, including its initial and terminal states, then the
-execution of the options of the semi-MDP
-$\mathcal M'_{\texttt o}$ on the original MDP satisfies the constraint on safe return.}
-More precisely, for every transition
-\((x_f,x_t) \in U'_{\textup{\texttt{o}}}\), the associated motion policy
-\(\boldsymbol{\mu}'_{\textup{\texttt{o}}}(x_f,x_t)\), together with the
-return policy \(\boldsymbol{\mu}'_{\textup{\texttt{r}}}\), satisfies the
-safe-return constraint in \eqref{ch06:eq:safe}.
+\rev{Every sequence of outbound options that satisfy
+\eqref{ch06:eq:abstract-task-lp} at all visited states, including both
+endpoints, preserves the safe return bound in \eqref{ch06:eq:safe}.}
 \end{lemma}
 
 \begin{proof}
@@ -878,18 +867,16 @@ reachable states yields \eqref{ch06:eq:safe}.}
 \end{proof}
 
 
+\rev{The following result requires the retained options to have finite
+expected duration and to preserve the label changes and repetitions
+that affect acceptance by the automaton.}
+
 \begin{theorem}
 \label{ch06:thm:safety-guarantee}
-\rev{The retained options are assumed to terminate with finite expected duration,
-the option abstraction is assumed to preserve all of the label changes that are relevant
-to the automaton, and the linear programs for synthesizing the accepting prefix and
-suffix policies are assumed to be feasible.}
-The hierarchical policies
-\(\boldsymbol{\pi}'_{\textup{\texttt{r}}}\) and
-\(\boldsymbol{\pi}'_{\textup{\texttt{o}}}\) satisfy the task and safe-return
-constraints in \eqref{ch06:eq:objective}. Moreover,
-\eqref{ch06:eq:abstract-prod-task-lp} minimizes the induced cost on abstract
-product \(\mathcal{P}'_{\textup{\texttt{o}}}\).
+\rev{The hierarchical policies obtained from feasible prefix and suffix
+programs satisfy both constraints in \eqref{ch06:eq:objective}.
+The program in \eqref{ch06:eq:abstract-prod-task-lp} minimizes the
+induced cost on the abstract product $\mathcal P'_{\texttt o}$.}
 \end{theorem}
 
 \begin{proof}

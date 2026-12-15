@@ -17,7 +17,7 @@ under real sensing, communication, and execution constraints.
 
 This simulation study focuses on the hierarchical coordination framework
 of Section~\ref{ch04:subsec:task}. In particular, it illustrates the
-uncertain mission model of Section~\ref{ch04:subsec:uncertain_mission},
+mission model in \eqref{ch04:eq:mission_formula},
 the simultaneous decomposition and assignment method of
 Section~\ref{ch04:subsubsec:simultaneous_assignment}, the
 capacity-based team-formation procedure of
@@ -397,14 +397,15 @@ Each trial involves about $50$ operator interactions.}
 \section{Summary}
 \label{ch04:sec:summary}
 
-\rev{This chapter developed synthesis and coordination for multi-robot systems
-under global temporal tasks.} Section~\ref{ch04:sec:po_decomp_assignment}
-introduced automaton pruning, task decomposition, relaxed partially ordered
-sets, and branch-and-bound assignment for a fixed global mission.
-Section~\ref{ch04:subsec:task} extended this framework to large heterogeneous
-fleets through hierarchical mission decomposition, abstract team assignment,
-team formation, and local coordination within teams.
-Section~\ref{ch04:sec:online_continual_tasks} then addressed continual tasks by
-updating the task structure online through R-poset products and by applying a
-receding-horizon replanning scheme. Human requests were incorporated as special
-online task updates within the same framework.
+\begin{revision}
+This chapter traced how a global LTL task translates into assignments
+for individual robots. The partial orders in
+Section~\ref{ch04:sec:po_decomp_assignment} describe which subtasks must
+precede others and which can proceed in parallel. For larger fleets, the
+planner in Section~\ref{ch04:subsec:task} first assigns missions to teams
+and then coordinates the robots within each team. The replanning method in
+Section~\ref{ch04:sec:online_continual_tasks} incorporates new missions
+and operator requests while work is in progress. The simulation and the
+hardware trials in Section~\ref{sec:ch04_case_study} illustrated how teams
+form and carry out their assignments.
+\end{revision}

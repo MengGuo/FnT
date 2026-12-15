@@ -3,14 +3,11 @@
 \section{Reactive Coordination under Dynamic Temporal Logic Tasks}
 \label{ch06:sec:ch06_uncertain}
 
-The previous section addressed uncertainty through probabilistic safety and
-return guarantees. This section considers dynamic targets, partial motion
-forecasts, and online task releases. A task assignment that is feasible at one
-instant may become inadequate as target configurations evolve. The coordination
-method therefore combines target-trajectory estimation, conformal uncertainty
-sets, R-poset task abstraction, and uncertainty-aware assignment, and then embeds
-these components in a receding-horizon replanning loop.
-
+\rev{The motion of a target can change which robots can reach it in
+time. The planner predicts the target trajectories, constructs the
+conformal prediction regions, and assigns the robots to the subtasks
+of the R-poset. New requests and changes in the predicted performance
+of the current assignment can trigger replanning.}
 
 %==============================
 %==============================
@@ -58,9 +55,8 @@ $D_{\texttt{cal}} \triangleq \{Y_{(1)},\cdots,Y_{(K)}\}$ and the
 training set
 $D_{\texttt{tra}} \triangleq \{Y_{(K+1)},\cdots,Y_{(\bar{K})}\}$. The
 datasets are independently drawn from $\mathcal{D}$
-\citep{Lars2023CP,Matthew2024CP}. Perfect observations of target
-positions and velocities are assumed to be available throughout
-execution. They are denoted by
+\citep{Lars2023CP,Matthew2024CP}. \rev{The observations of the target positions and velocities are
+assumed to be exact throughout the execution.} They are denoted by
 $Y_{0:t} \triangleq (Y_0,\cdots,Y_t)$ and
 $V_{0:t} \triangleq (V_0,\cdots,V_t)$, where
 $V_t \triangleq (V_{t,1},\cdots,V_{t,M})$. A centralized estimator aggregates
@@ -110,7 +106,7 @@ good prefix, even though each released obligation is sc-LTL
 \citep{baier2008principles,belta2017formal}.
 \end{revision}
 
-Given the robot model and task specification, define the team plan by
+\rev{The team plan is given by:}
 \begin{equation}
 \color{blue}
 \label{ch06:plan}
@@ -141,7 +137,7 @@ $T_{\varphi_\ell}$
 is the first mission time at which its trace since the release is a good prefix.
 In the counts below, $|\varphi(t)|\triangleq L$ records the number of released
 instances, not the formula length.
-The average completion time is
+The average completion time is given by:
 \begin{equation}
 \label{ch06:eq:avg-makespan}
 \overline{T}_{\varphi} \triangleq
@@ -171,8 +167,7 @@ rule \eqref{ch06:eq:reactive-task} throughout the execution.}
 
 Consider UAVs and ground robots monitoring wildlife in a workspace labeled by
 \texttt{poacher}, \texttt{trap},
-and \texttt{animal}. An offline collaborative task is specified by
-\eqref{ch06:eq:task}:
+and \texttt{animal}. \rev{The offline collaborative task is given by:}
 \begin{equation}
 \label{ch06:eq:task}
 \begin{aligned}
@@ -244,7 +239,7 @@ $\mathbf{\Upsilon} \triangleq (\Upsilon_1,\cdots,\Upsilon_M)$ denote the
 collection of all target-wise predictors.
 Any suitable trajectory predictor may be used, including LSTMs
 \citep{Hochreiter1997LSTM}, recurrent neural networks~\citep{rnn}, and gated
-recurrent units~\citep{gru}. Here, one LSTM per target uses the objective
+recurrent units~\citep{gru}. \rev{The LSTM for each target is trained with the following objective:}
 \begin{equation}
 \label{ch06:eq:traj-loss}
 \min_{\Upsilon_m}
@@ -283,8 +278,8 @@ $\mathbf{\Upsilon}$ generate the nominal forecasts
 $\widehat{Y}_{\mathcal{H}_t}$.
 \rev{For each target $m\in\mathcal M$ and miscoverage level $\delta\in(0,1)$, the
 prediction radii are denoted by $G_{\mathcal{H}_t,m}\triangleq(G_{t+1\mid
-t,m},\cdots,G_{T_{\varphi}\mid t,m})$.} Coverage satisfies
-\eqref{ch06:eq:cpg}:
+t,m},\cdots,G_{T_{\varphi}\mid t,m})$.} \rev{The probability that the prediction regions
+cover the trajectory of target $m$ over the entire forecast grid satisfies:}
 \begin{equation}
 \label{ch06:eq:cpg}
 \Pr\Big(
@@ -299,8 +294,7 @@ exchangeable and that the predictor is fixed before the calibration. The coverag
 marginal at a fixed forecast origin. The union bound over the forecast steps gives
 \eqref{ch06:eq:cpg}; repeated online origins require their own allocation of the miscoverage
 budget to obtain a guarantee for the whole mission.}
-Compute these radii from the nonconformity score in
-\eqref{ch06:eq:ncs}:
+\rev{The radii are computed from the following nonconformity score:}
 \begin{equation}
 \label{ch06:eq:ncs}
 R_{h \mid t,m}^{(i)} \triangleq
@@ -365,9 +359,8 @@ $G_{\mathcal{H}_t} \triangleq
 \subsection{R-posets for task formulas}
 \label{ch06:subsec:poset}
 
-R-posets from Chapter~\ref{chap:top-down}, especially
-Section~\ref{ch04:subsec:task-decompose-posets}, compactly represent team-level temporal
-constraints. Only the ingredients needed here are recalled.
+\rev{The R-posets in \eqref{ch04:eq:poset} specify the temporal
+constraints among the subtasks.}
 \begin{revision}
 Here $\varphi$ denotes the current finite obligation formula $\varphi(t)$.
 The construction of Section~\ref{ch02:subsec:syntax} for recognizing good prefixes
@@ -403,19 +396,15 @@ $\widehat{\Omega} \subseteq \Omega_{\varphi}$ forbids simultaneous execution of 
 subtasks in $\widehat{\Omega}$.
 
 
-The definition of $P_{\varphi}$ specializes
-Definition~\ref{ch04:def:partial}, Definition~\ref{ch04:def:poset}, and
-\eqref{ch04:eq:poset} to the task model in
-Section~\ref{ch06:sec:problem}. It is less restrictive than the full automaton
-run because it retains only essential temporal dependencies, but it remains
-task-consistent: by Definition~\ref{ch04:def:language-poset},
-\eqref{ch04:eq:poset-language}, and
-Lemma~\ref{ch04:lemma:accepting-poset}, every accepting R-poset returned by
-Algorithm~\ref{ch04:alg:compute-poset} satisfies
-$L(P_{\varphi}) \subseteq \mathcal{L}_{\varphi}$. In practice,
-$P_{\varphi}$ is computed by
-$\operatorname{compute\_poset}(\cdot)$ and retains the precedence and
-synchronization relations needed for assignment and execution.
+\rev{The R-poset in \eqref{ch06:eq:r-poset} specializes
+Definitions~\ref{ch04:def:partial} and~\ref{ch04:def:poset} to the tasks
+released under \eqref{ch06:eq:reactive-task}. The precedence and
+synchronization relations computed by Algorithm~\ref{ch04:alg:compute-poset}
+restrict the candidate schedules in \eqref{ch04:eq:poset-language}.
+For each complete schedule, the original task automaton checks the
+induced proposition word. By Lemma~\ref{ch04:lemma:accepting-poset},
+the words of the verified schedules satisfy
+\eqref{ch04:eq:complete_poset_language}.}
 
 
 %==============================
@@ -440,10 +429,10 @@ motion and uncertainty.
 \subsubsection{CP-based Monte Carlo tree search}
 \label{ch06:sec:cp-mcts}
 
-A centralized Monte Carlo Tree Search addresses the combinatorial assignment
-problem. Unlike the deterministic assignment procedure in
-Chapter~\ref{chap:top-down}, the method evaluates partial plans using predicted
-target trajectories and conformal uncertainty regions. The resulting CP-based
+\rev{The centralized Monte Carlo tree search (MCTS) extends the
+assignment procedure in Chapter~\ref{chap:top-down} by evaluating
+partial plans against the predicted target trajectories and the
+conformal prediction regions in \eqref{ch06:eq:cpg}.} The resulting CP-based
 MCTS, summarized in Algorithm~\ref{ch06:alg:cp-mcts}, alternates selection,
 expansion, simulation, and backpropagation under a fixed time budget. Because
 expansion can generate many child nodes, a prediction-based screening metric
@@ -479,12 +468,12 @@ is defined by:
 \operatorname{Pre}(\omega)\subseteq \Omega_{\nu}\},
 \end{equation}
 where $\operatorname{Pre}(\omega)$ is the set of predecessors of
-$\omega$ in the R-poset. Equation~\eqref{ch06:eq:admissible} is the
-same structural feasibility condition used in Chapter~\ref{chap:top-down}.
+$\omega$ in the R-poset. \rev{The predecessor test in \eqref{ch06:eq:admissible}
+is the same as in \eqref{ch04:eq:next-task}.}
 Once a subtask $\omega \in \Omega_{\nu}^{\texttt{a}}$ is selected, a
 child node $\nu_{+}$ is created by assigning $\omega$ to a feasible
 robot group $\mathcal{I}_{\omega}$ and appending it to the local plan
-of each robot in that group. For the child, define the key subtasks by
+of each robot in that group. \rev{The set of key subtasks at the child node is given by:}
 \begin{equation}
 \label{ch06:eq:key-subtasks}
 \Omega_{\nu_{+}}^{\texttt{s}} \triangleq
@@ -564,7 +553,7 @@ The integrable cost $Z=\mathbf{\overline T}_{\texttt c}$ measures the completion
 For a confidence level $\alpha\in(0,1)$, the value at risk is defined as
 $\operatorname{VaR}_\alpha\triangleq
 \inf\{r\in\mathbb R\mid\mathbb Q_t(Z\le r)\ge\alpha\}$.
-The upper-tail CVaR is
+The upper-tail CVaR is given by:
 \[
 \operatorname{CVaR}_\alpha\triangleq
 \min_{r\in\mathbb R}
@@ -580,8 +569,8 @@ The evaluation value of a plan is $\eta_{\texttt c}\triangleq
 \operatorname{CVaR}_\alpha(\Pi_{\texttt c})$.
 The best verified complete plan and its evaluation value are maintained during the
 search.
-The verification includes a check of its actual proposition trace, as required by
-Section~\ref{ch04:subsubsec:task-decompose}.
+The automaton checks the proposition trace of each complete plan
+as required by \eqref{ch04:eq:complete_poset_language}.
 \end{revision}
 
 (III) \emph{Backpropagation}.
@@ -628,14 +617,18 @@ feasibility.}
 
 
 \begin{revision}
+At the forecast origin $t$, the regions in \eqref{ch06:eq:cpg} cover
+each target over the forecast grid with probability at least $1-\delta$.
+The nominal times lie on this grid. At each nominal time, the assigned
+robots can reach the predicted position and pursue the target without
+obstruction. For a target with speed bounded by $v_m^\ast$, the closing
+speed is at least $\min_{n\in\mathcal I_\omega}v_n-v_m^\ast>0$.
+The bound below assumes that the extra travel time leaves the duration
+of the service unchanged.
+
 \begin{lemma}
 \label{ch06:lemma:key-bound}
-At a fixed forecast origin $t$, \eqref{ch06:eq:cpg} is assumed to hold for each of the
-$M$ targets over the full forecast grid. The selected nominal times are assumed to lie
-in that grid, the target speeds are assumed to be bounded by $v_m^\ast$, and the
-assigned robots are assumed to be able to execute an unobstructed feasible pursuit with
-a closing speed of at least $\min_{n\in\mathcal I_\omega}v_n-v_m^\ast>0$.
-If the model of the task duration remains valid during the pursuit, then
+The completion times of the key subtasks at forecast origin $t$ satisfy:
 \begin{equation}
 \label{ch06:eq:key-bound}
 \Pr\left(
@@ -645,91 +638,19 @@ T_\omega\le\widehat T_\omega+
 \forall\omega\in\Omega_{\nu_+}^{\texttt s}
 \right)\ge\max\{0,1-M\delta\},
 \end{equation}
-where $m$ is the target of subtask $\omega$ and the radius is evaluated on
-the forecast grid. The guarantee is marginal at this forecast origin.
+where $m$ is the target of $\omega$ and $M$ is the number of targets.
 \end{lemma}
 \begin{proof}
-For each target, $E_m$ denotes its event of simultaneous coverage by the forecast
-regions in
-\eqref{ch06:eq:cpg}. The union bound gives
-$\Pr(\bigcap_{m=1}^M E_m)\ge\max\{0,1-M\delta\}$ without an independence assumption.
-On this event, the coverage holds for every selected target and grid time, including
-those that are chosen from the same forecasts. Repeated subtasks involving the same
-target are covered by the same event over the full forecast horizon. At the nominal
-arrival time, the remaining distance
-is at most the corresponding radius. The assumed positive closing speed
-bounds the additional pursuit time by the displayed ratio. The stated
-duration assumption then transfers this arrival bound to the completion times.
+For each target $m$, let $E_m$ denote the coverage event in
+\eqref{ch06:eq:cpg}. This event covers all the nominal times on the grid. The union
+bound gives $\Pr(\bigcap_{m=1}^M E_m)\geq\max\{0,1-M\delta\}$.
+On this event, the distance to the target at the nominal time is at
+most $G_{\widehat T_\omega,m}$. Dividing this radius by the lower bound
+on the closing speed gives the additional time in \eqref{ch06:eq:key-bound}.
 \end{proof}
 \end{revision}
 
 %=======================================
-\setlength{\textfloatsep}{5pt}
-\begin{algorithm}[!t]
-\color{blue}
-  \caption{Online reactive and dynamic task assignment}
-    \label{ch06:alg:ta}
-    \SetKwInOut{Input}{Input}
-    \SetKwInOut{Output}{Output}
-    \Input{Robots $\mathcal{N}$, task $\varphi(t)$, duration map $\rho$, predictors
-$\mathbf{\Upsilon}$, prediction regions $G_{\mathcal{H}_t}$, initial state $x_0$,
-observations $\{Y_{0:t},V_{0:t}\}$, \rev{scenario distribution $\mathbb Q_t$, and confidence level
-  $\alpha$.}}
-    \Output{Assignment $\Pi_{\star}$.}
-    \rev{Initialize $t\leftarrow0$ and $\Omega_\iota\leftarrow\emptyset$.}\;
-    \rev{Progress the static task and initial releases according to the initial propositions to obtain $\varphi(0)$.}\;
-    \If{\rev{no obligation is pending}}{
-        \rev{Set $\Pi_\star=\emptyset$ and $\eta_\star=\overline T_\varphi$.}\;
-    }
-    \Else{
-        \rev{$P_\varphi\leftarrow\operatorname{compute\_poset}(\varphi(0))$.} Initialize
-          $\Pi_{\star},\eta_{\star} \leftarrow \operatorname{CP-MCTS}(P_{\varphi},\rho,
-          \widehat{Y}_{\mathcal{H}_0},G_{\mathcal{H}_0},x_0)$\;
-    }
-    \tcc{Online execution}
-    \While{the execution is not terminated}{
-        \rev{Advance $t\leftarrow t+1$.}\;
-        \rev{Each robot $n\in\mathcal N$ follows its assigned local plan,
-        or waits if its assignment is empty.}\;
-        Sense the team state $x_t$ and the target observation $Y_t$; Obtain the updated
-          prediction $\widehat{Y}_{\mathcal{H}_t}$\;
-        \tcc{Task monitoring}
-        \rev{Progress earlier obligations and new releases according to the observed propositions.}\;
-        Update $\varphi(t)$ by \eqref{ch06:eq:task-update}\;
-        \rev{Record subtask completions and completion times of the formula instances; remove completed
-          assignments.}\;
-        \rev{$\Omega_\iota\leftarrow\Omega_\iota\cup\Omega_{\texttt c}(t)$.}\;
-        \If{\rev{no obligation is pending}}{
-            \rev{Set $\Pi_\star=\emptyset$ and $\eta_\star=\overline T_\varphi$; continue
-              monitoring.} \rev{\textbf{continue}}\;
-        }
-        Update $P_{\varphi}$ by
-        $\operatorname{compute\_poset}(\varphi(t))$\;
-        \tcc{Plan adaptation}
-        \If{\rev{$\bar E_t \neq \emptyset$}}{
-            $\Pi_{\star},\eta_{\star} \leftarrow
-            \operatorname{CP-MCTS}(P_{\varphi},\rho,
-            \widehat{Y}_{\mathcal{H}_t},G_{\mathcal{H}_t},x_t)$\;
-        }
-        \Else{
-            \rev{Retain the comparison value until a revised plan is adopted or a subtask is completed.}\;
-            \lIf{$\Omega_{\texttt{c}}(t) \neq \emptyset$}{\rev{Refresh $\eta_\star$ by
-              \eqref{ch06:eq:update_eta}.}}
-            $\eta_t^{\star} \leftarrow
-            \operatorname{Eval}(\Pi_{\star},P_{\varphi},\rho,
-            \widehat{Y}_{\mathcal{H}_t},G_{\mathcal{H}_t},x_t)$\;
-            \If{$\eta_t^{\star} > (1+\gamma)\eta_{\star}$}{
-                $\widehat{\Pi}_t,\widehat{\eta}_t \leftarrow
-                \operatorname{CP-MCTS}(P_{\varphi},\rho,
-                \widehat{Y}_{\mathcal{H}_t},G_{\mathcal{H}_t},x_t)$\;
-                \If{$\widehat{\eta}_t < \eta_t^{\star}$}{
-                    $\Pi_{\star} \leftarrow \widehat{\Pi}_t$; $\eta_{\star} \leftarrow
-                      \widehat{\eta}_t$\;
-                }
-            }
-        }
-    }
-\end{algorithm}
 %=======================================
 
 %==============================
@@ -740,18 +661,23 @@ observations $\{Y_{0:t},V_{0:t}\}$, \rev{scenario distribution $\mathbb Q_t$, an
 
 \subsubsection{Online execution and adaptation}
 
-The assignment method is embedded in receding-horizon execution. As in
-Chapter~\ref{chap:top-down}, the current plan is executed non-preemptively,
-and replanning is triggered only by new task information or sufficient
-assignment-quality degradation. Algorithm~\ref{ch06:alg:ta} has two stages:
-initial planning and online adaptation. \rev{A failed planning call retains an existing continuation that is still valid or reports
-failure.} Robots execute local plans by moving to
-assigned targets and performing the required actions. Multi-robot actions wait
-for all collaborators, while non-collaborative actions proceed independently.
-At each time step $t>0$, the team state $x_t$ and the target
-observations $Y_t$ are updated, and new target predictions
-$\widehat{Y}_{\mathcal{H}_t}$ are generated from $Y_{0:t}$ by the
-predictors $\mathbf{\Upsilon}$.
+\begin{revision}
+At $t=0$, the planner evaluates the static task and the initial releases
+against the observed propositions. If any obligations remain, the planner
+constructs the R-poset in \eqref{ch06:eq:r-poset} and calls
+Algorithm~\ref{ch06:alg:cp-mcts} to obtain the assignment $\Pi_\star$
+and its risk value $\eta_\star$. The robots complete each action once
+started and wait for all collaborators before a joint action.
+
+At each step $t$, the observations of the team state $x_t$ and the
+targets $Y_t$ determine the updated forecasts
+$\widehat Y_{\mathcal H_t}$. The planner records the completed subtasks
+in $\Omega_\iota$, initially empty, and removes them from the assignment.
+It records the completion time of each satisfied task instance and
+updates the pending formulas. If none remains, the planner sets $\Pi_\star=\emptyset$ and
+$\eta_\star=\overline T_\varphi$. The robots then wait while the planner
+monitors new releases.
+\end{revision}
 \begin{revision}
 The finite obligation formula is updated whenever new reactive tasks are released:
 \begin{equation}
@@ -768,16 +694,12 @@ Each new obligation is evaluated from its release time; the recorded progress
 of earlier instances is retained when $P_\varphi$ is updated.
 \end{revision}
 
-Replanning is triggered in either of two situations. \rev{The first is the
-release of a new reactive task, namely $\bar E_t\neq\emptyset$.} The second is a significant
-degradation in the quality of the current plan, namely
-$\eta_t^{\star} > (1+\gamma)\eta_{\star}$, where
-$\gamma \in (0,1)$ is the replanning threshold. The quantity
-$\eta_t^{\star}$ is obtained from $\operatorname{Eval}(\cdot)$ using the
-latest state and target information. \begin{revision}
-When a task is completed, the planner revises the plan for the remaining tasks. The number of
-released task instances stays the same. The comparison baseline is refreshed by the same
-evaluator:
+\begin{revision}
+For pending tasks, the planner updates the R-poset for $\varphi(t)$. If a new task is
+released and a plan is needed, Algorithm~\ref{ch06:alg:cp-mcts} computes
+a new assignment for the updated task and sets $\eta_\star$ to its
+risk value. Otherwise, a completed subtask triggers the following
+update of the comparison value:
 \begin{equation}
 \label{ch06:eq:update_eta}
 \eta_+^\star\triangleq
@@ -789,16 +711,18 @@ completion and the evaluation is based on $\mathbb Q_t$.
 The completed formula instances contribute their observed completion times; the pending
 instances contribute their scenario completion times, with the same denominator $L$ for
 the released instances as in \eqref{ch06:eq:avg-makespan}.
-The subtask record $\Omega_\iota$ tracks the execution progress.
-
+The updated baseline is $\eta_\star\leftarrow\eta_+^\star$.
+Between completions and plan changes, the baseline $\eta_\star$ stays
+fixed. The planner evaluates the current assignment under the latest
+forecasts to obtain $\eta_t^\star$. If
+$\eta_t^\star>(1+\gamma)\eta_\star$ for the prescribed threshold
+$\gamma\in(0,1)$, the planner calls Algorithm~\ref{ch06:alg:cp-mcts} again.
+For this performance check, the candidate $\widehat\Pi_t$ replaces the
+current plan only if $\widehat\eta_t<\eta_t^\star$, in which case
+$\eta_\star$ becomes $\widehat\eta_t$. If a planning call fails, the
+robots retain a continuation that still satisfies the updated constraints
+or report failure if none is available.
 \end{revision}
-Whenever replanning is activated, CP-MCTS produces a candidate plan
-$\widehat{\Pi}_t$ with associated metric $\widehat{\eta}_t$. The new
-plan is adopted only if it improves upon the current one, that is, if
-$\widehat{\eta}_t < \eta_t^{\star}$. \rev{Otherwise, the remaining part of the current plan is retained. The evaluation value is
-recomputed in the same objective units after the
-completion of an instance or an update to the predictions.} This procedure
-is repeated until the mission terminates.
 
 \subsubsection{Complexity and generalization}
 

@@ -49,9 +49,8 @@ model and is compatible with the executed history.}
 
 \subsubsection{Initial synthesis}
 
-At time $t = 0$, each robot~$i \in \mathcal{N}$ synthesizes its own initial
-plan by the framework of Section~\ref{ch03:sec:soft-hard}, using
-$\mathcal{T}_i^0$ and~$\varphi_i$. Let
+\rev{At $t=0$, each robot $i\in\mathcal N$ plans for $\varphi_i$ on
+$\mathcal T_i^0$ by minimizing \eqref{ch03:eq:prod-cost3}.} Let
 $\tilde{\mathcal{A}}_{\varphi_i}$ denote the relaxed intersection automaton
 associated with~$\varphi_i$, and let
 $\tilde{\mathcal{A}}_{r,i}^t$ denote the corresponding safety-ensured relaxed
@@ -249,19 +248,16 @@ $R_{i,\textup{past}} = [\,]$, $\tau_{i,\textup{past}} = [\,]$; $\Upsilon_i^0 = 0
 }
 \end{algorithm}
 
+\rev{The following result concerns uninterrupted execution. After each
+update, a safe accepting continuation must exist for the executed history,
+and the required search or revision must finish successfully before the
+affected transition starts.}
 \begin{theorem}\label{ch03:theo:improvement}
-\rev{The execution of Algorithm~\ref{ch03:alg:scheme} is assumed to be uninterrupted.}
-\rev{Every model update is assumed to admit a safe accepting continuation
-that is compatible with the executed history, and each required search
-or revision is assumed to succeed before the affected symbolic
-transition is executed.}
-\rev{For each robot $i \in \mathcal{N}$ and each time $t \geq 0$, the plan $\tau_i^t$ that is
-produced by Algorithm~\ref{ch03:alg:scheme} is valid and safe for the current
-transition system $\mathcal{T}_i^t$ and the local hard
-specification $\varphi_i^{\textup{hard}}$.} Moreover, for any $t' \geq 0$,
-there exists some $t \in [t',\, t' + T_i^{\textup{call}}]$ such that
-$\tau_i^t$ is induced by a safe accepting run of
-$\tilde{\mathcal{A}}_{r,i}^t$.
+\rev{For each robot $i$, Algorithm~\ref{ch03:alg:scheme} maintains a
+valid plan $\tau_i^t$ on $\mathcal T_i^t$ that satisfies
+$\varphi_i^{\textup{hard}}$. Every interval of length $T_i^{\textup{call}}$
+contains a time $t$ at which a safe accepting run of
+$\tilde{\mathcal A}_{r,i}^t$ induces $\tau_i^t$.}
 \end{theorem}
 
 \begin{proof}

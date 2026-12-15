@@ -34,7 +34,7 @@ the workspace or
 specification changes \citep{van2008handbook}.}
 
 (I) \emph{Mobility abstraction}.
-\rev{The weighted transition system for robot mobility is}
+\rev{The weighted transition system for robot mobility is given by:}
 {\color{blue}
 \begin{equation}
 \label{ch03:eq:M}
@@ -91,8 +91,9 @@ activate the corresponding action proposition. Workspace properties are treated
 as external inputs and are not modified by $\operatorname{Eff}$.
 
 \begin{definition}
-For $\Psi_p$, $\Psi_s$, $\Psi_b$, $\Sigma_{\mathcal{B}}$, $\operatorname{Cond}$ in
-\eqref{ch03:eq:cond}, and $\operatorname{Eff}$ in \eqref{ch03:eq:eff}, the action map is
+\rev{For $\Psi_p$, $\Psi_s$, $\Psi_b$, and $\Sigma_{\mathcal B}$, the
+action map with $\operatorname{Cond}$ in \eqref{ch03:eq:cond} and
+$\operatorname{Eff}$ in \eqref{ch03:eq:eff} is given by:}
 \begin{equation}
 \label{ch03:eq:B}
 \mathcal{B} \triangleq
@@ -440,7 +441,7 @@ motion-and-action plan off-line. This plan is the starting point for the online
 coordination mechanism. \rev{The automaton
 $\mathcal{A}_{\varphi_i} \triangleq
 (Q_i, 2^{\Psi_{\mathcal{R}}^i}, \delta_i, Q_{i,0}, \mathcal{F}_i)$
-is the NBA for $\varphi_i$ from Section~\ref{ch02:subsec:NBA}.
+is the NBA in \eqref{ch02:eq:NBA} for $\varphi_i$.
 Its accepting states are absorbing and the finite acceptance condition recognizes
 exactly the good prefixes of $\varphi_i$.}
 \begin{revision}
@@ -490,7 +491,7 @@ be such a finite path, where
 $q_{p,0}^i \in Q_{p,i,0}$,
 $q_{p,P}^i \in \mathcal{F}_{p,i}$, and
 $(q_{p,\ell}^i,q_{p,\ell+1}^i) \in \delta_{p,i}$ for all
-$\ell=0,1,\cdots,P-1$. Its cost is defined by
+$\ell=0,1,\cdots,P-1$. \rev{Its cost is defined by:}
 \begin{equation}
 \label{ch03:eq:init-cost}
 \operatorname{Cost}(R_p^i,\mathcal{A}_{p,i}) \triangleq
@@ -547,7 +548,7 @@ T_{\mathcal{R}}^i\!\left(
 \le H_i$.
 The pair $\langle \pi_v,\sigma_m \rangle$ denotes the first future state in the segment
 for which $\sigma_m \in \Sigma_c^i$ and $\operatorname{Depd}_i(\sigma_m)\ne\emptyset$.
-If such a state exists, robot $i$ broadcasts the following request to its neighbors.
+If such a state exists, robot $i$ broadcasts the following request to its neighbors:
 \end{revision}
 \begin{equation}
 \label{ch03:request}
@@ -899,6 +900,7 @@ holds at $f_m$.
 If a confirmed helper fails, the requester cancels the affected schedule and
 requests a replacement. A replacement is eligible only if its feasible reply is still
 current and its reservation for this role can be maintained through the confirmation.
+The replacement is selected as follows:
 \begin{equation}
 \label{ch03:eq:reassign}
 \widehat{h}\triangleq\arg\min_{j\in\mathcal{N}_i,\ b_d^j=1}t_d^j,
@@ -998,16 +1000,14 @@ helpers must remain available until the confirmation is completed.
 \end{revision}
 
 \begin{revision}
+Each robot starts with a finite accepting plan. Pending requests are
+retried after finite delays until feasible replies arrive. Confirmations,
+autonomous actions, and confirmed collaborations finish in finite time.
 \begin{theorem}
 \label{ch03:all}
-Under Assumption~\ref{ch03:assump:loose}, each robot is assumed to start
-with a finite accepting plan and to make only finitely many revisions
-while its task is pending, each of which preserves a finite accepting
-continuation. The pending requests are assumed to be retried after
-finite delays until feasible replies are obtained. Each confirmation
-is assumed to succeed in finite time, and each autonomous step or
-confirmed collaboration is assumed to finish in finite time.
-Under these conditions, all local tasks $\varphi_i$ are fulfilled in finite time.
+Under Assumption~\ref{ch03:assump:loose}, all local tasks $\varphi_i$
+finish in finite time if each robot makes only finitely many revisions
+and each revision preserves a finite accepting continuation.
 \end{theorem}
 
 \begin{proof}

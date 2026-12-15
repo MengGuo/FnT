@@ -577,13 +577,14 @@ unproductive ones early in the search.
 
 
 \begin{revision}
+Each complete candidate is checked against the temporal constraints
+and the communication requirements in \eqref{ch05:eq:comm-opt}.
 \begin{theorem}
 \label{ch05:thm:cocoplan_opt}
-If Algorithm~\ref{ch05:alg:cocoplan} verifies the temporal constraints and
-the communication event for each complete candidate, the returned plan
-maximizes \eqref{ch05:eq:adaptive_objective} among the verified candidates
-in that cycle. Under the navigation model, all robots can reach their
-assigned positions by the event time and form a connected graph at that time.
+The plan returned by Algorithm~\ref{ch05:alg:cocoplan} maximizes
+\eqref{ch05:eq:adaptive_objective} among the candidates verified in that
+cycle. Under the navigation model, all robots can reach their assigned
+positions by the meeting time and form a connected graph.
 \end{theorem}
 \begin{proof}
 The initial communication event satisfies the constraints in

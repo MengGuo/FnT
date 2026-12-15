@@ -256,17 +256,13 @@ optimization problems, and those that incorporate learning.}
 \section{Concluding Perspective}
 \label{sec:ch07_concluding}
 
-\rev{The open problems above concern different aspects of planning under temporal tasks.}
-Scalability concerns structural decomposition; continual coordination concerns
-change over time; open-world semantics concerns incomplete symbolic models;
-learning concerns data-driven components inside the planning pipeline; and
-deployment evaluation concerns assurance in the executed system. \rev{These distinctions organize the research questions in this chapter.}
-The long-term objective is to extend the discipline of formal temporal-task
-planning without assuming away the conditions that make robotic deployment
-difficult. Future frameworks will likely combine compositional synthesis,
-adaptive abstraction, learned inference, runtime assurance, and human
-supervision. \rev{The success of these methods should be measured by whether the temporal specifications
-can be
-satisfied efficiently and whether the correctness, robustness, and interpretability of
-the methods remain meaningful as the world, the model, and the coordination structure
-evolve during execution.}
+\begin{revision}
+The discussion in Section~\ref{sec:ch07_research_challenges} began
+with the question of which dependencies among robots a planner must
+retain when it divides a large mission among smaller teams.
+The chapter also examined how a team can revise its plans as tasks change
+and how the task model itself can accommodate newly discovered objects
+and actions. The discussion of learning and deployment returned to the
+guarantees of the plan, asking which ones still hold when predictions
+come from data and how to check them during execution.
+\end{revision}

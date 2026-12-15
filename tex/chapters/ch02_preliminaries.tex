@@ -93,7 +93,7 @@ this purely geometric step does not yet encode dynamics or controllers.
 \begin{revision}
 The admissible transitions between the regions require a local navigation controller
 that steers the robot from its source region to its target region.
-The robot model in continuous time is:
+The robot model in continuous time is given by:
 \begin{equation}
 \dot{x}(t) = f\bigl(x(t),u(t)\bigr),
 \label{ch02:eq:dynamic}
@@ -218,7 +218,7 @@ A formal task language must express logical conditions, temporal ordering, and
 recurrent requirements without ambiguity. This chapter uses linear-time
 temporal logic, or LTL, because it captures common motion and surveillance
 tasks and its infinite-word semantics matches the executions of
-$\mathcal{T}_c$ introduced in Section~\ref{ch02:subsec:FTS}.
+$\mathcal{T}_c$ in \eqref{ch02:eq:fts}.
 
 \subsection{Syntax and semantics}
 \label{ch02:subsec:syntax}
@@ -390,7 +390,7 @@ This translation supports the synthesis through graph search.}
 For an LTL formula $\varphi$ over $AP$, an associated Nondeterministic
 B\"uchi automaton is required to accept exactly the infinite words
 satisfying $\varphi$.
-Its tuple is
+Its tuple is given by:
 \begin{equation}
 \mathcal{A}_{\varphi} \triangleq
 \left(Q,\,2^{AP},\,\delta,\,Q_0,\,\mathcal{F}\right),
@@ -489,8 +489,10 @@ single model whose accepting runs encode satisfying robot behaviors.
 
 \begin{definition}
 \label{ch02:def:product}
-For $\mathcal{T}_c$ and $\mathcal{A}_{\varphi}$, the weighted product B\"uchi automaton
-$\mathcal{A}_{p} \triangleq \mathcal{T}_c \otimes \mathcal{A}_{\varphi}$ is
+\rev{For $\mathcal{T}_c$ and $\mathcal{A}_{\varphi}$, the weighted
+product B\"uchi automaton
+$\mathcal{A}_p\triangleq\mathcal{T}_c\otimes\mathcal{A}_{\varphi}$
+is given by:}
 \begin{equation}
 \mathcal{A}_{p}
 \triangleq
@@ -501,7 +503,7 @@ where
 $Q' \triangleq \Pi \times Q$,
 $Q_0' \triangleq \Pi_0 \times Q_0$,
 $\mathcal{F}' \triangleq \Pi \times \mathcal{F}$, and
-$\delta' : Q' \to 2^{Q'}$ satisfies
+$\delta' : Q' \to 2^{Q'}$ satisfies:
 \begin{equation}
 \langle \pi_j,q_n \rangle \in \delta'(\langle \pi_i,q_m \rangle)
 \iff
@@ -1272,16 +1274,14 @@ execution stack; see \citep{guo_tiago_ltl_flexbe} for implementation details.
 \label{ch02:sec:ch02_summary}
 
 \begin{revision}
-This chapter established the nominal planning framework for a single robot.
-The motion of the robot was abstracted as a weighted transition system whose transitions
-are implemented by local controllers,
-and the LTL tasks were handled through automaton construction, product search,
-and hybrid execution. The following chapters extend these constructions to
-relax infeasible tasks, revise plans as workspace information changes, and
-coordinate multiple robots under prescribed local tasks or shared global
-specifications. Further developments incorporate the constraints on communication, the
-uncertainty in motion, and the dynamic tasks or tasks with bounded time windows,
-building on the
-connections established here between task progress, motion feasibility,
-and plan execution.
+This chapter followed a single robot from the specification of an LTL
+task to its execution. The weighted transition system in
+Section~\ref{ch02:sec:system_abstraction_task_specification} describes
+which regions the robot can reach and at what cost. The LTL formulas in
+Section~\ref{ch02:sec:LTL} specify the required sequence of visits and
+the conditions that must hold along the way. In Section~\ref{ch02:sec:solution},
+a search in the product of the motion model and the task automaton yields
+an accepting run that the local controllers implement. The TIAGo simulation
+in Section~\ref{ch02:sec:case_study} illustrated how the supervisor
+coordinates navigation with actions at the designated locations.
 \end{revision}

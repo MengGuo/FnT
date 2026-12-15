@@ -181,8 +181,8 @@ $\Xi(t)$ once fulfilled.
 \label{ch05:subsec:problem}
 
 The behavior of each robot and the operator is represented by a timed sequence
-of navigation and communication events. For robot $i \in \mathcal{N}$, the
-communication-aware local plan is:
+of navigation and communication events. \rev{For robot $i \in \mathcal{N}$, the
+communication-aware local plan is given by:}
 \begin{equation}
 \Gamma_i \triangleq
 \boldsymbol{\tau}_i^0 \mathbf{c}_i^0
@@ -477,16 +477,13 @@ return is scheduled, the corresponding hub-edge embedding remains
 $\varnothing$.
 
 \begin{revision}
+The initial schedule meets the deadlines in \eqref{ch05:eq:latency}.
+The scheduled exchanges succeed, and the navigation times and operator
+location satisfy the bounds on which the schedule relies.
 \begin{theorem}
 \label{ch05:prop:Ts-constraint}
-The initial communication schedule is assumed to provide a path for each
-map update to reach the operator within $T_{\texttt h}$ of its acquisition.
-All scheduled exchanges are assumed to succeed, and the navigation times
-and operator location are assumed to satisfy the predictions on which the
-schedule is based.
-If each revision of the schedule preserves the deadlines for all affected
-map updates, then
-$\delta_{\texttt h}(t)\le T_{\texttt h}$ throughout the execution.
+The latency satisfies $\delta_{\texttt h}(t)\le T_{\texttt h}$ throughout
+execution if each revision preserves the deadlines of the affected map updates.
 \end{theorem}
 \begin{proof}
 The initial schedule meets the deadline for each map update. Each accepted

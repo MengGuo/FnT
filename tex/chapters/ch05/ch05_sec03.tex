@@ -235,15 +235,11 @@ transition for a given candidate family, as stated below.
 
 \begin{lemma}
 \label{ch05:thm:topologymatch-exec-short}
-For any request \(\xi\), suppose that there exists at least one
-candidate \(\mathcal{G}_{\xi}\in\widehat{\mathcal{G}}_{\xi}\) for
-which \eqref{ch05:eq:topologymatch_trs} returns a feasible detachment
-schedule for the corresponding robot set \(\mathcal{N}_{\xi}\). Then
-Algorithm~\ref{ch05:alg:topologymatch} terminates in finite time and returns
-\((\mathcal{G}_{\texttt{w}'},\mathcal{G}_{\xi},
-\widehat{\pi}_{\xi},\Pi_{\xi})\) with an executable detachment transition, minimizing
-\eqref{ch05:eq:match_objective} over all candidates in
-\(\widehat{\mathcal{G}}_{\xi}\).
+\rev{If the finite family \(\widehat{\mathcal G}_{\xi}\) admits a
+feasible detachment schedule in \eqref{ch05:eq:topologymatch_trs},
+Algorithm~\ref{ch05:alg:topologymatch} terminates in finite time and
+returns a feasible solution of \eqref{ch05:eq:single_topologymatch}
+minimizing \eqref{ch05:eq:match_objective} over the feasible candidates.}
 \end{lemma}
 \begin{proof}
 The proof follows directly from the finite candidate search in
@@ -569,28 +565,19 @@ bound.} Once a request is
 completed, the corresponding subtopology is removed and the involved
 robots rejoin the wheel backbone, thereby restoring the fleet
 structure for continued exploration and later requests.
+
+\rev{For the following result, the sequence of requests is finite.
+Each admitted request can be executed through an embedding update or
+a feasible schedule for leaving and rejoining the wheel under
+\eqref{ch05:eq:topologymatch_trs}. Each motion, exchange, and service
+takes finite time.}
 \begin{theorem}
 \label{ch05:thm:moroco-complete-short}
-Consider any finite-time arrival sequence of request bundles.
-Suppose that every topology-preserving request admitted on the current
-wheel backbone can be executed through its associated embedding update,
-and that whenever a topology-changing request \(\xi_{(\ell)}\) becomes
-admissible under \eqref{ch05:eq:compat}, there exists at least one
-candidate \(\mathcal{G}_{\xi_{(\ell)}}\in
-\widehat{\mathcal{G}}_{\xi_{(\ell)}}\) such that
-\eqref{ch05:eq:topologymatch_trs} returns a feasible detach-and-rejoin
-schedule for \(\mathcal{N}_{\xi_{(\ell)}}\). Then the following
-properties hold.
-(I) After each request activation or completion, the embedded topology
-\(\mathcal{G}(t)\) remains an executable decomposition of the form
-\eqref{ch05:eq:decomposition}, consisting of a remaining wheel
-backbone and finitely many request subtopologies.
-(II) \rev{Every request admitted under the sequential policy in
-Section~\ref{ch05:subsec:online-requests} is fulfilled in finite time.}
-(III) There exists a finite time \(t_f\) such that
-\(\mathcal{G}(t)=\mathcal{G}_{\texttt{w}}\) for all \(t\ge t_f\),
-that is, all request subtopologies have been removed and the complete
-wheel backbone has been restored.
+\rev{The sequential policy in Section~\ref{ch05:subsec:online-requests}
+(I) preserves the decomposition in \eqref{ch05:eq:decomposition} after
+each activation and completion, (II) fulfills every admitted request in
+finite time, and (III) restores the full wheel at some finite $t_f$,
+with $\mathcal G(t)=\mathcal G_{\texttt w}$ for all $t\geq t_f$.}
 \end{theorem}
 
 \begin{proof}
