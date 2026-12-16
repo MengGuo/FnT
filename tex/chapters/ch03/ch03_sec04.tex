@@ -217,14 +217,14 @@ the finite planning horizon of individual robots.
 \label{sec:ch03_summary}
 
 \begin{revision}
-This chapter examined how robots with individual LTL tasks help one another
-during execution. In Section~\ref{ch03:sec:task_relaxation_adaptation},
-the robots shared observations about the workspace and revised their plans
-as new information became available. Task relaxation allowed each robot to
-retain its hard requirements when it could no longer meet all its preferences.
-For actions that require several robots, the protocol in
-Section~\ref{ch03:sec:dep-local-collab} lets a robot request assistance,
-compare replies, and confirm who will participate and when. The simulation
-in Section~\ref{sec:ch03_case_study} illustrated how these agreements
-affect the plans of the participating robots.
+Under local LTL specifications, each robot plans its own actions,
+while the observations and capabilities of other robots may affect the
+feasibility of its plan. This chapter addressed these dependencies through
+two forms of collaboration. In Section~\ref{ch03:sec:task_relaxation_adaptation},
+the exchange of workspace information enables each robot to revise its plan
+and, when necessary, relax its preferences while preserving its hard
+constraints. The protocol in Section~\ref{ch03:sec:dep-local-collab}
+coordinates the selection of participants and the timing of joint actions.
+The simulation in Section~\ref{sec:ch03_case_study} illustrated how these
+decisions affect the local plans as a joint action approaches.
 \end{revision}

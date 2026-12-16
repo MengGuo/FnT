@@ -1274,14 +1274,14 @@ execution stack; see \citep{guo_tiago_ltl_flexbe} for implementation details.
 \label{ch02:sec:ch02_summary}
 
 \begin{revision}
-This chapter followed a single robot from the specification of an LTL
-task to its execution. The weighted transition system in
-Section~\ref{ch02:sec:system_abstraction_task_specification} describes
-which regions the robot can reach and at what cost. The LTL formulas in
-Section~\ref{ch02:sec:LTL} specify the required sequence of visits and
-the conditions that must hold along the way. In Section~\ref{ch02:sec:solution},
-a search in the product of the motion model and the task automaton yields
-an accepting run that the local controllers implement. The TIAGo simulation
-in Section~\ref{ch02:sec:case_study} illustrated how the supervisor
-coordinates navigation with actions at the designated locations.
+This chapter developed a method for synthesizing and executing a
+minimum-cost plan for a single robot under an LTL specification.
+The weighted transition system and the task formula introduced in
+Sections~\ref{ch02:sec:system_abstraction_task_specification}
+and~\ref{ch02:sec:LTL} describe the feasible motions of the robot and
+the temporal requirements of the task, respectively. The product of the transition
+system and the B\"uchi automaton for the task records both the location
+of the robot and its progress toward task satisfaction. The hybrid controller in Section~\ref{ch02:sec:solution}
+implements the resulting plan through local controllers, as illustrated
+by the TIAGo simulation in Section~\ref{ch02:sec:case_study}.
 \end{revision}

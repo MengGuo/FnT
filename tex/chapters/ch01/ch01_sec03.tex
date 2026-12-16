@@ -165,13 +165,14 @@ execution.}
 \label{sec:ch01:outline:outlook}
 
 \begin{revision}
-The examples in Section~\ref{sec:ch01_background} raised a recurring
-question. How can robots coordinate their actions when they have only
-partial information about the workspace and their tasks change during
-execution? The review in Section~\ref{ch01:sec:related_work} examined
-how task allocation and formal planning address different parts of this
-question. The outline in Section~\ref{sec:ch01:outline} traced the steps
-from planning for a single robot to coordinating a team and identified
-open questions about larger teams, changing tasks, and the guarantees
-that can be retained when robots learn from data~\citep{li2025survey}.
+The applications and the literature reviewed in
+Sections~\ref{sec:ch01_background} and~\ref{ch01:sec:related_work}
+highlight a central difficulty in multi-robot planning. The assignment
+of subtasks to individual robots must preserve the temporal dependencies
+among their actions, even when the robots have incomplete knowledge of
+the workspace. The outline in Section~\ref{sec:ch01:outline} relates this
+problem to the synthesis of plans from local and global specifications.
+Open questions include how to scale the synthesis to larger teams, adapt
+to changing tasks, and establish which guarantees remain valid when
+planning relies on learned models~\citep{li2025survey}.
 \end{revision}

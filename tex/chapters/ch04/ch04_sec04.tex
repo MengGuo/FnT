@@ -398,14 +398,17 @@ Each trial involves about $50$ operator interactions.}
 \label{ch04:sec:summary}
 
 \begin{revision}
-This chapter traced how a global LTL task translates into assignments
-for individual robots. The partial orders in
-Section~\ref{ch04:sec:po_decomp_assignment} describe which subtasks must
-precede others and which can proceed in parallel. For larger fleets, the
-planner in Section~\ref{ch04:subsec:task} first assigns missions to teams
-and then coordinates the robots within each team. The replanning method in
-Section~\ref{ch04:sec:online_continual_tasks} incorporates new missions
-and operator requests while work is in progress. The simulation and the
-hardware trials in Section~\ref{sec:ch04_case_study} illustrated how teams
-form and carry out their assignments.
+The coordination methods in this chapter derive individual robot
+assignments from a global temporal specification. The partial orders in
+Section~\ref{ch04:sec:po_decomp_assignment} retain the precedence constraints
+among subtasks while leaving the planner free to explore alternative
+assignments and execution orders. For large heterogeneous fleets, the
+hierarchical method in Section~\ref{ch04:subsec:task} separates the
+assignment of missions to teams from the coordination of robots within
+each team. As new missions and operator requests arrive, the planner
+reconsiders the outstanding assignments over a receding horizon
+(Section~\ref{ch04:sec:online_continual_tasks}). The case studies in
+Section~\ref{sec:ch04_case_study} examined continual mission planning in
+simulation and team coordination in an industrial emergency response
+experiment.
 \end{revision}

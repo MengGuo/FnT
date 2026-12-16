@@ -17,7 +17,7 @@ during the optimal transport updates and checks the final team trajectory.
 \end{revision}
 
 %==============================
-\subsection{\rev{Problem statement}}
+\subsection{\rev{Problem formulation}}
 \label{ch06:subsec:problem_formulation}
 
 %==============================
@@ -274,7 +274,6 @@ a_j(\lambda)\triangleq
 \end{equation}
 where $\mathcal L_\phi$ is the set of signed literals in the expansion.
 Only the tests indexed by $j$ affect the transition at that sample.
-
 A minimum reaches the threshold if every argument does, and a maximum
 reaches it if at least one argument does. The corresponding Boolean
 conditions are conjunction and disjunction. For example, the condition
@@ -305,7 +304,6 @@ unchanged for the remaining samples. The accepting state is $(T+1,\top)$.
 The grid covers the full horizon of $\phi$, so no test remains undecided
 after the last sample. The finite alphabet $2^{\mathcal L_\phi}$ and
 the fixed number of samples give finitely many reachable states.
-
 After $j$ transitions, the remaining condition is $B_{\phi,0}$ with
 exactly the first $j$ letters substituted. This holds initially, and the
 transition at $j$ substitutes precisely the next letter. Together with
@@ -326,7 +324,6 @@ at the samples specified by the formula. Acceptance in
 a binary search over the sorted margins finds the largest accepted value
 exactly. For example, the robustness of $\mathsf F_{[0,2\Delta t]}\mu$
 for the margins $-0.4$, $0.2$, and $0.1$ is $0.2$.
-
 The transport step evaluates the $M$ perturbations of a waypoint in
 parallel. Only the margins that depend on the perturbed state need to
 be recomputed. Each candidate has its own sorted margins and threshold
@@ -340,10 +337,6 @@ holds at equality.
 %==============================
 \subsection{Sequential local optimal transport}
 \label{ch06:sec:local}
-
-\rev{The planner optimizes one robot trajectory at a time. The previously
-planned trajectories constrain each subsequent robot, so the planning
-order affects the feasible paths and their costs.}
 
 %==============================
 \subsubsection{Design of planning sequence}

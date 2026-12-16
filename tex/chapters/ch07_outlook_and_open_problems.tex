@@ -257,12 +257,14 @@ optimization problems, and those that incorporate learning.}
 \label{sec:ch07_concluding}
 
 \begin{revision}
-The discussion in Section~\ref{sec:ch07_research_challenges} began
-with the question of which dependencies among robots a planner must
-retain when it divides a large mission among smaller teams.
-The chapter also examined how a team can revise its plans as tasks change
-and how the task model itself can accommodate newly discovered objects
-and actions. The discussion of learning and deployment returned to the
-guarantees of the plan, asking which ones still hold when predictions
-come from data and how to check them during execution.
+A common question across the research problems in
+Section~\ref{sec:ch07_research_challenges} is which guarantees of a
+temporal plan remain valid as the team, the task, or the model changes.
+For large teams, the answer depends in part on which dependencies are
+preserved when a mission is decomposed. During continual operation,
+new requests may require a revision of the plan, whereas newly
+discovered objects or actions may also require a revision of the task
+model. The discussion of learning and deployment examined how errors
+in learned models affect task satisfaction and how the assumptions
+behind a plan can be checked during execution.
 \end{revision}

@@ -314,15 +314,17 @@ disjunctive target set confirms satisfaction.
 \label{sec:ch06_summary}
 
 \begin{revision}
-This chapter examined how uncertainty and timing requirements affect
-the plans that robots can execute. For a robot with uncertain motion,
-the outbound policy in Section~\ref{ch06:sec:ch06_safe_plan} accounts for
-the probability of returning safely from each reachable state. For a team
-tracking moving targets, the planner in Section~\ref{ch06:sec:ch06_uncertain}
-revises assignments as forecasts change and new requests arrive.
-In Section~\ref{ch06:sec:ch06_stl}, a finite automaton evaluates the
-robustness of candidate trajectories during the optimal transport updates.
-The simulations in Section~\ref{ch06:sec:case} illustrated when the team
-reassigns tasks and how the robots coordinate their visits while maintaining
-the required communication links.
+This chapter examined how uncertainty in motion and target forecasts
+affects the choice of policies and task assignments. For stochastic
+motion, the synthesis in Section~\ref{ch06:sec:ch06_safe_plan} couples
+the outbound and return policies through a lower bound on the probability
+of safe return from every reachable state. For moving targets, the
+planner in Section~\ref{ch06:sec:ch06_uncertain} assesses when revised
+forecasts warrant a new assignment. A separate formulation in
+Section~\ref{ch06:sec:ch06_stl} addresses the timing of collective motion
+under bounded-time LTL specifications. A finite automaton evaluates the
+robustness of the sampled trajectories during the optimal transport
+updates. The simulations in Section~\ref{ch06:sec:case} illustrated
+online reassignment and coordinated navigation under time and
+connectivity constraints.
 \end{revision}
