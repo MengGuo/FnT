@@ -1,27 +1,41 @@
 \chapter*{Abstract}
 \addcontentsline{toc}{chapter}{Abstract}
 
-A temporal specification can require a robot to visit several regions in
-order, avoid unsafe states, or perform an action with another robot.
-The feasibility of a team mission then depends on the motion of each robot
-and on when the robots can exchange information or act together.
+A robot assigned to a task may depend on observations made by another
+robot or require its assistance at a particular stage of execution.
+A mission specified for the team as a whole may admit
+several assignments, each requiring different robots to coordinate
+their actions. This monograph studies how temporal dependencies among
+tasks determine which robots must coordinate, when they must do so,
+and what information they need to exchange.
 
-This monograph studies hybrid coordination for such missions. For a single
-robot, a weighted transition system represents the feasible motions and
-their costs. A search in the product of this system and a task automaton
-yields a symbolic plan when the task is feasible. Local controllers
-execute the transitions in the plan.
-\rev{For a team, the planning problem depends on how the tasks are specified.
-Robots with individual tasks exchange observations and request assistance
-during execution. For a global specification, the planner decomposes the
-mission into subtasks and assigns them to robots subject to the temporal
-dependencies among the subtasks.}
+After reviewing approaches to multi-robot coordination, the monograph
+introduces hybrid planning and control for a single robot. It describes
+how to synthesize a plan from a linear temporal logic specification
+by searching the product of a finite motion model and a task automaton,
+and how to execute the plan using local controllers.
+\rev{It then considers two task formulations: coordination with prescribed
+local temporal tasks and synthesis from a global team specification.}
+Under local specifications, robots revise their plans as they exchange
+observations and select partners for joint actions during execution.
+Under a global specification, partial orders capture the dependencies
+among subtasks and guide their assignment to robots. For large fleets,
+a hierarchical planner assigns missions to teams and coordinates the
+robots within each team.
 
-When communication is intermittent, the robots plan meetings to exchange
-information and relay map updates to an operator. New requests can change
-the composition of the teams and the routes they follow.
-\rev{When motion outcomes are uncertain, the planner imposes a lower bound on
-the probability of safe return from every reachable state. Updated
-forecasts of moving targets guide task reassignment. For tasks with bounded
-time windows, an optimal transport method generates candidate trajectories.
-A finite automaton evaluates their robustness at the prescribed sampling times.}
+The treatment extends to missions in which robots have only partial
+knowledge of the workspace and communicate intermittently. The robots
+plan meetings and collaborative actions jointly and adapt their
+communication topology as new requests arrive.
+\rev{When motion outcomes are uncertain, the planner imposes a lower
+bound on the probability of safe return from each reachable state.
+When targets move, updated forecasts guide task reassignment.}
+For tasks with bounded time windows, an optimal transport method
+generates candidate trajectories. A finite automaton evaluates their
+robustness at the prescribed sampling times.
+
+Case studies include an 80-robot simulation and an emergency response
+experiment with eight robots in a mock industrial plant. The concluding
+chapter examines open problems in scalability and task satisfaction
+under continual plan revisions. The monograph is intended for graduate
+students and researchers in robotics, control, and formal methods.
