@@ -1,41 +1,44 @@
 \chapter*{Abstract}
 \addcontentsline{toc}{chapter}{Abstract}
 
-A robot assigned to a task may depend on observations made by another
-robot or require its assistance at a particular stage of execution.
-A mission specified for the team as a whole may admit
-several assignments, each requiring different robots to coordinate
-their actions. This monograph studies how temporal dependencies among
-tasks determine which robots must coordinate, when they must do so,
-and what information they need to exchange.
+Advances in autonomous navigation and manipulation have extended the
+range of missions that heterogeneous robot teams can undertake in
+logistics, infrastructure inspection, and emergency response. Shared
+resources and synchronization requirements couple task allocation
+with the motion of individual robots. Even when few robots need to
+coordinate at any given time, the size of the joint state space grows
+as the product of the sizes of the local state spaces. A central
+problem is to exploit the temporal dependencies among subtasks to
+reduce the complexity of synthesis while preserving satisfaction of
+the mission specification.
 
-After reviewing approaches to multi-robot coordination, the monograph
-introduces hybrid planning and control for a single robot. It describes
-how to synthesize a plan from a linear temporal logic specification
-by searching the product of a finite motion model and a task automaton,
-and how to execute the plan using local controllers.
+This monograph reviews methods for multi-robot coordination under
+temporal logic specifications. It first presents a hybrid approach to
+single-robot planning and control in which local controllers execute
+a symbolic plan synthesized on the product of a weighted transition
+system and a B\"uchi automaton representing a linear temporal logic task.
 \rev{It then considers two task formulations: coordination with prescribed
 local temporal tasks and synthesis from a global team specification.}
-Under local specifications, robots revise their plans as they exchange
-observations and select partners for joint actions during execution.
-Under a global specification, partial orders capture the dependencies
-among subtasks and guide their assignment to robots. For large fleets,
-a hierarchical planner assigns missions to teams and coordinates the
-robots within each team.
+In the former, robots exchange observations to revise their local plans
+and negotiate participation in collaborative actions. In the latter,
+partial orders encode precedence constraints among subtasks and guide
+their assignment and scheduling. A hierarchical decomposition extends
+the approach to large heterogeneous fleets.
 
-The treatment extends to missions in which robots have only partial
-knowledge of the workspace and communicate intermittently. The robots
-plan meetings and collaborative actions jointly and adapt their
-communication topology as new requests arrive.
-\rev{When motion outcomes are uncertain, the planner imposes a lower
-bound on the probability of safe return from each reachable state.
-When targets move, updated forecasts guide task reassignment.}
-For tasks with bounded time windows, an optimal transport method
-generates candidate trajectories. A finite automaton evaluates their
-robustness at the prescribed sampling times.
+Under partial knowledge and intermittent communication, the joint
+scheduling of information exchanges and collaborative actions allows
+the team to adapt its assignments as new tasks are discovered.
+\rev{For stochastic motion, policy synthesis accounts for the probability
+of task satisfaction and imposes a lower bound on the probability of
+safe return from each reachable state.} For moving targets, probabilistic
+bounds on subtask completion times derived from conformal prediction
+regions guide online reassignment. Trajectory synthesis under
+bounded-time temporal logic
+specifications combines optimal transport with automata-based evaluation
+of robustness at the sampling instants.
 
 Case studies include an 80-robot simulation and an emergency response
-experiment with eight robots in a mock industrial plant. The concluding
-chapter examines open problems in scalability and task satisfaction
-under continual plan revisions. The monograph is intended for graduate
-students and researchers in robotics, control, and formal methods.
+experiment with eight robots. The monograph concludes with open problems
+in distributed synthesis and task satisfaction under continual plan
+revision. It is intended for graduate students and researchers in
+robotics, control, and formal methods.
