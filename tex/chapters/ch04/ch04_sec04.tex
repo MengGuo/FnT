@@ -2,30 +2,21 @@
 \section{Case Study}
 \label{sec:ch04_case_study}
 
-\rev{This section illustrates synthesis and coordination under global tasks
-through two representative studies.} The first is a large-scale
-continual mission with heterogeneous robots, intended to show how
-hierarchical decomposition, abstract team assignment, team formation,
-and local coordination interact under persistent online demand. The
-second is a hardware validation in an industrial emergency-response
-scenario, used to verify that the same framework remains implementable
-under real sensing, communication, and execution constraints.
+\rev{The simulation examines how a heterogeneous fleet responds to
+successive releases of new missions.} The hardware trials examine how
+teams reorganize during an industrial emergency.
 
 %==============================
 \subsection{Large-scale continual mission with heterogeneous robots}
 \label{ch04:subsec:case_large_scale}
 
-This simulation study focuses on the hierarchical coordination framework
-of Section~\ref{ch04:subsec:task}. In particular, it illustrates the
-mission model in \eqref{ch04:eq:mission_formula},
-the simultaneous decomposition and assignment method of
-Section~\ref{ch04:subsubsec:simultaneous_assignment}, the
-capacity-based team-formation procedure of
-Section~\ref{ch04:subsubsec:team_formation}, and the local
-coordination strategies of Section~\ref{ch04:subsec:local_coordination}.
-The mission contains a sustained stream of heterogeneous demands, so
-newly released tasks must be absorbed while previously assigned tasks
-are still under execution.
+The simulation follows the hierarchical procedure in
+Section~\ref{ch04:subsec:task}. For missions of the form in
+\eqref{ch04:eq:mission_formula}, the planner combines decomposition and assignment
+(Section~\ref{ch04:subsubsec:simultaneous_assignment}).
+It selects robots according to the required capabilities
+(Section~\ref{ch04:subsubsec:team_formation}), and each team coordinates
+its actions locally (Section~\ref{ch04:subsec:local_coordination}).
 
 %==============================
 \subsubsection{Workspace and system description}
@@ -89,8 +80,7 @@ task classes, whereas the collaborative task model specifies the
 capability, cardinality, and spatial requirements that must be
 satisfied by the assigned team.
 
-To emulate a persistent mission, the tasks are not released
-simultaneously. Instead, six release waves occur at
+The tasks arrive in six waves at
 $0.0\,\mathrm{s}$, $30.0\,\mathrm{s}$, $55.0\,\mathrm{s}$,
 $80.0\,\mathrm{s}$, $105.0\,\mathrm{s}$, and
 $130.0\,\mathrm{s}$. Around each release instant, the active mission
@@ -130,21 +120,15 @@ inter-task couplings and the induced resource-flow structure.
 %------------------------------
 
 
-
 %==============================
 \subsubsection{Performance and replanning efficiency}
 \label{ch04:subsubsec:case_large_scale_performance}
 
-The simulation completes all $30$ collaborative tasks successfully,
-yielding a task success rate of $100\%$.
+In simulation, the team completes all $30$ collaborative tasks.
 \rev{The mission ends at $154.4\,\mathrm{s}$. For each wave, the elapsed time is
 measured from the release of the tasks to the completion of the last task in that
-wave.} Measured at the workload level, the effective
-throughput is approximately $0.194$ collaborative tasks per second.
-Measured at the subtask level, the execution rate is approximately
-$2.91$ subtasks per second. These figures indicate that the proposed
-hierarchical scheme remains operational even when fleet size, task
-heterogeneity, and online release are all substantial.
+wave.} The team completes approximately $0.194$ collaborative tasks
+per second, equivalent to $2.91$ subtasks per second.
 \rev{The six waves take $24.7$, $24.2$, $22.6$, $18.9$, $33.1$, and
 $24.4\,\mathrm{s}$, respectively, with a mean of $24.65\,\mathrm{s}$ per wave. The
 wave released at $105.0\,\mathrm{s}$ takes the longest to complete,
@@ -157,24 +141,17 @@ $0.749\,\mathrm{s}$, $0.053\,\mathrm{s}$, $0.159\,\mathrm{s}$,
 $0.204\,\mathrm{s}$, and $0.273\,\mathrm{s}$. Hence the total
 replanning time is $3.555\,\mathrm{s}$, the average replanning time is
 $0.444\,\mathrm{s}$, and the maximum single replanning time is
-$0.752\,\mathrm{s}$. Relative to the overall makespan, the cumulative
-replanning overhead is only about $2.30\%$. When normalized by workload
-size, the average replanning cost is $0.12\,\mathrm{s}$ per
-collaborative task, or about $0.008\,\mathrm{s}$ per subtask. These
-values show that the online adaptation layer does not dominate the total
-execution time, which is consistent with the complexity control built
-into the decomposition-and-assignment procedure of
-Section~\ref{ch04:subsubsec:simultaneous_assignment}.
-Moreover, Figure~\ref{ch04:fig:case_large_scale_gantt} shows the task Gantt chart.
-The four colors represent release, navigation, synchronization, and
-execution, respectively. The red polyline reports the number of active
-subteams over time. Its peak value is approximately $6$, which indicates
-that the planner activates only a limited number of concurrent execution
-units even though the fleet itself is much larger. This behavior is
-consistent with the capacity-aware team-formation policy of
-Section~\ref{ch04:subsubsec:team_formation}: many candidate teams
-may be generated, but only a bounded subset is activated in parallel at
-a given time.
+$0.752\,\mathrm{s}$. Replanning accounts for about
+$2.30\%$ of the makespan. For the assignments in
+Section~\ref{ch04:subsubsec:simultaneous_assignment}, the average
+replanning time is $0.12\,\mathrm{s}$ per collaborative task, or about
+$0.008\,\mathrm{s}$ per subtask.
+The Gantt chart in Figure~\ref{ch04:fig:case_large_scale_gantt}
+distinguishes release, navigation, synchronization, and execution by
+color. The red line gives the number of subteams active at each instant.
+Of the teams considered by the procedure in
+Section~\ref{ch04:subsubsec:team_formation}, approximately $6$ were
+active simultaneously at the peak.
 
 \begin{figure}[t!]
 \centering
@@ -193,23 +170,12 @@ active subteams over time, whose peak value is approximately $6$.
 \subsubsection{Execution structure and resource reorganization}
 \label{ch04:subsubsec:case_large_scale_structure}
 
-The aggregate system states provide additional evidence of stable
-execution. The average occupancy levels of the principal execution
-states are $8.64$ for travelling, $3.98$ for ready, and $25.33$ for
-working. In addition, all $80$ robots remain available throughout the
-simulation. Thus, no large-scale resource loss or unrecoverable team
-collapse occurs during the mission. The dominant time consumption lies
-in motion and coordinated execution rather than in replanning, which is
-again consistent with the design goal of separating expensive
-mission-level reasoning from local execution updates.
-Figure~\ref{ch04:fig:case_large_scale_states} reports the stacked state
-statistics. Each major workload injection produces a characteristic
-cycle: newly arrived tasks first appear as unassigned workload, then
-migrate into the assigned set after replanning, and finally decrease as
-the corresponding teams complete execution. \rev{This recurring cycle of task arrivals, replanning, assignment, and execution shows that
-the system
-prevents a persistent backlog, even when some task waves overlap temporally with later
-releases.}
+All $80$ robots remained available throughout the simulation. On average,
+$8.64$ robots were travelling, $3.98$ were ready, and $25.33$ were working.
+In Figure~\ref{ch04:fig:case_large_scale_states}, the number of unassigned
+tasks rises at each release and falls as the planner assigns them to teams.
+\rev{Some releases occurred before the teams had completed the preceding
+tasks, but the backlog cleared during the simulation.}
 \rev{The increase in the number of assigned and unassigned tasks near
 $105.0\,\mathrm{s}$ coincides with the release of the wave that takes the longest to
 complete.} The red dashed lines in the figure
@@ -236,11 +202,9 @@ individual robots, the middle layers represent intermediate subteams
 formed during planning and regrouping, and the right side represents the
 high-level execution units that carry the mission through its later
 stages. The varying edge widths indicate different amounts of member
-flow and capability transfer. \rev{This figure illustrates how the hierarchical coordination of
-Section~\ref{ch04:subsec:task} creates, inherits, merges, or reconfigures subteams as
-the mission evolves.} Compared with a flat individual-level scheduler, such a
-layered structure is substantially better suited to large fleets under
-mixed static-known, static-unknown, and dynamic-known workloads.
+flow and capability transfer. \rev{Under the assignment procedure in
+Section~\ref{ch04:subsec:task}, some subteams retain their members
+across missions while others merge or exchange robots.}
 
 \begin{figure}[t!]
 \centering
@@ -254,7 +218,6 @@ reorganization.
 }
 \label{ch04:fig:case_large_scale_sankey}
 \end{figure}
-
 
 
 %==============================%==============================
@@ -373,20 +336,12 @@ updates and cross-group coordination, whereas the edge layer is triggered
 $44$ times for local task processing. The average edge-side assignment
 time is $0.5\,\mathrm{s}$, the average subtask execution time is
 $20\,\mathrm{s}$, and the average task completion time is
-$82.5\,\mathrm{s}$. These values are consistent with the intended
-separation of time scales: cloud-level reasoning handles relatively
-infrequent mission updates and cross-group resource sharing, edge-level
-reasoning performs repeated local interpretation and scheduling, and the
-robot layer executes physical subtasks in real time. Two representative
-episodes highlight the role of hierarchical reorganization. In the first,
-an injured person is detected during fire suppression; the event is
-interpreted as a higher-priority rescue mission, escalated, and reassigned
-to a more suitable group. In the second, a legged robot is dispatched to
-fix a damaged storage tank through a dedicated platform-level action
-primitive. \rev{These episodes verify the results of the offline synthesis and online updating of the
-formal task
-hierarchy when new task instances, new resources, or execution requirements that depend
-on the platform appear.} Across
+$82.5\,\mathrm{s}$. The cloud coordinates resource sharing across groups,
+and the edge layer schedules local tasks. In one episode, the detection of
+an injured person during fire suppression triggered a rescue mission with
+higher priority. The planner reassigned the rescue to a group equipped
+for it. In another episode, the planner dispatched a legged robot to repair a damaged storage tank.
+\rev{The repair required an action specific to that platform.} Across
 $10$ hardware trials, the framework achieves a task success rate of
 $100\%$. \rev{Planning takes an average of $21.6\,\mathrm{s}$ from start to finish.
 Each trial involves about $50$ operator interactions.}
@@ -398,9 +353,9 @@ Each trial involves about $50$ operator interactions.}
 \label{ch04:sec:summary}
 
 \begin{revision}
-The coordination methods in this chapter derive individual robot
-assignments from a global temporal specification. The partial orders in
-Section~\ref{ch04:sec:po_decomp_assignment} retain the precedence constraints
+For a global temporal specification, several assignments may satisfy
+the same precedence constraints. The partial orders in
+Section~\ref{ch04:sec:po_decomp_assignment} preserve these constraints
 among subtasks while leaving the planner free to explore alternative
 assignments and execution orders. For large heterogeneous fleets, the
 hierarchical method in Section~\ref{ch04:subsec:task} separates the
@@ -408,7 +363,7 @@ assignment of missions to teams from the coordination of robots within
 each team. As new missions and operator requests arrive, the planner
 reconsiders the outstanding assignments over a receding horizon
 (Section~\ref{ch04:sec:online_continual_tasks}). The case studies in
-Section~\ref{sec:ch04_case_study} examined continual mission planning in
+Section~\ref{sec:ch04_case_study} cover continual mission planning in
 simulation and team coordination in an industrial emergency response
 experiment.
 \end{revision}

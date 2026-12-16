@@ -6,88 +6,54 @@
 \label{sec:ch01:background:systems}
 
 
-Advances in sensing, embedded computation, communication, and control have
-accelerated the deployment of smart robotic systems in both everyday and
-mission-critical environments. \rev{In many modern applications, robots function as mobile components of larger
-networked systems, exchanging information with other robots, sensing devices, and
-supervisory infrastructure~\citep{atzori2010internet}.} This broader trend has been reinforced by the development of
-connected physical systems, in which perception, decision making, and actuation
-are increasingly coupled through communication and shared data
-streams.
-\rev{Multi-robot systems form an important class of autonomous systems.} \rev{A team of robots can distribute mobility, sensing,
-and manipulation capabilities over a large workspace, while preserving the
-ability to act locally when conditions change~\citep{arai2002advances, parker2008multiple}.}
-\rev{The collective behavior of multi-robot systems depends on how the local decisions
-interact through the shared space, the shared resources, the communication constraints,
-and the task dependencies.} \rev{The question for the team as a whole is how the robots coordinate their motion and
-actions
-coherently and
-reliably~\citep{arai2002advances, parker2008multiple,
+\rev{Robots in a networked system exchange observations and commands with
+other robots, sensors, and supervisory systems~\citep{atzori2010internet}.}
+\rev{In a multi-robot system, this exchange allows a robot to act on
+observations made elsewhere in the workspace.} \rev{The team can distribute
+sensing and manipulation among its members while each robot responds to
+local changes~\citep{arai2002advances, parker2008multiple}.}
+\rev{The decisions of individual robots are coupled whenever they share
+space or resources.} \rev{A robot may also need to coordinate its motion
+with another robot before either can complete an assigned
+action~\citep{arai2002advances, parker2008multiple,
 torreno2017cooperative}.}
 
-
-The need for coordinated autonomy is evident in several representative
-application domains. In service settings, mobile robots are increasingly used
-for delivery, inspection, cleaning, assistance, and other user-facing functions
-in dynamic environments shared with humans and infrastructure~\citep{lee2021service}.
+For example, service robots deliver goods, inspect facilities, and clean
+areas shared with people~\citep{lee2021service}.
 These systems
 must operate persistently, respond to changing requests, and maintain safe and
 predictable behavior despite environmental variation and incomplete
 information.
-A similarly strong motivation arises in search-and-rescue and disaster-response
-operations. In hazardous environments, robot teams can extend sensing reach,
-reduce human exposure to danger, and maintain activity in areas that are
-difficult or unsafe for direct human access~\citep{murphy2014disaster}. Such scenarios often involve
-uncertain terrain, incomplete maps, intermittent communication, and rapidly
-changing operational priorities. \rev{They therefore provide a natural setting for
-coordination methods that must combine autonomy, robustness, and online
-adaptation~\citep{tranzatto2022cerberus}.}
-Related coordination demands also appear in logistics, field robotics,
-infrastructure inspection, and environmental monitoring. Although these domains
-differ in their physical details, they share a common systems feature~\citep{parker2008multiple}.
-Multiple robots must carry out spatially distributed activities under coupled
-constraints, while preserving mission-level correctness and operational
-efficiency~\citep{torreno2017cooperative}.
+In search and rescue, robots can inspect areas that are unsafe for
+people~\citep{murphy2014disaster}. \rev{Incomplete maps and intermittent
+communication may force a team to revise its search routes before all
+robots have received the latest observations~\citep{tranzatto2022cerberus}.}
+Robots in logistics, inspection, and environmental monitoring also work
+at different locations~\citep{parker2008multiple}. The order and timing
+of their actions may determine whether the team can complete its
+mission~\citep{torreno2017cooperative}.
 
 \subsection{Coordination requirements in multi-robot systems}
 \label{sec:ch01:background:requirements}
 
 
-Multi-robot systems are attractive because many large-scale tasks are naturally
-parallel, geographically distributed, and heterogeneous. \rev{A team can provide
-wider coverage than a single robot, reduce the completion time through the concurrent
-execution, and improve the resilience of the team through
-redundancy~\citep{arai2002advances, parker2008multiple}.} Heterogeneous teams offer
-an additional advantage, since sensing, mobility, communication, and
-manipulation capabilities need not be concentrated on one platform. Different
-robots can specialize and cooperate so that the team accomplishes tasks beyond
-the capability of any individual member~\citep{fioretto2018distributed}.
-These advantages, however, materialize only when coordination is handled
-carefully. If robots compete for the same workspace region, obstruct one
-another, or request assistance without a consistent protocol, the benefits of
-parallelism can be quickly offset by conflict, delay, or deadlock. The same
-team that improves performance under proper coordination may behave
-inefficiently or unsafely when decisions are generated independently without
-accounting for inter-robot coupling. \rev{The coordination of the team is a central part of the planning
-problem~\citep{parker2008multiple,torreno2017cooperative}.}
-
-
-The coordination problem becomes especially demanding when missions are
-specified at a high level. At the continuous level, each robot must move under
-geometric, kinematic, and dynamic constraints while avoiding unsafe regions and
-other moving agents~\citep{lavalle2006planning}. At the discrete level, robots
-must choose actions, respect preconditions, and reason about how local choices
-affect future task feasibility~\citep{ghallab2004automated}. In realistic
-missions, these two layers are tightly coupled. A robot may need to reach a
-region before activating a service behavior, delay an action until another
-robot has completed a prerequisite step, or revisit locations repeatedly while
-maintaining safety and resource consistency.
-This coupling is difficult to capture with simple goal-reaching formulations.
-Many tasks require ordering, persistence, surveillance, response, and exclusion
-properties that extend over long horizons. Temporal logics and automata-based
-methods provide a principled language for such requirements, because they can
-encode safety, reachability, recurrence, and precedence within a single formal
-framework~\citep{baier2008principles,belta2007symbolic,tabuada2006linear}. Once
+Tasks at different locations can often proceed in parallel.
+\rev{Concurrent execution can shorten the time to completion, and redundant
+capabilities allow another robot to take over if one fails
+\citep{arai2002advances, parker2008multiple}.} In a heterogeneous team,
+robots can combine capabilities that no single platform possesses
+\citep{fioretto2018distributed}.
+\rev{The same robots can delay or obstruct one another if they compete
+for access to a region or wait for assistance from one another
+\citep{parker2008multiple,torreno2017cooperative}.}
+A motion plan must respect the geometry of the workspace and the
+kinematic and dynamic constraints of each robot~\citep{lavalle2006planning}.
+An action plan must account for the preconditions and effects of each
+action~\citep{ghallab2004automated}. The two plans interact whenever
+an action requires a robot to reach a particular region or wait for
+another robot to complete a prerequisite action. Temporal logic can
+express these ordering constraints together with safety and recurrence
+requirements~\citep{baier2008principles,belta2007symbolic,tabuada2006linear}. Once
 multiple robots are involved, these requirements often become relational. One
 robot may depend on another for synchronized assistance, resource handoff,
 temporary formation, or conflict-free access to a shared workspace. Local tasks
@@ -97,15 +63,11 @@ generally yield coupled motion and action plans.
 \label{sec:ch01:background:gap}
 
 
-The challenge described in
-Section~\ref{sec:ch01:background:requirements} becomes more severe when the
-environment or task information is incomplete. In many deployments, a robot
-does not begin with a perfect semantic model of the workspace. Traversability,
-obstacles, communication quality, and region properties may become known only
-during execution. Moreover, the relevant task set may evolve online. New
-service requests can arise from operators, users, or peer robots, and
-previously feasible plans may become suboptimal or invalid after new
-information is acquired.
+The coordination requirements in Section~\ref{sec:ch01:background:requirements}
+depend in part on what each robot knows. A robot may discover an obstacle
+or lose contact with a teammate only after entering a region. Even when
+the workspace remains unchanged, a new request from an operator or another
+robot can invalidate a plan or change its cost relative to other plans.
 These effects are especially pronounced in long-horizon and collaborative
 missions. A robot may need to interrupt its nominal plan to assist another team
 member, restore communication opportunities, satisfy a contingent request, or
@@ -115,27 +77,12 @@ computationally expensive, while purely reactive local rules may fail to
 preserve task-level correctness. \rev{The planning framework must support the initial synthesis and maintain the coordinated
 satisfaction of the tasks as the available knowledge, the incoming requests, and the
 interaction patterns evolve over time.}
-
-
-Existing coordination paradigms have made substantial progress, but they often
-address only part of the full problem. Centralized approaches can optimize over
-rich task specifications and explicitly encode coupling constraints, yet their
-computational burden tends to grow rapidly with the number of robots, task
-interactions, and synchronization requirements. This difficulty is especially
-severe for temporally rich missions, where abstraction and automaton
-construction already impose significant complexity before coordination is added
-to the planning process.
-At the opposite end, loosely coupled and distributed methods improve
-scalability and resilience to local disturbances, but they often rely on
-simplified task models, limited forms of inter-robot dependence, or weaker
-correctness guarantees. Methods designed for static task sets do not extend
-naturally to continual requests, partial knowledge, or dynamic communication
-patterns. Similarly, methods that adapt well online do not always support
-expressive task semantics or rigorous task-level guarantees.
-\rev{These limitations motivate frameworks that combine the semantics of temporal tasks at
-the planning level with computationally manageable coordination mechanisms while
-accommodating
-the incomplete knowledge of the workspace, the online evolution of the tasks, and
-collaboration that depends on the current task and execution conditions.} This gap
-motivates the review in Section~\ref{ch01:sec:related_work} and the later
-technical chapters.
+A centralized planner can represent the dependencies among robots
+explicitly. The resulting search space grows with the number of robots
+and the size of the task automaton. Distributed methods can reduce
+the size of each local problem by restricting the interactions that
+robots must consider. When tasks or communication links change during execution, the robots
+may need to reconsider which interactions matter for task satisfaction.
+\rev{The methods reviewed in Section~\ref{ch01:sec:related_work} differ in
+how they represent these dependencies and which decisions they can revise
+when new information becomes available.}

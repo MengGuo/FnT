@@ -270,7 +270,6 @@ accepting cycle, then the task is infeasible.} \rev{A search that times out befo
 unresolved.}
 
 
-
 \begin{example}\label{ch03:examp:singleRS}
 \rev{In this illustration, the suffix weight is $\gamma=1$, and the three candidate accepting
 runs $R_1$, $R_2$, and $R_3$ of the relaxed product are assumed to have
@@ -294,17 +293,13 @@ at the expense of a higher motion cost.}
 
 
 
-
-
-
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Soft and hard specifications}\label{ch03:sec:soft-hard}
 
-The previous subsection allowed the entire specification to be relaxed. Many
-applications instead separate safety-critical requirements, which must never be
-violated, from performance or achievement objectives, which may be relaxed under
-partial workspace knowledge. This subsection develops a synthesis framework for
-that hard--soft structure.
+In a partially known workspace, a robot may have to forgo a preferred
+visit to satisfy a safety constraint. The hard specification records the
+requirements that must hold, and the soft specification records the
+objectives that the planner may relax.
 
 \subsubsection{Problem formulation}\label{ch03:subsec:formulation}
 
@@ -417,7 +412,7 @@ denoted by $r|_{Q_1}$ and $r|_{Q_2}$, respectively.}
 
 \begin{theorem}\label{ch03:theo:saferun}
 Given an accepting run $r$ of $\tilde{\mathcal{A}}_{\varphi}$, the projection
-$r|_{Q_1}$ is an accepting run of $\mathcal{A}_{\textup{hard}}$. Moreover,
+$r|_{Q_1}$ is an accepting run of $\mathcal{A}_{\textup{hard}}$. Hence
 $\mathcal{L}_{\omega}(\tilde{\mathcal{A}}_{\varphi}) \subseteq
 \mathcal{L}_{\omega}(\mathcal{A}_{\textup{hard}})$.
 \end{theorem}
@@ -427,7 +422,7 @@ Since $r$ is accepting, it visits the set
 $\mathcal{F} = \mathcal{F}_1 \times Q_2 \times \{1\}$ infinitely often.
 Therefore, the projection $r|_{Q_1}$ visits $\mathcal{F}_1$ infinitely often.
 \rev{Its initial state belongs to $Q_{1,0}$ because $r$ starts in $Q_0$.}
-In addition, every transition of $r$ satisfies
+Every transition of $r$ satisfies
 $l \in \chi_1(q_1,\, \check{q}_1)$ by
 Definition~\ref{ch03:def:conj}. Hence every projected transition of $r|_{Q_1}$
 is a valid transition of $\mathcal{A}_{\textup{hard}}$. It follows that
@@ -563,9 +558,6 @@ $\operatorname{trace}(\tau_{\textup{safe}})$.}
 $\varphi_{\textup{hard}}$ and $\varphi_{\textup{soft}}$, hence
 $\tau_{\textup{safe}}\models\varphi$.}
 \end{proof}
-
-
-
 
 
 

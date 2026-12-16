@@ -2,15 +2,11 @@
 \section{Exploration and Coordination via Intermittent Communication}
 \label{ch05:sec:intermittent_comm}
 
-The previous section treated communication and collaboration as a joint planning
-problem. This section considers unknown-environment exploration, where map
-information, task observations, and request-dependent updates are generated
-online while operator-fleet communication is only intermittent. The goal is to
-maintain coherent exploration under delayed information exchange and partial
-local knowledge, while ensuring that operator requests and newly discovered
-information propagate with bounded delay. The framework uses an embedded
-communication topology that supports frontier-based exploration and periodic
-information fusion without assuming continuous end-to-end connectivity.
+During exploration, a robot may discover a new passage or receive a
+request while it is out of contact with the operator. The team schedules
+meetings along its exploration routes so that each map update reaches
+the operator within a prescribed delay. The schedule depends on which
+robots can relay the update and which frontiers they plan to visit.
 
 
 %==============================
@@ -166,7 +162,7 @@ $p_i \in M_i$ is the current robot location and $T_i > 0$ is the required
 assistance duration. This request is fulfilled if a communication chain from the
 operator to robot $i$ is established at location $p_i$ and maintained without
 interruption for duration $T_i$.
-Accordingly, the set of all requests received by time $t \geq 0$ is denoted by:
+The set of all requests received by time $t \geq 0$ is denoted by:
 \begin{equation}
 \Xi(t) \triangleq
 \Big\{\xi_1, \xi_2, \xi_3, \xi_4\Big\}
@@ -261,10 +257,6 @@ active requests.}
 
 
 
-
-
-
-
 %==============================
 %==============================
 %==============================
@@ -322,8 +314,8 @@ $(k_\ell, k_{\ell+1}) \in \mathcal{E}_{\texttt{r}}$ for
 $\ell = 1,\cdots,N$ with $k_{N+1} \triangleq k_1$, and
 $\mathcal{E}_{\texttt{h}} \triangleq
 \{(\texttt{h}, i) \mid i \in \mathcal{N}\}$.
-\rev{The term \emph{joint-wheel} denotes connectivity over time rather than
-a static wheel graph. Each robot sends its map updates to the operator
+\rev{In a \emph{joint-wheel} topology, the links that form the wheel
+can be active at different times. Each robot sends its map updates to the operator
 either directly or through other robots. Along a communication path, each
 relay must receive an update before forwarding it. The schedule must allow
 the operator to receive an update collected at time $t$ by $t+T_{\texttt h}$,

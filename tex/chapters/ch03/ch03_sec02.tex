@@ -1,19 +1,13 @@
 \section{Dependent Local Tasks with Collaborative Actions}
 \label{ch03:sec:dep-local-collab}
 
-\rev{The robots must navigate the workspace and execute actions that interact with the
-  environment, or collaborate on difficult tasks that are otherwise infeasible
-for a single robot.} This section first builds a unified model of
-motion and actions, so that local temporal tasks can specify both where the
-robot moves and which actions it performs. The resulting planning scheme extends
-the nominal automata-based solution of Chapter~\ref{chap:preliminaries}.
-The section then addresses dependent local tasks. Dependencies are represented
-through collaborative and assisting actions rather than fixed robot identities.
-Each robot requests assistance from neighbors, evaluates incoming requests,
-confirms feasible collaborations, and adapts its local plan using only local
-computation and communication. Since dependencies are formed and removed during
-execution, the scheme remains scalable and resilient to robot failures.
-
+\rev{A local task can specify where a robot must go and which actions it
+must perform there.} The motion model of Chapter~\ref{chap:preliminaries}
+is extended to include these actions. For a collaborative action, the
+model specifies the assistance required and leaves the choice of partners
+open. During execution, a robot requests assistance from its neighbors,
+evaluates their replies, and revises its plan once the participants agree
+on a time for the action.
 
 
 
@@ -105,8 +99,9 @@ where the individual components are specified below.
 The state set is
 $\Pi_{\mathcal{B}} \triangleq 2^{\Psi_s} \times \Psi_b$, and the initial state
 set satisfies
-$\Pi_{\mathcal{B},0} \subseteq 2^{\Psi_s} \times \{\Psi_{b,0}\}$. Moreover,
-$\Psi_{\mathcal{B}} \triangleq \Psi_s \cup \Psi_b$. The propositions in
+$\Pi_{\mathcal{B},0} \subseteq 2^{\Psi_s} \times \{\Psi_{b,0}\}$.
+The proposition set is $\Psi_{\mathcal{B}} \triangleq \Psi_s \cup \Psi_b$.
+The propositions in
 $\Psi_p$ play the role of external inputs, so the transition relation is
 conditional. For
 $\pi_{\mathcal{B}} = (w_s,\Psi_{b,\ell})$ and
@@ -123,10 +118,9 @@ according to the cost of the corresponding action.
 \end{definition}
 
 
-The state space of $\mathcal{B}$ is $2^{\Psi_s} \times \Psi_b$, rather than
-$2^{\Psi_s} \times 2^{\Psi_b}$, because only one action proposition can be true.
-The map is nondeterministic before workspace properties are fixed: any enabled
-action may be selected.
+Since only one action proposition can be true at a time, the state
+space of $\mathcal{B}$ is $2^{\Psi_s} \times \Psi_b$. Before the workspace
+properties are fixed, the map permits any enabled action.
 \rev{A fixed external valuation yields a weighted transition system with
 action labels on its edges \citep{baier2008principles}.}
 Since $\mathcal{B}$ is independent of workspace
@@ -201,10 +195,10 @@ transitions.
 (IV) \emph{Local task over motion and action}.
 \rev{The composed model $\mathcal{R}$ extends the mobility WTS and records the actions as
 edge labels. Its proposition set is
-$\Psi_{\mathcal{R}} = \Psi_r \cup \Psi_p \cup \Psi_s \cup \Psi_b$.} Thus task
-formulas can refer to locations, workspace properties, internal states, and
-executed actions, enabling specifications over both action ordering and action
-locations \citep{bhatia2010sampling,kloetzer2010automatic,smith2011optimal}. For
+$\Psi_{\mathcal{R}} = \Psi_r \cup \Psi_p \cup \Psi_s \cup \Psi_b$.}
+A task formula can thus specify the order and locations of actions,
+as well as conditions on the workspace and the internal state of the
+robot \citep{bhatia2010sampling,kloetzer2010automatic,smith2011optimal}. For
 example, executing ``drop \textsf{A}'' at region \textsf{1} infinitely often is
 expressed as $\varphi = \square \Diamond (\Psi_{r,1} \wedge \Psi_{b,2})$, while
 preconditions enforce where \textsf{A} may be picked up.
@@ -219,17 +213,11 @@ executes this plan.
 \end{problem}
 
 
-The proposed framework therefore consists of building
-$\mathcal{M}$ and $\mathcal{B}$, composing $\mathcal{R}$, synthesizing
-$\tau_{\text{opt}}$, and executing it by hybrid control. Its modularity allows
-$\mathcal{B}$ to be reused across workspaces, while changes in workspace or task
-specification affect only the mobility abstraction or synthesis step.
-
-
-
-
-
-
+The planner constructs $\mathcal{M}$ and $\mathcal{B}$, composes them to
+obtain $\mathcal{R}$, and synthesizes $\tau_{\text{opt}}$. A hybrid controller
+executes the plan. The same $\mathcal{B}$ can be used in different workspaces.
+A change in the workspace affects the mobility abstraction, whereas a change
+in the task specification requires a new synthesis step.
 
 
 
@@ -461,7 +449,7 @@ $Q_{p,i,0} \triangleq
 \exists q_0\in Q_{i,0}:\allowbreak
 q\in\delta_i(q_0,L_{\mathcal{R}}^i(\pi))\}$, and
 $\mathcal{F}_{p,i} \triangleq \Pi_{\mathcal{R}}^i \times \mathcal{F}_i$.
-Moreover,
+The transition
 $\big(\langle \pi_{\mathcal{R},s},q_m \rangle,
 \langle \pi_{\mathcal{R},k},q_n \rangle\big) \in \delta_{p,i}$
 if
@@ -719,7 +707,6 @@ the current time $t$, the objective is to select the segment of the form
 \eqref{ch03:segment} that minimizes \eqref{ch03:balanced} among the
 candidates generated by the forward and reverse searches.}
 \end{problem}
-
 
 
 \rev{Algorithm~\ref{ch03:adapt} generates candidate detours through forward and reverse

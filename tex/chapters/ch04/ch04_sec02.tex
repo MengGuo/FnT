@@ -1,29 +1,23 @@
 %==============================
 \section{\rev{Hierarchical Coordination of Large Fleets}}\label{ch04:subsec:task}
 
-Large-fleet temporal coordination is constrained both by logic, because missions
-impose ordering, concurrency, and collaboration requirements, and by
-combinatorics, because heterogeneous robots must be grouped and deployed under
-capability and availability constraints. Monolithic products between temporal
-automata and all robot models preserve correctness but scale poorly with robot
-and task counts
+The size of a product that combines the mission automaton with the
+motion models of all robots grows rapidly with the size of the fleet
 \citep{kantaros2020stylus,schillinger2018simultaneous,luo2022temporal,
-leahy2021scalable}, motivating hierarchical decompositions for large fleets
-\citep{chen2025realtime,liu2024time,luo2025simultaneous,gosrich2025online,
-luo2025hulk}. This section develops a three-layer architecture: temporal
-decomposition with abstract team assignment, concrete team formation, and local
-coordination with motion generation.
+leahy2021scalable}. Hierarchical planners separate decisions about
+the capabilities needed for a mission from the choice of individual
+robots \citep{chen2025realtime,liu2024time,luo2025simultaneous,gosrich2025online,
+luo2025hulk}. Here the planner assigns subtasks to abstract teams during
+decomposition. The team formation procedure selects available robots
+with the required capabilities, and each team plans its own motions.
 
 %==============================
 %==============================
 \subsection{\rev{Problem formulation}}
 \label{ch04:subsec:uncertain_mission}
 
-In contrast to the previous section, the present setting considers a collection
-of mission formulas whose collaborative tasks may have partially unknown
-internal subtask structures. The formulation specifies the fleet, mission set,
-and objective in a form suitable for hierarchical decomposition and team-level
-coordination.
+The fleet receives a set of mission formulas. For some collaborative
+tasks, the internal structure of the subtasks is only partially known.
 Consider a fleet of $N$ robots operating in a shared workspace
 $\mathcal{W}\subset\mathbb{R}^{3}$, and let
 $\mathcal{N}\triangleq\{1,\cdots,N\}$ be the robot index set. Each robot
@@ -61,7 +55,7 @@ $\eta_{m,k}(\cdot)$, and the required subtasks below:
 \]
 where each tuple $(n_{m,k}^{j},a_{m,k}^{j},s_{m,k}^{j})$ specifies that at
 least $n_{m,k}^{j}$ robots are required to perform action
-$a_{m,k}^{j}$ at location $s_{m,k}^{j}$. Accordingly,
+$a_{m,k}^{j}$ at location $s_{m,k}^{j}$.
 $\omega_{m,k}$ is written as
 $\omega_{m,k}\triangleq(S_{m,k},\eta_{m,k},\Xi_{m,k})$.
 \rev{The uncertainty lies in the internal subtask structure: the number of subtasks,
@@ -102,10 +96,6 @@ This formulation combines temporal missions, uncertain collaborative subtasks,
 and fleet-level execution constraints. Centralized formulations soon become intractable
 as missions, tasks, and robots
 increase, motivating the hierarchy below.
-
-
-
-
 
 
 
@@ -206,8 +196,9 @@ $\psi_m(q_m,Q_F^m)$ is the length of the shortest path from state $q_m$ to the
 accepting set $Q_F^m$ in $\mathcal{B}_{\varphi_m}$. The first term in
 \eqref{ch04:eq:search_value} estimates the current makespan, the second
 penalizes costly assignments, and the third favors nodes with greater mission
-progress. The weights $\eta_1$ and $\eta_2$ regularize the search order and
-mainly affect the convergence rate rather than feasibility.
+progress. The weights $\eta_1$ and $\eta_2$ affect the order in which
+the search visits nodes. The feasibility conditions are independent of
+these weights.
 For each team $\mathcal{T}_k$, the local plan $\Gamma_k$ induces an abstract
 capacity profile below:
 \begin{equation}
@@ -587,11 +578,6 @@ $\omega_9\omega_{11}\omega_{10}$.
 
 
 
-
-
-
-
-
 %==============================
 %==============================
 \subsection{Local task and trajectory coordination within teams}
@@ -669,10 +655,9 @@ $\{x_i^\ell\}_{i\in\mathcal{N}_k}$.}
 
 \begin{example}
 \label{ch04:example:StaticKnown}
-In one static and known
-case, a total of $14$ delivery subtasks are assigned to $5$ robots with
-different dynamic constraints. The resulting assignments and trajectories differ
-substantially between the holonomic and non-holonomic settings.
+In a known, static environment, the planner assigns $14$ delivery
+subtasks to $5$ robots. Replacing holonomic motion constraints with
+non-holonomic constraints changes both the assignments and the trajectories.
 \end{example}
 
 \subsubsection{Static and unknown subtasks}
@@ -770,9 +755,9 @@ and once target $3$ is completed, robots $2$ and $4$ form a coalition for
 target $2$, while robot $3$ proceeds to target $4$.
 \end{example}
 
-Note that the dynamic-and-unknown case is not pursued here. Without knowing the number and
-locations of moving subtasks, task completion cannot be certified reliably; such
-settings would require combining exploration with dynamic coalition updates.
+The method for moving subtasks requires their number and locations
+to be known. If either is unknown, the robots must also explore the
+workspace to determine whether all subtasks have been completed.
 
 %==============================
 \subsection{Complexity and scalability analysis}\label{ch04:subsubsec:complexity}
@@ -803,9 +788,7 @@ representation, while rolling insertion of newly discovered subtasks is
 $\mathcal{O}(|\mathcal{N}_k|)$ per discovery. Lastly, for dynamic and known tasks, the
 distributed coalition updates are linear in
 team size and the number of active targets per iteration.
-Although the
-local MILPs and coalition updates are NP-hard in the worst case, the hierarchical
-decomposition confines them to small teams, enabling event-based
-replanning with standard solvers.
-Detailed empirical runtime evaluations of each component and scaling benchmarks
-are provided in Section~\ref{sec:ch04_case_study}.}
+The local MILPs and coalition updates remain NP-hard in the worst case.
+The hierarchy limits each such problem to the robots in one team.
+The case study in Section~\ref{sec:ch04_case_study} reports the planning
+times.}

@@ -1,20 +1,16 @@
 \chapter{\rev{Collaboration under Local Temporal Logic Tasks}}
 \label{chap:bottom-up}
 
-\rev{This chapter starts from temporal tasks supplied to individual robots.
-The local formulas are prescribed separately for the individual robots. The coordination
-is needed when robots
-share observations that are relevant to the tasks or require assistance to execute
-collaborative actions. The central question is how to plan, coordinate,
-and revise the local executions when the workspace is only partially known and
-dependencies exist among the robots.}
-\rev{Section~\ref{ch03:sec:task_relaxation_adaptation} develops the local task relaxation and
-the online plan adaptation, then applies these constructions to
-collaborative knowledge transfer in Section~\ref{ch03:sec:multi-partial}.}
-Section~\ref{ch03:sec:dep-local-collab} then introduces dependent local tasks
-with collaborative actions, where one robot's execution may require functional
-support from others. \rev{Together, these developments extend the local planning
-of each robot with the exchange of information and the collaboration during execution.}
+\rev{Each robot receives a local temporal task. Its plan may depend on
+observations made by another robot or on assistance with a particular
+action.}
+\rev{The planner in Section~\ref{ch03:sec:task_relaxation_adaptation}
+revises a local plan when the robot discovers a change in the workspace.
+The knowledge transfer protocol in Section~\ref{ch03:sec:multi-partial}
+extends this procedure to observations received from neighbors.}
+For actions that require several robots, the protocol in
+Section~\ref{ch03:sec:dep-local-collab} coordinates their participation.
+\rev{The robots agree on the timing of the action during execution.}
 
 %==============================
 %==============================

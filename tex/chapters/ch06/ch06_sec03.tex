@@ -241,7 +241,7 @@ sample times into Problem~\ref{ch06:prob:multi-robot-control}.
 with mixed-integer linear constraints on the trajectory variables.
 Related mixed-integer formulations for timed specifications encode the choices
 among samples and subformulas through logical variables
-\citep{sun2022multiagent,kurtz2022mixed}. The transport updates instead compare
+\citep{sun2022multiagent,kurtz2022mixed}. The transport updates compare
 candidate trajectories through the signed margins in
 \eqref{ch06:eq:stl-robustness}.
 \end{revision}
@@ -373,7 +373,7 @@ i_\ell\in
 \]
 \rev{where the membership condition requires a dependency on at least one
 previously planned robot.}
-Moreover, for time-varying pairwise constraints, let
+For time-varying pairwise constraints, let
 $\overline{\mathcal{G}}_s\triangleq
 (\mathcal{N},\overline{\mathcal{E}}_s)$,
 $s\in\{1,\cdots,S\}$, denote the dependency graphs associated with the
@@ -561,8 +561,6 @@ preceding set.
 where the overall solution quality depends on the planning sequence
 $\kappa$, because early decisions influence the feasible and
 cost-effective regions available to later robots.
-This interaction motivates the hybrid search over sequences and transport in the next
-subsection.
 
 Several heuristics improve the numerical behavior of
 Algorithm~\ref{ch06:alg:sinkhorn}. First, randomly rotating the probing
@@ -722,21 +720,15 @@ found within the budget. Otherwise, the selected node is given by:
 where $\chi$ is the node score in \eqref{ch06:eq:value}, and
 $\Gamma_{\overline{\nu}_\star}$ is the associated collective trajectory.
 \end{revision}
-In this way, the search layer evaluates multiple candidate planning
-orders while preserving the continuous local refinement of the
-trajectories at each expansion step.
-
 %==============================
 \subsubsection{Parallelization and practical improvements}
 
-The hybrid search is naturally parallel. During expansion, local trajectory
-optimizations for nodes in $\mathcal{V}_H$ and the resulting child-node
-generation can be processed simultaneously; the updates in
-\eqref{ch06:eq:propagation} can also be aggregated after each round. Adaptive
-expansion improves scalability: early stages benefit from broader exploration,
-whereas later stages favor deeper refinement of promising branches. When a node
-$\nu$ repeatedly fails, similarity-based pruning removes nearby redundant
-nodes,
+During expansion, the planner can optimize the local trajectories and
+generate children in parallel for the nodes in $\mathcal{V}_H$. The
+updates in \eqref{ch06:eq:propagation} can be combined at the end of
+each round. Early rounds explore a wider range of planning orders.
+Later rounds concentrate on branches with higher scores. When a node
+$\nu$ repeatedly fails, the planner prunes nearby nodes in the set
 $\widetilde{\mathcal{V}}_\nu\triangleq
 \Big\{
 \nu'\in\mathcal{V}\ \Big|\
@@ -746,10 +738,6 @@ $\widetilde{\mathcal{V}}_\nu\triangleq
 where $\|\Gamma_\nu-\Gamma_{\nu'}\|$ denotes a suitable distance
 between the two partial collective trajectories and $\delta>0$ is a
 pruning threshold.
-This rule helps avoid repeated exploration of infeasible or nearly
-duplicate branches.
-These choices improve scalability, reduce cascading failures, and accelerate
-convergence.
 
 
 %==========
@@ -801,10 +789,9 @@ reachable sets or safety buffers can be used instead.
 \subsubsection{Complexity analysis}
 \label{ch06:subsubsec:complexity}
 
-\rev{Each expansion incurs the cost of the Sinkhorn updates in
+{Each expansion incurs the cost of the Sinkhorn updates in
 Algorithm~\ref{ch06:alg:sinkhorn} and the evaluation of the task margins.}
-\begin{revision}
-\rev{According to the complexity estimate for the optimal transport step with entropy
+{According to the complexity estimate for the optimal transport step with entropy
 regularization, the cost of one such update is
 $\widetilde{O}\!\left(
 \tfrac{2D}{\epsilon^2}\cdot
@@ -830,18 +817,11 @@ samples for directional averaging require separate evaluations.
 The final strict test takes one pass without sorting. The construction
 of the transition table is a separate cost that can grow exponentially
 with the number of literal tests.
-\end{revision}
 
 The remaining bookkeeping operations of the search tree are of lower
 order compared with the repeated transport updates and robustness
 evaluations.
-With $N$ robots, the search tree depth is at most $N$.
-In the worst case, the number of explored nodes can still grow rapidly.
-In practice, however, pruning and heuristic guidance substantially limit
-the effective search.
-Empirically, the search often remains close to about $CN$ expansions,
-with $C\in[1,3]$ depending on the problem structure and on the degree of
-branch pruning.
-Thus, although the worst-case complexity remains high, the combination
-of parallel expansion, local transport updates, and pruning keeps the
-method computationally practical for the scenarios considered here.
+With $N$ robots, the depth of the search tree is at most $N$, although
+the number of branches can grow rapidly with the size of the team.
+In practice, the search often takes approximately $CN$, with
+$C\in[1,3]$ depending on the problem and the extent of pruning.

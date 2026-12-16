@@ -2,33 +2,17 @@
 \section{Case Study}
 \label{sec:ch05_case_study}
 
-This section presents two case studies to illustrate the methods
-developed in Chapter~\ref{chap:communication}. The first case study is
-associated with Section~\ref{ch05:sec:ch05_interm_team} and examines
-communication-aware coordination in a cluttered subterranean
-environment under temporal and capability constraints. The second case
-study combines the intermittent-communication exploration framework of
-Section~\ref{ch05:sec:intermittent_comm} with the topology-adaptive online
-request mechanism of Section~\ref{ch05:sec:ch05_human} in a dual-team
-exploration mission. Together, these studies validate the formulations and coordination
-mechanisms under
-sparse communication, partial knowledge, and online task updates.
+The two studies in Chapter~\ref{chap:communication} examine how the
+timing of communication affects task execution. In the cave scenario,
+the robots coordinate tasks that require different capabilities
+(Section~\ref{ch05:sec:ch05_interm_team}). In the second study, two
+teams follow the exploration schedule in
+Section~\ref{ch05:sec:intermittent_comm} and adapt their communication
+links to new requests as described in Section~\ref{ch05:sec:ch05_human}.
 
 %==============================
 \subsection{Case study in a subterranean cave environment}
 \label{ch05:subsec:case_subterranean_cave}
-
-This first case study is associated with the communication-aware
-coordination framework developed in
-Section~\ref{ch05:sec:ch05_interm_team}. In particular, it illustrates how
-the workspace and robot model, the online collaborative
-temporal-task model, the
-communication constraints, and
-the adaptive coordination mechanism are integrated within a
-single execution scenario. The objective is to verify that the
-proposed method can simultaneously maintain communication feasibility,
-satisfy heterogeneous capability requirements, and enforce temporal
-precedence constraints in a cluttered subterranean environment.
 
 %=============================
 \begin{figure}[!t]
@@ -68,17 +52,12 @@ fleet is divided into four capability classes: manipulation
 robots for dexterous object handling, transportation robots for
 payload delivery, obstacle-clearing robots for passage
 preparation, and sensing robots for environmental perception.
-The capability requirements are enforced throughout the
-execution. Specifically, rescue tasks require one manipulation
-robot and one transportation robot, cargo-transportation tasks
-require one transportation robot and one obstacle-clearing
-robot, exploration tasks require one sensing robot and one
-obstacle-clearing robot, and mineral-sampling tasks require one
-sensing robot and one manipulation robot. This construction
-makes the scenario directly suitable for validating
-Section~\ref{ch05:sec:ch05_interm_team}, since both task
-feasibility and communication feasibility must be satisfied
-simultaneously.
+Each task requires two robots. A manipulation robot works with a
+transportation robot on rescue tasks and with a sensing robot on
+mineral-sampling tasks. An obstacle-clearing robot accompanies a
+transportation robot for cargo transportation and a sensing robot for
+exploration. The planner in Section~\ref{ch05:sec:ch05_interm_team}
+must schedule these joint actions around the communication events.
 The lower panel of
 Figure~\ref{ch05:fig:case_subterranean_cave} records the local
 timelines of all robots from $t=78\,\mathrm{s}$ to
@@ -97,81 +76,40 @@ showing how communication-graph formation interleaves with task execution.
 
 \rev{The meetings at $t=99\,\mathrm{s}$ and $t=127\,\mathrm{s}$ satisfy
 the connectivity condition in \eqref{ch05:eq:comm-graph} and the travel
-time constraints in \eqref{ch05:eq:comm-opt}.} Moreover, the
-task timeline respects the temporal-relation constraints in
-\eqref{ch05:eq:task-constraints}, while the resulting task
-dispatch is consistent with the assignment step in
-\eqref{ch05:eq:task-assign}. The sparse use of communication
-events is also aligned with the adaptive planning objective in
-\eqref{ch05:eq:adaptive_objective}.
+time constraints in \eqref{ch05:eq:comm-opt}.} The task timeline satisfies
+the temporal constraints in \eqref{ch05:eq:task-constraints}, and the
+assignments agree with \eqref{ch05:eq:task-assign}.
 
-Starting from $t=78\,\mathrm{s}$, the team first establishes a
-communication graph at $t=99\,\mathrm{s}$, that is, after an
-initial deployment period of $21\,\mathrm{s}$. A representative
-execution state is observed at $t=106\,\mathrm{s}$, only
-$7\,\mathrm{s}$ after the first communication phase, where two
-robot teams are already executing assigned tasks while the
-remaining robots continue navigating toward their designated
-goal locations. A second communication reorganization takes
-place at $t=127\,\mathrm{s}$, and the overall mission is
-completed at $t=155\,\mathrm{s}$. Hence, the full execution
-horizon is $77\,\mathrm{s}$, and only two communication phases
-are required over the entire run, corresponding to one
-communication-driven reorganization every
-$38.5\,\mathrm{s}$ on average.
-The temporal logic of the mission is respected throughout the
-execution. In particular, the snapshot at $t=127\,\mathrm{s}$
-shows that, although the designated robots for exploration and
-mineral sampling have both reached the corresponding target
-regions, the exploration task is executed first, and the
-mineral-sampling task is deferred until the prescribed
-precedence condition is satisfied. The capability constraints
-are also fulfilled consistently. Rescue tasks are executed only
-by teams consisting of manipulation and transportation robots,
-cargo-transportation tasks by teams consisting of
-transportation and obstacle-clearing robots, exploration tasks
-by teams consisting of sensing and obstacle-clearing robots,
-and mineral-sampling tasks by teams consisting of sensing and
-manipulation robots. No incompatible robot--task assignment
-appears in the execution timeline.
+The first meeting takes place $21\,\mathrm{s}$ after deployment.
+At $t=106\,\mathrm{s}$, $7\,\mathrm{s}$ after that meeting, two teams
+are executing their tasks while the other robots travel to their goals.
+By the second meeting at $t=127\,\mathrm{s}$, both the exploration and
+mineral-sampling teams have reached their assigned regions. The sampling
+team waits for the exploration task to finish, as required by the
+precedence constraint. All assignments in the timeline satisfy the
+capability requirements.
 
-From the mission-level perspective, the system completes
-$16$ tasks within the $77\,\mathrm{s}$ horizon from
-$t=78\,\mathrm{s}$ to $t=155\,\mathrm{s}$. This corresponds to
-an average throughput of approximately
-$16/77 \approx 0.208$ tasks per second, or equivalently about
-$4.81\,\mathrm{s}$ per completed task when normalized by the
-full mission duration. Since the fleet contains $10$ robots,
-the completed workload corresponds to an average of
-$1.6$ accomplished tasks per robot over the trial. Moreover,
-the interval from the first communication phase at
-$t=99\,\mathrm{s}$ to mission completion is only
-$56\,\mathrm{s}$, and the second communication phase occurs
-exactly $28\,\mathrm{s}$ after the first and $28\,\mathrm{s}$
-before mission completion.
-\rev{This temporal structure indicates that the framework updates the task allocation at
-sparse communication events and then sustains the execution through the local
-motion and coordination.}
-The Gantt chart further shows that most robots spend the
-majority of their active time in navigation rather than idle
-waiting, while the communication intervals remain localized
-around the two designated reorganization stages. This behavior
-is consistent with the online execution mechanism in
-Section~\ref{ch05:subsec:online}: communication is invoked when
-needed to synchronize allocation and maintain team-level
-consistency, but it does not dominate the mission timeline.
+The $10$ robots completed $16$ tasks in the $77\,\mathrm{s}$ interval
+from $t=78\,\mathrm{s}$ to $t=155\,\mathrm{s}$. The planner optimizes the
+completion rate up to the next meeting in \eqref{ch05:eq:adaptive_objective}.
+The observed rate was $16/77 \approx 0.208$ tasks per second, or one completion
+every $4.81\,\mathrm{s}$ on average. The workload averaged $1.6$ tasks
+per robot. The two meetings were $28\,\mathrm{s}$ apart,
+with $28\,\mathrm{s}$ remaining after the second meeting. Over the full
+run, the team averaged one meeting per $38.5\,\mathrm{s}$.
+\rev{The robots updated the allocation at these meetings and coordinated
+their actions locally between meetings.}
+The Gantt chart shows that most robots spent more than half of their
+active time in navigation. The two meetings correspond to the allocation updates
+in Section~\ref{ch05:subsec:online}.
 
 %==============================
 \subsection{Case study of dual-team exploration with online tasks}
 \label{ch05:subsec:case_dual_team_exploration}
 
-This second case study illustrates the combined use of the
-latency-bounded intermittent-communication framework in
-Section~\ref{ch05:sec:intermittent_comm} and the topology-adaptive
-request-fulfillment mechanism in Section~\ref{ch05:sec:ch05_human}
-through a representative dual-team exploration mission.
-\rev{The study examines whether the operators receive map updates within the
-prescribed time while robots temporarily leave the wheel to handle requests.}
+\rev{The second study examines whether map updates reach the operators
+within the prescribed delay when robots temporarily leave the wheel to
+fulfill requests.}
 
 %==============================
 \subsubsection{Workspace and task description}
@@ -225,18 +163,11 @@ and online request fulfillment.
 \subsubsection{Exploration and online execution results}
 \label{ch05:subsubsec:case_results}
 
-The execution results are consistent with the analytical development in
-Sections~\ref{ch05:sec:intermittent_comm} and~\ref{ch05:sec:ch05_human}.
-First, the effect of the region-priority request is clearly visible in
-the final coverage pattern: the neighborhoods of the designated
-priority regions are explored only by the corresponding requesting
-team. Moreover, because the two teams maintain different local frontier
-sequences under intermittent communication, their feasible exploration
-domains evolve differently, which in turn permits the two operators to
-relocate in distinct directions. In the representative execution,
-operator~1 completes three feasible relocations and eventually reaches
-the lower part of the workspace, while operator~2 also completes three
-feasible relocations and reaches the left portion of the map.
+Only the team that requested priority for a region explored its neighborhood.
+The teams followed different sequences of frontiers between communication
+events, so the operators could relocate in different directions.
+Each operator moved three times. Operator~1 reached the lower part of
+the workspace and operator~2 reached the left side of the map.
 \rev{The two ways to accommodate \(\xi_3\) are described in
 Section~\ref{ch05:subsec:requests}. When \eqref{ch05:eq:base-location} holds, the
 robots update their plans without changing the wheel. Otherwise, they form a star
@@ -251,29 +182,21 @@ team~2, and all four online service tasks are finished by
 \(t=1100\,\mathrm{s}\). Among them, one task is triggered by a
 robot-initiated request, whereas the other three tasks are specified by
 the two operators. \rev{The teams form relay chains of length \(2\) or \(3\) according to
-\eqref{ch05:eq:cec}.} The
-average computation time for generating a feasible chain is
-approximately \(0.3\,\mathrm{s}\), and the average time for assigning
-robots to the anchor points of the chain is about \(0.1\,\mathrm{s}\),
-which is consistent with the lightweight role-assignment and topology
-selection procedure in Algorithm~\ref{ch05:alg:topologymatch}. The
-service durations depend on the task semantics once the chain has been
-established. Inspection tasks require more sustained visual interaction
-and therefore last between \(39\,\mathrm{s}\) and \(152\,\mathrm{s}\),
+\eqref{ch05:eq:cec}.} On average, Algorithm~\ref{ch05:alg:topologymatch}
+took approximately \(0.3\,\mathrm{s}\) to generate a feasible chain
+and \(0.1\,\mathrm{s}\) to assign robots to its anchor points.
+Once the chain is established, inspection tasks last between \(39\,\mathrm{s}\) and \(152\,\mathrm{s}\),
 whereas the direct-assistance task and the door operation last about
 \(25\,\mathrm{s}\). The exploration objective continues after all
 online tasks have been fulfilled: operator~1 obtains the complete map
 at \(t=1624\,\mathrm{s}\), and operator~2 obtains the complete map at
 \(t=1782\,\mathrm{s}\). Hence the delays between total task completion
 and full map completion are \(524\,\mathrm{s}\) and \(682\,\mathrm{s}\),
-respectively. This difference indicates that the online requests
-consume only part of the mission time and that the exploration backbone
-continues to operate effectively after the temporary request-specific
-subtopologies have been removed.
+respectively. Both teams continued to explore after the robots assigned
+to the requests had rejoined their wheels.
 
-A second observation concerns the inter-team information exchange. Over
-the full execution, the two teams communicate with each other five
-times, at \(504\,\mathrm{s}\), \(843\,\mathrm{s}\),
+The two teams exchanged information five times, at
+\(504\,\mathrm{s}\), \(843\,\mathrm{s}\),
 \(1167\,\mathrm{s}\), \(1594\,\mathrm{s}\), and \(2103\,\mathrm{s}\).
 \rev{The intervals between consecutive exchanges are \(339\), \(324\), \(427\), and
 \(509\,\mathrm{s}\), with a mean of \(399.75\,\mathrm{s}\). The first exchange occurs
@@ -292,10 +215,9 @@ order to complete task~3, the system undergoes a \(32\,\mathrm{s}\)
 transition to construct a three-robot chain in chain mode. After
 task~3 has been completed, the system switches directly to task~4 at
 \(942\,\mathrm{s}\), so that the two tasks are served consecutively by
-operator~1 with only \(21\,\mathrm{s}\) of switching time. This is
-substantially shorter than the average \(38\,\mathrm{s}\) required for
-a generic transition between spread mode and chain mode, corresponding
-to a reduction of approximately \(44.7\%\).
+operator~1. The switch takes \(21\,\mathrm{s}\), approximately
+\(44.7\%\) less than the average of \(38\,\mathrm{s}\) for a transition
+between spread mode and chain mode.
 \rev{Team~2 forms relay chains of length \(2\) at \(275\,\mathrm{s}\) and
 \(905\,\mathrm{s}\) for tasks~1 and~2, respectively.} In these intervals,
 operator~2 teleoperates the terminal robot through the chain while
@@ -321,16 +243,16 @@ migration, respectively.
 \label{sec:ch05_summary}
 
 \begin{revision}
-This chapter treated the timing and location of information exchanges
-as part of the planning problem. The joint planning method in
-Section~\ref{ch05:sec:ch05_interm_team} coordinates communication with
-the execution of collaborative actions. During exploration, the time
+When robots can communicate only at meetings, the time and place
+of each meeting constrain the schedule of joint actions.
+The planner in Section~\ref{ch05:sec:ch05_interm_team} schedules
+meetings and joint actions together. During exploration, the time
 limit on relaying map updates to the operator determines how frequently
 robots must exchange information. The wheel topology and the schedule
 in Section~\ref{ch05:sec:intermittent_comm} support these exchanges,
 while the topology adaptations in Section~\ref{ch05:sec:ch05_human}
 accommodate new requests by allowing selected robots to leave and
 rejoin the wheel. The case studies in Section~\ref{sec:ch05_case_study}
-examined both the coordination of underground operations and the
+examine underground operations and the
 response of two exploration teams to new requests.
 \end{revision}

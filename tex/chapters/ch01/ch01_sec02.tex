@@ -1,15 +1,11 @@
 \section{Related Work}
 \label{ch01:sec:related_work}
 
-\rev{This section reviews selected literature on the planning and coordination problems
-studied in this monograph.} The review starts from
-multi-robot task allocation, typically representing missions as jobs, visits,
-coalitions, and schedules. It then turns to formal methods for task and motion
-synthesis,
-where the mission itself is given a precise temporal semantics. The remaining
-subsections follow the assumptions relaxed in later chapters: complete prior
-models, exact realizability, centralized coordination, persistent communication, and
-static task structure.
+\rev{Multi-robot task allocation typically specifies the jobs to be
+performed and determines which robots should perform them.} In temporal
+logic planning, the specification can also constrain the order of visits
+and the conditions under which an action may occur. These constraints
+affect which assignments admit a feasible motion plan.
 
 %==================================================
 %==================================================
@@ -33,11 +29,12 @@ constraints. \rev{They can encode the global coupling precisely through mixed-in
 scheduling, or related combinatorial models, and they are therefore attractive when
 heterogeneous capabilities, ordered subtasks, shared resources, or temporal dependencies
 must be represented in one decision problem \citep{gini2017multi, korsah2013taxonomy,
-li2025taskallocation}.} \rev{As the number of robots, subtasks, and constraints between tasks grows, the resulting
-search problem becomes difficult to solve and even harder to solve again after mission
-updates.} Branch-and-bound and hybrid
-exact--heuristic methods alleviate this burden in some regimes, but the scaling issue
-remains central \citep{martin2021mrta, athira2025systematic}. Centralized fleet planning is
+li2025taskallocation}.} \rev{The cost of solving the assignment problem grows with
+the number
+of robots, subtasks, and constraints between tasks. Each mission update
+may require the planner to solve the problem again.} Branch-and-bound
+and hybrid exact--heuristic methods can reduce the search effort
+\citep{martin2021mrta, athira2025systematic}. Centralized fleet planning is
 therefore most effective when the task set is moderately sized, the coupling is
 structured, and replanning is relatively infrequent.
 
@@ -67,19 +64,12 @@ global structure for coherent team behavior
 \citep{leahy2021scalable, leahy2022fast, luo2024decomposition}. A related line
 addresses continual or reactive fleet coordination, where new jobs, requests,
 or priorities arise during execution and assignments must be revised online
-\citep{dai2024dynamic, street2024rightplace, chen2025realtime}. These methods
-are important for deployment, but they often treat tasks as abstract jobs to be
-assigned. In the problems studied later in this monograph, feasibility also
-depends on temporal ordering, action preconditions, motion constraints, and
-execution-time interaction among robots. This difference motivates the shift
-from task allocation to formal task and motion synthesis. It also becomes
-critical when tasks change online: while many allocation systems insert a new
-task by updating a cost matrix, opening an auction, or modifying a schedule, a
-temporally specified update may change the language accepted by the task
-automaton, the feasible suffixes of an existing plan, or the compatibility
-between a local action and a future collaboration. \rev{A small update in the fleet management can have a nonlocal effect on the satisfaction of
-the
-tasks, so the later chapters handle the allocation and the temporal feasibility jointly.} Allocation methods provide the fleet-level coordination
+\citep{dai2024dynamic, street2024rightplace, chen2025realtime}. In many
+allocation methods, a new job triggers an update to a cost matrix, an
+auction, or a change in the schedule. A new temporal requirement may
+change the language accepted by the task automaton and rule out previously
+feasible continuations of the plan. \rev{For example, a local action may
+prevent a robot from reaching a later collaboration in time.} Allocation methods provide the fleet-level coordination
 background through metrics such as assignment cost, service time, travel
 distance, load balance, and throughput, whereas formal methods define long-horizon task
 correctness, including recurrence,
@@ -92,24 +82,21 @@ collaboration.
 \subsection{Formal methods for task and motion synthesis}
 \label{sec:ch01:rw:formal}
 
-Formal methods provide a principled framework for specifying, verifying, and synthesizing
-system behavior from high-level requirements. Their importance in robotics increased once
-missions could no longer be reduced to goal reaching or path following. Temporal logic
-makes it possible to express ordering, recurrence, safety, and response requirements in a
-single language, while automata-based reasoning connects these requirements to
-constructive synthesis.
+Temporal logic specifies conditions on entire executions, including
+the order in which a robot visits regions and whether it returns to
+them repeatedly. An automaton can track the progress of an execution
+against these conditions.
 
- (I) \emph{Symbolic abstraction and automata-based synthesis}. A foundational
-idea is to replace a continuous or hybrid system by a finite symbolic model that preserves
-the properties relevant to the specification. Once such a model is available, model
+ (I) \emph{Symbolic abstraction and automata-based synthesis}. A finite
+symbolic model of a continuous or hybrid system must preserve the
+properties relevant to the specification. Model
 checking and automata-theoretic synthesis can be used to construct behaviors whose traces
 satisfy temporal formulas \citep{baier2008principles}. Early abstraction results for
 continuous and hybrid systems \citep{alur2000discrete}, approximate bisimulation
 \citep{girard2007approximately}, and finite abstractions for linear or piecewise affine
 systems \citep{tabuada2006linear, kloetzer2008fully, yordanov2010formal} showed how
 continuous dynamics could be connected to finite-state synthesis. Stochastic variants
-extended the same logic to controlled Markov decision processes \citep{ding2011mdp}. Across
-these settings, task satisfaction is the inherent objective of synthesis itself.
+extended the same logic to controlled Markov decision processes \citep{ding2011mdp}.
 
  (II) \emph{Temporal-logic planning for robotic motion}. In robotics, these ideas
 led to the standard abstraction--synthesis--refinement pipeline. A workspace is
@@ -119,7 +106,7 @@ the product of the robot model and the task automaton. \rev{This architecture wa
 in early symbolic robotic planning work \citep{belta2007symbolic, fainekos2009temporal,
 bhatia2010sampling} and has since become one of the main interfaces through which formal
 methods support task and motion planning \citep{zhao2024tampsurvey}.} \rev{The same logical framework can represent tasks that require surveillance, sequencing,
-persistent visitation, or conditional responses.} The pipeline depends strongly on the quality and size of the
+persistent visitation, or conditional responses.} The cost of synthesis depends on the quality and size of the
 finite abstraction, a
 recurring issue when the workspace, task labels, or execution assumptions are
 incompletely known.
@@ -128,11 +115,10 @@ incompletely known.
 region-visitation models become restrictive when a mission also contains actions whose
 feasibility depends on local conditions, internal robot state, or discrete choices among
 alternatives. Planning theory provides action languages and precondition--effect models
-for such structure \citep{pednault1989adl, gelfond1998action}, but integrating this
-semantics with motion planning under temporal logic is substantially more difficult.
-Robotics work on manipulation-oriented temporal planning and motion--action coupling
-\citep{he2015towards, guo2013motion} illustrates the need to represent more than region
-transitions alone. Some formulations attach actions permanently to locations, while others
+for such actions \citep{pednault1989adl, gelfond1998action}. In temporal
+planning for manipulation, the motion planner must determine where the robot
+can execute an action and how its effects constrain subsequent motions
+\citep{he2015towards, guo2013motion}. Some formulations attach actions permanently to locations, while others
 treat action propositions as freely switchable labels; both can obscure execution
 feasibility in missions involving local resources, service
 behaviors, or collaborative operations.
@@ -175,8 +161,8 @@ complete prior knowledge or the expectation of exact task satisfaction.
 incomplete knowledge is to encode uncertainty directly in the planning model.
 Temporal-logic synthesis over stochastic systems and robust MDP formulations represent
 uncertain transitions or observations probabilistically, so that the planner can reason
-about satisfaction probability or robust performance rather than exact correctness over a
-deterministic abstraction \citep{ding2011mdp, wolff2012robust}. Another response is to
+about the probability of satisfaction or the performance under model
+uncertainty \citep{ding2011mdp, wolff2012robust}. Another response is to
 update the synthesis problem online as new information appears. Receding-horizon temporal
 synthesis \citep{wongpiromsarn2010receding}, perception-aware temporal planning
 \citep{kantaros2022perception}, and no-regret planning in partially known environments
@@ -186,16 +172,14 @@ built into the model class from the outset. Many robotic deployments also requir
 correction of a symbolic model that was incomplete or partially inaccurate at the time of
 planning.
 
- (II) \emph{Execution-time plan repair and revision}. This execution-centered
-viewpoint leads to plan repair and revision. Instead of resynthesizing from scratch after
-every inconsistency, revision methods attempt to preserve as much of the nominal plan as
-possible while restoring feasibility or task correctness. Backtracking and iterative
-planning methods \citep{livingston2012backtracking, maly2013iterative} capture the
-computational value of reusing existing plan structure. Logic-sensitive revision for LTL
-motion planning in partially known workspaces \citep{guo2013revising} makes the semantic
-issue explicit: if a transition is blocked or a proposition label is updated, the question
-is whether the remaining behavior still
-satisfies the temporal task. These methods remain most developed for single-robot or
+ (II) \emph{Execution-time plan repair and revision}. When a transition is
+blocked or a proposition label changes, the planner must determine which
+parts of the current plan remain feasible. Backtracking and iterative
+planning methods retain portions of the existing plan to reduce the cost
+of replanning \citep{livingston2012backtracking, maly2013iterative}.
+For LTL tasks, the revised continuation must also satisfy the specification
+given the actions already executed \citep{guo2013revising}.
+These methods remain most developed for single-robot or
 weakly coupled settings, where model updates can be localized more easily than in
 multi-robot missions with shared resources and collaboration dependencies.
 
@@ -207,9 +191,9 @@ identify which assumptions or temporal clauses cause the failure
 least-violating, minimum-violation, and maximally satisfying planning seek the
 best admissible compromise relative to the original specification
 \citep{tumova2013least, tumova2013minimum, lahijanian2015time,
-tumova2014maximally}. \rev{This line is especially relevant when requirements have unequal criticality,
-because the synthesis must prioritize the hard and soft constraints in addition to
-determining the satisfiability of the task.}
+tumova2014maximally}. \rev{When some requirements are mandatory, the planner must satisfy
+these requirements and compare the feasible plans by how closely they
+meet the remaining preferences.}
 However, much of the work treats adaptation and relaxation with limited
 inter-robot coupling. \rev{In multi-robot systems, a blocked transition, unavailable proposition, or failed
 service action may invalidate the route of one robot and the temporal dependency of
@@ -245,29 +229,27 @@ planning that avoids abstraction or proceeds through decomposition
   ulusoy2013optimality, schillinger2018simultaneous, kantaros2020stylus,
   luo2021abstraction,
   luo2022temporal, sahin2019multirobot, cardona2024planning}.}
-The paradigm remains most
-effective when the coordination pattern can be encoded within a centralized or
-hierarchically centralized synthesis pipeline, but it
-can grow rapidly with the number of robots, synchronization points, and temporal
-dependencies.
+Centralized or hierarchical synthesis works best when the planner
+can represent the coordination pattern compactly. The size of the
+synthesis problem can grow rapidly with the number of robots,
+synchronization points, and temporal dependencies.
 
- (II) \emph{Locally assigned tasks and loosely coupled collaboration}. The
-bottom-up viewpoint begins instead with local temporal tasks. Each robot may have its own
-role, sensing profile, or action capability, and collaboration appears only where local
-activities intersect through shared resources, temporal dependencies, or service requests.
+ (II) \emph{Locally assigned tasks and loosely coupled collaboration}. In bottom-up
+planning, each robot receives a local temporal task. Robots may differ in their
+roles, sensors, and available actions. They collaborate when they share
+resources, depend on the timing of one another's actions, or request assistance.
 \citet{filippidis2012decentralized, tumova2014receding} showed that decentralized
 and receding-horizon coordination from local temporal specifications
-need not start from a single team-wide formula. Later work on knowledge transfer,
-dependent local tasks, and heterogeneous task-and-motion coordination
-made this shift more explicit in~\citet{guo2014distributed, guo2015multi, guo2016task}:
-collaboration is triggered by dependency, not imposed as a permanent team-level
-synchronization. Hierarchical decomposition methods can partially recover global structure
+need not start from a single team-wide formula. In the methods of
+\citet{guo2014distributed, guo2015multi, guo2016task}, robots exchange
+knowledge or coordinate their actions when a local task depends on
+another robot. Hierarchical decomposition methods can partially recover global structure
 without returning to a flat centralized product \citep{leahy2021scalable, leahy2022fast,
-luo2024decomposition, luo2025hulk}. The resulting technical burden is different from the
-top-down case. Correctness must be preserved across distributed decisions, evolving
-dependencies, and execution-time modifications of local plans.
-The difference between global and local specifications should also be understood as a
-difference in where uncertainty enters the problem. In a global task, the planner must
+luo2024decomposition, luo2025hulk}. As robots revise their local plans during execution,
+their decisions must remain consistent with any dependencies among the tasks.
+
+The timing of these decisions depends on when the planner learns of a
+dependency. In a global task, the planner must
 reason about all relevant dependencies before execution or encode how those dependencies
 may change. In a local-task formulation, by contrast, some dependencies may be discovered
 only when one robot's plan reaches a state that requires another robot's assistance or
@@ -315,23 +297,14 @@ decisions.}
 \subsection{Online coordination under communication constraints and human supervision}
 \label{sec:ch01:rw:online}
 
-The coordination models reviewed above still assume, to different degrees, that the
-relevant task structure can be determined before execution and that enough information is
-available to keep the team consistent. Practical deployment is more fluid. New requests
-may arise after the mission begins, temporary collaborations may be required only at
-specific states, communication may be intermittent, and human operators may need to
-validate or redirect decisions without controlling every motion. Coordination then becomes
-a problem of managing evolving commitments and delayed information while execution
-continues.
-The literature on online coordination therefore exposes a central asymmetry. A robot can
-often detect a local need for help, repair, or communication before the rest of the team
-has enough information to reason about it globally. The coordination architecture must
-then mediate between local urgency and global consistency. \rev{The temporary collaboration, the information fusion with bounded delays, and the
-handling of requests under the current communication topology determine whether the
-robots can keep their plans consistent with the temporal requirements during execution.}
+A robot may detect a need for assistance before its teammates know
+that the task has changed. If communication is intermittent, the robot
+must decide when to request help and which actions it can continue
+while awaiting a reply.
+\rev{The delay in exchanging information can affect whether the robots
+can still meet the temporal requirements of their tasks.}
 
- (I) \emph{Online and contingent collaboration}. Online and contingent
-collaboration addresses the first part of this shift. In reactive task allocation,
+ (I) \emph{Online and contingent collaboration}. In reactive task allocation,
 proactive allocation, and hierarchical coordination under continual task streams, the task
 set changes during execution and the team must update decisions without losing mission
 coherence \citep{chen2025realtime, street2024rightplace, luo2025hulk}. Contingent
@@ -362,10 +335,8 @@ latency of the information \citep{mosteo2013framework, dehoog2010role}.} Recent 
 communication constraints to richer temporal mission models \citep{guo2024teamwise,
 guo2025moroco, ansari2024colossi, silva2026probabilistic}. \rev{The later chapters plan the maintenance of communication jointly with the task
 execution.}
-These communication-aware problems differ from ordinary online replanning in an important
-respect. If every robot has immediate access to the same information, then replanning can
-be viewed mainly as a computational problem. Under intermittent communication, however,
-the location and timing of information exchange become part of the feasible behavior.
+With intermittent communication, the feasibility of a revised plan
+depends on where and when the robots can exchange information.
 \rev{A plan that one robot can execute safely on its own may put the team at risk if
 another robot or the operator learns of a change too late to revise an assigned task
 or a scheduled meeting.}
@@ -438,14 +409,11 @@ finite representations that preserve the distinctions relevant to the task while
 suppressing irrelevant state detail \citep{tabuada2009verification,
 haesaert2018verification, meyer2019hierarchical, nilsson2014incremental}. Temporal
 abstraction, including options and other temporally extended behaviors
-\citep{sutton1999between}, reduces the effective planning horizon and lets the planner
-reason over structured behaviors rather than primitive transitions. This monograph follows
-the same principle: abstraction is a modeling decision
-shaped by task structure, scalability, and online adaptation.
+\citep{sutton1999between}, shortens the planning horizon by grouping
+several primitive transitions into a single decision.
 
- (IV) \emph{Signal temporal logic and dynamic task models}. The fourth
-development is the move from propositional temporal logic over static labels to richer and
-more dynamic task models. \rev{Signal Temporal Logic defines the semantics over real-valued trajectories.}
+ (IV) \emph{Signal temporal logic and dynamic task models}.
+\rev{Signal Temporal Logic defines the semantics over real-valued trajectories.}
 It can therefore express formation errors, relative distances, time-varying predicates,
 and continuous safety margins. \rev{STL planning methods for robot teams and those formulated as optimization problems
 \citep{lindemann2019coupled, sun2022multiagent, kurtz2022mixed, sewlia2025maps2,
@@ -454,24 +422,8 @@ continuous control, although the resulting optimization problems are often more
 difficult.} Dynamic
 task models go further by allowing targets, propositions, semantic features, or
 neighboring agents to change during execution \citep{zhang2024reactive,
-kalluraya2023multirobot}. {\color{blue}The online STL synthesis also addresses the uncertainty in the system dynamics through
-constructions based on reachability analysis
-\citep{yu2024online}. This form of uncertainty is distinct from a change in the
-task formula or its propositions.} \rev{The later chapters combine the formal task semantics with the abstraction of the models,
-the adaptation of the plans, the coordination that accounts for communication, and the
-richer models of the uncertainty to address these
-interacting requirements.}
-Finally, dynamic task models sharpen the distinction between task updates and ordinary
-disturbances. A disturbance changes the state of the system or the quality of a candidate
-trajectory, while a task update changes the condition under which the trajectory is judged.
-A coordination method must maintain executable behavior and an up-to-date interpretation
-of its requirements.
-
-
-These four developments also mark a change in how formal task planning should be
-interpreted. The classical abstraction-to-automaton pipeline remains a useful foundation,
-but it is no longer sufficient as a complete deployment model. The planner must decide
-what information to retain, which constraints are hard or soft, how to compare partial
-satisfaction with strict satisfaction, and how to update the task representation when the
-environment or mission changes. \rev{The coordination architecture incorporates these
-decisions into the task synthesis.}
+kalluraya2023multirobot}. {\color{blue}Reachability analysis can also
+account for uncertainty in the dynamics during online STL synthesis
+\citep{yu2024online}.} \rev{A disturbance can change the trajectory
+while the specification remains fixed. A task update changes the
+conditions that the trajectory must satisfy.}

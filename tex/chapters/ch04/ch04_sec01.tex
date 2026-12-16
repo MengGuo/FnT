@@ -9,11 +9,10 @@
 \subsection{\rev{Problem formulation}}
 \label{ch04:subsec:problem_statement}
 
-This subsection introduces the team-level model, the global task specification,
-and the optimization objective. \rev{The input is a task for the whole team, whereas
-Chapter~\ref{chap:bottom-up} starts with tasks supplied to individual robots.}
-The model therefore retains only the motion capabilities, action capabilities,
-and collaborative requirements needed for global-task synthesis.
+\rev{In Chapter~\ref{chap:bottom-up}, each robot receives a local task.
+Here a single formula specifies the task of the team.} An assignment
+must account for the motion and action capabilities of the robots and
+the combinations of capabilities required for collaborative actions.
 
 \subsubsection{Team model}
 \label{ch04:subsubsec:team_model}
@@ -138,9 +137,6 @@ approximate multi-robot allocation and scheduling
 
 
 
-
-
-
 %==================================================
 %==================================================
 %==================================================
@@ -150,10 +146,9 @@ approximate multi-robot allocation and scheduling
 \subsection{Task decomposition based on posets}
 \label{ch04:subsec:task-decompose-posets}
 
-This subsection converts the compact global formula into explicit subtask
-occurrences and temporal constraints. The decomposition must be sufficiently
-expressive for assignment but less restrictive than a fully sequential run, so
-that later allocation can exploit admissible parallelism.
+An accepting run of the task automaton orders the subtask occurrences.
+The decomposition identifies which ordering constraints can be relaxed
+so that the planner can consider concurrent execution.
 
 \subsubsection{B\"{u}chi automaton pruning}
 \label{ch04:subsubsec:NBA-pruning}
@@ -586,10 +581,6 @@ exclusion, and disconnected components indicate independent roots.
 
 
 
-
-
-
-
 \subsubsection{Task assignment}
 \label{ch04:subsubsec:task-assignment}
 
@@ -649,17 +640,11 @@ $\mathcal{N}_{\omega}\subseteq\mathcal{N}$. If $\omega$ is a local subtask,
 then $|\mathcal{N}_{\omega}|=1$. If $\omega$ is associated with a
 collaborative behavior $C_{k}$, then $\mathcal{N}_{\omega}$ is admissible only
 if the combined capabilities of the robots in $\mathcal{N}_{\omega}$ cover the
-required actions in $C_{k}$. In this way, infeasible nodes that violate the
-precedence structure are excluded from the search tree.
+required actions in $C_{k}$.
 
 (II) \emph{Branching.}
-Once a node has been expanded, the branching rule determines the order in which
-its child nodes are visited. Standard choices such as breadth-first search,
-depth-first search, and $A^{\star}$ search are all possible. Here,
-$A^{\star}$-type branching is used, since its evaluation order is naturally
-compatible with the lower bounds introduced below. Child nodes are therefore prioritized
-by a lower-bound estimate of their attainable
-makespan.
+The $A^{\star}$-type branching rule ranks the children of an expanded node
+by a lower bound on the makespan attainable from each child.
 
 (III) \emph{Upper and lower bounds.}
 The upper bound updates the best feasible assignment, while the lower bound tests
@@ -695,10 +680,10 @@ feasible upper bound or update the best known feasible solution that determines
 the pruning threshold.}
 The greedy upper-bound routine expands the child node
 with the largest value of $\eta_{\nu}$ until all subtasks are assigned.
-Moreover, the lower bound is estimated from two relaxations of the original problem.
+The lower bound is estimated from two relaxations of the original problem.
 The first retains only the temporal relations and relaxes the robot-capacity
 constraints. The second retains the robot-capacity constraints and relaxes the
-temporal relations. Accordingly, the lower bound is written as:
+temporal relations. The lower bound is written as:
 \begin{equation}
 \label{ch04:eq:lower-bound}
 \underline{T}_{\nu}\triangleq \operatorname{lower\_bound}(\nu,P_{\varphi})
@@ -781,7 +766,7 @@ During node expansion, a subtask is selected only when all of its parent
 subtasks in $\mathcal{G}_{P_{\varphi}}$ have already been assigned. By
 \eqref{ch04:eq:next-task}, this guarantees that the precedence relation
 $\preceq_{\varphi}$ is respected structurally by every partial assignment
-generated in the search tree. Moreover, the routine
+generated in the search tree. The routine
 $\operatorname{upper\_bound}(\nu,P_{\varphi})$ computes the makespan and the subtask
 starting times under the precedence relation $\preceq_{\varphi}$, the
 opposition relation $\neq_{\varphi}$, the robot-motion constraints, and the

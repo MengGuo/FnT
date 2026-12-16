@@ -2,20 +2,18 @@
 \label{chap:communication}
 
 
-The preceding chapters developed coordination frameworks for local and global
-temporal tasks under timely information exchange. This assumption is fragile: workspace
-knowledge is partial, communication is
-range-limited or intermittent, and task-relevant information is obtained only
-during execution. \rev{Planning under temporal tasks must account for the motion and action plans, the task
-allocation, and the way in which the team acquires, propagates, and acts on information.}
-This chapter studies coordination under partial knowledge and limited communication.
-Section~\ref{ch05:sec:ch05_interm_team} plans task
-execution and communication events jointly. Section~\ref{ch05:sec:intermittent_comm}
-develops an intermittent-communication exploration framework for delayed or
-sparse information sharing. Section~\ref{ch05:sec:ch05_human} incorporates
-online human requests through topology adaptation while preserving the formal
-task structure. Section~\ref{sec:ch05_case_study} presents case studies, and
-Section~\ref{sec:ch05_summary} summarizes the chapter.
+A robot that discovers a new task may be unable to notify the rest of
+the team until its next meeting with a teammate. \rev{The choice of
+meeting time and location can therefore affect which assignments the
+team can carry out.}
+The planner in Section~\ref{ch05:sec:ch05_interm_team} schedules meetings
+and collaborative actions jointly. During exploration, the communication
+schedule in Section~\ref{ch05:sec:intermittent_comm} limits the delay
+before map updates reach the operator. The methods in
+Section~\ref{ch05:sec:ch05_human} adapt the communication topology when
+new requests require robots to leave their exploration routes.
+The case studies in Section~\ref{sec:ch05_case_study} examine how these
+decisions affect the execution of the mission.
 
 %==============================
 %==============================

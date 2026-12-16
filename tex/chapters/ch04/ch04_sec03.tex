@@ -9,9 +9,8 @@ Rebuilding the conjunction of all active formulas is generally expensive because
 automaton construction, partial-order extraction, and team assignment grow with
 the active mission set
 \citep{schillinger2018simultaneous,kantaros2020stylus,luo2022temporal,
-liu2024time,luo2025hulk}. This section therefore maintains the high-level task
-structure online and updates only the portion affected by new missions, using
-R-poset products, receding-horizon replanning, and request-driven updates.
+liu2024time,luo2025hulk}. The planner updates the affected subtasks
+through an R-poset product and revises assignments over a receding horizon.
 
 
 \subsection{Online product of R-posets}
@@ -49,9 +48,8 @@ $w_0w \in \bigcup_{P' \in \mathcal{P}_{r}} L(P')$;
 $w_0w \in L(P_1)$ and $w \in L(P_2)$.
 \end{definition}
 
-\rev{The above definition specifies the preservation property
-  for the proposed schedules of the remaining tasks.
-  The construction has two stages: subtask composition and partial-relation calculation.}
+\rev{To satisfy both conditions, the planner first composes the subtasks
+and then computes the partial relations among them.}
 
 (I) \emph{Composition of subtasks}.
 The first stage generates candidate subtask sets satisfying both $\Omega_1$ and
@@ -204,8 +202,6 @@ preserving the executed prefix.
 
 
 
-
-
 %==============================
 %==============================
 \subsection{Online execution and receding-horizon adaptation}
@@ -284,11 +280,6 @@ The horizon $H$, redundancy margin $\alpha_j$, and replanning threshold balance
 look-ahead efficiency and responsiveness. The mechanism preserves the executed prefix,
 avoids task preemption, and keeps
 replanning finite.
-
-
-
-
-
 
 
 

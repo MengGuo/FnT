@@ -1,34 +1,16 @@
 \chapter{Outlook and Open Problems}
 \label{chap:outlook}
 
-\rev{The preceding chapters developed a progression of frameworks for planning and
-coordination under temporal tasks, starting from the automata and plan synthesis for a
-single robot reviewed in
-Chapter~\ref{chap:preliminaries}, extending to the coordination
-under local tasks and the synthesis from global specifications in
-Chapters~\ref{chap:bottom-up} and~\ref{chap:top-down}, and then addressing
-partial knowledge, limited communication, and dynamic uncertainty in
-Chapters~\ref{chap:communication} and~\ref{chap:uncertainty}.} \rev{These frameworks establish a methodological foundation for formal multi-robot
-coordination. The limitations that are exposed by more complex task structures, robot
-teams, and deployment settings require further methodological development alongside the
-algorithmic improvements. The open questions concern scalability, continual adaptation,
-incomplete knowledge of the task vocabulary and proposition meanings, modeling from
-data, and validation of the full system.}
-This chapter organizes the questions by source of difficulty.
-Section~\ref{sec:ch07_research_challenges} groups five research
-challenges and open problems. Section~\ref{sec:ch07_scalability} focuses on
-computational and structural scale: when and how temporal-task problems can be
-decomposed without losing the dependencies that make the specification
-meaningful. Section~\ref{sec:ch07_continual} considers nonstationary
-execution, where the modeling framework remains fixed but tasks, targets,
-resources, or communication conditions change over time.
-Section~\ref{sec:ch07_open_world} addresses a different issue: partial
-knowledge and open-world semantics, in which the symbolic model itself may be
-incomplete or extensible. Section~\ref{sec:ch07_learning} then discusses
-how learned components may be introduced into this formal pipeline.
-Section~\ref{sec:ch07_deployment} turns to runtime assurance, human
-supervision, and benchmark design. Section~\ref{sec:ch07_concluding}
-concludes the chapter.
+\rev{The single-robot planner in Chapter~\ref{chap:preliminaries}
+searches a finite model of the workspace. For a team, the size of the
+search also depends on how the tasks of individual robots interact
+(Chapters~\ref{chap:bottom-up} and~\ref{chap:top-down}).}
+\rev{Even after a plan has been found, a missed communication event or
+an unexpected motion outcome can invalidate the assumptions behind it
+(Chapters~\ref{chap:communication} and~\ref{chap:uncertainty}).}
+The open problems in Section~\ref{sec:ch07_research_challenges} concern
+which of these dependencies a planner must represent explicitly and
+how to assess the validity of a plan as the model changes.
 
 %=================================================
 \section{Research Challenges and Open Problems}
@@ -37,120 +19,91 @@ concludes the chapter.
 \subsection{Scalability and compositional interfaces}
 \label{sec:ch07_scalability}
 
-\rev{The expressive power of specifications of temporal tasks incurs substantial
-computational costs.}
-Product constructions, joint transition systems, and centralized assignment
-models remain conceptually clean, but their size grows quickly with the number
-of robots, task clauses, workspace regions, and synchronization requirements.
-Chapters~\ref{chap:bottom-up} and~\ref{chap:top-down} show that distribution
-alone does not remove this difficulty: the coupling reappears through local
-subtasks, shared resources, ordering constraints, and heterogeneous
-capabilities. \rev{The open problem is to characterize the formal structures that admit compact
-compositional representations.}
+\rev{The size of a joint transition system grows with the number of
+robots and the number of states in each local model.} In the distributed
+and hierarchical methods of Chapters~\ref{chap:bottom-up}
+and~\ref{chap:top-down}, shared resources and synchronization constraints
+still couple the local decisions. \rev{A central question is which of
+these dependencies admit a compact representation.}
 
 (I) \emph{Structural limits of monolithic synthesis.}
-A first unresolved issue is to characterize when monolithic synthesis is
-fundamentally unavoidable. Some tasks contain sparse temporal coupling, so
-that only a few robots or subtasks interact at any time. Others appear large
-but have weak effective coupling, because most interactions are irrelevant to
-feasibility or quality. In contrast, tightly synchronized specifications may
-force centralized reasoning regardless of implementation. \rev{A scalability theory should identify these regimes through structural criteria and
-bounds on the complexity in the worst case.} Such criteria would clarify
-when decomposition is sound, when it is merely heuristic, and when it cannot
-preserve the intended task semantics.
+A mission with many subtasks may require only a few robots to coordinate
+at any given time. Conversely, a single synchronization requirement can
+couple the decisions of the entire team. \rev{Structural criteria for
+decomposition should identify when local plans can be combined without
+violating the specification and bound the cost of checking their
+compatibility.}
 
 (II) \emph{Compositional contracts for tasks and teams.}
-\rev{A second difficulty is verifying that the local solutions are compatible when
-combined.}
-When a global specification is decomposed into local tasks, the planner must
-specify what each local solution promises to the rest of the system and what
-assumptions it requires in return. These contracts may involve temporal
-ordering, resource availability, communication events, safety margins, or
-capability constraints. Heterogeneity sharpens this challenge through differences in
-sensing, mobility,
-endurance, and task-relevant actions. Compositional soundness across symbolic
-decomposition, task assignment,
-communication-aware coordination, and continuous trajectory coupling remains unresolved.
+\rev{A contract for a local task specifies what a robot guarantees
+and what it assumes about the rest of the team.}
+For example, a robot may guarantee completion by a deadline provided
+that another robot delivers a shared resource on time. Whether the
+second robot can meet this assumption depends on its mobility, sensing
+range, endurance, and available actions. An open problem is how to
+check that the contracts remain compatible when the planner assigns
+tasks, schedules communication, and couples the robots' trajectories.
 
 (III) \emph{Cross-layer abstraction and refinement.}
-A related challenge concerns the interaction among planning layers. Discrete
-task planning, motion planning, communication planning, and resource
-allocation are usually modeled at different resolutions and time scales. If
-these layers are connected only through case-specific interfaces, local refinements
-may invalidate decisions made elsewhere. \rev{Future methods should provide compact, refinable abstractions that expose the
-information that is needed for the symbolic reasoning and retain the geometric,
-resource, and communication
-constraints that are needed for the execution.} The long-term
-goal is a cross-layer synthesis architecture in which local refinements do not
-force complete recomputation of the full coordination policy.
+A motion planner may replace a path with a shorter one that takes a robot
+out of communication range at a scheduled meeting. \rev{An abstraction
+that records the required contact times and locations would allow the
+motion planner to check such a refinement locally.} The open problem
+is to determine which constraints must pass between planning layers
+so that a local revision preserves the rest of the plan.
 
 %=================================================
 \subsection{Continual coordination under nonstationarity}
 \label{sec:ch07_continual}
 
-Scalability concerns the size and structure of the planning problem. A
-separate difficulty arises when the planning problem changes during execution.
-Here the relevant model class may still be known, but targets move,
-communication conditions vary, resources are consumed, risks change, or new
-requests arrive while the team is already committed to ongoing actions.
-Earlier chapters address online task updates, intermittent communication, and dynamic
-constraints. \rev{The challenge is to formalize how the coordination is maintained when the plans are
-revised.}
+A plan may require revision even when the model of the workspace
+remains valid. A target may move, a communication link may fail, or a
+new request may compete for resources already assigned to another task.
+\rev{The planner must determine which commitments the team can retain
+after such a change.}
 
 (I) \emph{Persistent obligations and online task arrival.}
-Many missions do not end after a single specification has been satisfied. New
-subtasks may arrive before earlier commitments are complete, priorities may be
-revised, and interrupting an ongoing action may be costly or unsafe.
-Coordination must therefore reason over completed, active, and pending
-obligations simultaneously. This calls for specification models that can
-represent task queues, persistent mission context, and controlled priority
-revision. \rev{The feasibility condition should require the eventual satisfaction of a new request
-while preserving the commitments that are already in force.}
+A new request may arrive while a robot is executing an action that
+would be costly or unsafe to interrupt. To decide whether to accept
+the request, the planner needs a record of completed tasks, the
+commitments still in force, and the queue of pending requests.
+The specification must also state when priorities may change. \rev{Feasibility
+should require that the team can eventually fulfill a new request
+while honoring its existing commitments.}
 
 (II) \emph{Local repair, reassignment, and global revision.}
-A second open question is how to choose the appropriate scale of reaction.
-Some changes can be handled by local trajectory repair, others require task
-reassignment, and still others invalidate the current symbolic plan. Treating
-all changes by full replanning is usually too expensive, while treating all
-changes locally can miss global conflicts. Future coordination methods need
-criteria that distinguish these cases. These criteria should depend on the change
-location, the temporal role of the affected
-task, available team redundancy, and coupling to the remaining mission.
+A local detour may suffice when a route is blocked. If the detour
+delays a joint action, another robot may have to take over the task,
+or the team may need a new symbolic plan. Full replanning can be
+expensive, and a local repair can leave conflicts elsewhere in the
+mission undetected. A criterion for choosing the scope of the repair
+should account for where the change occurs, which tasks depend on the
+affected action, and which robots are available to replace a teammate.
 
 (III) \emph{Guarantees over adaptation sequences.}
-Repeated adaptation changes the meaning of performance and correctness. A
-sequence of individually feasible repairs may still produce oscillatory task
-assignments, excessive disruption, or poor long-horizon mission quality. The
-analysis should therefore move from isolated replanning events to adaptation
-sequences. Relevant properties include bounded disruption to ongoing
-execution, monotonic or recoverable logical progress, stability of team
-assignments, and cumulative performance over extended horizons. These
-properties remain underdeveloped for temporal-task planning, especially when
-formal task logic is combined with resource, communication, and motion
-constraints.
+A sequence of feasible repairs can repeatedly transfer a task between
+robots without bringing it closer to completion. An analysis of the
+entire sequence could bound the number of reassignments and the delay
+to ongoing tasks. It would also need to establish when the team can
+recover any lost progress toward the temporal specification.
 
 %=================================================
 \subsection{Open-world task semantics}
 \label{sec:ch07_open_world}
 
-Nonstationarity concerns changes within an identifiable modeling framework.
-\rev{In planning for an open world, the relevant states, propositions, objects, or
-constraints
-may not be fully known when planning begins.} A nonstationary problem asks
-how to react when known quantities change; an open-world problem asks how to
-reason when the symbolic description itself is provisional. In multi-robot missions,
-maps may be incomplete, task-relevant objects discovered during
-execution, and proposition meanings dependent on context or new information.
+A change in the travel time along a known route can be represented
+by updating an existing model. \rev{In an open world, the team may
+discover a region or an object for which the model has no state or
+proposition.} The discovery may also change how the team interprets
+an existing proposition.
 
 (I) \emph{Provisional symbolic models.}
-Many formal planning frameworks assume that the proposition set and state
-abstraction are fixed before synthesis. In exploration, inspection, or search
-missions, this assumption is often too strong. The team may discover new
-regions, revise traversability, or add task-relevant entities after execution
-has started. The planner therefore needs symbolic models that can be expanded
-and corrected while retaining a traceable relation to earlier decisions. This requires
-recording commitments and their model assumptions, then identifying
-whether an update preserves, weakens, or invalidates them.
+If an exploration team discovers a passage, the planner may need
+to extend the state abstraction and revise its assessment of which
+regions are traversable. To check earlier decisions against the revised
+model, the planner must record the assumptions behind each commitment
+and determine which commitments the update preserves, weakens, or
+invalidates.
 
 (II) \emph{Semantic status of task propositions.}
 \rev{Temporal logic often treats a proposition as an atomic truth value. In robotic
@@ -163,45 +116,36 @@ confidence, provenance, validity conditions, or levels of commitment. \rev{The q
 vocabulary is constructed and revised during execution.}
 
 (III) \emph{Controlled expansion of task models.}
-The broad open problem is to formulate temporal-task planning when the model
-boundary itself can grow. New objects, propositions, agents, and constraints
-may enter the mission after planning has begun. \rev{A deployable framework must allow the expansion of the model under conditions in which
-the existing formal guarantees remain valid.} A useful theory must therefore specify how model growth is
-controlled: which additions are conservative, which require revalidation of
-past decisions, and which force a change of task interpretation. This problem
-is distinct from learning or runtime verification; it concerns the semantics
-of planning under incomplete and extensible symbolic descriptions.
+New objects, propositions, agents, or constraints may enter the mission
+after execution begins. \rev{A model update may leave the meaning of
+an existing specification unchanged while altering the set of feasible
+plans.} Criteria for admitting new symbols should distinguish updates
+that preserve earlier decisions from those that require the planner to
+check these decisions again or reinterpret the task.
 
 %=================================================
 \subsection{Learning-augmented planning with formal guarantees}
 \label{sec:ch07_learning}
 
-Learning-based components are attractive because many quantities needed for
-deployment cannot be modeled accurately in advance. Perception may
-supply task labels, predictors may estimate target motion or risk evolution,
-and data-driven heuristics may accelerate assignment or motion planning. \rev{The open problem is to incorporate learned quantities into a formal architecture
-while keeping the assumptions behind each decision explicit.}
+A learned model can influence a plan through the observations,
+predictions, or search decisions it supplies. \rev{The effect of a
+prediction error on task satisfaction depends on where the prediction
+enters the planning process.}
 
 (I) \emph{Roles of learning in the planning pipeline.}
-Learning can appear at several layers, and these roles should not be
-conflated. A learned perception module affects the truth evaluation of
-propositions. A learned dynamics or risk model affects prediction. A learned
-abstraction or heuristic affects computational search. A learned motion
-primitive affects execution feasibility. Each role has different consequences
-for formal reasoning. Future frameworks should classify learned components by
-where they enter the pipeline, whether they alter the symbolic model or only
-guide search, and how their errors propagate to task-level decisions.
+An incorrect region label can change the truth of a proposition,
+whereas a poor search heuristic may simply delay the discovery of a
+feasible plan. Errors in a learned dynamics model can affect the
+predicted outcome of an action, and errors in a learned motion primitive
+can prevent its execution. These distinctions determine which errors
+must be accounted for in a guarantee of task satisfaction.
 
 (II) \emph{Interfaces between learned and symbolic components.}
-The central integration problem is the design of interfaces. A planner should
-not treat learned outputs as exact symbolic facts unless their reliability is
-specified. Useful interfaces may include calibrated confidence,
-validity domains, uncertainty sets, abstention mechanisms, and recovery
-policies when learned outputs become unreliable. These interfaces should be
-modular, so that the formal planner can reason about the effect of a learned
-component without requiring a complete internal model of that component. This
-is especially important when multiple learned modules influence different
-parts of the same temporal-task specification.
+A planner that relies on a learned prediction needs an estimate of its
+reliability and the conditions under which that estimate holds. One option is to report a calibrated confidence level or an uncertainty
+set and abstain when the input falls outside the domain of the model. When several models
+supply predicates for the same formula, the planner must also account
+for the dependence among their errors.
 
 (III) \emph{Guarantee notions for symbolic and probabilistic systems.}
 Classical guarantees are usually stated with respect to a fixed abstraction.
@@ -218,53 +162,50 @@ notions tailored to systems whose models are partly inferred from data.
 \subsection{Runtime assurance and deployment evaluation}
 \label{sec:ch07_deployment}
 
-The final set of open problems arises at the level of deployed systems.
-Planning algorithms may be correct relative to their models and still fail to
-support dependable operation when sensing, communication, human input, and
-execution constraints interact. \rev{This subsection focuses on the evaluation and assurance of the methods during their
-operation.}
+A plan verified on a model can fail during execution if a sensor
+misclassifies a region or a message arrives too late.
+\rev{The effect of either error depends on which actions remain to be
+executed and when the team detects the error.}
 
 (I) \emph{Runtime assurance and assumption monitoring.}
-Offline verification should be complemented by mechanisms that monitor the
-assumptions under which a plan remains valid. These assumptions may concern
-communication availability, proposition evaluation, localization accuracy,
-resource margins, or the validity domain of a learned component. Runtime
-assurance should detect violations, estimate their effect on task progress,
-and select among continuation, repair, fallback, or suspension. This shifts
-verification from a single pre-execution certificate to an operational process
-that tracks whether the deployed system remains inside the conditions for
-which its formal claims are meaningful.
+A runtime monitor can check the assumptions used in offline
+verification, such as bounds on localization error, message delays,
+or resource consumption. For a learned component, it must also check
+whether the inputs fall within the domain of the model. When an
+assumption fails, the planner must assess the effect on the remaining
+tasks before deciding whether to continue, repair the plan, switch to
+a fallback policy, or suspend execution.
 
 (II) \emph{Human-supervised temporal-task execution.}
-\rev{The human operators design the tasks and often continue to supervise their execution.} They may add requests, change priorities, override autonomous
-decisions, or ask for explanations during execution. Future temporal-task frameworks
-should specify supervisory authority: which decisions can
-be overridden, how intervention affects existing commitments, and how the
-planner explains the consequences of a requested change. \rev{The goal is to integrate the human supervision into the coordination process in a
-formally consistent way.}
+\rev{Operators who specify a mission may also supervise its execution.}
+An operator may change a priority or override an assignment while
+other robots are waiting for assistance. A supervisory policy must
+specify which decisions the operator can override and how an override
+affects existing commitments. \rev{The planner should explain which
+commitments the team can still meet after the requested change.}
 
 (III) \emph{Benchmarks and deployment metrics.}
-Progress in this area also requires better evaluation practice. Correctness,
-completion rate, and computation time remain useful metrics, but they do not
-capture long-horizon behavior under uncertainty, communication limits,
-revision, and supervision. Benchmarks should measure
-coordination stability, adaptation cost, communication burden, recoverability,
-interpretability, and cumulative mission quality. \rev{The shared scenarios should compare the symbolic methods, the methods formulated as
-optimization problems, and those that incorporate learning.}
+Two teams with the same completion rate and computation time may
+differ in how often they reassign tasks or how long they take to
+recover from a missed meeting. Alongside correctness and completion
+rates, long-duration trials should report the cost of replanning,
+communication load, recovery time, and cumulative mission quality.
+They should also assess whether operators can interpret the planner's
+decisions. \rev{Common scenarios would allow comparisons among symbolic
+planners, optimization methods, and planners that use learned models.}
 
 %==============================
 \section{Concluding Perspective}
 \label{sec:ch07_concluding}
 
 \begin{revision}
-A common question across the research problems in
-Section~\ref{sec:ch07_research_challenges} is which guarantees of a
-temporal plan remain valid as the team, the task, or the model changes.
-For large teams, the answer depends in part on which dependencies are
-preserved when a mission is decomposed. During continual operation,
-new requests may require a revision of the plan, whereas newly
-discovered objects or actions may also require a revision of the task
-model. The discussion of learning and deployment examined how errors
-in learned models affect task satisfaction and how the assumptions
-behind a plan can be checked during execution.
+The open problems in Section~\ref{sec:ch07_research_challenges} concern
+the guarantees a team can retain when a plan changes during execution.
+In a large team, checking a local repair requires knowing which other
+robots rely on the revised actions. A new request may change the
+assignment of those actions, while the discovery of an object may
+require a change to the task model itself. When a learned model supplies
+a prediction or a proposition label, the planner also needs to identify
+which commitments depend on that estimate and how to check the underlying
+assumptions during execution.
 \end{revision}

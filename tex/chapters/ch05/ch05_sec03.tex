@@ -3,17 +3,15 @@
 \label{ch05:sec:ch05_human}
 
 
-The previous section established latency-bounded exploration through an embedded
-wheel backbone. \rev{Some requests change priorities or meeting times. Others require the robots to
-form a relay chain, accompany the operator to a new location, or exchange data with
-another team.}
-This section develops a topology-adaptive coordination layer. The wheel remains
-the nominal structure and is modified only when the request cannot be fulfilled
-within the current embedding. Then a subset of robots is detached, assigned to a
-request-consistent topology, and merged back after completion.
-\rev{The planner first selects the robots, their roles, and the times at which they
-leave the wheel for a single request. For multiple requests, it checks which can be
-served together and processes them in sequence.}
+\rev{Some requests can be fulfilled by changing the priorities of
+exploration regions or the times of scheduled meetings. Others require
+robots to form a relay chain, accompany the operator, or exchange data
+with another team.}
+When the current wheel cannot accommodate a request, selected robots
+leave the wheel temporarily and rejoin it after completing the request.
+\rev{The planner assigns roles to these robots and schedules their
+departure. If several requests are pending, it checks their compatibility
+before processing them in sequence.}
 
 %==============================
 %==============================
@@ -21,11 +19,10 @@ served together and processes them in sequence.}
 \subsection{Topology optimization for diverse temporal requests}
 \label{ch05:subsec:requests}
 
-This subsection develops the topology-optimization layer. Starting from the
-current wheel backbone, the planner decides whether a request can be handled by
-an embedding update or requires an explicit topology change. In the latter
-case, it constructs a request-consistent topology, a resized backbone, a
-feasible detachment schedule, and a role assignment.
+For each request, the planner first checks whether a change in the
+embedding of the wheel suffices. If the topology must change, the planner
+assigns robots to the requested roles and determines how the remaining
+robots will maintain communication.
 \rev{The cost below accounts for the time to resize the wheel and move the selected
 robots to their assigned positions.}
 
@@ -228,10 +225,9 @@ respectively.} Thus,
 \eqref{ch05:eq:topologymatch_next_candidate} prioritizes candidates that
 are likely to admit early feasible detachment and small worst-case
 travel, without requiring full evaluation at each intermediate step.
-The complete procedure is summarized in
-Algorithm~\ref{ch05:alg:topologymatch}. Its role within the proposed
-coordination method is to return an executable request-consistent
-transition for a given candidate family, as stated below.
+The next lemma gives conditions under which
+Algorithm~\ref{ch05:alg:topologymatch} returns an executable transition
+that satisfies the request.
 
 \begin{lemma}
 \label{ch05:thm:topologymatch-exec-short}
@@ -416,27 +412,15 @@ backbone.
 
 
 
-
-
-
-
-
-
-
-
 % ========================================
 % ========================================
 % ========================================
 \subsection{Online topological coordination for multiple requests}
 \label{ch05:subsec:online-requests}
 
-This subsection handles multiple temporal requests. Several requests may arrive
-close in time and compete for the same robots, so the online problem is to
-incorporate them into the evolving embedded topology without violating the
-remaining communication backbone.
-\rev{Some requests require only updates to the local plans and meeting schedules. For
-others, selected robots leave the wheel to form the required communication links. The
-full topology comprises the wheel formed by the remaining robots and the links for
+Requests that arrive close together may require the same robots.
+\rev{The planner checks whether the remaining robots can maintain the
+wheel while the selected robots establish the links required by the
 active requests.}
 
 % =========================================================
@@ -561,10 +545,8 @@ have left it to serve active requests. A single robot carries data for
 supports group migration under \(\xi_3\). Requests that change only the embeddings
 leave the decomposition in \eqref{ch05:eq:decomposition} intact. The robots on the
 wheel continue exploring and forwarding map updates to the operator within the latency
-bound.} Once a request is
-completed, the corresponding subtopology is removed and the involved
-robots rejoin the wheel backbone, thereby restoring the fleet
-structure for continued exploration and later requests.
+bound.} When a request is complete, the participating robots
+rejoin the wheel and the temporary links are removed.
 
 \rev{For the following result, the sequence of requests is finite.
 Each admitted request can be executed through an embedding update or

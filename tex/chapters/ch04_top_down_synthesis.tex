@@ -1,20 +1,16 @@
 \chapter{\rev{Coordination under Global Temporal Logic Tasks}}
 \label{chap:top-down}
 
-\rev{Chapter~\ref{chap:bottom-up} takes the prescribed local temporal tasks as
-inputs and coordinates their execution. In this chapter, the input is instead a temporal task
-specification for the whole team. The planning problem is to derive the subtasks, their
-temporal dependencies, and the feasible robot assignments while preserving
-the specification for the team. The construction must also remain tractable
-for heterogeneous teams and large workspaces.}
-\rev{The resulting framework combines synthesis from a global task with
-multi-robot coordination.}
-Section~\ref{ch04:sec:po_decomp_assignment} converts accepted automaton
-behaviors into subtask occurrences and compact temporal-dependence structures
-for assignment. Section~\ref{ch04:subsec:task} extends the construction to
-large fleets through hierarchical abstraction. Section~\ref{ch04:sec:online_continual_tasks}
-handles continual operation, revising plans for new demands while preserving the
-executed prefix and global temporal structure.
+\rev{The local specifications in Chapter~\ref{chap:bottom-up} determine
+which task each robot must perform. A global specification leaves the
+assignment open.} \rev{The planner must determine which subtasks can
+proceed concurrently and which robots can carry them out.}
+The partial orders in Section~\ref{ch04:sec:po_decomp_assignment} constrain
+the assignment and timing of subtasks. For large fleets, the planner in
+Section~\ref{ch04:subsec:task} groups robots into teams according to the
+capabilities required. The online procedure in
+Section~\ref{ch04:sec:online_continual_tasks} revises the remaining plan
+as new missions arrive.
 
 
 %==============================

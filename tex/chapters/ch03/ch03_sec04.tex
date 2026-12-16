@@ -2,13 +2,11 @@
 \section{Case Study}
 \label{sec:ch03_case_study}
 
-This section illustrates the local-task formulation and distributed coordination
-mechanism in a heterogeneous multi-robot simulation. \rev{The simulation shows how
-the planning of motion and actions, the generation of collaborative requests, the
-evaluation
-of the replies, the local assignment, and the online plan adaptation interact
-during execution within the framework of
-Sections~\ref{ch03:sec:task_relaxation_adaptation} and~\ref{ch03:sec:dep-local-collab}.}
+In the simulation, robots with different capabilities plan their motions
+and actions locally. \rev{The methods in
+Sections~\ref{ch03:sec:task_relaxation_adaptation} and~\ref{ch03:sec:dep-local-collab}
+determine how each robot responds to new information and requests for
+assistance during execution.}
 
 %==============================
 \subsection{Workspace and system description}
@@ -40,7 +38,7 @@ $15\,\mathrm{m}$ proximity radius, and $a_{1,1}$, $a_{2,1}$, $a_{3,1}$, and
 $a_{4,1}$ serve as group coordinators for mediated requests. Hence the
 symbols \texttt{g1}--\texttt{g4}, \texttt{R1}--\texttt{R6}, and
 \texttt{S1}--\texttt{S3} in the figures denote groups, task regions, and
-storage areas, respectively, rather than preassigned collaborative partners.
+storage areas, respectively. The robots select their partners during execution.
 
 The action and task models are capability based. Each UAV can execute a local
 \texttt{record} action and a collaborative \texttt{circle} action; the latter
@@ -107,10 +105,9 @@ coordination. The run contains $40$ local actions, $46$ collaborative actions,
 and $64$ assisting actions, for a total of $150$ executed actions. Thus the
 average number of executed actions is $7.5$ per robot, and the overall
 execution rate is approximately $150/156.2 \approx 0.96$ actions per second.
-Moreover, the ratio $64/46 \approx 1.39$ indicates that a collaborative action
-requires more than one assisting action on average, which is consistent with the
-action-level dependency relation introduced through $\operatorname{Depd}_i$ in
-Section~\ref{ch03:sec:collaborative}.
+Each collaborative action required $64/46 \approx 1.39$ assisting
+actions on average. The relation $\operatorname{Depd}_i$ in
+Section~\ref{ch03:sec:collaborative} specifies these dependencies.
 Figure~\ref{ch03:fig:case_execution_snapshots} shows three representative
 execution snapshots at $t=31.2\,\mathrm{s}$, $t=93.7\,\mathrm{s}$, and
 $t=156.2\,\mathrm{s}$. The faded curves indicate the trajectories already
@@ -206,10 +203,9 @@ synthesizes a local initial policy in about $2\,\mathrm{s}$ on average. Online
 coordination is then restricted to the requesting action: the assignment problem
 has $|\mathcal{N}_i|\,|\operatorname{Depd}_i(\sigma_m)|$ binary variables for a local
 request, and only the affected plan segment is delayed or revised when the
-request cannot be confirmed. This explains the event-driven message bursts in
-Figure~\ref{ch03:fig:case_messages_over_time}: the expensive global product is
-avoided, and coordination is achieved  when a collaborative action enters
-the finite planning horizon of individual robots.
+request cannot be confirmed. The bursts of messages in
+Figure~\ref{ch03:fig:case_messages_over_time} occur when a collaborative
+action enters the planning horizon of a robot.
 
 
 %==============================
@@ -217,14 +213,13 @@ the finite planning horizon of individual robots.
 \label{sec:ch03_summary}
 
 \begin{revision}
-Under local LTL specifications, each robot plans its own actions,
-while the observations and capabilities of other robots may affect the
-feasibility of its plan. This chapter addressed these dependencies through
-two forms of collaboration. In Section~\ref{ch03:sec:task_relaxation_adaptation},
-the exchange of workspace information enables each robot to revise its plan
-and, when necessary, relax its preferences while preserving its hard
+A robot planning under a local LTL specification may need information
+or assistance from its neighbors. In Section~\ref{ch03:sec:task_relaxation_adaptation},
+robots exchange observations of the workspace. Each robot can then
+revise its plan and, when necessary, relax its preferences while preserving
+its hard
 constraints. The protocol in Section~\ref{ch03:sec:dep-local-collab}
 coordinates the selection of participants and the timing of joint actions.
-The simulation in Section~\ref{sec:ch03_case_study} illustrated how these
+The simulation in Section~\ref{sec:ch03_case_study} shows how these
 decisions affect the local plans as a joint action approaches.
 \end{revision}

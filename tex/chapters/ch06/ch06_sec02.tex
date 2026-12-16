@@ -192,7 +192,7 @@ and \texttt{animal}. \rev{The offline collaborative task is given by:}
 \end{equation}
 \rev{where the formula combines the patrol of region $\texttt{s}_1$ with the sequential
 monitoring and filming of the antelope.} Ground robots must also avoid
-obstacles in the workspace. In addition, the reactive rule
+obstacles in the workspace. The reactive rule
 $\texttt{poacher} \rightarrow \Diamond \texttt{arrest}$ releases an
 arrest task when a poacher is detected, whereas the rule
 $\texttt{trap} \wedge \texttt{animal} \rightarrow
@@ -271,8 +271,8 @@ bound on the target speed.
 forecasts and provides finite-sample coverage guarantees
 \citep{Angelopoulos2021CP}. In the construction of \citet{Lars2023CP}, the regions are
 built
-\rev{separately for each target; the separate construction does not imply the
-statistical independence of their coverage events.}}
+\rev{separately for each target. The coverage events for different
+targets may be dependent.}}
 Given observations $Y_{0:t}$ at time $t$, the predictors
 $\mathbf{\Upsilon}$ generate the nominal forecasts
 $\widehat{Y}_{\mathcal{H}_t}$.
@@ -435,8 +435,8 @@ partial plans against the predicted target trajectories and the
 conformal prediction regions in \eqref{ch06:eq:cpg}.} The resulting CP-based
 MCTS, summarized in Algorithm~\ref{ch06:alg:cp-mcts}, alternates selection,
 expansion, simulation, and backpropagation under a fixed time budget. Because
-expansion can generate many child nodes, a prediction-based screening metric
-retains only promising nodes for simulation.
+expansion can generate many child nodes, a screening rule based on the target forecasts selects which children
+to simulate.
 
 (I) \emph{Selection and Expansion}.
 Each node of the search tree represents a partial assignment of
@@ -732,8 +732,8 @@ initial order with $J$ subtasks. The enumeration of the simple paths,
 the
 relaxation tests, and the final automaton checks add their own, potentially
 exponential, costs. For a fixed subtask set and $C$ candidate robot groups,
-a crude bound on ordered group assignments is $J!C^J$; in general
-$C\le2^N-1$, rather than $C=N$ as in the assignment to individual robots.
+an upper bound on the number of ordered group assignments is $J!C^J$.
+For individual assignments $C=N$, while for groups $C\le2^N-1$.
 A greedy rollout tests up to $JC$ group choices, in addition to its
 navigation and duration evaluations. The simulation of $z$ scenarios with a time step
 $\Delta t$ has the stated cost $\mathcal O(zT(J+N)/\Delta t)$ for evaluating the model

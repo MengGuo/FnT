@@ -1,14 +1,12 @@
 \chapter{\rev{Nominal Temporal Logic Task Planning}}
 \label{chap:preliminaries}
 
-This chapter presents the nominal single-robot framework for integrated motion
-and task planning. Robot motion is abstracted as a finite-state transition
-system, temporal specifications are interpreted over the resulting symbolic
-states, and automata-based synthesis computes a cost-aware plan. The plan is
-then refined into a hybrid controller that realizes the prescribed task in the
-continuous workspace.
-\rev{These constructions underpin the multi-robot planning and coordination methods
-developed in the following chapters.}
+For a single robot in a known workspace, a weighted transition system
+records the feasible motions and their costs. The planner searches for
+a sequence of transitions that satisfies the temporal specification, and
+a hybrid controller executes the sequence in the continuous workspace.
+\rev{The same motion abstraction underlies the local plans of individual
+robots in a team.}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -75,9 +73,8 @@ hold in that region. \rev{For every $i\in\{1,\cdots,N\}$, the location
 propositions satisfy $L(\pi_i)\cap AP_r=\{a_{r,i}\}$.}
 \end{definition}
 
-Note that Definition~\ref{ch02:def:labeling} attaches semantic information to each
-symbolic state. A robot motion through the partition then induces a sequence of
-truth assignments, which is later interpreted against temporal logic formulas.
+The labels in Definition~\ref{ch02:def:labeling} determine the sequence
+of truth assignments along a path through the partition.
 The labeling is assumed uniform within each region; if a property holds only on
 a subset of a region, the region should be refined until the truth assignment is
 cell-wise uniform. Regions should also admit compact geometric descriptions,
@@ -133,9 +130,8 @@ and the confinement of the robot to the source and target regions. The confineme
 condition
 $p(x(t))\in\pi_i\cup\pi_j$ for all $t\in[t_s,t_f]$ prevents a symbolic
 transition from visiting other regions that are absent from the discrete plan.
-\end{revision} Thus the abstraction is not purely geometric: a symbolic transition is
-included only when a concrete controller can implement it in the continuous
-domain.
+\end{revision} A symbolic transition is included only if a controller
+can implement it in the continuous workspace.
 The existence of a suitable navigation law depends on both the robot model and
 the workspace decomposition. Representative constructions include
 potential-field navigation for differential-drive robots through prescribed
@@ -173,9 +169,9 @@ each enabled transition.
 
 The weighted transition system in \eqref{ch02:eq:fts} is the discrete model on
 which tasks are interpreted. The weight $w_c$ may represent travel time, path
-length, control effort, energy, or another metric, enabling synthesis to account
-for both satisfaction and cost. The model is assumed to have no terminal states,
-as is natural for the infinite-horizon specifications considered later. For each
+length, control effort, or energy. The planner compares the costs of
+runs that satisfy the task. For the infinite executions considered here,
+every state has at least one successor. For each
 state
 $\pi_i \in \Pi$, define the successor set
 $\operatorname{Post}(\pi_i) \triangleq
@@ -199,8 +195,8 @@ $\operatorname{Trace}(\mathcal{T}_c) \triangleq
 \{\operatorname{trace}(\tau) \mid
 \tau \text{ is an infinite path of } \mathcal{T}_c\}$.
 \end{revision}
-Temporal logic formulas are evaluated over these infinite words rather than
-directly over continuous trajectories. Ultimately periodic paths may be written
+Temporal logic formulas are evaluated over the infinite words induced
+by the motion of the robot. Ultimately periodic paths may be written
 compactly using the $\omega$-operator~\citep{baier2008principles}. The
 transition system $\mathcal{T}_c$ is fully known if it faithfully captures the
 workspace and motion capabilities, and static if it does not vary with time.
@@ -214,11 +210,10 @@ transitions yield a finite abstraction of the robot dynamics.}
 \section{Task Specification as LTL Formulas}
 \label{ch02:sec:LTL}
 
-A formal task language must express logical conditions, temporal ordering, and
-recurrent requirements without ambiguity. This chapter uses linear-time
-temporal logic, or LTL, because it captures common motion and surveillance
-tasks and its infinite-word semantics matches the executions of
-$\mathcal{T}_c$ in \eqref{ch02:eq:fts}.
+Linear temporal logic (LTL) can express the order of visits to regions
+and the recurrence requirements of surveillance tasks. Its semantics
+over infinite words applies directly to the traces of $\mathcal{T}_c$
+in \eqref{ch02:eq:fts}.
 
 \subsection{Syntax and semantics}
 \label{ch02:subsec:syntax}
@@ -371,11 +366,10 @@ resulting symbolic plan in the continuous workspace.
 \section{Hybrid Controller Synthesis}
 \label{ch02:sec:solution}
 
-This section solves Problem~\ref{ch02:prob:nominal} through the standard
-automata-theoretic synthesis pipeline specialized to $\mathcal{T}_c$. The task
-formula is translated into a Nondeterministic B\"uchi automaton, composed with
-$\mathcal{T}_c$ as a weighted product automaton, searched for an accepting
-prefix-suffix run, and finally executed by a hybrid controller.
+The planner solves Problem~\ref{ch02:prob:nominal} by searching the
+weighted product of $\mathcal{T}_c$ and a B\"uchi automaton for the task.
+The planner seeks an accepting run that consists of a finite prefix and a repeating suffix.
+The hybrid controller executes the corresponding motion plan.
 
 \subsection{B\"uchi automaton associated with the task formula}
 \label{ch02:subsec:NBA}
@@ -463,9 +457,9 @@ there.
 The LTL-to-B\"uchi translation is worst-case exponential in formula size
 \citep{baier2008principles}, although optimized procedures often yield much
 smaller automata. \rev{A common construction is given by~\citet{gastin2001fast}.}
-Implementations usually label transitions by Boolean formulas over $AP$ rather
-than explicit symbols in $2^{AP}$, with binary decision diagrams providing an
-efficient representation~\citep{akers1978binary}.
+A Boolean formula over $AP$ can label a transition for all symbols
+in $2^{AP}$ that satisfy the formula. Implementations often encode these
+formulas as binary decision diagrams~\citep{akers1978binary}.
 
 
 \begin{example}
@@ -603,7 +597,7 @@ The original nondeterministic run need not itself be ultimately periodic.
 \end{revision}
 \end{proof}
 
-Accordingly, the search is restricted to accepting runs of the form below:
+The search is restricted to accepting runs of the form below:
 \begin{equation}
 R \triangleq
 q_0' q_1' \cdots q_{f-1}'
@@ -734,7 +728,6 @@ $J_\star \leftarrow +\infty$; $R_{\textup{opt}} \leftarrow \emptyset$\;
 \end{algorithm}
 %==============================
 %==============================
-
 
 
 \begin{remark}
@@ -880,10 +873,9 @@ M_{\textup{otf}}
 =\mathcal{O}\bigl(|Q'_{\textup{vis}}| + |\delta'_{\textup{vis}}|\bigr)$,
 for the explicitly stored product states and transitions. In the worst case,
 on-the-fly construction has the same asymptotic complexity as full
-construction, since the search may visit the entire product graph. In practice,
-it is often more efficient because many product states are unreachable or
-irrelevant, especially in adaptive settings where the transition system is
-updated repeatedly.
+construction, since the search may visit the entire product graph. On repeated
+updates to the transition
+system, the search can save work by constructing only the states it visits.
 
 
 \begin{example}
@@ -924,9 +916,8 @@ scale.
 \label{ch02:sssec:multi_robot_scalability}
 
 For a single robot, the synthesis procedure is tractable when the workspace
-abstraction and task automaton are moderate in size. A centralized multi-robot
-extension is substantially less scalable.
-Consider $N$ robots with local transition systems
+abstraction and task automaton are moderate in size.
+To estimate the size of a centralized team model, consider $N$ robots with local transition systems
 $\mathcal{T}_i \triangleq
 \left(\Pi_i,\longrightarrow_i,\Pi_{i,0},AP_i,L_i,w_i\right)$,
 where $i \in \{1,\cdots,N\}$. A centralized team abstraction yields the joint
@@ -945,17 +936,12 @@ centralized product space has cardinality below:
 \prod_{i=1}^{N} |\Pi_i|\approx 2^{|\Phi|} M^N,
 \label{ch02:eq:team-product-cardinality}
 \end{equation}
-where the multiplicative growth arises from both the joint motion state and the
-task automaton;
-and $M$ is the size of homogeneous $\mathcal{T}_i$.
-Equation~\eqref{ch02:eq:team-product-cardinality} shows why direct centralized
-synthesis quickly becomes prohibitive: even small local models can yield a team
-product too large for explicit construction and exhaustive search. This
-motivates the decentralized and compositional developments in later chapters,
-and is consistent with scalability limits reported in multi-robot
-temporal-logic planning
+where $M$ is the number of regions in each of the equally sized local
+models $\mathcal{T}_i$. The product size in
+\eqref{ch02:eq:team-product-cardinality} grows exponentially with the
+number of robots even for a fixed task automaton
 \citep{kloetzer2010automatic,chen2012formal,kloetzer2011multi,guo2015multi}.
-Example~\ref{ch02:exam:multi_robot_complexity} gives a numerical illustration.
+Example~\ref{ch02:exam:multi_robot_complexity} illustrates this growth.
 
 \begin{example}
 \label{ch02:exam:multi_robot_complexity}
@@ -966,10 +952,9 @@ Then $|\Pi_{\textup{team}}| = 25^N$ and
 $|Q'_{\textup{team}}| = 75 \cdot 25^N$, so the state space grows exponentially
 even though the local model and task automaton remain fixed,
 as shown in Figure~\ref{fig:ch02:multi_robot_complexity}.
-Linear extrapolation from the single-robot benchmark shows rapid impracticality: with
-six robots, the estimated product-construction time is about $58$ days and the
-estimated synthesis time exceeds $2.7$ days. Direct centralized synthesis is
-therefore unsuitable beyond small teams.
+For six robots, linear extrapolation from the single-robot benchmark
+gives an estimated construction time of $58$ days and a synthesis time
+of more than $2.7$ days.
 \end{example}
 
 \begin{figure}[t]
@@ -984,7 +969,6 @@ Example~\ref{ch02:exam:complexity}.
 }
 \label{fig:ch02:multi_robot_complexity}
 \end{figure}
-
 
 
 %==============================
@@ -1134,7 +1118,6 @@ returns for the red ball. Cases I and II are shown in
 Figure~\ref{ch02:fig:case_tasks12}.
 
 
-
 \begin{figure}[t!]
 \begin{minipage}[t]{0.49\linewidth}
 \centering
@@ -1267,21 +1250,20 @@ which shows how region goals and actions are combined in the platform-level
 execution stack; see \citep{guo_tiago_ltl_flexbe} for implementation details.
 
 
-
  %==============================
 
 \section{Summary}
 \label{ch02:sec:ch02_summary}
 
 \begin{revision}
-This chapter developed a method for synthesizing and executing a
-minimum-cost plan for a single robot under an LTL specification.
 The weighted transition system and the task formula introduced in
 Sections~\ref{ch02:sec:system_abstraction_task_specification}
 and~\ref{ch02:sec:LTL} describe the feasible motions of the robot and
 the temporal requirements of the task, respectively. The product of the transition
 system and the B\"uchi automaton for the task records both the location
-of the robot and its progress toward task satisfaction. The hybrid controller in Section~\ref{ch02:sec:solution}
-implements the resulting plan through local controllers, as illustrated
+of the robot and its progress toward task satisfaction. A search in
+this product yields a minimum-cost plan for a feasible LTL task.
+The hybrid controller in Section~\ref{ch02:sec:solution} executes the plan
+through local controllers, as illustrated
 by the TIAGo simulation in Section~\ref{ch02:sec:case_study}.
 \end{revision}

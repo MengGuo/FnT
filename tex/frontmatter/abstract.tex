@@ -1,39 +1,27 @@
 \chapter*{Abstract}
 \addcontentsline{toc}{chapter}{Abstract}
 
-This monograph studies hybrid coordination for multi-robot systems that must
-satisfy complex temporal tasks under coupled motion, action, communication, and
-information constraints. It connects high-level formal specifications with low-level
-robot execution while
-remaining computationally tractable, operationally interpretable, and robust to the
-difficulties of persistent missions, including shared
-resources, temporal dependence, heterogeneous capabilities, partial knowledge,
-limited communication, uncertainty, and changing mission conditions.
+A temporal specification can require a robot to visit several regions in
+order, avoid unsafe states, or perform an action with another robot.
+The feasibility of a team mission then depends on the motion of each robot
+and on when the robots can exchange information or act together.
 
-The framework begins with nominal single-robot planning, combining weighted transition
-systems, temporal logic, and automata-based synthesis with hybrid execution.
-\rev{It then considers two task formulations: coordination with the prescribed
-local temporal tasks, and synthesis from a global team specification.}
-The framework is further generalized to communication-aware
-planning, intermittent information exchange, human and online requests,
-probabilistic task evolution, safe-return constraints, dynamic targets,
-signal-based specifications, hierarchical abstraction, reactive replanning, and
-continuous trajectory optimization.
+This monograph studies hybrid coordination for such missions. For a single
+robot, a weighted transition system represents the feasible motions and
+their costs. A search in the product of this system and a task automaton
+yields a symbolic plan when the task is feasible. Local controllers
+execute the transitions in the plan.
+\rev{For a team, the planning problem depends on how the tasks are specified.
+Robots with individual tasks exchange observations and request assistance
+during execution. For a global specification, the planner decomposes the
+mission into subtasks and assigns them to robots subject to the temporal
+dependencies among the subtasks.}
 
-The monograph shows that temporal-task semantics, symbolic abstraction, hybrid
-execution, and scalable coordination mechanisms can be integrated within a
-common framework for multi-robot systems in complex and evolving environments.
-It clarifies how task decomposition, allocation, dependency management,
-communication planning, topology adaptation, and reactive replanning interact
-across nominal, communication-constrained, and uncertain settings. It also
-identifies remaining limitations in scalability, nonstationary operation,
-open-world reasoning, learning-augmented planning, runtime assurance, and
-deployment evaluation.
-
-The monograph unifies hybrid multi-robot coordination under temporal specifications
-across nominal, distributed, communication-limited, and uncertain mission settings.
-\rev{A common formal structure connects the task allocation, the path planning, the
-maintenance of communication, the interaction with humans, and the reactive adaptation.
-The symbolic planning, the temporal decomposition, the coordination during execution,
-and the continuous motion synthesis can support persistent missions with explicit
-correctness and operational constraints.}
+When communication is intermittent, the robots plan meetings to exchange
+information and relay map updates to an operator. New requests can change
+the composition of the teams and the routes they follow.
+\rev{When motion outcomes are uncertain, the planner imposes a lower bound on
+the probability of safe return from every reachable state. Updated
+forecasts of moving targets guide task reassignment. For tasks with bounded
+time windows, an optimal transport method generates candidate trajectories.
+A finite automaton evaluates their robustness at the prescribed sampling times.}

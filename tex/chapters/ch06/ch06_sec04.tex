@@ -16,13 +16,10 @@ communication links.
 \subsection{Reactive coordination under dynamic temporal tasks}
 \label{ch06:subsec:case_dynamic_tasks}
 
-This case study illustrates the reactive coordination framework
-developed in Section~\ref{ch06:sec:ch06_uncertain}. The emphasis is on the
-interaction among target-motion prediction, conformal prediction regions,
-R-poset abstraction, uncertainty-aware task assignment,
-and the online adaptation mechanism that governs replanning during execution.
-The environment is a city-like road network
-with static obstacles and multiple moving targets.
+The planner in Section~\ref{ch06:sec:ch06_uncertain} assigns robots to
+moving targets on an urban road network with static obstacles. New
+observations change the predicted target positions and may alter which
+robots can reach them in time.
 
 
 \begin{figure}[t!]
@@ -136,9 +133,7 @@ Execution timeline for the reactive coordination scenario. The bars
 show task execution intervals for the tracking and interception UAVs.
 The dashed markers indicate the initial planning instant,
 task-triggered replanning events, performance-triggered replanning
-checks, and system termination. The resulting schedule demonstrates
-online plan revision under both newly released tasks and predicted
-performance degradation.
+checks, and system termination.
 }
 \label{ch06:fig:case_dynamic_tasks_timeline}
 \end{figure}
@@ -157,10 +152,7 @@ completion time of $66.9\,\mathrm{s}$ from the start of the mission.
 The mission duration is reported as $136\,\mathrm{s}$. Two of the ten tasks ($20\%$)
 are reactive scouting tasks. The overlapping bars in
 Figure~\ref{ch06:fig:case_dynamic_tasks_timeline} show that tracking and
-interception UAVs execute tasks concurrently.} This concurrent activity
-is consistent with the objective of the proposed planner, namely to
-preserve logical feasibility while exploiting parallel execution
-whenever the task structure permits it.
+interception UAVs execute tasks concurrently.}
 
 %==============================
 \subsection{\rev{Collaborative optimal transport under bounded-time LTL tasks}}
@@ -279,13 +271,12 @@ Figure~\ref{ch06:fig:alternative-visitation} shows a representative
 solution. The left panel indicates that the team preserves the chain
 structure while navigating around the non-convex obstacles and
 eventually reaches one admissible target region from each objective
-pair. The right panel reports the associated robustness traces. The
-chain robustness remains positive throughout the whole horizon, and one
-predicate in each disjunctive visitation set becomes positive, thereby
-confirming satisfaction of
-\eqref{ch06:eq:case_alternative_visitation}. In the representative
-trial, the team selects the lower candidate region in both objective
-sets, and the planning time is $36.97\,\mathrm{s}$.
+pair. In the right panel, the robustness of the chain constraint remains
+positive throughout the horizon. For each pair of regions, one visitation
+predicate has a positive margin within its time window. The trajectory
+therefore satisfies \eqref{ch06:eq:case_alternative_visitation}.
+In this trial the team visited the lower region in each pair, and
+planning took $36.97\,\mathrm{s}$.
 \rev{The task in \eqref{ch06:eq:case_split_merge} requires the subgroups
 to visit their regions and then restore connectivity across the team.
 The task in \eqref{ch06:eq:case_alternative_visitation} permits alternative
@@ -314,17 +305,17 @@ disjunctive target set confirms satisfaction.
 \label{sec:ch06_summary}
 
 \begin{revision}
-This chapter examined how uncertainty in motion and target forecasts
-affects the choice of policies and task assignments. For stochastic
-motion, the synthesis in Section~\ref{ch06:sec:ch06_safe_plan} couples
-the outbound and return policies through a lower bound on the probability
+Under stochastic motion, the safe-return requirement constrains
+the choice of outbound actions. The synthesis in
+Section~\ref{ch06:sec:ch06_safe_plan} couples the outbound and return policies
+through a lower bound on the probability
 of safe return from every reachable state. For moving targets, the
 planner in Section~\ref{ch06:sec:ch06_uncertain} assesses when revised
 forecasts warrant a new assignment. A separate formulation in
 Section~\ref{ch06:sec:ch06_stl} addresses the timing of collective motion
 under bounded-time LTL specifications. A finite automaton evaluates the
 robustness of the sampled trajectories during the optimal transport
-updates. The simulations in Section~\ref{ch06:sec:case} illustrated
+updates. The simulations in Section~\ref{ch06:sec:case} illustrate
 online reassignment and coordinated navigation under time and
 connectivity constraints.
 \end{revision}

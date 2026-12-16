@@ -13,16 +13,11 @@ requirement \citep{guo2018probabilistic,belta2017formal,ding2014ltl}.}
 \subsection{\rev{Problem formulation}}
 \label{ch06:sec:problem-formulate}
 
-This subsection defines the labeled MDP, the probabilistic temporal-task
-specification, and the safe-return requirement that couples task fulfillment
-with recoverability.
-
 \subsubsection{\rev{Uncertain system as a labeled MDP}}
 \label{ch06:subsec:probMDP}
 
-The robot and its environment are modeled by a finite labeled MDP. This model
-captures the stochastic state evolution together with the propositions needed
-for temporal-task evaluation. The formal definition is given by:
+A finite labeled MDP describes the probabilities of motion outcomes
+and the propositions that hold at each state. It is given by:
 \begin{equation}
 \label{ch06:eq:mdp}
 \mathcal{M} \triangleq
@@ -34,7 +29,7 @@ $D \triangleq \{(x,u) \mid x \in X,\; u \in U(x)\}$ is the admissible
 state-action set. The transition probability function
 $p_D \colon X \times U \times X \rightarrow [0,1]$ satisfies
 $\sum_{\check{x} \in X} p_D(x,u,\check{x}) = 1$ for every $(x,u) \in D$.
-Moreover, $AP$ is the set of atomic propositions, the labeling map
+The set $AP$ contains the atomic propositions. The labeling map
 $L \colon X \rightarrow 2^{AP}$ assigns the propositions satisfied at each
 state, $c_D \colon D \rightarrow \mathbb{R}_{>0}$ is the stage-cost function,
 and $x_0 \in X$ is the initial state. Equation~\eqref{ch06:eq:mdp} follows the
@@ -234,11 +229,11 @@ from every state reachable under the outbound policy.}
 \subsection{Product-based reformulation and sequential synthesis}
 \label{ch06:sec:analysis}
 
-This subsection reformulates the two constraints in
-Problem~\ref{ch06:prob:main} on product automata. The return policy is computed
-first, and the outbound policy is then synthesized under the induced
-safe-return values. \rev{The construction follows the standard methods for planning temporal logic tasks on MDPs
-through automata
+The planner first computes the probability of safe return from each
+state under an optimal return policy. These values constrain the
+outbound policy in Problem~\ref{ch06:prob:main}.
+\rev{Both computations follow the standard methods for planning with
+automata on MDPs
 \citep{klein2007ltl2dstar, baier2008principles, belta2017formal, guo2018probabilistic}.}
 
 \subsubsection{Product automata and accepting components}
@@ -866,10 +861,6 @@ the pointwise return bound at every request history. The infimum over all of the
 reachable states yields \eqref{ch06:eq:safe}.}
 \end{proof}
 
-
-\rev{The following result requires the retained options to have finite
-expected duration and to preserve the label changes and repetitions
-that affect acceptance by the automaton.}
 
 \begin{theorem}
 \label{ch06:thm:safety-guarantee}

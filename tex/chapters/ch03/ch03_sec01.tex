@@ -8,13 +8,12 @@
 \subsection{Collaborative knowledge transfer}
 \label{ch03:sec:multi-partial}
 
-\rev{Each robot in this subsection retains its own local task and motion model.}
-\rev{Section~\ref{ch03:sec:partial} supplies the local adaptation mechanism through its
-routine for sensing and updating the plan of a single robot.}
-\rev{The coordination problem is to exchange region labels that are relevant to the tasks and
-update the model and plan of each robot accordingly, without constructing
-a centralized team product automaton.}
-\rev{In particular, the robots are indexed by
+\rev{Each robot maintains a local motion model and a plan for its own task.}
+\rev{The adaptation procedure in Section~\ref{ch03:sec:partial} updates
+this plan after a sensing event.}
+\rev{A robot can also revise its plan when a neighbor reports a change
+in a region label relevant to the task.}
+\rev{The robots are indexed by
 $i \in \mathcal{N} \triangleq \{1,\, 2,\, \cdots,\, N\}$ and operate in
 a shared partially known workspace~$\mathcal{W}$.}
 \rev{The motion of robot~$i$ is represented by the weighted transition system:}
@@ -133,9 +132,8 @@ multicast or unicast communication.
 After receiving $\textbf{Sense}_i^t$ and replies
 $\textbf{Reply}_{j,i}^t$ from neighbors, robot~$i$ updates
 $\mathcal{T}_i^t$ as in Section~\ref{ch03:sec:partial}. Local sensing may
-modify labels and adjacency information, whereas communicated replies modify
-only labels, since they provide proposition-level knowledge rather than
-traversability or cost information.
+modify both labels and adjacency information. A reply reports the
+propositions that hold in a region and therefore updates only its label.
 Plan verification and revision also follow Section~\ref{ch03:sec:partial}.
 The sets $\widetilde{\Pi}_i^t$, $\Xi_i^t$, and $\aleph_i^t$ record updated
 labels, invalid transitions, and unsafe transitions, respectively. If

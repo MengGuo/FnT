@@ -3,12 +3,11 @@
 \subsection{Online sensing and plan adaptation}
 \label{ch03:sec:partial}
 
-In practice, the transition-system model may become inconsistent with the
-actual workspace during execution. A plan synthesized off-line can therefore
-become invalid, unsafe, or suboptimal after new information is acquired. This
-motivates an online framework in which the robot monitors execution, updates the
-workspace model, and revises the current plan while preserving validity and
-safety. \rev{The transition system available at time $t \geq 0$ is given by:}
+A blocked passage can invalidate a planned transition, while a change
+in a region label can affect task satisfaction even if the route remains
+open. The robot updates the workspace model as it acquires observations
+and checks whether the remaining plan is valid and safe.
+\rev{The transition system available at time $t \geq 0$ is given by:}
 \begin{equation}\label{ch03:eq:t-FTS}
 \mathcal{T}_c^t\triangleq (\Pi,\, \longrightarrow_c^t,\, \Pi_0,\,AP,\, L_c^t,\, w_c^t),
 \end{equation}
@@ -103,13 +102,13 @@ can be retained, locally repaired, or replaced.
 
 (I) \emph{Product automaton update}.
 Let $\tilde{\mathcal{A}}_r^{t^-}$ and $\tilde{\mathcal{A}}_r^{t^+}$ denote the
-product automata before and after the update. Reconstructing
-$\tilde{\mathcal{A}}_r^{t^+}$ globally, or re-evaluating every affected
-transition as in~\citep{guo2013revising}, is often unnecessary. Instead, update
-information is incorporated lazily into the adjacency routine: product states
-whose workspace component lies in $\widehat{\Pi}$ have their outgoing
-transitions rebuilt only when revisited. The remaining questions are whether
-$\tau_t$ is still valid and safe, and how it should be revised if not.
+product automata before and after the update. The revision method
+in~\citep{guo2013revising} checks each affected transition.
+In $\tilde{\mathcal{A}}_r^{t^+}$, the adjacency routine defers the
+update for each product state whose workspace component lies in
+$\widehat{\Pi}$. It rebuilds the outgoing transitions when the search
+revisits that state. The planner checks whether $\tau_t$ remains
+valid and safe before deciding whether to revise it.
 
 (II) \emph{Verifying validity and safety}.
 The prefix-suffix representation of $R_t$ contains finitely many distinct
