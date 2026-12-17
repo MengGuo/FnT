@@ -92,11 +92,10 @@ reactive tasks are appended to the current formula as:
 \end{equation}
 where $t_1$ and $t_2$ are the release times of the new scouting tasks
 in regions $s_3$ and $s_4$, respectively.
-Figure~\ref{ch06:fig:case_dynamic_tasks_urban_setup} shows the main
-simulation setup. The left panel presents the initial scene, including
-the three suspects, the designated scouting regions, and the initial
-deployment of the UAV team. The right panel shows the overall
-trajectories generated during execution. In this scenario, the task
+The initial deployment of the UAV team, the three suspects, and the
+designated scouting regions are shown in the left panel of
+Figure~\ref{ch06:fig:case_dynamic_tasks_urban_setup}. The trajectories
+generated during execution are shown on the right. In this scenario, the task
 formula in \eqref{ch06:eq:case_dynamic_static}, together with the
 reactive updates in \eqref{ch06:eq:case_dynamic_reactive}, is abstracted
 into an R-poset. The resulting
@@ -108,8 +107,8 @@ assignments under predicted target motion and uncertainty.
 \subsubsection{Execution results and online adaptation}
 \label{ch06:subsubsec:case_dynamic_tasks_results}
 
-Figure~\ref{ch06:fig:case_dynamic_tasks_timeline} illustrates the concurrent
-execution of tracking, interception, and scouting tasks by the $12$ UAVs.
+Tracking, interception, and scouting tasks are executed concurrently
+by the $12$ UAVs in Figure~\ref{ch06:fig:case_dynamic_tasks_timeline}.
 In the eight-UAV simulation reported by \citet{zhao2026umbrella}, the planner
 revises the assignment at $t=40\,\mathrm{s}$ and $t=80\,\mathrm{s}$
 in response to the new tasks, as specified in \eqref{ch06:eq:task-update}.
@@ -206,8 +205,8 @@ requires full-team connectivity at every sample from $2.4$ to
 $4.7\,\mathrm{s}$. The final destination and corridor traversal
 describe the navigation scenario and are not encoded in $\phi_1$.
 \end{revision}
-Figure~\ref{ch06:fig:split-merge} shows a representative execution. The
-left panel presents the planned trajectories. The three subgroups first
+Along the trajectories in the left panel of
+Figure~\ref{ch06:fig:split-merge}, the three subgroups first
 separate to visit their intermediate target regions and then merge into
 a connected formation before entering the narrow passage. The right
 panel shows the corresponding predicate robustness values. The regional
@@ -250,8 +249,8 @@ where each disjunction encodes one alternative visitation objective,
 while the last term enforces the chain constraint over the entire
 horizon.
 \end{revision}
-Figure~\ref{ch06:fig:alternative-visitation} shows a representative
-solution. The left panel indicates that the team preserves the chain
+The planned trajectories in the left panel of
+Figure~\ref{ch06:fig:alternative-visitation} preserve the chain
 structure while navigating around the non-convex obstacles and
 eventually reaches one admissible target region from each objective
 pair. In the right panel, the robustness of the chain constraint remains

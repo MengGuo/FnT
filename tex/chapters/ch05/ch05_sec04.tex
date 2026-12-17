@@ -15,7 +15,7 @@ links to new requests as described in Section~\ref{ch05:sec:ch05_human}.
 \label{ch05:subsec:case_subterranean_cave}
 
 %=============================
-\begin{figure}[!t]
+\begin{figure}[t!]
     \centering
     \includegraphics[width=0.9\linewidth]{figures/ch05/case_subterranean_cave.pdf}
     \vspace{-3mm}
@@ -130,11 +130,10 @@ top corridor of the map and begin exploration immediately after the
 first communication round. The latency bounds for operator-fleet
 communication and inter-team information exchange are set to
 \(120\,\mathrm{s}\) and \(600\,\mathrm{s}\), respectively.
-Figure~\ref{ch05:fig:case-overview} shows representative mission
-snapshots together with the explored workspace. The figure includes the
-priority regions induced by \(\xi_2\), the service-task locations, the
-operator motions, and the explored areas of the two teams. In
-particular, the region-priority request \(\xi_2\), implemented through
+The priority regions induced by \(\xi_2\), the service-task locations,
+and the operator motions are shown together with the areas explored
+by the two teams in Figure~\ref{ch05:fig:case-overview}. In particular,
+the region-priority request \(\xi_2\), implemented through
 the frontier reweighting in \eqref{ch05:eq:frontier_weight}, biases the
 local exploration process toward the designated areas while preserving
 the latency-bounded wheel backbone from
@@ -204,10 +203,9 @@ The two teams exchanged information five times, at
 \(509\,\mathrm{s}\). Both are below the prescribed bound of \(600\,\mathrm{s}\). The
 separate \(120\,\mathrm{s}\) bound concerns the time from the collection of each map
 update to its receipt by the operator.}
-Figure~\ref{ch05:fig:case-modes} shows the evolution of the operating
-modes and the corresponding communication topologies. The two teams
-undergo \(11\) mode switches in total among spread mode, chain mode,
-and migrate mode during execution. For team~1, the first switch occurs
+The two teams undergo \(11\) switches among spread, chain, and migrate
+modes during execution. The associated changes in communication topology
+are shown in Figure~\ref{ch05:fig:case-modes}. For team~1, the first switch occurs
 at \(446\,\mathrm{s}\), when robot~4 detaches from the wheel backbone
 and becomes a messenger node, while the remaining three robots
 preserve a smaller cyclic structure and continue exploration. Later, in

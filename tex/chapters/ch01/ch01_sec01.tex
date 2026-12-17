@@ -2,86 +2,78 @@
 \section{Background}
 \label{sec:ch01_background}
 
-\subsection{Smart robotic systems in complex environments}
+\subsection{From individual autonomy to multi-robot coordination}
 \label{sec:ch01:background:systems}
 
-
-\rev{Robots in a networked system exchange observations and commands with
-other robots, sensors, and supervisory systems~\citep{atzori2010internet}.}
-\rev{In a multi-robot system, this exchange allows a robot to act on
-observations made elsewhere in the workspace.} \rev{The team can distribute
-sensing and manipulation among its members while each robot responds to
-local changes~\citep{arai2002advances, parker2008multiple}.}
-\rev{The decisions of individual robots are coupled whenever they share
-space or resources.} \rev{A robot may also need to coordinate its motion
-with another robot before either can complete an assigned
-action~\citep{arai2002advances, parker2008multiple,
-torreno2017cooperative}.}
-For example, service robots deliver goods, inspect facilities, and clean
-areas shared with people~\citep{lee2021service}.
-These systems
-must operate persistently, respond to changing requests, and maintain safe and
-predictable behavior despite environmental variation and incomplete
-information.
-In search and rescue, robots can inspect areas that are unsafe for
-people~\citep{murphy2014disaster}. \rev{Incomplete maps and intermittent
-communication may force a team to revise its search routes before all
-robots have received the latest observations~\citep{tranzatto2022cerberus}.}
-Robots in logistics, inspection, and environmental monitoring also work
-at different locations~\citep{parker2008multiple}. The order and timing
-of their actions may determine whether the team can complete its
-mission~\citep{torreno2017cooperative}.
+\rev{A mobile robot equipped with an onboard perception system and a
+manipulator can navigate to a worksite, identify an object, and retrieve
+it. In a fleet of such robots, several retrieval requests can be served
+concurrently. If a load exceeds the capacity of any one robot, two or
+more robots may transport it jointly. The range of missions that a team
+can undertake thus depends both on the capabilities of its members and
+on how their actions are coordinated~\citep{arai2002advances,parker2008multiple}.}
+As more robots acquire the capabilities required for a given operation,
+the planner has greater freedom to reassign tasks following a failure.
+It must also choose among more combinations of robots, routes, and
+execution times~\citep{korsah2013taxonomy,torreno2017cooperative}.
+Service robots deliver goods, inspect facilities, and clean areas shared
+with people~\citep{lee2021service}. In a networked facility, observations
+from fixed sensors can supplement those acquired by individual
+robots~\citep{atzori2010internet}. In search and rescue, robots can
+inspect areas that are unsafe for people~\citep{murphy2014disaster}.
+\rev{Incomplete maps and intermittent communication may force a team
+to revise its search routes before all robots have received the latest
+observations~\citep{tranzatto2022cerberus}.} A decision to divert one
+robot to a newly discovered site can then affect the availability of
+assistance elsewhere in the workspace.
 
 \subsection{Coordination requirements in multi-robot systems}
 \label{sec:ch01:background:requirements}
 
-
-Tasks at different locations can often proceed in parallel.
-\rev{Concurrent execution can shorten the time to completion, and redundant
-capabilities allow another robot to take over if one fails
-\citep{arai2002advances, parker2008multiple}.} In a heterogeneous team,
-robots can combine capabilities that no single platform possesses
-\citep{fioretto2018distributed}.
-\rev{The same robots can delay or obstruct one another if they compete
-for access to a region or wait for assistance from one another
-\citep{parker2008multiple,torreno2017cooperative}.}
 A motion plan must respect the geometry of the workspace and the
 kinematic and dynamic constraints of each robot~\citep{lavalle2006planning}.
 An action plan must account for the preconditions and effects of each
 action~\citep{ghallab2004automated}. The two plans interact whenever
 an action requires a robot to reach a particular region or wait for
-another robot to complete a prerequisite action. Temporal logic can
-express these ordering constraints together with safety and recurrence
-requirements~\citep{baier2008principles,belta2007symbolic,tabuada2006linear}. Once
-multiple robots are involved, these requirements often become relational. One
-robot may depend on another for synchronized assistance, resource handoff,
-temporary formation, or conflict-free access to a shared workspace. Local tasks
-generally yield coupled motion and action plans.
+another robot to complete a prerequisite action.
+Consider a facility in which each load must be inspected before two
+robots jointly transport it to a storage area. The robots must keep
+an emergency exit clear throughout the operation and revisit the
+loading stations repeatedly. Assigning the nearest available robot to
+each inspection may delay a transport operation if the same robot is
+needed to lift a load at another station. The choice of an inspection
+route therefore affects when a pair of robots can begin transport.
+\rev{Temporal logic specifies requirements on the sequence of events along
+an execution~\citep{baier2008principles,belta2007symbolic,tabuada2006linear}.}
+In this example, inspection precedes transport for each load, whereas
+inspections of different loads may occur in either order. A safety
+condition requires the exit to remain clear, and a recurrence condition
+requires each station to be visited infinitely often in a persistent
+operation. These requirements leave the planner free to select the
+participating robots and schedule their actions subject to the
+physical constraints of joint transport.
 
-\subsection{Open challenges and methodological gap}
+\subsection{Open challenges in multi-robot coordination}
 \label{sec:ch01:background:gap}
 
-
-The coordination requirements in Section~\ref{sec:ch01:background:requirements}
-depend in part on what each robot knows. A robot may discover an obstacle
-or lose contact with a teammate only after entering a region. Even when
-the workspace remains unchanged, a new request from an operator or another
-robot can invalidate a plan or change its cost relative to other plans.
-These effects are especially pronounced in long-horizon and collaborative
-missions. A robot may need to interrupt its nominal plan to assist another team
-member, restore communication opportunities, satisfy a contingent request, or
-react to a revised mission priority. Such events are difficult to handle within
-a purely offline pipeline. Replanning from scratch after every change is often
-computationally expensive, while purely reactive local rules may fail to
-preserve task-level correctness. \rev{The planning framework must support the initial synthesis and maintain the coordinated
-satisfaction of the tasks as the available knowledge, the incoming requests, and the
-interaction patterns evolve over time.}
-A centralized planner can represent the dependencies among robots
-explicitly. The resulting search space grows with the number of robots
-and the size of the task automaton. Distributed methods can reduce
-the size of each local problem by restricting the interactions that
-robots must consider. When tasks or communication links change during execution, the robots
-may need to reconsider which interactions matter for task satisfaction.
-\rev{The methods reviewed in Section~\ref{ch01:sec:related_work} differ in
-how they represent these dependencies and which decisions they can revise
-when new information becomes available.}
+A direct construction of the joint transition system takes the Cartesian
+product of the local state spaces. For $N$ robots with $n$ states each,
+this construction yields $n^N$ combinations even before the state of the
+task automaton is taken into account. In the example above, only the two
+robots assigned to a load need to synchronize for the lift. A central
+question is how to exploit such limited interactions while retaining the
+dependencies that determine whether the mission can be completed.
+\rev{Which decisions remain to be made depends on how the task is
+specified.} With prescribed local tasks, a robot responsible for
+transporting a load may have to arrange assistance from a teammate
+whose own commitments restrict its availability. With a global
+specification, the planner may also choose which robots inspect and
+transport each load. These choices couple task allocation with motion
+planning and scheduling~\citep{schillinger2018simultaneous,luo2022temporal}.
+During execution, a blocked passage may delay one robot beyond an
+agreed meeting time. A detour that restores access to the station may
+still require the other robot to revise its plan. If communication is
+intermittent, the two robots must also agree on a revised schedule
+using the information available to them. The methods reviewed in
+Section~\ref{ch01:sec:related_work} differ in how they represent these
+dependencies and which parts of a plan they can retain after an update.

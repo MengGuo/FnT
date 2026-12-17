@@ -887,15 +887,16 @@ as the later case study. For each instance, $t_{\textup{full}}$ records full
 product construction time, $t_{\textup{syn}}$ the optimal-run search time on
 the full product, and $t_{\textup{fly}}$ the on-the-fly search time. The
 associated B\"uchi automaton has $75$ states and $877$ transitions.
-Figure~\ref{fig:ch02:single_robot_complexity} shows that product construction
-dominates the computation, motivating symbolic and on-the-fly constructions.
+Most of the computation time is spent constructing the product
+(Figure~\ref{fig:ch02:single_robot_complexity}), which motivates symbolic
+and on-the-fly constructions.
 \end{example}
 
 
 %------------------------------
 %------------------------------
 %------------------------------
-\begin{figure}[t]
+\begin{figure}[t!]
 \centering
 \includegraphics[width=0.92\linewidth]{figures/ch02/single_robot_complexity_bar_chart.pdf}
 \caption{
@@ -957,7 +958,7 @@ gives an estimated construction time of $58$ days and a synthesis time
 of more than $2.7$ days.
 \end{example}
 
-\begin{figure}[t]
+\begin{figure}[t!]
 \centering
 \includegraphics[width=0.92\linewidth]{figures/ch02/multi_robot_complexity_plot.pdf}
 \caption{
@@ -1033,9 +1034,9 @@ Under the prescribed local tasks, robot~1 handles the inspection and delivery, a
 robot~2 performs the service at $E$. Under a global task, the planner assigns these
 services
 subject to this order and the robot capabilities.
-Chapters~\ref{chap:bottom-up}--\ref{chap:uncertainty} revisit the setting with
-blocked routes, delayed communication, stochastic motion, moving service
-locations, and timed formations. The variants illustrate the modeling and
+Variants of this setting involving blocked routes, delayed communication,
+stochastic motion, moving service locations, and timed formations are
+considered in Chapters~\ref{chap:bottom-up}--\ref{chap:uncertainty}. The variants illustrate the modeling and
 planning differences; quantitative comparisons require matched task inputs,
 execution assumptions, and performance measures.
 \end{revision}
@@ -1223,8 +1224,8 @@ illustrates the nominal framework on the TIAGo platform.
 \rev{The supervisor coordinates the navigation controller and the predefined actions
 according to the temporal logic plan.} Temporal tasks may therefore include both
 motion objectives and actions such as grasping, gesturing, or inspection at
-designated locations. Figure~\ref{ch02:fig:tiago_execution} shows a
-representative execution scene in Gazebo and RViz.
+designated locations. A representative execution in Gazebo and RViz is
+shown in Figure~\ref{ch02:fig:tiago_execution}.
 An illustrative task example from the TIAGo implementation is given by:
 \begin{equation}
 \phi_{\textup{ex}}

@@ -108,8 +108,8 @@ execution rate is approximately $150/156.2 \approx 0.96$ actions per second.
 Each collaborative action required $64/46 \approx 1.39$ assisting
 actions on average. The relation $\operatorname{Depd}_i$ in
 Section~\ref{ch03:sec:collaborative} specifies these dependencies.
-Figure~\ref{ch03:fig:case_execution_snapshots} shows three representative
-execution snapshots at $t=31.2\,\mathrm{s}$, $t=93.7\,\mathrm{s}$, and
+The robot configurations are shown in
+Figure~\ref{ch03:fig:case_execution_snapshots} at $t=31.2\,\mathrm{s}$, $t=93.7\,\mathrm{s}$, and
 $t=156.2\,\mathrm{s}$. The faded curves indicate the trajectories already
 traveled by the robots. \rev{The intermediate snapshot at $t=93.7\,\mathrm{s}$ shows several concurrent
 dependencies across multiple regions. Collaborations are formed, confirmed, executed,
@@ -128,8 +128,8 @@ collaborative actions become coupled during the execution.
 \label{ch03:fig:case_execution_snapshots}
 \end{figure}
 
-Figure~\ref{ch03:fig:case_actions_timeline} illustrates the asynchronous
-execution of local plans. \rev{At $t=45\,\mathrm{s}$, for example, robot~1
+The local plans are executed asynchronously, as illustrated in
+Figure~\ref{ch03:fig:case_actions_timeline}. \rev{At $t=45\,\mathrm{s}$, for example, robot~1
 executes \texttt{circle} while robots~4 and~5 execute
 \texttt{help\_circle}. Robot~14 concurrently executes \texttt{d32}.}
 This pattern is consistent with the
@@ -151,9 +151,8 @@ stand for pick, drop, record, and circle actions, whereas labels prefixed by
 \label{ch03:fig:case_actions_timeline}
 \end{figure}
 
-The communication statistics further support this interpretation.
-Figure~\ref{ch03:fig:case_messages_over_time} reports the number of messages
-exchanged over time.
+The number of messages exchanged during execution is plotted as a
+function of time in Figure~\ref{ch03:fig:case_messages_over_time}.
 \rev{Of the $N_{\mathrm{msg}}=782$ messages, $714$ concern requests forwarded through
 the group coordinators and $68$ concern requests handled locally. Local exchanges
 account for $8.7\%$ of the messages and $32.6\%$ of the requests. The corresponding
@@ -201,8 +200,8 @@ action enters the planning horizon of a robot.
 
 \begin{revision}
 A robot planning under a local LTL specification may need information
-or assistance from its neighbors. In Section~\ref{ch03:sec:task_relaxation_adaptation},
-robots exchange observations of the workspace. Each robot can then
+or assistance from its neighbors. Observations of the workspace are
+exchanged through the protocol in Section~\ref{ch03:sec:task_relaxation_adaptation}. Each robot can then
 revise its plan and, when necessary, relax its preferences while preserving
 its hard
 constraints. The protocol in Section~\ref{ch03:sec:dep-local-collab}

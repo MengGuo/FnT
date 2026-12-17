@@ -25,7 +25,6 @@ and hierarchical methods of Chapters~\ref{chap:bottom-up}
 and~\ref{chap:top-down}, shared resources and synchronization constraints
 still couple the local decisions. \rev{A central question is which of
 these dependencies admit a compact representation.}
-
 (I) \emph{Structural limits of monolithic synthesis.}
 A single synchronization constraint can couple the decisions of an
 entire team. For loosely coupled tasks, the number of robots required
@@ -61,7 +60,6 @@ remains valid. A target may move, a communication link may fail, or a
 new request may compete for resources already assigned to another task.
 \rev{The planner must determine which commitments the team can retain
 after such a change.}
-
 (I) \emph{Persistent obligations and online task arrival.}
 A new request may require the assistance of a robot already engaged
 in a joint action that cannot be interrupted safely.
@@ -104,7 +102,6 @@ by updating an existing model. \rev{In an open world, the team may
 discover a region or an object for which the model has no state or
 proposition.} The discovery may also change how the team interprets
 an existing proposition.
-
 (I) \emph{Provisional symbolic models.}
 The discovery of a passage may require an extension of the state
 abstraction. A question for incremental synthesis is which parts of
@@ -144,7 +141,6 @@ A learned model can influence a plan through the observations,
 predictions, or search decisions it supplies. \rev{The effect of a
 prediction error on task satisfaction depends on where the prediction
 enters the planning process.}
-
 (I) \emph{Roles of learning in the planning pipeline.}
 An incorrect region label can change the truth of a proposition,
 whereas a poor search heuristic may simply delay the discovery of a
@@ -181,7 +177,6 @@ A plan verified on a model can fail during execution if a sensor
 misclassifies a region or a message arrives too late.
 \rev{The effect of either error depends on which actions remain to be
 executed and when the team detects the error.}
-
 (I) \emph{Runtime assurance and assumption monitoring.}
 The time available for corrective action depends on the remaining
 temporal constraints. In the intermittent communication scheme of
