@@ -522,7 +522,7 @@ communication events until the full team reaches the designated communication
 configuration. \rev{These waits synchronize the actual arrivals. The planned timing guarantee
 holds only while the bounds on the navigation times that certify the event are
 respected; larger delays require revalidation or replanning.} At each communication event, robots exchange detected
-tasks, progress information, and plan updates; a designated robot aggregates it and
+tasks, progress information, and plan updates. A designated robot aggregates these data and
 invokes Algorithm~\ref{ch05:alg:cocoplan}. The team follows the revised plan to the next
 communication event, repeating the cycle.
 
@@ -538,8 +538,8 @@ to multiple robot orderings or coalition patterns. Repeating this process over
 a search depth of at most $m$ yields a worst-case tree size of
 $\mathcal{O}((m \cdot N!)^m)$. For each node, the dominant cost remains the
 evaluation of candidate task expansions and the associated bound computations,
-which again scale as $\mathcal{O}(m \cdot N!)$. The worst-case complexity
-is therefore exponential in the number of detected tasks. In practice,
+which again scale as $\mathcal{O}(m \cdot N!)$. For fixed $N$, the tree-size bound
+grows as $2^{\mathcal{O}(m\log m)}$. In practice,
 node bounds prune large parts of the tree, especially when
 \eqref{ch05:eq:adaptive_objective} separates productive sequences from
 unproductive ones early in the search.

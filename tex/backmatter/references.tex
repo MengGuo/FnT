@@ -1,8 +1,11 @@
 \renewcommand{\bibname}{References}
+\phantomsection
 \addcontentsline{toc}{chapter}{References}
 \bibliographystyle{backmatter/emeraldplainnat}
 % Mark corrected and replacement bibliography entries in blue.
 \begingroup
+% Preserve the bibliography style while linking DOI identifiers to the resolver.
+\newcommand{\doi}[1]{doi: \href{https://doi.org/#1}{\nolinkurl{#1}}}
 \expandafter\def\csname revisionbib@alsmann2025metric\endcsname{1}
 \expandafter\def\csname revisionbib@donze2010robust\endcsname{1}
 \expandafter\def\csname revisionbib@koymans1990specifying\endcsname{1}

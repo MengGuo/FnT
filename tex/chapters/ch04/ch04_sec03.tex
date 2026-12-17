@@ -239,9 +239,9 @@ tasks.
 \subsubsection{Receding-horizon replanning upon new missions}
 \label{ch04:subsubsec:receding_horizon_replan}
 
-Let $H>0$ denote the receding-horizon length. At each planning cycle, only $H$
-tasks are committed for detailed assignment and team formation; the remainder is
-deferred, which keeps each update finite. Replanning is triggered by sufficient
+Let $H$ be a positive integer. At each planning cycle, at most $H$
+tasks are selected for detailed assignment and team formation.
+The remaining tasks are deferred. Replanning is triggered by sufficient
 progress, new missions, or infeasibility caused by failure or resource loss, and
 uses the current system state. The candidate pool contains assigned-but-not-
 started tasks, unassigned tasks, and newly introduced tasks; tasks already under
@@ -333,7 +333,7 @@ mission $\varphi_\ell \in \Phi_t$.
 \mathcal{U}(t) \triangleq
 \{\kappa(t) \mid \kappa(t) \text{ is active at time } t\},
 \end{equation}
-where each $\kappa(t)$ is of one of the four types above, and completed or
+where each $\kappa(t)$ is one of the four types above, and completed or
 inactive requests are removed from $\mathcal{U}(t)$.
 The request model reuses the uncertain-mission model of
 Section~\ref{ch04:subsec:uncertain_mission}; newly inserted missions may still
@@ -344,30 +344,29 @@ mission's urgency, or constrain the admissible use of fleet resources.
 \subsubsection{Integration into online planning}
 \label{ch04:subsubsec:request_integration}
 
-Each request in \eqref{ch04:eq:request_set} is handled by the same online
-pipeline. A new mission request $\kappa_1$ is translated into a B\"uchi
-automaton, converted into R-posets by Section~\ref{ch04:sec:po_decomp_assignment},
-and merged with the current global R-poset through
-\eqref{ch04:eq:product_of_r_posets}, preserving the executed prefix.
-(I) A cancellation request $\kappa_2$ removes the corresponding mission from the
+For the requests in \eqref{ch04:eq:request_set}, the planner proceeds as follows.
+
+(I) For a mission-insertion request $\kappa_1$, the planner constructs
+the R-posets of the new mission as in Section~\ref{ch04:sec:po_decomp_assignment}
+and applies \eqref{ch04:eq:product_of_r_posets} to preserve the executed prefix.
+(II) A cancellation request $\kappa_2$ removes the corresponding mission from the
 active set $\Phi_t$ and deletes its contribution from the currently maintained
 task structure. Since the execution process in
 Section~\ref{ch04:subsec:online_execution} is non-preemptive, tasks that are
 already under execution are not interrupted.
 \rev{The cancellation affects only tasks that have yet to start and the set of tasks
 considered at the next planning cycle.}
-(II) A deadline or priority update $\kappa_3$ changes the urgency of an existing
-mission without changing its logical specification. In the abstract assignment
-stage, this modifies the mission weight in the search-value function
-\eqref{ch04:eq:search_value}. More urgent missions are therefore favored in the
-subsequent node selection, while lower-priority missions may be deferred to a
-later planning cycle. In the receding-horizon layer, the updated mission is
-reinserted into the replanning pool
-\eqref{ch04:eq:replanning_pool} together with the other unfinished tasks.
-(III) A robot-reassignment request $\kappa_4$ modifies the admissible team-formation
+(III) A deadline or priority update $\kappa_3$ leaves the mission formula
+unchanged. Only tasks in the replanning pool
+\eqref{ch04:eq:replanning_pool} can be rescheduled. The search value in
+\eqref{ch04:eq:search_value} contains no mission-specific priority weight
+or deadline. Incorporating $\varpi_\ell^\star$ into the node ordering
+would require a weighted criterion. A hard deadline $d_\ell^\star$
+would additionally require a feasibility check on the completion time.
+(IV) A robot-reassignment request $\kappa_4$ modifies the admissible team-formation
 constraints. More precisely, it imposes additional restrictions on the binary
 membership variables used in the team-formation model of
-Subsubsection~\ref{ch04:subsubsec:team_formation}. These restrictions may lock
+Section~\ref{ch04:subsubsec:team_formation}. These restrictions may lock
 certain robots to a designated mission or exclude them from other teams. The
 subsequent team-formation step is then recomputed from the rolling robot state
 in \eqref{ch04:eq:rolling_state}, so that the revised assignment remains

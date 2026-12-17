@@ -111,10 +111,7 @@ Section~\ref{ch03:sec:collaborative} specifies these dependencies.
 Figure~\ref{ch03:fig:case_execution_snapshots} shows three representative
 execution snapshots at $t=31.2\,\mathrm{s}$, $t=93.7\,\mathrm{s}$, and
 $t=156.2\,\mathrm{s}$. The faded curves indicate the trajectories already
-traveled by the robots. The snapshots show a progressive transition from early
-deployment near the base locations, to the dense middle stage in which multiple
-collaborative dependencies are active simultaneously, and finally to the
-completion stage at which all local tasks have been satisfied. \rev{The intermediate snapshot at $t=93.7\,\mathrm{s}$ shows several concurrent
+traveled by the robots. \rev{The intermediate snapshot at $t=93.7\,\mathrm{s}$ shows several concurrent
 dependencies across multiple regions. Collaborations are formed, confirmed, executed,
 and removed asynchronously according to the local progress of the involved robots.}
 
@@ -131,17 +128,11 @@ collaborative actions become coupled during the execution.
 \label{ch03:fig:case_execution_snapshots}
 \end{figure}
 
-A more detailed view of the asynchronous execution structure is given in
-Figure~\ref{ch03:fig:case_actions_timeline}. The horizontal axis denotes time,
-and the vertical axis denotes the robot index used in the simulator log. The
-labels \texttt{p}, \texttt{d}, \texttt{record}, and \texttt{circle}
-denote pick, drop, record, and circle actions; labels prefixed by
-\texttt{help\_} denote assisting actions executed in support of a
-collaborative action. \rev{The timeline shows how the collaborative actions are requested when they enter the
-finite
-planning horizon and executed at the corresponding plan states together with the
-confirmed assisting actions.} This
-pattern is consistent with the
+Figure~\ref{ch03:fig:case_actions_timeline} illustrates the asynchronous
+execution of local plans. \rev{At $t=45\,\mathrm{s}$, for example, robot~1
+executes \texttt{circle} while robots~4 and~5 execute
+\texttt{help\_circle}. Robot~14 concurrently executes \texttt{d32}.}
+This pattern is consistent with the
 finite-horizon request mechanism of Algorithm~\ref{ch03:alg:request} and the
 delayed adaptation procedure of Algorithm~\ref{ch03:alg:delay}: only the
 affected plan segments are revised, while unrelated robots continue to progress
@@ -172,18 +163,14 @@ local requests.} The mean
 message rate over the full run is approximately
 $782/156.2 \approx 5.01$ messages per second.
 \rev{The robots exchange fewer messages per request when they can arrange the collaboration
-locally.} The message bursts
-therefore occur primarily near the instants at which collaborative dependencies
-are requested, evaluated, and confirmed, which is precisely the behavior
-intended by the distributed online coordination scheme.
+locally.}
 
 \begin{figure}[t!]
 \centering
 \includegraphics[width=0.9\linewidth]{figures/ch03/ch03_case_messages_over_time.png}
 \caption{
 Number of exchanged messages over time during the simulation. The communication
-load is concentrated near request, reply, confirmation, and adaptation events,
-showing event-driven coordination.
+load is concentrated near request, reply, confirmation, and adaptation events.
 }
 \label{ch03:fig:case_messages_over_time}
 \end{figure}

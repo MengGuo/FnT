@@ -43,7 +43,7 @@ reactive updates in \eqref{ch06:eq:case_dynamic_reactive}.
 
 The team consists of $12$ UAVs, divided into tracking UAVs and
 interception UAVs. Three suspects move through the urban area with
-different mobility patterns, namely one on foot, one on bike, and one
+different mobility patterns, namely one on foot, one by bicycle, and one
 by car. These suspects are treated as dynamic targets in the sense of
 Section~\ref{ch06:sec:problem}, while the scouting regions are
 modeled as static targets with zero velocity. \rev{The predictor estimates the future positions of the suspects.
@@ -108,51 +108,33 @@ assignments under predicted target motion and uncertainty.
 \subsubsection{Execution results and online adaptation}
 \label{ch06:subsubsec:case_dynamic_tasks_results}
 
-Figure~\ref{ch06:fig:case_dynamic_tasks_timeline} reports the execution
-timeline in the form of a Gantt chart. The initial plan is synthesized
-from the offline component \eqref{ch06:eq:case_dynamic_static}. The
-mission contains $10$ tasks in total, namely $8$ offline tasks and
-$2$ reactive scouting tasks. During execution, the task assignments are
-updated at $t=40\,\mathrm{s}$ and $t=80\,\mathrm{s}$ when new reactive
-tasks are released, in accordance with \eqref{ch06:eq:task-update}.
-Between these events, performance-triggered replanning checks are also
-carried out at $t=64\,\mathrm{s}$, $t=79\,\mathrm{s}$, and
-$t=104\,\mathrm{s}$ according to \eqref{ch06:eq:update_eta}.
-\rev{At each check, the planner retains the current schedule unless the candidate
-reduces the predicted average task completion time in \eqref{ch06:eq:avg-makespan}.} Hence, after the
-initial offline synthesis, the planner is called online $5$ times, of
-which $2$ calls lead to actual assignment updates and $3$ calls retain
-the current schedule.
+Figure~\ref{ch06:fig:case_dynamic_tasks_timeline} illustrates the concurrent
+execution of tracking, interception, and scouting tasks by the $12$ UAVs.
+In the eight-UAV simulation reported by \citet{zhao2026umbrella}, the planner
+revises the assignment at $t=40\,\mathrm{s}$ and $t=80\,\mathrm{s}$
+in response to the new tasks, as specified in \eqref{ch06:eq:task-update}.
+Performance checks under \eqref{ch06:eq:update_eta} at
+$t=64\,\mathrm{s}$, $t=79\,\mathrm{s}$, and $t=104\,\mathrm{s}$
+leave the schedule unchanged.
+\rev{At these checks, the planner adopts a candidate only if it reduces
+the predicted average completion time in \eqref{ch06:eq:avg-makespan}.}
 
 \begin{figure}[t!]
 \centering
 \includegraphics[width=0.8\linewidth]%
 {figures/ch06/case_dynamic_tasks_timeline.png}
 \caption{
-Execution timeline for the reactive coordination scenario. The bars
-show task execution intervals for the tracking and interception UAVs.
-The dashed markers indicate the initial planning instant,
-task-triggered replanning events, performance-triggered replanning
-checks, and system termination.
+Reactive coordination with six tracking UAVs and six interception UAVs.
+The left panel shows the urban scene during execution. The right panel
+shows the task intervals for each UAV. The dashed lines indicate
+initial planning, task releases, performance checks, and termination.
 }
 \label{ch06:fig:case_dynamic_tasks_timeline}
 \end{figure}
 
-The timeline confirms the intended behavior of the framework. The
-initial search produces a feasible assignment for the offline task set.
-When a new scouting task is released, the task formula is updated, the
-remaining subtasks are re-abstracted through the R-poset construction,
-and the assignment is revised accordingly. When replanning is triggered
-only by degradation in the predicted quality of the current plan, the
-planner may return a candidate solution that is inferior to the
-currently maintained one; in that case, the existing schedule is
-retained. \rev{Two of the five online planning calls ($40\%$) change the assignment.
-The other three ($60\%$) leave it unchanged. The ten tasks have a reported mean
-completion time of $66.9\,\mathrm{s}$ from the start of the mission.
-The mission duration is reported as $136\,\mathrm{s}$. Two of the ten tasks ($20\%$)
-are reactive scouting tasks. The overlapping bars in
-Figure~\ref{ch06:fig:case_dynamic_tasks_timeline} show that tracking and
-interception UAVs execute tasks concurrently.}
+\rev{In the eight-UAV simulation, the mean completion time of the ten tasks
+is $66.9\,\mathrm{s}$ measured from the start of the mission.
+The mission ends at $t=136\,\mathrm{s}$.}
 
 %==============================
 \subsection{\rev{Collaborative optimal transport under bounded-time LTL tasks}}
@@ -220,8 +202,9 @@ The corresponding bounded-time LTL task is given by:
 \label{ch06:eq:case_split_merge}
 \end{equation}
 where the first two terms encode the split phase, and the last term
-imposes the global connectivity during the phase in which the robots merge and traverse
-the workspace.
+requires full-team connectivity at every sample from $2.4$ to
+$4.7\,\mathrm{s}$. The final destination and corridor traversal
+describe the navigation scenario and are not encoded in $\phi_1$.
 \end{revision}
 Figure~\ref{ch06:fig:split-merge} shows a representative execution. The
 left panel presents the planned trajectories. The three subgroups first
@@ -230,8 +213,8 @@ a connected formation before entering the narrow passage. The right
 panel shows the corresponding predicate robustness values. The regional
 predicates $\mu_{A_1}$, $\mu_{A_2}$, and $\mu_{A_3}$ become positive
 during the first stage, the three chain predicates remain positive on
-$[0,2.4]$, and the global connectivity predicate becomes positive after
-the switching time and stays positive thereafter. In this
+$[0,2.4]$, and the global connectivity margin remains positive
+from the switching time $2.4\,\mathrm{s}$ through $4.7\,\mathrm{s}$. In this
 representative trial, a feasible plan is obtained in
 $26.13\,\mathrm{s}$.
 

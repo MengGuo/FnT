@@ -176,10 +176,10 @@ contains four stages: selection, expansion, bounding, and termination.
 
 
 \emph{(I) Selection.}
-At each iteration, a set of $P>0$ candidate nodes is selected for parallel
-expansion. Denote this set by
-$\mathcal{V}_P \triangleq \{\nu_1^\star,\cdots,\nu_P^\star\}$, where the nodes
-are chosen from the current frontier in ascending order of a value function
+At each iteration, up to $P$ unexpanded frontier nodes below the depth
+bound $D_{\max}$ are selected for parallel expansion, where $P$ is a
+positive integer. The set $\mathcal{V}_P$ consists of the eligible nodes
+with the lowest values of the function
 $\chi:\mathcal{V}\rightarrow\mathbb{R}_{\ge 0}$. This value function is defined
 by:
 \begin{equation}
@@ -280,8 +280,10 @@ t_{\mathrm{e}}(\omega_k^\ell) \triangleq
 + T_{\mathrm{nav}}(S_k^{\ell-1},S_k^\ell)
 + T_{\mathrm{exec}}(\omega_k^\ell),
 \end{equation}
-where $\operatorname{Pre}(\omega_k^\ell)$ contains the assigned predecessors of
-$\omega_k^\ell$, and $T_{\mathrm{nav}}(S_k^{\ell-1},S_k^\ell)$ estimates travel time
+where $\operatorname{Pre}(\omega_k^\ell)$ includes the preceding task of
+team $k$, if any, as well as the assigned temporal predecessors.
+For the first task, the maximum also includes the initial availability
+time of the team, and $T_{\mathrm{nav}}(S_k^{\ell-1},S_k^\ell)$ estimates travel time
 between consecutive task regions.
 
 \begin{algorithm}[t!]
@@ -300,14 +302,13 @@ between consecutive task regions.
 
   \While{the search is not terminated}{
     \tcc{Node selection}
-    Select $\mathcal{V}_P=\{\nu_1^\star,\cdots,\nu_P^\star\}$ by the value
-    function in~\eqref{ch04:eq:search_value}\;
+    Select up to $P$ unexpanded frontier nodes of depth less than $D_{\max}$
+    in ascending order of~\eqref{ch04:eq:search_value} to form $\mathcal{V}_P$\;
     Compute $\Lambda_k$ for all $k\in\mathcal{K}$ by
     \eqref{ch04:eq:capacity-team}\;
 
     \tcc{Team expansion}
     \ForEach{$\nu_h^\star \in \mathcal{V}_P$}{
-      \rev{Skip expansion if its depth is $D_{\max}$.}\;
       Obtain $\Omega^-_{\nu_h^\star}$ by~\eqref{ch04:eq:task-candidate}\;
       \ForEach{$\omega \in \Omega^-_{\nu_h^\star}$}{
         \If{a new team is created}{
@@ -337,8 +338,9 @@ between consecutive task regions.
 
 
   \rev{Evaluate $b_\nu$ for each complete candidate and compute
-  $\overline{\mathcal{V}}_\star$ by~\eqref{ch04:eq:complete-nodes}.} Select
-    $\nu_{K_\star}^\star$ by~\eqref{ch04:eq:termination}\;
+  $\overline{\mathcal{V}}_\star$ by~\eqref{ch04:eq:complete-nodes}.}
+  \lIf{$\overline{\mathcal{V}}_\star=\varnothing$}{\Return no verified assignment}
+  Select $\nu_{K_\star}^\star$ by~\eqref{ch04:eq:termination}\;
   \Return $K_\star$, $\{\Lambda_k\}$, and $\{\Gamma_k\}$\;
 \end{algorithm}
 
@@ -388,9 +390,9 @@ occurrences, team capability profiles, and terminal team locations.}
 \emph{(IV) Termination.}
 \rev{A finite bound $D_{\max}$ on the number of task occurrences or the search depth is
 supplied
-with the computational budget. Nodes beyond this bound are not expanded.
-The search terminates when its budget is exhausted or its finite frontier
-is empty. } The complete
+with the computational budget. Nodes at this bound are not expanded.
+The search terminates when its budget is exhausted or no unexpanded
+frontier node remains below the depth bound.} The complete
 assignments among the frontier nodes are given by:
 \begin{equation}
 \color{blue}
@@ -406,13 +408,14 @@ actual timed mission traces, a feasible formation of disjoint teams is found,
 and the local execution plans pass the feasibility checks under the stated
 motion and duration models;
 otherwise, $b_\nu=0$.
-A failed formation or execution check rejects the leaf; the search continues with other
-nodes and team counts. The capacity count in
+Candidates that fail any of these checks are excluded from the final selection.
+The capacity count in
 \eqref{ch04:eq:capacity-bound} is only a necessary check.}
-The final node is selected by:
+If $\overline{\mathcal{V}}_\star$ is empty, the algorithm reports that no
+assignment was verified within the search budget. Otherwise, it selects
 \begin{equation}
 \label{ch04:eq:termination}
-\nu_{K_\star}^\star \triangleq
+\nu_{K_\star}^\star \in
 \argmin_{\nu\in\overline{\mathcal{V}}_\star}\chi(\nu),
 \end{equation}
 where $\chi(\nu)$ is the value function in
@@ -435,8 +438,7 @@ The construction avoids a monolithic product over all mission automata and robot
 models, and lets the number of teams emerge from the search. Unlike the
 poset-based methods of~\citet{liu2024time,luo2025hulk}, each node directly tracks
 reachable-state sets $\widehat{Q}_m$ for all missions, so decomposition and
-abstract assignment are handled in one search process. Correctness and
-completeness for the fixed mission set are stated next.
+abstract assignment are handled in one search process.
 
 \begin{revision}
 \begin{theorem}

@@ -131,15 +131,11 @@ recent STL and dynamic-temporal methods address robustness and scalability toget
 \citep{yang2024stlmpc, buyukkocak2024sequential}. Nevertheless, product-based search and
 automaton construction can grow rapidly with specification length, workspace size, and the
 number of relevant labels. Many classical methods therefore work best when the environment
-is fixed, labels are known in advance, and synthesis can be done largely offline. Those
-are precisely the assumptions that begin to fail once the model is incomplete, the nominal
-task cannot be realized, or the team must coordinate under limited communication.
-This limitation is a consequence of insisting that the task language have a
-precise semantics and that
-synthesized behavior be linked to this semantics by a correctness argument. The central
-design question is how to choose representations that keep the
-semantic structure of the task while avoiding unnecessary growth in the planning complexity.
-This question reappears throughout the monograph in different forms: plan repair in
+is fixed, labels are known in advance, and synthesis can be done largely offline. Changes
+in the workspace or the availability of other robots may require
+part of a plan to be synthesized again during execution. The cost of
+this update depends on how the planner represents the dependencies
+among actions. Examples include plan repair in
 Chapter~\ref{chap:bottom-up}, partial-order decomposition in Chapter~\ref{chap:top-down},
 communication-aware coordination in Chapter~\ref{chap:communication}, and dynamic task
 adaptation in Chapter~\ref{chap:uncertainty}.
