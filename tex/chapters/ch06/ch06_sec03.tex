@@ -1,20 +1,21 @@
 %==============================
-\section{\rev{Collaborative Optimal Transport under Bounded-time LTL Tasks}}
+\section{\rev{Collaborative Optimal Transport under Bounded-time Temporal Tasks}}
 \label{ch06:sec:ch06_stl}
 
-\begin{revision}
-A team may need to visit several regions before a deadline and maintain
-communication while moving between them. The planner specifies these
-requirements in bounded-time LTL, the fragment of metric temporal logic
-with bounded future operators on a uniform sampling grid
-\citep{koymans1990specifying}. A timed abstraction can encode the deadlines
-in the states of a standard LTL planning problem \citep{maity2015motion}.
-Here the time windows select the samples at which the predicates are
-evaluated \citep{alsmann2025metric}. For example, $\mathsf{F}_{[0,h]}a$
-requires a visit to $a$ at some sample $j$ with $0\leq j\Delta t\leq h$.
-A finite automaton evaluates the robustness of each candidate trajectory
-during the optimal transport updates and checks the final team trajectory.
-\end{revision}
+When a team must reach a region before a deadline while maintaining communication,
+feasibility depends on the positions of the robots at specific times. The formulation in
+Section~\ref{ch06:subsec:problem_formulation} uses bounded-time LTL, the fragment of
+metric temporal logic with bounded future operators on a uniform sampling
+grid~\citep{koymans1990specifying}. A timed abstraction can encode deadlines in the
+states of a standard LTL planning problem~\citep{maity2015motion}. Here the time windows
+select the samples at which the predicates are evaluated~\citep{alsmann2025metric}. For
+example, $\mathsf{F}_{[0,h]}a$ requires a visit to $a$ within the duration $h$. Among
+trajectories that satisfy this requirement, a visit well inside the region provides a
+larger spatial margin than one near its boundary. The robustness evaluation in
+Section~\ref{ch06:subsec:batch-stl} guides the local trajectory updates in
+Section~\ref{ch06:sec:local} and the search over planning orders in
+Section~\ref{ch06:sec:hybrid}. The verification in Section~\ref{ch06:subsec:overall}
+establishes whether the resulting trajectories satisfy the task on the sampling grid.
 
 %==============================
 \subsection{\rev{Problem formulation}}
@@ -24,8 +25,9 @@ during the optimal transport updates and checks the final team trajectory.
 \subsubsection{Multi-robot system under dynamic constraints}
 \label{ch06:sec:multi-robot-system}
 
-Consider a system of $N$ robots indexed by
-$\mathcal{N} \triangleq \{1,\cdots,N\}$ and evolving in a workspace
+The collective motion planning problem concerns $N$ robots that must move between
+prescribed configurations while satisfying temporal and geometric constraints. The
+robots are indexed by $\mathcal{N} \triangleq \{1,\cdots,N\}$ and operate in a workspace
 $\mathcal{W}\subset\mathbb{R}^D$, where $D\geq 2$.
 Each robot $i\in\mathcal{N}$ follows the discrete-time first-order dynamics below:
 \begin{equation}
@@ -201,23 +203,20 @@ windows. If the resulting minima and maxima reduce the task robustness
 to $+\infty$ independently of the trajectory, the optimizer omits the
 constant task term. A constant value of $-\infty$ makes the task infeasible.
 \end{revision}
-Hence, minimizing \eqref{ch06:eq:state-cost} encourages both safety and
-task fulfillment.
+Thus, \eqref{ch06:eq:state-cost} promotes safety and task satisfaction.
 
 %==============================
-\subsubsection{Collaborative motion planning problem}
-
-\rev{For the initial and target states
-$\mathbf{x}_{\texttt{s}},\mathbf{x}_{\texttt{g}}\in\mathbb{R}^{DN}$ and an
-associated bounded-time LTL task $\phi$, the collaborative motion planning
-problem is formulated as follows.}
+\begin{samepage}
+\subsubsection{Problem statement}
+\label{ch06:subsubsec:transport-problem}
 
 \begin{problem}
 \label{ch06:prob:multi-robot-control}
-\rev{The objective is to minimize the sum of the task cost in
-\eqref{ch06:eq:state-cost} and the individual control costs in
-\eqref{ch06:eq:control-cost}, subject to the prescribed endpoints and
-the dynamics in \eqref{ch06:eq:robot-model}:}
+\rev{For the initial and target states
+$\mathbf{x}_{\texttt{s}},\mathbf{x}_{\texttt{g}}\in\mathbb{R}^{DN}$ and a bounded-time
+LTL task $\phi$, minimize the sum of the task cost in \eqref{ch06:eq:state-cost} and the
+individual control costs in \eqref{ch06:eq:control-cost}, subject to the prescribed
+endpoints and the dynamics in \eqref{ch06:eq:robot-model}:}
 \begin{equation}
 \label{ch06:eq:prob}
 \begin{aligned}
@@ -233,6 +232,7 @@ the dynamics in \eqref{ch06:eq:robot-model}:}
 where the optimization variable is the collective trajectory
 $\mathbf{Z}(T)$ over the horizon $T$.
 \end{problem}
+\end{samepage}
 
 \begin{revision}
 The bounded temporal operators introduce conjunctions and disjunctions indexed by the
@@ -250,13 +250,14 @@ candidate trajectories through the signed margins in
 \subsection{\rev{Exact robustness evaluation with a finite automaton}}
 \label{ch06:subsec:batch-stl}
 
-\begin{revision}
-The finite automaton answers a threshold question for a fixed formula
-$\phi$ and sampling grid. Given $\lambda\in\mathbb R$, it accepts a
-sampled trajectory $\mathbf{s}$ exactly when
-$\rho_\phi(\mathbf{s},0)\geq\lambda$. The same automaton evaluates all
-candidate trajectories in a batch.
+The trajectory optimizer must evaluate the same formula $\phi$ for many candidate
+motions on a common sampling grid. The temporal structure can be processed once by
+constructing a finite automaton for threshold tests. For a given $\lambda\in\mathbb R$,
+the automaton accepts a sampled trajectory $\mathbf{s}$ exactly when
+$\rho_\phi(\mathbf{s},0)\geq\lambda$, which permits the robustness to be recovered from
+the finite set of candidate margins.
 
+\begin{revision}
 (I) \emph{Threshold conditions.}
 The bounded operators in \eqref{ch06:eq:stl-robustness} expand into
 finite minima and maxima over the specified sample indices. Each nested
@@ -342,8 +343,9 @@ holds at equality.
 \subsubsection{Design of planning sequence}
 \label{ch06:subsec:sequence-design}
 
-To encode the couplings that must be respected during sequential
-planning, introduce an undirected dependency graph
+When trajectories are optimized one robot at a time, the constraints on each robot
+depend on which trajectories have already been fixed. To select a planning order that
+accounts for these couplings, introduce an undirected dependency graph
 $\overline{\mathcal{G}}\triangleq
 (\mathcal{N},\overline{\mathcal{E}})$,
 where $\overline{\mathcal{E}}$ represents the pairwise constraints that
@@ -466,7 +468,7 @@ used in the optimization of the subsequent robots.
   Initialize $\alpha_0$, $\lambda$, and $\mathbf{Z}_{i_\ell}^{0}(T)$\;
   \rev{Set histograms
   $\boldsymbol{n}=\boldsymbol{1}_{T+1}/(T+1)$ and
-  $\boldsymbol{m}=\boldsymbol{1}_{M}/M$.}\;
+  $\boldsymbol{m}=\boldsymbol{1}_{M}/M$}\;
   \While{($k\leq K$) and
     ($\|\mathbf{Z}_{i_\ell}^{k+1}(T)-\mathbf{Z}_{i_\ell}^{k}(T)\|
     > \epsilon$)}{
@@ -580,13 +582,6 @@ radius $\beta_k$ shifts the iteration from exploration to local refinement
 %==============================
 \subsection{Hybrid search for sequence and collective trajectory}
 \label{ch06:sec:hybrid}
-
-Sequential local transport reduces dimension, but its performance depends on the
-planning sequence. Early decisions restrict later
-feasible and low-cost regions, so sequence selection and trajectory refinement
-must be treated jointly. Hybrid search thus combines discrete exploration of partial
-sequences with continuous
-Sinkhorn-based local optimization.
 
 %==============================
 \subsubsection{Hybrid search framework}
@@ -722,12 +717,13 @@ $\Gamma_{\overline{\nu}_\star}$ is the associated collective trajectory.
 \end{revision}
 %==============================
 \subsubsection{Parallelization and practical improvements}
+\label{ch06:subsubsec:parallel-search}
 
 During expansion, the planner can optimize the local trajectories and
 generate children in parallel for the nodes in $\mathcal{V}_H$. The
 updates in \eqref{ch06:eq:propagation} can be combined at the end of
-each round. Early rounds explore a wider range of planning orders.
-Later rounds concentrate on branches with higher scores. When a node
+each round. While the initial rounds explore a wide range of planning orders, subsequent
+rounds concentrate on branches with higher scores. When a node
 $\nu$ repeatedly fails, the planner prunes nearby nodes in the set
 $\widetilde{\mathcal{V}}_\nu\triangleq
 \Big\{
@@ -757,7 +753,8 @@ pruning threshold.
 \label{ch06:subsubsec:execute}
 
 \begin{revision}
-For a complete plan $\Gamma_\nu$, the indicator $b_\nu$ equals $1$ exactly when
+Before a complete plan $\Gamma_\nu$ is selected for execution, its feasibility is
+assessed on the sampling grid. The indicator $b_\nu$ equals $1$ exactly when
 all boundary conditions and sampled dynamics in \eqref{ch06:eq:prob} hold,
 the prescribed obstacle and pairwise clearances hold at every sample, and the
 exact task robustness is positive under \eqref{ch06:eq:stl-robustness}.
@@ -817,11 +814,3 @@ samples for directional averaging require separate evaluations.
 The final strict test takes one pass without sorting. The construction
 of the transition table is a separate cost that can grow exponentially
 with the number of literal tests.
-
-The remaining bookkeeping operations of the search tree are of lower
-order compared with the repeated transport updates and robustness
-evaluations.
-With $N$ robots, the depth of the search tree is at most $N$, although
-the number of branches can grow rapidly with the size of the team.
-In practice, the search often takes approximately $CN$, with
-$C\in[1,3]$ depending on the problem and the extent of pruning.

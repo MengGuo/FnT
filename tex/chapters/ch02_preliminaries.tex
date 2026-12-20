@@ -1,29 +1,41 @@
 \chapter{\rev{Nominal Temporal Logic Task Planning}}
 \label{chap:preliminaries}
 
-For a single robot in a known workspace, a weighted transition system
-records the feasible motions and their costs. The planner searches for
-a sequence of transitions that satisfies the temporal specification, and
-a hybrid controller executes the sequence in the continuous workspace.
-\rev{The same motion abstraction underlies the local plans of individual
-robots in a team.}
+This chapter develops a method for converting a temporal task into a feedback control
+strategy for a single robot in a known workspace. A patrol, for example, may require an
+initial inspection followed by repeated visits to selected regions. The motion and task
+models in Section~\ref{ch02:sec:system_abstraction_task_specification} permit both
+requirements to be expressed over the same set of regions. The controller must
+distinguish the first visit to a region from subsequent visits if different operations
+are required on each occasion. The synthesis procedure in
+Section~\ref{ch02:sec:solution} accounts for the cost of reaching the patrol area and
+the cost of each subsequent circuit. The resulting controller is illustrated on the
+TIAGo platform in Section~\ref{ch02:sec:case_study}.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\section{Abstraction of Robot Motion}
+\section{Robot and Task Modeling}
 \label{ch02:sec:system_abstraction_task_specification}
 
+
+The partition in Section~\ref{ch02:subsec:workspacemodel} associates robot positions
+with labeled regions. Two neighboring regions may share a boundary even when the
+dynamics of the robot preclude a transition between them. The transition system in
+Section~\ref{ch02:subsec:FTS} therefore records the motions that can be realized by
+local controllers, together with their costs. The temporal formulas in
+Section~\ref{ch02:subsec:syntax} specify which sequences of labels are admissible. The
+synthesis problem in Section~\ref{ch02:sec:single-problem} requires an executable path
+whose labels satisfy the formula.
 
 \subsection{Workspace model}
 \label{ch02:subsec:workspacemodel}
 
-Consider a bounded workspace
-$\mathcal{W}_0 \subset \mathbb{R}^{n}$.
-Let
-$\Pi \triangleq \{\pi_1,\cdots,\pi_N\}$
-be a finite collection of regions of interest, where each
-$\pi_i \subset \mathcal{W}_0$.
+For a task expressed in terms of visits and observations, positions that agree on
+the relevant properties can be represented by a common region, provided that the
+required motions between regions can be realized. Let $\mathcal{W}_0 \subset
+\mathbb{R}^{n}$ be a bounded workspace and $\Pi \triangleq \{\pi_1,\cdots,\pi_N\}$ a
+finite collection of regions of interest, with $\pi_i \subset \mathcal{W}_0$.
 The set $\Pi$ is assumed to partition the workspace, so the regions jointly
 cover $\mathcal{W}_0$ and are pairwise disjoint. Each robot position is
 therefore assigned to one symbolic state. Atomic propositions describe the
@@ -54,9 +66,9 @@ set of atomic propositions is then defined by
 $AP \triangleq AP_r \cup AP_p$.
 
 \begin{revision}
-The set $AP_r$ contains $N$ propositions. Its Boolean alphabet $2^{AP_r}$
-contains $2^N$ valuations, of which the partition admits only the $N$
-singletons $\{a_{r,i}\}$. The motion abstraction has $N$ region states,
+Although the $N$ location propositions in $AP_r$ give rise to $2^N$ valuations in
+$2^{AP_r}$, the partition admits only the $N$ singletons $\{a_{r,i}\}$. The motion
+abstraction has $N$ region states,
 each with an assigned label; constructing it does not require enumerating
 the full Boolean alphabet. The location propositions allow the LTL tasks to name
 individual regions. The propositions that describe the workspace properties may hold
@@ -87,9 +99,11 @@ this purely geometric step does not yet encode dynamics or controllers.
 \subsection{Control-driven weighted transition system}
 \label{ch02:subsec:FTS}
 
+Geometric adjacency alone does not establish that a robot can move between two regions.
+The weighted transition system admits a transition when a local controller can realize
+the motion and assigns a cost to that transition. The planner can then compare routes
+without solving the continuous control problem anew for each candidate path.
 \begin{revision}
-The admissible transitions between the regions require a local navigation controller
-that steers the robot from its source region to its target region.
 The robot model in continuous time is given by:
 \begin{equation}
 \dot{x}(t) = f\bigl(x(t),u(t)\bigr),
@@ -207,17 +221,14 @@ transitions yield a finite abstraction of the robot dynamics.}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Task Specification as LTL Formulas}
+\subsection{Task specification in linear temporal logic}
+\label{ch02:subsec:syntax}
 \label{ch02:sec:LTL}
 
-Linear temporal logic (LTL) can express the order of visits to regions
-and the recurrence requirements of surveillance tasks. Its semantics
-over infinite words applies directly to the traces of $\mathcal{T}_c$
-in \eqref{ch02:eq:fts}.
-
-\subsection{Syntax and semantics}
-\label{ch02:subsec:syntax}
-
+Two paths that visit the same regions may differ in whether an inspection precedes
+a delivery or a patrol recurs indefinitely. Linear temporal logic (LTL) expresses these
+distinctions over the infinite sequences of labels generated by $\mathcal{T}_c$ in
+\eqref{ch02:eq:fts}.
 The syntax of LTL is defined over the atomic proposition set $AP$. The formulas
 are constructed recursively from atomic propositions and temporal operators.
 
@@ -317,12 +328,8 @@ language over infinite words.
 \subsection{Problem formulation}
 \label{ch02:sec:single-problem}
 
-The preceding semantics determines whether an infinite path satisfies a task
-formula. Synthesis requires a concrete path executable under the continuous control law
-\eqref{ch02:eq:control}.
-The path is therefore represented in prefix-suffix, or lasso,
-form~\citep{schuppan2005shortest}, with a transient part executed once and a
-recurrent part repeated indefinitely:
+The path $\tau$ is represented in prefix-suffix, or lasso,
+form~\citep{schuppan2005shortest} as follows:
 \begin{equation}
 \tau \triangleq \tau_{\textup{pre}}
 [\tau_{\textup{suf}}]^{\omega},
@@ -366,17 +373,23 @@ resulting symbolic plan in the continuous workspace.
 \section{Hybrid Controller Synthesis}
 \label{ch02:sec:solution}
 
-The planner solves Problem~\ref{ch02:prob:nominal} by searching the
-weighted product of $\mathcal{T}_c$ and a B\"uchi automaton for the task.
-The planner seeks an accepting run that consists of a finite prefix and a repeating suffix.
-The hybrid controller executes the corresponding motion plan.
+A robot may return to the same region at different stages of a task. The task automaton
+in Section~\ref{ch02:subsec:NBA} records these stages, and its product with the motion
+model in Section~\ref{ch02:subsec:product} distinguishes the corresponding visits. For
+each candidate accepting state, the search in Section~\ref{ch02:subsec:optimality}
+weighs the cost of reaching it against the cost of a cycle through it. The selected run
+determines the controller switches in Section~\ref{ch02:sec:hybrid}. The complexity
+estimates in Sections~\ref{ch02:sssec:complexity_on_the_fly}
+and~\ref{ch02:sssec:multi_robot_scalability} distinguish the cost of translating the
+formula from the additional cost of representing joint motion.
 
 \subsection{B\"uchi automaton associated with the task formula}
 \label{ch02:subsec:NBA}
 
-\rev{An LTL formula $\varphi$ over $AP$ can be translated into a
-Nondeterministic B\"uchi automaton that recognizes the infinite words that satisfy it.
-This translation supports the synthesis through graph search.}
+For a task that requires repeated visits, the occurrence of a single visit cannot
+establish satisfaction. Translating the LTL formula $\varphi$ over $AP$ into a
+nondeterministic B\"uchi automaton gives a finite representation of the task in which
+acceptance is determined by the recurrent behavior of a run.
 
 \begin{definition}
 \label{ch02:def:NBA}
@@ -477,9 +490,10 @@ therefore represents several concrete alphabet symbols.
 \subsection{Weighted product automaton}
 \label{ch02:subsec:product}
 
-The transition system $\mathcal{T}_c$ captures feasible motion, while
-$\mathcal{A}_{\varphi}$ captures the task language. Their product yields a
-single model whose accepting runs encode satisfying robot behaviors.
+An accepting word of $\mathcal{A}_{\varphi}$ may prescribe a sequence of
+observations that the robot cannot generate. The weighted product synchronizes the
+automaton with the labels of $\mathcal{T}_c$, so that each accepting run identifies a
+feasible motion sequence and inherits its transition costs.
 
 \begin{definition}
 \label{ch02:def:product}
@@ -570,9 +584,10 @@ Definition~\ref{ch02:def:path-satisfy}.
 \subsection{Optimal accepting run search}
 \label{ch02:subsec:optimality}
 
-Problem~\ref{ch02:prob:nominal} requires prefix-suffix structure. The finite product
-admits ultimately periodic accepting runs, so the search can use
-lasso-shaped runs.
+For each candidate accepting state, the cost of reaching it must be weighed against
+the cost of returning to it on a cycle. The prefix-suffix representation in
+Problem~\ref{ch02:prob:nominal} permits these costs to be computed by finite graph
+searches and combined before the accepting state is selected.
 
 \begin{lemma}
 \label{ch02:lem:prefix-suffix}
@@ -604,11 +619,10 @@ q_0' q_1' \cdots q_{f-1}'
 \left[q_f' q_{f+1}' \cdots q_n'\right]^{\omega},
 \label{ch02:eq:prod-Apath}
 \end{equation}
-where $q_0' \in Q_0'$,
-$q_f' \in \mathcal{F}'$, and the transition from $q_n'$ to $q_f'$ is enabled.
-The representation in \eqref{ch02:eq:prod-Apath} gives a finite description of
-an infinite accepting run: the prefix reaches $q_f'$ once, and the suffix rooted
-at $q_f'$ repeats indefinitely.
+where $q_0' \in Q_0'$, $q_f' \in \mathcal{F}'$, and the transition from $q_n'$
+to $q_f'$ is enabled. The prefix in \eqref{ch02:eq:prod-Apath} ends immediately
+before the first traversal of the chosen cycle. It is empty if $f=0$, in which
+case the initial state is itself the root of the cycle.
 
 \begin{definition}
 \label{ch02:def:run_cost}
@@ -662,8 +676,10 @@ denote the cost of a shortest cycle rooted at $q_f'$. Let
 $R_{\textup{pre}}(q_s',q_f')$
 and
 $R_{\textup{suf}}(q_f')$
-denote the corresponding prefix path and suffix cycle, respectively. Then the
-cost of the accepting run induced by the pair $(q_s',q_f')$ is given by:
+denote the corresponding state sequences. In concatenating the two sequences,
+$q_f'$ is recorded as the first state of the cycle and omitted from the end of
+the prefix. The cost $d_{\textup{pre}}$ still includes the transition into
+$q_f'$ when the prefix is nonempty. The cost of the resulting run is given by:
 \begin{equation}
 J(q_s',q_f')
 \triangleq
@@ -675,9 +691,9 @@ d_{\textup{pre}}(q_s',q_f')
 where $\gamma \geq 0$ is the weighting parameter introduced in
 \eqref{ch02:eq:prod-cost}. The search problem is therefore reduced to finding a
 pair $(q_s',q_f')$ that minimizes \eqref{ch02:eq:run_pair_cost}.
-Algorithm~\ref{ch02:alg:optimal} first computes the shortest suffix cycle for
-each accepting state, then the shortest prefix paths from each
-$q_s' \in S'$ to reachable accepting states. Each feasible pair
+In Algorithm~\ref{ch02:alg:optimal}, the shortest cycle through each accepting
+state is computed before the shortest paths from each $q_s' \in S'$ to the
+reachable accepting states. Each feasible pair
 $(q_s',q_f')$ defines a candidate lasso with cost
 \eqref{ch02:eq:run_pair_cost}; the minimizing pair gives
 $R_{\textup{opt}}$, whose symbolic plan is
@@ -688,7 +704,6 @@ $\tau_{\textup{opt}} \triangleq R_{\textup{opt}}|_{\Pi}$.
 \begin{algorithm}[t]
 \caption{Optimal accepting run search, $\operatorname{OptRun}(\cdot)$.}
 \label{ch02:alg:optimal}
-\DontPrintSemicolon
 \KwIn{\rev{$\mathcal{A}_p$, $S'\subseteq Q'$, $\gamma\geq 0$}}
 \KwOut{$R_{\textup{opt}}$ or failure}
 
@@ -745,11 +760,11 @@ typically produce larger automata and hence higher computational cost.
 \subsection{Hybrid execution of the optimal run}
 \label{ch02:sec:hybrid}
 
-The output of Algorithm~\ref{ch02:alg:optimal} is a symbolic accepting run that
-must be realized in the continuous workspace by the controller in
-Definition~\ref{ch02:def:transition}. The hybrid controller activates the
-appropriate local controller for each consecutive region pair in the projected
-plan. Let the optimal accepting run be written as:
+The accepting run obtained by Algorithm~\ref{ch02:alg:optimal} determines both the
+order of the region visits and the point at which repetition begins. A hybrid controller
+uses this information to switch among the local controllers of
+Definition~\ref{ch02:def:transition} as the robot reaches each successive region. Let
+the optimal accepting run be written as:
 \begin{equation}
 R_{\textup{opt}}
 \triangleq
@@ -764,11 +779,11 @@ $\tau_{\textup{opt}} \triangleq R_{\textup{opt}}|_{\Pi}$. Execution follows the
 prefix once, then switches to the suffix and repeats it indefinitely, realizing
 the structure required in \eqref{ch02:eq:prefix-suffix}.
 For implementation, a segment variable and an index locate the current position
-within $R_{\textup{opt}}$. \rev{The helper function $\operatorname{NextGoal}(\cdot)$
-returns the next product state, whose projection gives the next region.
+within $R_{\textup{opt}}$. \rev{The function $\operatorname{NextGoal}(\cdot)$
+advances this index and returns the next product state, whose projection gives
+the next region. The index distinguishes repeated visits to the same product state.
 Equation~\eqref{ch02:eq:control} evaluates the input of the controller
 associated with the resulting edge.}
-
 \begin{revision}
 The execution starts once the estimated state is confirmed in $X_{\pi_0}$.
 At the $k$-th decision event, the supervisor activates the controller that is stored
@@ -776,14 +791,7 @@ with the edge $(\pi_k,\pi_{k+1})$. The supervisor advances when the active
 controller completes and the estimated state is confirmed in
 $X_{\pi_{k+1}}$. This target set is also the admissible start set for
 the next edge, which makes the consecutive controllers composable.
-The logical trace is recorded at these decision events. In particular,
-$\bigcirc$ refers to the next symbolic step, not the next sensor sample;
-the arbitrary insertion of repeated labels need not preserve the formulas that contain
-$\bigcirc$. The infinite execution additionally requires a non-Zeno event
-schedule, for example through a positive minimum dwell time for repeated
-holding transitions. A tracking error or failed reachability test requires the
-monitoring and model revision to check whether the symbolic guarantee still applies to
-the physical execution.
+The logical trace is recorded at these decision events.
 \end{revision}
 
 %==============================
@@ -791,17 +799,16 @@ the physical execution.
 \begin{algorithm}[t]
 \caption{Plan execution by hybrid control, $\operatorname{HybCon}(\cdot)$.}
 \label{ch02:alg:hybrid}
-\DontPrintSemicolon
 \KwIn{$R_{\textup{opt}}$, current state measurement $x(t)$}
 \KwOut{$u(t)$, $R_{\textup{past}}$, $\tau_{\textup{past}}$}
 \tcc{\rev{State initialization}}
-initialize
-$q_{\textup{cur}}' = q_{\textup{next}}' = R_{\textup{pre},1}$,
+initialize $q_{\textup{cur}}'$ and $q_{\textup{next}}'$ to the first state of
+$R_{\textup{opt}}$;
 $\pi_{\textup{cur}} = q_{\textup{cur}}'|_{\Pi}$,
 $\pi_{\textup{next}} = q_{\textup{next}}'|_{\Pi}$,
 $R_{\textup{past}} = [\;]$,
 $\tau_{\textup{past}} = [\;]$\;
-\rev{Wait for confirmation of the initial state in $X_{\pi_{\textup{next}}}$.}\;
+\rev{Wait for confirmation of the initial state in $X_{\pi_{\textup{next}}}$}\;
 \While{\textup{\texttt{True}}}{
   \tcc{\rev{Transition completion}}
   \If{\rev{initial entry or controller completion in $X_{\pi_{\textup{next}}}$ is
@@ -827,8 +834,11 @@ $\tau_{\textup{past}} = [\;]$\;
 \label{ch02:sssec:complexity_on_the_fly}
 
 
-The computational burden is determined mainly by the task automaton and product
-automaton sizes. Let $n_{\varphi} \triangleq |\varphi|$ denote the size of the
+The computation required for synthesis depends on the number of states generated
+during translation and on the portion of the product explored during search.
+Distinguishing these costs helps identify when constructing the entire product is more
+expensive than finding an accepting run.
+Let $n_{\varphi} \triangleq |\varphi|$ denote the size of the
 LTL formula. Standard translation bounds imply:
 $|Q| = 2^{\mathcal{O}(n_{\varphi})}$ and $|\delta| = 2^{\mathcal{O}(n_{\varphi})}$,
 where $Q$ is the automaton state set and $|\delta|$ denotes the number of
@@ -853,20 +863,21 @@ actually visited during search is generated. Let
 $Q'_{\textup{vis}} \subseteq Q'$
 denote the set of visited product states, and let
 $\delta'_{\textup{vis}} \subseteq \delta'$
-denote the set of product transitions that are explicitly constructed. Then the
-effective synthesis time is bounded by:
-$
-T_{\textup{otf}}
-=
-\mathcal{O}
-\Bigl(
-\bigl(|Q_0'| + |\mathcal{F}'_{\textup{vis}}|\bigr)
-\,|\delta'_{\textup{vis}}|\,
-\log |Q'_{\textup{vis}}|
-\Bigr)$,
-where
-$\mathcal{F}'_{\textup{vis}} \triangleq \mathcal{F}' \cap Q'_{\textup{vis}}$
-is the set of accepting product states that are actually generated.
+denote the set of product transitions that are explicitly constructed.
+With a binary heap and constant-time access to each
+generated edge, the graph searches in Algorithm~\ref{ch02:alg:optimal} take time
+\[
+T_{\textup{otf}} =
+\mathcal{O}\Bigl(
+\bigl(|S'|+|\mathcal{F}'_{\textup{vis}}|\bigr)
+\bigl(|Q'_{\textup{vis}}|+|\delta'_{\textup{vis}}|\bigr)
+\log(2+|Q'_{\textup{vis}}|)
+\Bigr),
+\]
+where $\mathcal{F}'_{\textup{vis}} \triangleq \mathcal{F}' \cap Q'_{\textup{vis}}$.
+The bound counts one shortest-path search per allowed start state and one cycle
+search per accepting state considered. If every accepting state is examined,
+$\mathcal{F}'_{\textup{vis}}=\mathcal{F}'$.
 The corresponding memory requirement is
 $
 M_{\textup{otf}}
@@ -887,9 +898,9 @@ as the later case study. For each instance, $t_{\textup{full}}$ records full
 product construction time, $t_{\textup{syn}}$ the optimal-run search time on
 the full product, and $t_{\textup{fly}}$ the on-the-fly search time. The
 associated B\"uchi automaton has $75$ states and $877$ transitions.
-Most of the computation time is spent constructing the product
-(Figure~\ref{fig:ch02:single_robot_complexity}), which motivates symbolic
-and on-the-fly constructions.
+As shown in Figure~\ref{fig:ch02:single_robot_complexity}, most of the computation time
+is spent constructing the product, which motivates the use of symbolic and on-the-fly
+constructions.
 \end{example}
 
 
@@ -916,9 +927,12 @@ scale.
 \subsection{Scalability in the multi-robot setting}
 \label{ch02:sssec:multi_robot_scalability}
 
-For a single robot, the synthesis procedure is tractable when the workspace
-abstraction and task automaton are moderate in size.
-To estimate the size of a centralized team model, consider $N$ robots with local transition systems
+Even if every individual motion model is small, a centralized planner must
+distinguish combinations of robot positions. The growth of this joint state space
+provides a baseline for assessing the computational benefit of decomposing a mission
+before assigning it to robots.
+To estimate the size of a centralized team model, consider $N$ robots with
+local transition systems
 $\mathcal{T}_i \triangleq
 \left(\Pi_i,\longrightarrow_i,\Pi_{i,0},AP_i,L_i,w_i\right)$,
 where $i \in \{1,\cdots,N\}$. A centralized team abstraction yields the joint
@@ -929,18 +943,20 @@ $|\Pi_{\textup{team}}| = \prod_{i=1}^{N} |\Pi_i|$,
 which grows multiplicatively with the number of robots.
 If a team specification $\Phi$ is translated into a B\"uchi automaton
 $\mathcal{A}_{\Phi}$ with state set $Q_{\Phi}$, then the corresponding
-centralized product space has cardinality below:
+centralized product space has cardinality
 \begin{equation}
 |Q_{\textup{team}}'|
 =
 |Q_{\Phi}|
-\prod_{i=1}^{N} |\Pi_i|\approx 2^{|\Phi|} M^N,
+\prod_{i=1}^{N} |\Pi_i|,
 \label{ch02:eq:team-product-cardinality}
 \end{equation}
-where $M$ is the number of regions in each of the equally sized local
-models $\mathcal{T}_i$. The product size in
-\eqref{ch02:eq:team-product-cardinality} grows exponentially with the
-number of robots even for a fixed task automaton
+where $|\Pi_i|$ is the number of regions in the model of robot $i$.
+For $M$ regions per robot, \eqref{ch02:eq:team-product-cardinality} gives
+$|Q_{\Phi}|M^N$ states. The translation bound in
+Section~\ref{ch02:sssec:complexity_on_the_fly} gives an upper bound of
+$2^{\mathcal{O}(|\Phi|)}M^N$. Even with a fixed task automaton, the product
+size grows exponentially in $N$ for $M>1$
 \citep{kloetzer2010automatic,chen2012formal,kloetzer2011multi,guo2015multi}.
 Example~\ref{ch02:exam:multi_robot_complexity} illustrates this growth.
 
@@ -979,16 +995,15 @@ Example~\ref{ch02:exam:complexity}.
 \section{Case Study}
 \label{ch02:sec:case_study}
 
-This case study instantiates the nominal synthesis pipeline on a concrete
-single-robot problem, showing how workspace abstraction, temporal-task
-specification, product construction, and hybrid execution combine in one
-baseline instance for the later multi-robot developments.
 
 %==============================
 \subsection{Workspace and platform}
 \label{ch02:subsec:case_workspace}
 
-The workspace is a structured indoor environment of size
+A common indoor workspace is used for the TIAGo experiments so that changes in the
+planned route can be attributed to the task specification. The arrangement of rooms and
+corridors also permits each transition in the symbolic plan to be associated with a
+physical passage. The simulated workspace measures
 $2.4\,\mathrm{m} \times 2.1\,\mathrm{m}$ with two rows of three rooms separated
 by a corridor partitioned into three segments. The region set is
 $\Pi \triangleq \{r_1,\cdots,r_6,c_1,c_2,c_3\}$, where
@@ -1045,10 +1060,11 @@ execution assumptions, and performance measures.
 \subsection{Representative task instances}
 \label{ch02:subsec:case_tasks}
 
-Algorithms~\ref{ch02:alg:optimal} and~\ref{ch02:alg:hybrid} are applied
-to four tasks in the TIAGo simulation. The first three concern one-time
-delivery, constrained delivery, and location-dependent delivery.
-The fourth requires persistent surveillance.
+The four tasks illustrate how the temporal specification affects the two parts of
+an accepting run. In the three delivery tasks, additional requirements restrict the
+order or destination of deliveries. Persistent surveillance also requires a cycle
+through the designated rooms. The plans are synthesized and executed using
+Algorithms~\ref{ch02:alg:optimal} and~\ref{ch02:alg:hybrid}.
 
 \begin{figure}[t!]
 \begin{minipage}[t]{0.49\linewidth}
@@ -1188,8 +1204,8 @@ Algorithm~\ref{ch02:alg:optimal} returns an accepting run in
 $0.01\,\mathrm{s}$:
 $r_1\,c_1\,r_4\,c_1\,c_2\,c_3\,r_3\,c_3$
 $(r_6\,c_3\,c_2\,c_1\,r_4\,c_1\,c_2\,c_3\,r_3\,c_3)^\omega$.
-The prefix cost is $1021$, and the suffix cost is $1513$.
-The suffix cycle realizes the recurrent patrol. Cases III and IV are shown in
+The initial approach to the patrol cycle has a prefix cost of $1021$, while each
+repetition of the patrol incurs a suffix cost of $1513$. Cases III and IV are shown in
 Figure~\ref{ch02:fig:case_tasks34}.
 
 \begin{figure}[t!]
@@ -1219,13 +1235,11 @@ mapping, and navigation monitoring.
 \subsection{Platform-level execution on TIAGo}
 \label{ch02:subsec:tiago_execution}
 
-The repository \texttt{tiago\_ltl\_flexbe}~\citep{guo_tiago_ltl_flexbe}
-illustrates the nominal framework on the TIAGo platform.
-\rev{The supervisor coordinates the navigation controller and the predefined actions
-according to the temporal logic plan.} Temporal tasks may therefore include both
-motion objectives and actions such as grasping, gesturing, or inspection at
-designated locations. A representative execution in Gazebo and RViz is
-shown in Figure~\ref{ch02:fig:tiago_execution}.
+A delivery plan must specify when the robot should switch from navigation to an
+operation such as grasping. In the TIAGo implementation, the supervisor in
+\texttt{tiago\_ltl\_flexbe}~\citep{guo_tiago_ltl_flexbe} coordinates these switches
+according to the temporal plan. The corresponding motion and action sequence is
+illustrated in Gazebo and RViz in Figure~\ref{ch02:fig:tiago_execution}.
 An illustrative task example from the TIAGo implementation is given by:
 \begin{equation}
 \phi_{\textup{ex}}
@@ -1251,18 +1265,15 @@ execution stack; see \citep{guo_tiago_ltl_flexbe} for implementation details.
 
  %==============================
 
+\newpage
 \section{Summary}
 \label{ch02:sec:ch02_summary}
 
-\begin{revision}
-The weighted transition system and the task formula introduced in
-Sections~\ref{ch02:sec:system_abstraction_task_specification}
-and~\ref{ch02:sec:LTL} describe the feasible motions of the robot and
-the temporal requirements of the task, respectively. The product of the transition
-system and the B\"uchi automaton for the task records both the location
-of the robot and its progress toward task satisfaction. A search in
-this product yields a minimum-cost plan for a feasible LTL task.
-The hybrid controller in Section~\ref{ch02:sec:solution} executes the plan
-through local controllers, as illustrated
-by the TIAGo simulation in Section~\ref{ch02:sec:case_study}.
-\end{revision}
+This chapter has shown how a task of indefinite duration can be implemented by a finite
+sequence of controller selections followed by a recurrent cycle. Each transition in the
+model of Section~\ref{ch02:sec:system_abstraction_task_specification} has an associated
+local controller. Consequently, the minimum-cost accepting run obtained in
+Section~\ref{ch02:sec:solution} determines both a route and a switching strategy for its
+execution. The cost of reaching an accepting state and the cost of one cycle through
+that state enter the objective separately. Their relative weight determines the
+trade-off between transient and recurrent motion costs.

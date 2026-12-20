@@ -1,13 +1,15 @@
-\clearpage
 \section{Outline}
 \label{sec:ch01:outline}
 
-The organization of the monograph is summarized in
-Figure~\ref{fig:ch01:organization}. Coordination under local and global
-specifications is treated in Chapters~\ref{chap:bottom-up}
-and~\ref{chap:top-down}, respectively. The effects of limited information
-and uncertainty on coordination are examined in
-Chapters~\ref{chap:communication} and~\ref{chap:uncertainty}.
+The organization of the monograph is shown in Figure~\ref{fig:ch01:organization}. The
+single-robot formulation in Section~\ref{sec:ch01:outline:foundations} provides a common
+basis for the two coordination problems in Sections~\ref{sec:ch01:outline:bottomup}
+and~\ref{sec:ch01:outline:topdown}. With local specifications, the robots must resolve
+dependencies among their plans. With a global specification, the planner must also
+determine how to distribute the work. The effects of limited communication and uncertain
+motion on these decisions are outlined in Sections~\ref{sec:ch01:outline:partial}
+and~\ref{sec:ch01:outline:uncertainty} and motivate the open problems in
+Section~\ref{sec:ch01:outline:outlook}.
 
 \begin{figure}[t!]
 \centering
@@ -22,19 +24,19 @@ Chapters~\ref{chap:communication} and~\ref{chap:uncertainty}.
     {\textbf{Chapter~\ref*{chap:bottom-up}}\\Collaboration under Local\\Temporal Logic Tasks};
   \node[pair] (global) at (3.8,-1.8)
     {\textbf{Chapter~\ref*{chap:top-down}}\\Coordination under Global\\Temporal Logic Tasks};
-  \node[pair] (comm) at (-3.8,-3.6)
+  \node[pair] (comm) at (-3.8,-4.2)
     {\textbf{Chapter~\ref*{chap:communication}}\\Partial Knowledge and\\Limited Communication};
-  \node[pair] (unc) at (3.8,-3.6)
+  \node[pair] (unc) at (3.8,-4.2)
     {\textbf{Chapter~\ref*{chap:uncertainty}}\\Dynamic Uncertainty\\and Constraints};
-  \node[topic] (outlook) at (0,-5.4)
+  \node[topic] (outlook) at (0,-6.0)
     {\textbf{Chapter~\ref*{chap:outlook}}\\Outlook and Open Problems};
   \draw (base.south) -- (0,-0.9);
   \draw (local.north) |- (0,-0.9) -| (global.north);
-  \draw (local.south) |- (0,-2.58) -| (global.south);
-  \draw (0,-2.58) -- (0,-2.82);
-  \draw (comm.north) |- (0,-2.82) -| (unc.north);
-  \draw (comm.south) |- (0,-4.5) -| (unc.south);
-  \draw (0,-4.5) -- (outlook.north);
+  \draw (local.south) |- (0,-2.8) -| (global.south);
+  \draw (0,-2.8) -- (0,-3.2);
+  \draw (comm.north) |- (0,-3.2) -| (unc.north);
+  \draw (comm.south) |- (0,-5.1) -| (unc.south);
+  \draw (0,-5.1) -- (outlook.north);
 \end{tikzpicture}
 \caption{Organization of the monograph by task formulation and operating conditions.}
 \label{fig:ch01:organization}
@@ -43,82 +45,90 @@ Chapters~\ref{chap:communication} and~\ref{chap:uncertainty}.
 \subsection{Nominal temporal logic task planning}
 \label{sec:ch01:outline:foundations}
 
-The finite abstraction of robot motion in Chapter~\ref{chap:preliminaries}
-is obtained by partitioning the workspace. Local controllers implement the
-transitions between regions. Linear temporal logic specifies the order
-of visits, the safety conditions, and the regions that the robot must
-visit repeatedly. The formulation follows the planning method of
-\citet{guo2013motion} and the later human-in-the-loop ROS implementation of
-\citet{baran2021ros}.
-The planner translates the formula into a B\"uchi automaton and searches
-its product with the motion abstraction for an accepting run.
-\rev{The plan revision methods in Chapter~\ref{chap:bottom-up} build on
-this search.}
+The link between a temporal specification and an executable motion is established
+for a single robot in Chapter~\ref{chap:preliminaries}. By associating each admissible
+transition between regions with a feedback controller and a cost, the resulting model
+permits feasible motions to be compared at the level of discrete plans.
+Following \citet{guo2013motion}, a minimum-cost accepting run for a feasible
+specification is obtained by searching
+the product of the transition system and a B\"uchi automaton. Its
+projection gives a finite prefix and a cycle to be executed repeatedly.
+A hybrid controller implements the plan by switching among the local
+controllers. The implementation in ROS is illustrated through the
+work of \citet{baran2021ros}.
 
 \subsection{\rev{Collaboration under local temporal logic tasks}}
 \label{sec:ch01:outline:bottomup}
 
-\rev{Multi-robot coordination under locally assigned temporal tasks is
-addressed in Chapter~\ref{chap:bottom-up}.} The plans of two robots may depend on the same
-resource or require a joint action. \rev{The capabilities of nearby robots
-determine which requests for assistance they can fulfill.}
-\rev{A robot revises its plan in response to its own observations or
-those received from neighbors. The revised plan must account for the
-executed prefix and satisfy the hard requirements of the task.} These methods draw on the work of
-\citet{guo2013revising,guo2012infeasible,guo2015multi,guo2014distributed}.
-For a collaborative action, a robot requests assistance when the action
-enters its planning horizon. \rev{The participants can therefore be selected
-during execution, as in the coordination methods of
-\citet{guo2015bottom,guo2016task,guo2017hybrid}.}
+For robots with individual specifications, collaboration becomes necessary when a
+robot observes a change relevant to a neighbor or requires assistance to perform an
+action. The methods in Chapter~\ref{chap:bottom-up} allow each robot to incorporate such
+information into its own plan. In each revision, the remaining obligations are
+determined from the
+execution history. If some preferences can no longer be satisfied, plans that
+meet the mandatory requirements are compared according to the extent
+to which they satisfy the preferences
+\citep{guo2013revising,guo2012infeasible,guo2015multi,guo2014distributed}.
+A request is issued when an action requiring assistance enters the
+planning horizon. \rev{The participants and the execution
+time are determined from the replies, and the corresponding local
+plans are updated~\citep{guo2015bottom,guo2016task,guo2017hybrid}.}
 
 \subsection{\rev{Coordination under global temporal logic tasks}}
 \label{sec:ch01:outline:topdown}
 
-\rev{A single temporal specification is given for the entire team in
-Chapter~\ref{chap:top-down}.} The planner must decide which robots will carry out
-each part of the mission. A partial order records the dependencies that constrain
-this choice \citep{liu2022arxiv,liu2024time}. For larger fleets, a
-hierarchical planner assigns missions to teams and coordinates the
-robots within each team. The planner updates these assignments as new
-missions arrive \citep{luo2025hulk,wang2026hector}.
+A mission specified for the team as a whole leaves the planner free to choose among
+several allocations of the work. In Chapter~\ref{chap:top-down}, partial orders are
+derived from the task automaton to identify opportunities for concurrent execution
+before individual robots are assigned.
+Alternative assignments and schedules are evaluated subject to these
+relations and the capabilities of the robots~\citep{liu2022arxiv,liu2024time}.
+For large heterogeneous fleets, the resulting hierarchical procedure
+determines the capabilities required of each team, selects its members,
+and generates local execution plans. As new missions arrive, the
+remaining assignments are revised subject to the commitments already
+in execution~\citep{luo2025hulk,wang2026hector}.
 
 \subsection{Partial knowledge and limited communication}
 \label{sec:ch01:outline:partial}
 
-New tasks discovered during exploration may require assistance from
-robots outside communication range. In the formulation of
-Chapter~\ref{chap:communication}, information exchanges and collaborative
-actions are scheduled jointly~\citep{zhang2026cocoplan}.
-The exploration methods build on earlier work on data gathering and
-coordination under intermittent communication by
-\citet{guo2018multirobot,kantaros2019temporal,wang2026decentralized,chen2026slei3d}.
-The treatment of operator requests draws on
-\citet{jhunjhunwala2021ihero,zhang2025flykites,tian2026bodyguards}.
-\rev{When a robot leaves its exploration route to assist an operator,
-the team may need to reconfigure its communication links.}
+When robots can communicate only intermittently, the schedule of information
+exchange constrains the assignments that can be made during execution. The joint
+planning procedure in Chapter~\ref{chap:communication} yields meeting times and
+locations together with the collaborative actions to be performed between
+meetings~\citep{zhang2026cocoplan}.
+For teams reporting to an operator, the exploration routes and
+communication events are planned subject to a bound on the time taken
+to deliver map updates~\citep{guo2018multirobot,kantaros2019temporal,
+wang2026decentralized,chen2026slei3d}. When a service request requires
+robots to leave their routes, the communication topology is adapted
+to maintain the required links~\citep{jhunjhunwala2021ihero,
+zhang2025flykites,tian2026bodyguards}.
 
 \subsection{Dynamic uncertainty and constraints}
 \label{sec:ch01:outline:uncertainty}
 
-Under stochastic motion, bounds on the probabilities of task satisfaction
-and safe return are imposed in the policy synthesis problem of
-Chapter~\ref{chap:uncertainty}~\citep{guo2018probabilistic,guo2023hierarchical}.
-For moving targets, conformal prediction regions
-guide online reassignment~\citep{zhao2026umbrella}.
-\rev{For bounded-time LTL tasks, a finite automaton evaluates the
-robustness of sampled trajectories during optimal transport updates.}
-\rev{This formulation draws on work on trajectory synthesis under temporal
-constraints~\citep{lindemann2019coupled,zhang2026clot}.}
+The planning criterion in Chapter~\ref{chap:uncertainty} depends on whether
+uncertainty concerns the outcome of a robot motion or the future position of a target,
+and on whether the task imposes explicit time bounds.
+Under stochastic motion, the outbound policy must meet a lower bound
+on the probability of mission satisfaction from the initial state.
+The return policy must satisfy the prescribed bound on the probability
+of safe return from every state reachable under the outbound
+policy~\citep{guo2018probabilistic,
+guo2023hierarchical}. For moving targets, conformal prediction regions
+are used to bound subtask completion times and to assess whether an
+assignment should be revised~\citep{zhao2026umbrella}. For collective
+motion under bounded-time temporal tasks, candidate trajectories are
+generated by optimal transport. A finite automaton evaluates their
+robustness at the sampling instants and checks the resulting team
+trajectory~\citep{lindemann2019coupled,zhang2026clot}.
 
 \subsection{Outlook and open problems}
 \label{sec:ch01:outline:outlook}
 
-\begin{revision}
-The open problems discussed in Chapter~\ref{chap:outlook} include
-which dependencies among local plans must be retained in compositional
-synthesis and how recurring obligations can be preserved under continual
-replanning. Further questions concern the interpretation of task predicates
-as new objects are discovered, the guarantees available when planning
-relies on learned models~\citep{li2025survey}, and the use of runtime
-monitoring to assess whether the assumptions made in synthesis remain valid.
-\end{revision}
+The open problems in Chapter~\ref{chap:outlook} concern the extent to which guarantees
+established during synthesis can be retained as a team and its assignments evolve.
+Repeated reassignment, the discovery of previously unmodeled objects, and the use of
+learned predictions~\citep{li2025survey} each raise questions about the information
+needed to verify the remaining plan during execution.

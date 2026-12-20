@@ -1,13 +1,13 @@
 \section{Dependent Local Tasks with Collaborative Actions}
 \label{ch03:sec:dep-local-collab}
 
-\rev{A local task can specify where a robot must go and which actions it
-must perform there.} The motion model of Chapter~\ref{chap:preliminaries}
-is extended to include these actions. For a collaborative action, the
-model specifies the assistance required and leaves the choice of partners
-open. During execution, a robot requests assistance from its neighbors,
-evaluates their replies, and revises its plan once the participants agree
-on a time for the action.
+The motion and action model in Section~\ref{ch03:sec:action-plan} describes what a robot
+can accomplish at a given location. For example, a robot may reach a workstation
+independently yet require a second robot to hold a component in place during inspection.
+For operations requiring assistance, the dependencies introduced in
+Section~\ref{ch03:sec:collaborative} specify the contributions needed from other robots.
+The protocol in Section~\ref{ch03:sec:coordination} selects participants during
+execution, when each can assess the request against its current commitments.
 
 
 
@@ -17,15 +17,11 @@ on a time for the action.
 \subsection{Motion and action planning}
 \label{ch03:sec:action-plan}
 
-The specifications considered so far describe region visits. In many robotic
-tasks, however, reaching a region enables operations whose feasibility depends
-on regional properties, while executed actions modify internal robot states.
-Motion and action therefore have to be modeled jointly. \rev{The construction below
-separates the mobility information that depends on the workspace from the action
-knowledge that is independent of the workspace, which improves the modularity of the
-model and supports its reuse when
-the workspace or
-specification changes \citep{van2008handbook}.}
+An operation such as picking up a load depends on both the location of the robot
+and its current state. A joint motion and action model records which operations are
+enabled upon arrival and how their execution affects subsequent choices. Keeping the
+action model separate from the workspace graph allows the same operations to be
+represented in different workspaces~\citep{van2008handbook}.
 
 (I) \emph{Mobility abstraction}.
 \rev{The weighted transition system for robot mobility is given by:}
@@ -82,12 +78,12 @@ where \eqref{ch03:eq:eff} updates the internal state valuation and the active
 action indicator. The null action preserves the internal state and resets the
 action status to \texttt{None}; other actions update the internal state and
 activate the corresponding action proposition. Workspace properties are treated
-as external inputs and are not modified by $\operatorname{Eff}$.
+as external inputs and are not modified by $\operatorname{Eff}(\cdot)$.
 
 \begin{definition}
 \rev{For $\Psi_p$, $\Psi_s$, $\Psi_b$, and $\Sigma_{\mathcal B}$, the
-action map with $\operatorname{Cond}$ in \eqref{ch03:eq:cond} and
-$\operatorname{Eff}$ in \eqref{ch03:eq:eff} is given by:}
+action map with $\operatorname{Cond}(\cdot)$ in \eqref{ch03:eq:cond} and
+$\operatorname{Eff}(\cdot)$ in \eqref{ch03:eq:eff} is given by:}
 \begin{equation}
 \label{ch03:eq:B}
 \mathcal{B} \triangleq
@@ -239,10 +235,16 @@ in the task specification requires a new synthesis step.
 \subsection{Multi-robot systems with dependent local tasks}
 \label{ch03:sec:collaborative}
 
+For a robot unable to perform an operation independently, the local task must
+specify the assistance required while leaving the choice of partners open. A dependence
+relation associates each collaborative action with the assisting actions needed from
+other robots. This representation allows potential partners to be identified from their
+capabilities and selected according to their availability during execution.
+
 (I) \emph{Mobility abstraction}.
-The workspace is partitioned into $M$ regions of interest,
+\rev{The workspace is partitioned into $M$ regions of interest,
 $\Pi \triangleq \{\pi_1,\pi_2,\cdots,\pi_M\}$. These symbols are assumed to be
-fixed a priori and known to all robots. The motion of robot $i$ is modeled by
+fixed a priori and known to all robots.} The motion of robot $i$ is modeled by
 the weighted finite transition system:
 \begin{equation}
 \label{ch03:M}
@@ -271,6 +273,7 @@ Table~\ref{ch03:tab:mobility-models}.
 \small
 \color{blue}
 \setlength{\tabcolsep}{5pt}
+\captionsetup{labelfont={bf,color=blue}}
 \caption{\rev{Notation for the mobility abstractions.}}
 \label{ch03:tab:mobility-models}
 \begin{tabular}{@{}lcccccc@{}}
@@ -425,9 +428,9 @@ collaboration from other robots.
 
 
 (I) \emph{Initial plan synthesis}.
-Given $\mathcal{R}_i$ and $\varphi_i$, robot $i$ first synthesizes an initial
-motion-and-action plan off-line. This plan is the starting point for the online
-coordination mechanism. \rev{The automaton
+\rev{Given $\mathcal{R}_i$ and $\varphi_i$, robot $i$ computes a motion-and-action plan
+off-line and uses it during execution to identify upcoming actions for which assistance
+must be requested.} \rev{The automaton
 $\mathcal{A}_{\varphi_i} \triangleq
 (Q_i, 2^{\Psi_{\mathcal{R}}^i}, \delta_i, Q_{i,0}, \mathcal{F}_i)$
 is the NBA in \eqref{ch02:eq:NBA} for $\varphi_i$.
@@ -501,9 +504,8 @@ state, ends at an accepting state, and minimizes the cost in
 Let $R_{p,\textup{init}}^i$ solve Problem~\ref{ch03:prob-accept}.
 \begin{revision}
 The multi-source Dijkstra search from $Q_{p,i,0}$ to $\mathcal{F}_{p,i}$ computes
-the accepting prefix with the minimum cost. The search follows the part of
-Algorithm~\ref{ch02:alg:optimal} that finds a prefix, without searching for a suffix
-cycle
+a minimum-cost path to an accepting state. Since reaching such a state suffices for the
+finite task, only the prefix search in Algorithm~\ref{ch02:alg:optimal} is required
 \citep{guo2013motion,lavalle2006planning,korf1987planning}.
 An initially accepting product state yields a plan with no transitions and zero cost.
 The complexity is
@@ -568,21 +570,20 @@ $\textbf{Request}_j^i$ is sent to each neighbor.}
 \begin{algorithm}[t]
 \caption{Plan in horizon and request, $\operatorname{Request}(\cdot)$}
 \label{ch03:alg:request}
-\DontPrintSemicolon
 
 \KwIn{\rev{$\tau_{\mathcal{R},\textup{init}}^i$, $\pi_{\mathcal{R},t}^i$, $H_i$, current
   time $t$}}
 \KwOut{$\tau_{\mathcal{R},H}^i$, $\textbf{Request}_i$}
 
 Find $\ell$ such that $\tau_{\mathcal{R},\textup{init}}^i[\ell]=\pi_{\mathcal{R},t}^i$;
-  \rev{Set $k=\ell$, $T=0$, and $\textbf{Request}_i=\emptyset$.}\;
+  \rev{Set $k=\ell$, $T=0$, and $\textbf{Request}_i=\emptyset$}\;
 
 \tcc{\rev{Horizon search}}
 \While{\rev{$k$ is before the last index of $\tau_{\mathcal{R},\textup{init}}^i$}}{
   \rev{Set $T_{\textup{next}}=T+
   T_{\mathcal{R}}^i\!\left(
   \tau_{\mathcal{R},\textup{init}}^i[k],
-  \tau_{\mathcal{R},\textup{init}}^i[k+1]\right)$.}\;
+  \tau_{\mathcal{R},\textup{init}}^i[k+1]\right)$}\;
   \lIf{\rev{$T_{\textup{next}}>H_i$}}{\rev{\textbf{break}}}
   \rev{Set $k=k+1$ and $T=T_{\textup{next}}$.} $\langle \pi_v,\sigma_m \rangle=
     \tau_{\mathcal{R},\textup{init}}^i[k]$\;
@@ -590,7 +591,7 @@ Find $\ell$ such that $\tau_{\mathcal{R},\textup{init}}^i[\ell]=\pi_{\mathcal{R}
   \tcc{\rev{Assistance request}}
   \If{$\textup{\textbf{Request}}_i=\emptyset$ and $\sigma_m \in \Sigma_c^i$}{
     \lForAll{$\sigma_d \in \operatorname{Depd}_i(\sigma_m)$}{\rev{Add
-      $(\sigma_d,\pi_v,t+T)$ to $\textbf{Request}_i$.}}
+      $(\sigma_d,\pi_v,t+T)$ to $\textbf{Request}_i$}}
   }
 }
 
@@ -669,7 +670,6 @@ The corresponding optimization problem is as follows.
 \begin{algorithm}[t]
 \caption{Reply to request by robot $j$, $\operatorname{Reply}(\cdot)$}
 \label{ch03:alg:reply}
-\DontPrintSemicolon
 
 \KwIn{\rev{$\textbf{Request}_j^i$, $\widehat{R}_{p,-}^j$, $\mathcal{A}_{p,j}$,
 $\overline{T}_j$, current time $t$}}
@@ -678,7 +678,7 @@ $\overline{T}_j$, current time $t$}}
 $\textbf{Reply}_i^j=\emptyset$, $\widehat{P}=\emptyset$\;
 
 \tcc{\rev{Availability check}}
-\rev{Clear completed or cancelled commitments.}\;
+\rev{Clear completed or cancelled commitments}\;
 \If{\rev{$\overline{T}_j>0$}}{
   \lForAll{$(\sigma_d,\pi_v,T_m) \in \textbf{Request}_j^i$}{add $(\sigma_d,\bot,0)$ to
     $\textbf{Reply}_i^j$}
@@ -729,7 +729,7 @@ Among the targets that have both a forward and a return path, the algorithm sele
 one with the lowest cost in \eqref{ch03:balanced}. If there is no such target,
 robot $j$ returns an infeasible reply for this request.
 \end{revision}
-The complexity of $\operatorname{DijksTA}$ is
+The complexity of $\operatorname{DijksTA}(\cdot)$ is
 $\mathcal{O}(|\delta_{p,j}| \cdot \log |Q_{p,j}|)$, and reversing the automaton
 is linear in $|\delta_{p,j}|$
 \citep{baier2008principles,lavalle2006planning,korf1987planning}. The candidate
@@ -811,7 +811,6 @@ $|\mathcal{N}_i| \cdot |\operatorname{Depd}_i(\sigma_m)|$ Boolean variables.
 \begin{algorithm}[t]
 \caption{Evaluate the request, $\operatorname{EvalReq}(\cdot)$}
 \label{ch03:adapt}
-\DontPrintSemicolon
 
 \KwIn{\rev{$\widehat{R}_{p,-}^j$, $(\pi_v,\sigma_d,T_m)$, $\mathcal{A}_{p,j}$, current
   time $t$}}
@@ -840,7 +839,7 @@ $(P_2,C_2)=\operatorname{DijksTA}
 }
 
 \rev{Find a target $q_{p,r}^{j,\star}$ with minimum $C_3$ among those with
-both paths.}\;
+both paths}\;
 
 \If{$q_{p,r}^{j,\star} \neq \emptyset$}{
   $P=P_1(q_{p,r}^{j,\star})+ \operatorname{Reverse}(P_2(q_{p,r}^{j,\star}))$; \Return{\rev{$P$,
@@ -921,7 +920,6 @@ no earlier than $\max\{t,T_m\}+D_i$.
 \begin{algorithm}[t!]
 \caption{Delay collaboration, $\operatorname{DelayCol}(\cdot)$}
 \label{ch03:alg:delay}
-\DontPrintSemicolon
 
 \KwIn{\rev{$\widehat{R}_{p,-}^i$, $(\pi_v,\sigma_m,T_m)$, $D_i>0$, $\mathcal{A}_{p,i}$,
   current time $t$}}
@@ -937,7 +935,7 @@ $S_d=
   = \langle \pi_v,\sigma_m \rangle\}$ and $S_c$\;
 
 \tcc{\rev{Delayed forward search}}
-\rev{Construct $\overline{\mathcal{A}}_{p,i}$, $L$, and $F$ as above.}\;
+\rev{Construct $\overline{\mathcal{A}}_{p,i}$, $L$, and $F$ as above}\;
 \rev{$(P_1,C_1)=\operatorname{DijksTA}
 (\overline{\mathcal{A}}_{p,i},(q_{p,t}^i,0),S_d\times\{L\},F)$}\;
 
@@ -985,12 +983,10 @@ blockage, loss of communication, or repeated rejection of the same request
 can also prevent a uniform bound. For the assignment to support progress, the requester
 must be able to retry while preserving an accepting continuation, and the selected
 helpers must remain available until the confirmation is completed.
-\end{revision}
-
-\begin{revision}
-Each robot starts with a finite accepting plan. Pending requests are
-retried after finite delays until feasible replies arrive. Confirmations,
-autonomous actions, and confirmed collaborations finish in finite time.
+The finite-time completion result below assumes that each robot starts with a finite
+accepting plan and retries pending requests after finite delays until feasible replies
+arrive. It also requires that confirmation, autonomous actions, and confirmed
+collaborations each take finite time.
 \begin{theorem}
 \label{ch03:all}
 Under Assumption~\ref{ch03:assump:loose}, all local tasks $\varphi_i$

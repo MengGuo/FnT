@@ -1,27 +1,17 @@
 \subsection{Infeasible tasks}\label{ch03:sec:infeasible}
 
-Consider a robot with local task specification~$\varphi$,
-and the \rev{notation follows Sections~\ref{ch02:sec:system_abstraction_task_specification}
-and~\ref{ch02:sec:solution}.}
-By Definition~\ref{ch02:def:feasible}, $\varphi$ may be infeasible over the
-current abstraction~$\mathcal{T}_c$, either because the task is intrinsically
-infeasible or because the model is incomplete. When the nominal synthesis
-procedure of Section~\ref{ch02:sec:solution} fails, the objective becomes to
-relax the specification and synthesize a plan that violates the original task as
-little as possible.
-A related approach by~\citet{kim2012approximate} constructs a relaxed
-automaton~$\mathcal{A}_{\varphi}'$ that is close to
-$\mathcal{A}_{\varphi}$ and feasible over~$\mathcal{T}_c$. The present
-treatment uses a more discriminating objective: among accepting runs in the
-relaxed product, select one that best preserves the original specification
-under an explicit violation measure, and then infer the associated automaton
-relaxation from that run.
-
 \begin{problem}
 Assume that the task specification is infeasible. How should the specification
 be relaxed, and how can a discrete plan be synthesized so that it satisfies the
 original task as much as possible?
 \end{problem}
+
+A related approach by~\citet{kim2012approximate} constructs a relaxed
+automaton~$\mathcal{A}_{\varphi}'$ that is close to $\mathcal{A}_{\varphi}$ and feasible
+over~$\mathcal{T}_c$. The present treatment uses a more discriminating objective: among
+accepting runs in the relaxed product, select one that best preserves the original
+specification under an explicit violation measure, and then infer the associated
+automaton relaxation from that run.
 
 \subsubsection{Relaxed product automaton}
 \label{ch03:subsec:relaxed-prod}
@@ -296,11 +286,6 @@ at the expense of a higher motion cost.}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Soft and hard specifications}\label{ch03:sec:soft-hard}
 
-In a partially known workspace, a robot may have to forgo a preferred
-visit to satisfy a safety constraint. The hard specification records the
-requirements that must hold, and the soft specification records the
-objectives that the planner may relax.
-
 \subsubsection{Problem formulation}\label{ch03:subsec:formulation}
 
 The robot transition system is still denoted by $\mathcal{T}_c$, as in
@@ -379,7 +364,6 @@ alternates the acceptance condition as in the standard NBA intersection
 denoted by $r|_{Q_1}$ and $r|_{Q_2}$, respectively.}
 
 \begin{algorithm}[t]
-\DontPrintSemicolon
 \caption{Construction of the relaxed intersection, $\operatorname{RelaxInt}(\cdot)$}
 \label{ch03:alg:relaxedint}
 \KwIn{$\mathcal{A}_{\textup{soft}}$, $\mathcal{A}_{\textup{hard}}$}

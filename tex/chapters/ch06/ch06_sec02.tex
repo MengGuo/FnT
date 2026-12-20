@@ -1,13 +1,18 @@
 %==============================
 %==============================
-\section{Reactive Coordination under Dynamic Temporal Logic Tasks}
+\section{Reactive Coordination under Dynamic Temporal Tasks}
 \label{ch06:sec:ch06_uncertain}
 
-\rev{The motion of a target can change which robots can reach it in
-time. The planner predicts the target trajectories, constructs the
-conformal prediction regions, and assigns the robots to the subtasks
-of the R-poset. New requests and changes in the predicted performance
-of the current assignment can trigger replanning.}
+For the interception problem in Section~\ref{ch06:sec:problem}, the nearest robot may
+take longer to reach a moving target than a more distant robot approaching from another
+direction. The prediction regions in Section~\ref{ch06:subsec:trajectory} bound the
+uncertainty in target position, while the partial orders in
+Section~\ref{ch06:subsec:poset} identify which subsequent actions depend on the
+interception. A delay in intercepting one target may therefore postpone the release of a
+robot needed elsewhere. Both the estimated interception times and these dependencies
+enter the assignment procedure in Section~\ref{ch06:subsec:assignment}. The execution
+rules in Section~\ref{ch06:subsec:execution} determine when a change in the forecast
+warrants reassignment.
 
 %==============================
 %==============================
@@ -21,14 +26,14 @@ of the current assignment can trigger replanning.}
 \subsubsection{Robots and targets}
 \label{ch06:subsec:robots}
 
-Consider a team of $N$ autonomous robots operating in a workspace
-$\mathcal{W} \subset \mathbb{R}^{3}$. Let
-$\mathcal{N} \triangleq \{1,\cdots,N\}$ denote the robot index set. The
+A team of $N$ autonomous robots indexed by $\mathcal{N} \triangleq \{1,\cdots,N\}$ must
+perform actions on targets whose positions may change within the workspace $\mathcal{W}
+\subset \mathbb{R}^{3}$. The
 state of robot $n \in \mathcal{N}$ at time $t \geq 0$ is denoted by
 $x_{t,n} \in \mathcal{W}$, and the stacked team state is
-$x_t \triangleq (x_{t,1},\cdots,x_{t,N})$. The maximum speed of robot
-$n$ is denoted by $v_n$. Each robot $n$ can execute actions from the set
-$\mathcal{A}_n$. Let
+$x_t \triangleq (x_{t,1},\cdots,x_{t,N})$. The maximum speed $v_n$ and action set
+$\mathcal{A}_n$ of robot $n$ constrain which targets it can reach and which actions it
+can perform. Let
 $\mathcal{A} \triangleq \bigcup_{n \in \mathcal{N}} \mathcal{A}_n$.
 Let $\mathcal{C}$ denote the set of pre-programmed collaborations. Each
 collaboration $C_k \in \mathcal{C}$ consists of a list of actions,
@@ -105,7 +110,6 @@ The recurring rule in \eqref{ch06:eq:reactive-task} generally has no finite
 good prefix, even though each released obligation is sc-LTL
 \citep{baier2008principles,belta2017formal}.
 \end{revision}
-
 \rev{The team plan is given by:}
 \begin{equation}
 \color{blue}
@@ -207,10 +211,6 @@ is observed.
 \subsection{Trajectory estimation of dynamic targets}
 \label{ch06:subsec:trajectory}
 
-\rev{The coordination is based on instantaneous observations and forecasts of the target
-motion.} The following parts define the trajectory predictor and conformal
-uncertainty regions.
-
 \subsubsection{Trajectory predictor}
 \label{ch06:subsec:traj-predictor}
 
@@ -256,12 +256,11 @@ target-wise predictions are stacked as
 $\widehat{Y}_{\mathcal{H}_t} \triangleq
 (\widehat{Y}_{\mathcal{H}_t,1},\cdots,\widehat{Y}_{\mathcal{H}_t,M})$.
 \begin{revision}
-The measured maximum speed
+The observed maximum speed
 $\widehat v_m(t)\triangleq\max_{\varsigma\le t}|V_{\varsigma,m}|$
-is a diagnostic, not a bound on future motion. The planning bound
-$v_m^\ast$ is a separately specified valid upper bound on the target speed
-throughout the forecast and pursuit interval. The delay bound below requires this upper
-bound on the target speed.
+summarizes the measurements through time $t$. The delay estimate requires a
+separate upper bound $v_m^\ast$ on the target speed that remains valid
+throughout the forecast and pursuit interval.
 \end{revision}
 
 \subsubsection{Conformal prediction regions}
@@ -359,8 +358,11 @@ $G_{\mathcal{H}_t} \triangleq
 \subsection{R-posets for task formulas}
 \label{ch06:subsec:poset}
 
-\rev{The R-posets in \eqref{ch04:eq:poset} specify the temporal
-constraints among the subtasks.}
+An updated target forecast changes the expected duration of an interception without
+necessarily changing the requirement that tracking precede interception. The R-posets in
+\eqref{ch04:eq:poset} separate such ordering and exclusion relations from the motion
+estimates, allowing alternative assignments to be evaluated against the same outstanding
+obligations.
 \begin{revision}
 Here $\varphi$ denotes the current finite obligation formula $\varphi(t)$.
 The construction of Section~\ref{ch02:subsec:syntax} for recognizing good prefixes
@@ -372,7 +374,7 @@ $\delta : S \times \Sigma \rightarrow 2^{S}$ is the transition
 relation, and $S_0, S_F \subseteq S$ are the initial and accepting
 state sets. The accepting states are absorbing, and the finite acceptance condition
 recognizes
-exactly the good prefixes of $\varphi$. For a finite prefix ending in $S_F$,
+exactly the good prefixes of $\varphi$. For a finite run ending in $S_F$,
 Definition~\ref{ch04:def:subtasks} extracts
 the indexed subtasks $\Omega_{\varphi}$ and their temporal relations.
 \end{revision}
@@ -394,8 +396,6 @@ $\omega_2$ cannot start before $\omega_1$ starts. The relation
 $\widehat{\Omega} \in \neq_{\varphi}$ for some
 $\widehat{\Omega} \subseteq \Omega_{\varphi}$ forbids simultaneous execution of the
 subtasks in $\widehat{\Omega}$.
-
-
 \rev{The R-poset in \eqref{ch06:eq:r-poset} specializes
 Definitions~\ref{ch04:def:partial} and~\ref{ch04:def:poset} to the tasks
 released under \eqref{ch06:eq:reactive-task}. The precedence and
@@ -417,14 +417,6 @@ the words of the verified schedules satisfy
 %==============================
 \subsection{Uncertainty-aware task assignment}
 \label{ch06:subsec:assignment}
-
-Given $(\widehat{Y}_{\mathcal{H}_t},G_{\mathcal{H}_t})$ and
-$P_{\varphi}=(\Omega_{\varphi},\preceq_{\varphi},\neq_{\varphi})$, the
-objective is to assign all subtasks to the team while respecting
-$\preceq_{\varphi}$ and $\neq_{\varphi}$ and minimizing
-$\overline{T}_{\varphi}$. This extends the assignment model of
-Chapter~\ref{chap:top-down} to completion times driven by predicted target
-motion and uncertainty.
 
 \subsubsection{CP-based Monte Carlo tree search}
 \label{ch06:sec:cp-mcts}
@@ -449,8 +441,9 @@ is
 $\overline{\xi}_i + Q\sqrt{\ln B/b_i}$, where $\overline{\xi}_i$ is the
 estimated value of that child, $b_i$ is its visit count, $B$ is the
 visit count of the current node, and $Q > 0$ balances exploration and
-exploitation. Starting from the root, the child with the largest UCT
-score is selected recursively until a leaf node is reached.
+exploitation. At each node, unvisited children take priority. If all children
+have been visited, the child with the largest UCT score is selected. The
+procedure continues until a leaf is reached.
 
 During expansion, unless a terminal node with a complete assignment has
 been reached, child nodes are generated by assigning one admissible
@@ -504,7 +497,7 @@ predicts completion time $\widehat{T}_{\omega}$ for each assigned subtask $\omeg
     \Output{\rev{A verified plan $\Pi_{\texttt c}^\star$ and risk value
     $\eta_{\texttt c}^\star$, or failure.}}
     \rev{Initialize $\nu_0$, $\Pi_{\texttt c}^\star\leftarrow\varnothing$,
-    and $\eta_{\texttt c}^\star\leftarrow\infty$.}\;
+    and $\eta_{\texttt c}^\star\leftarrow\infty$}\;
     \While{$\mathrm{time} < t_b$}{
         \tcc{Tree expansion}
         $\nu \leftarrow \operatorname{Selection}(\nu_0)$; $\{\nu_{+}\} \leftarrow
@@ -517,20 +510,25 @@ predicts completion time $\widehat{T}_{\omega}$ for each assigned subtask $\omeg
             $\Pi_{\texttt{c}} \leftarrow
             \operatorname{Rollout}(\nu_{\texttt{s}},P_{\varphi},\rho,
             \widehat{Y}_{\mathcal{H}_t},x_t)$\;
+            \lIf{\rev{the rollout is incomplete or fails the original automaton
+            trace check}}{\textbf{continue}}
             $\eta_{\texttt{c}} \leftarrow
             \operatorname{Eval}(\Pi_{\texttt{c}},P_{\varphi},\rho,
             \widehat{Y}_{\mathcal{H}_t},G_{\mathcal{H}_t},x_t)$\;
-            \If{\rev{$\eta_{\texttt c}<\eta_{\texttt c}^\star$ and the complete
-            plan passes the trace check on the original automaton}}{
+            \lIf{$\eta_{\texttt c}=+\infty$}{\textbf{continue}}
+            \If{$\eta_{\texttt c}<\eta_{\texttt c}^\star$}{
                 $\eta_{\texttt{c}}^\star \leftarrow \eta_{\texttt{c}}$;
                   $\Pi_{\texttt{c}}^\star \leftarrow \Pi_{\texttt{c}}$\;
             }
+            \lIf{$\eta_{\texttt c}^\star=0$}{
+              \Return{$(\Pi_{\texttt c}^\star,\eta_{\texttt c}^\star)$}}
             \tcc{Reward propagation}
             $\xi_{\texttt{c}} \leftarrow 2-\eta_{\texttt{c}}/\eta_{\texttt{c}}^\star$;
               $\operatorname{Backpropagate}(\nu_{\texttt{s}},\xi_{\texttt{c}})$\;
         }
     }
-    \rev{Return failure if no verified complete plan was retained.}\;
+    \lIf{$\Pi_{\texttt c}^\star=\varnothing$}{\Return{failure}}
+    \Return{$(\Pi_{\texttt c}^\star,\eta_{\texttt c}^\star)$}\;
 \end{algorithm}
 %=======================================
 
@@ -545,10 +543,10 @@ group with probability $\epsilon$ and the earliest-start group otherwise. \begin
 The complete plan is evaluated over $z$ joint trajectory scenarios drawn
 from an explicitly supplied probability law $\mathbb Q_t$.
 The law describes the dependence across time and among the targets and is an input to
-$\operatorname{Rollout}$ and $\operatorname{Eval}$, with this argument suppressed below.
+$\operatorname{Rollout}(\cdot)$ and $\operatorname{Eval}(\cdot)$, with this argument
+suppressed below.
 The scenario distribution is supplied separately from the conformal regions. The
 resulting CVaR measures the risk under $\mathbb Q_t$.
-
 The integrable cost $Z=\mathbf{\overline T}_{\texttt c}$ measures the completion time.
 For a confidence level $\alpha\in(0,1)$, the value at risk is defined as
 $\operatorname{VaR}_\alpha\triangleq
@@ -559,22 +557,22 @@ The upper-tail CVaR is given by:
 \min_{r\in\mathbb R}
 \left\{r+\frac{\mathbb E_{\mathbb Q_t}[(Z-r)_+]}{1-\alpha}\right\},
 \]
-where $(z)_+\triangleq\max\{z,0\}$ and $\alpha$ is a confidence level.
-This definition handles probability mass at the quantile; it is not in
-general the conditional mean given $Z\ge\operatorname{VaR}_\alpha$
-\citep{rockafellar2002cvar}.
-For the scenarios $Z_1,\cdots,Z_z$, the expectation is replaced by their
-empirical mean in the same minimization.
-The evaluation value of a plan is $\eta_{\texttt c}\triangleq
-\operatorname{CVaR}_\alpha(\Pi_{\texttt c})$.
-The best verified complete plan and its evaluation value are maintained during the
-search.
+where $(z)_+\triangleq\max\{z,0\}$. If the distribution has a point mass at
+$\operatorname{VaR}_\alpha$, the conditional mean given
+$Z\ge\operatorname{VaR}_\alpha$ may differ from the upper-tail CVaR
+\citep{rockafellar2002cvar}. For the scenario costs $Z_1,\cdots,Z_z$, the
+expectation in the minimization is replaced by
+$\frac{1}{z}\sum_{j=1}^z (Z_j-r)_+$. The resulting empirical CVaR is the
+risk estimate $\eta_{\texttt c}$ for plan $\Pi_{\texttt c}$. Among the
+verified complete plans, the search retains the one with the lowest risk estimate.
 The automaton checks the proposition trace of each complete plan
 as required by \eqref{ch04:eq:complete_poset_language}.
 \end{revision}
 
 (III) \emph{Backpropagation}.
-To support the tree search, define the normalized performance score
+Since completion times are nonnegative, a verified plan of zero cost attains
+the minimum and can be returned immediately. For a positive best cost
+$\eta_{\texttt c}^\star$, the normalized score of a verified rollout is
 $\xi_{\texttt{c}} \triangleq
 2-\frac{\eta_{\texttt{c}}}{\eta_{\texttt{c}}^\star}$,
 which permits comparison of nodes across different branches. During
@@ -614,8 +612,6 @@ as stationary, while the no-uncertainty baseline NU uses
 $\widehat{Y}_{\mathcal{H}_t}$ but ignores $G_{\mathcal{H}_t}$. \rev{The CVaR criterion depends on the chosen distribution of the trajectory scenarios and
 the forecasts; the prediction radii determine the separate checks of geometric
 feasibility.}
-
-
 \begin{revision}
 At the forecast origin $t$, the regions in \eqref{ch06:eq:cpg} cover
 each target over the forecast grid with probability at least $1-\delta$.
@@ -660,14 +656,16 @@ on the closing speed gives the additional time in \eqref{ch06:eq:key-bound}.
 \label{ch06:subsec:execution}
 
 \subsubsection{Online execution and adaptation}
+\label{ch06:subsubsec:online-adaptation}
 
 \begin{revision}
-At $t=0$, the planner evaluates the static task and the initial releases
-against the observed propositions. If any obligations remain, the planner
+To identify the obligations that require an initial assignment, the planner evaluates
+the static task and the requests released at $t=0$ against the observed propositions. If
+any obligations remain, the planner
 constructs the R-poset in \eqref{ch06:eq:r-poset} and calls
 Algorithm~\ref{ch06:alg:cp-mcts} to obtain the assignment $\Pi_\star$
-and its risk value $\eta_\star$. The robots complete each action once
-started and wait for all collaborators before a joint action.
+and its risk value $\eta_\star$. During execution, each action is completed without
+interruption, and a joint action begins only after all participants have arrived.
 
 At each step $t$, the observations of the team state $x_t$ and the
 targets $Y_t$ determine the updated forecasts
@@ -693,7 +691,6 @@ The empty conjunction is $\top$.
 Each new obligation is evaluated from its release time; the recorded progress
 of earlier instances is retained when $P_\varphi$ is updated.
 \end{revision}
-
 \begin{revision}
 For pending tasks, the planner updates the R-poset for $\varphi(t)$. If a new task is
 released and a plan is needed, Algorithm~\ref{ch06:alg:cp-mcts} computes
@@ -725,6 +722,7 @@ or report failure if none is available.
 \end{revision}
 
 \subsubsection{Complexity and generalization}
+\label{ch06:subsubsec:adaptation-complexity}
 
 \begin{revision}
 The $\mathcal O(J^2)$ estimate concerns the maintenance of the relations of one
@@ -743,7 +741,7 @@ $\mathcal O(z\log z)$ sorting work, and each retained complete schedule
 requires an automaton trace check. The total search cost includes these component costs
 for all explored candidates.
 \end{revision}
-Two extensions are immediate. For robot failures, CP-MCTS can be restarted
+For robot failures, CP-MCTS can be restarted
 after removing failed robots, retaining completed subtasks, and returning
 interrupted subtasks to the pending set.
 \rev{For tasks with different priorities, the objective becomes the weighted sum of

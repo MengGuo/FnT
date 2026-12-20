@@ -2,18 +2,17 @@
 \label{chap:communication}
 
 
-A robot that discovers a new task may be unable to notify the rest of
-the team until its next meeting with a teammate. \rev{The choice of
-meeting time and location can therefore affect which assignments the
-team can carry out.}
-The planner in Section~\ref{ch05:sec:ch05_interm_team} schedules meetings
-and collaborative actions jointly. During exploration, the communication
-schedule in Section~\ref{ch05:sec:intermittent_comm} limits the delay
-before map updates reach the operator. The methods in
-Section~\ref{ch05:sec:ch05_human} adapt the communication topology when
-new requests require robots to leave their exploration routes.
-The case studies in Section~\ref{sec:ch05_case_study} examine how these
-decisions affect the execution of the mission.
+This chapter examines coordination when robots have partial knowledge of the workspace
+and can communicate only intermittently. A robot may have to travel to a meeting to
+enlist assistance, and the detour may delay work already assigned. For example, two
+robots that complete their assignments at opposite ends of a worksite may spend more
+time returning to communication range than performing the next joint action. The joint
+scheduling method in Section~\ref{ch05:sec:ch05_interm_team} therefore evaluates each
+assignment together with the travel required for the next exchange. During exploration,
+a sequence of such meetings can relay observations to an operator within a prescribed
+delay, as shown in Section~\ref{ch05:sec:intermittent_comm}. The problem of maintaining
+these exchanges while robots respond to new requests is treated in
+Section~\ref{ch05:sec:ch05_human} and illustrated in Section~\ref{sec:ch05_case_study}.
 
 %==============================
 %==============================

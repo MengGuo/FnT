@@ -278,19 +278,12 @@ FUNCTION {format.issn}
   if$
 }
 
+% Keep identifiers in the database but omit them in the printed bibliography.
 FUNCTION {format.url}
-{ url empty$
-    { "" }
-    { new.block "URL \url{" url * "}" * }
-  if$
-}
+{ "" }
 
 FUNCTION {format.doi}
-{ doi empty$
-    { "" }
-    { "\doi{" doi * "}" * }
-  if$
-}
+{ "" }
 
 FUNCTION {format.title}
 { title empty$
@@ -821,7 +814,14 @@ FUNCTION {booklet}
   new.block
   format.title "title" output.check
   howpublished address new.block.checkb
-  howpublished output
+  howpublished empty$
+    { skip$ }
+    { howpublished #1 #4 substring$ "\url" =
+        { skip$ }
+        { howpublished output }
+      if$
+    }
+  if$
   address output
   format.date output
   format.isbn output
@@ -982,7 +982,14 @@ FUNCTION {misc}
   title howpublished new.block.checkb
   format.title output
   howpublished new.block.checka
-  howpublished output
+  howpublished empty$
+    { skip$ }
+    { howpublished #1 #4 substring$ "\url" =
+        { skip$ }
+        { howpublished output }
+      if$
+    }
+  if$
   format.date output
   format.issn output
   format.url output

@@ -16,7 +16,12 @@
 \usepackage{xspace}
 
 
-% Revision markup: all substantive additions and replacements are blue.
-\DeclareRobustCommand{\rev}[1]{\textcolor{blue}{#1}}
-\newenvironment{revision}{\begingroup\color{blue}}{\endgroup}
+% Descriptive links to unnumbered headings retain the surrounding prose style.
+\newcommand{\topicref}[2]{\hyperref[#1]{\textcolor{black}{#2}}}
+
+% Reviewer-related revision markup.
+\DeclareRobustCommand{\rev}[1]{\textcolor{blue}{\ignorespaces#1\ifhmode\unskip\fi}}
+\newenvironment{revision}
+  {\begingroup\color{blue}\ignorespaces}
+  {\ifhmode\unskip\fi\endgroup}
 \pdfstringdefDisableCommands{\def\rev#1{#1}}

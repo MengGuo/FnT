@@ -1,24 +1,28 @@
 \section{Related Work}
 \label{ch01:sec:related_work}
 
-\rev{Given a set of tasks and a fleet of robots, an allocation specifies
-which robots perform each task.} For a temporal logic mission, the
-specification may admit several choices of subtasks and execution orders.
-An assignment is feasible only if the robots can realize one such choice
-under their motion and resource constraints.
+%==================================================
+%==================================================
+The allocation methods in Section~\ref{sec:ch01:rw:allocation} and the formal synthesis
+methods in Section~\ref{sec:ch01:rw:formal} differ in how much of the task structure is
+known before planning begins. For example, an allocation may specify who performs an
+inspection, whereas synthesis may also determine which inspection site to visit and
+which operations can precede the visit. Incomplete models and dependencies among robots
+further constrain the choice of plans, as discussed in
+Sections~\ref{sec:ch01:rw:incomplete} and~\ref{sec:ch01:rw:coordination}. The
+possibilities for revising a plan during execution depend on when information can be
+exchanged, as examined in Section~\ref{sec:ch01:rw:online}, and on the uncertainty in
+motion and task requirements considered in Section~\ref{sec:ch01:rw:extensions}.
 
-%==================================================
-%==================================================
 \subsection{Task planning and allocation in multi-robot systems}
 \label{sec:ch01:rw:allocation}
 
-The cost of assigning a robot to a task often depends on the assignments
-of other robots. In joint transport, for instance, an early arrival at
-the loading station offers little advantage if the second robot is
-delayed. A central planner can compare alternative assignments using the
-schedules of both robots. In distributed allocation, the robots must
-determine what information to exchange to account for such dependencies
-\citep{khamis2015multi,torreno2017cooperative,quinton2023market}.
+In joint transport, assigning the nearest robot to a load may yield little
+reduction in completion time if a second robot must travel much farther to assist. The
+relevant cost depends on the schedules of both participants. Centralized allocation
+permits these schedules to be compared directly, whereas distributed methods must
+determine which information about local commitments is needed to evaluate a joint
+assignment~\citep{khamis2015multi,torreno2017cooperative,quinton2023market}.
 For large fleets with a continual influx of tasks, a further question is
 which decisions can be delegated to individual teams and which require
 reallocation across teams~\citep{athira2025systematic,almahmud2026review}.
@@ -74,15 +78,12 @@ to one before allocation may exclude a less costly assignment.}
 \subsection{Formal methods for task and motion synthesis}
 \label{sec:ch01:rw:formal}
 
-An assignment may allow every robot to reach its destination and still
-violate the prescribed order of service. Formal synthesis relates such
-requirements on the execution as a whole to the motions and actions
-available to each robot. The choice of abstraction determines which
-transitions the planner can consider and whether it can distinguish,
-for example, a visit to a station from the completion of an inspection
-there. Retaining these distinctions can increase the size of the search
-space, while errors in the motion model can affect whether the resulting
-plan satisfies the specification during execution.
+A requirement to inspect a load before transporting it distinguishes the completion
+of an operation from a visit to its location. Formal synthesis makes this distinction by
+relating the propositions in a task specification to the states and transitions of a
+motion or action model. The choice of abstraction governs both the size of the resulting
+search and the conditions under which a plan verified on the model can be executed by
+the robots.
 
  (I) \emph{Symbolic abstraction and automata-based synthesis}. A finite
 symbolic model of a continuous or hybrid system must preserve the
@@ -92,7 +93,12 @@ satisfy temporal formulas \citep{baier2008principles}. Early abstraction results
 continuous and hybrid systems \citep{alur2000discrete}, approximate bisimulation
 \citep{girard2007approximately}, and finite abstractions for linear or piecewise affine
 systems \citep{tabuada2006linear, kloetzer2008fully, yordanov2010formal} showed how
-continuous dynamics could be connected to finite-state synthesis. Stochastic variants
+continuous dynamics could be connected to finite-state synthesis. The choice of
+abstraction determines which properties of the continuous
+system can be inferred from the symbolic plan. Conditions for refinement
+have been studied for approximate and hierarchical abstractions
+\citep{tabuada2009verification,haesaert2018verification,
+meyer2019hierarchical,nilsson2014incremental}. Stochastic variants
 extended the same logic to controlled Markov decision processes \citep{ding2011mdp}.
 
  (II) \emph{Temporal-logic planning for robotic motion}. In robotics, these ideas
@@ -136,15 +142,12 @@ previous search can be retained.
 \subsection{Planning under incomplete models and infeasible specifications}
 \label{sec:ch01:rw:incomplete}
 
-The validity of a synthesized plan depends on the accuracy of the
-workspace model. When a robot discovers a blocked passage, a detour
-may suffice to reach a meeting point in time. If the passage provides
-the only access to that point, even a complete revision of the route
-cannot restore feasibility. The distinction matters for coordination
-because a teammate may already be en route. The planner must determine
-which uncertainties to model in advance, which commitments can be
-preserved through plan repair, and, if necessary, which requirements
-admit relaxation.
+When a robot discovers a blocked passage on its way to a rendezvous, the
+feasibility of the joint action depends on whether another route allows it to arrive in
+time. If no such route exists, the team may need to change the meeting arrangement or
+relax a preference. These alternatives distinguish three closely related problems in the
+literature, namely planning under uncertainty, repairing a plan after an observation,
+and identifying which requirements can still be satisfied.
 
  (I) \emph{Uncertain and partially known workspace models}. One response to
 incomplete knowledge is to encode uncertainty directly in the planning model.
@@ -184,12 +187,12 @@ infeasible, however, relaxing preferences alone cannot restore feasibility.}
 \subsection{Temporal-logic coordination under coupled constraints}
 \label{sec:ch01:rw:coordination}
 
-Two robots may each satisfy a local requirement to visit a station
-without ever being there at the same time. A joint lift requires their simultaneous presence.
-A team specification may leave the choice of participants open, whereas
-a prescribed local task may require a particular robot to obtain
-assistance. \rev{In both cases, the robots must also maintain the relative positions
-required to carry the load safely.}
+Separate requirements for two robots to visit a station permit visits at different
+times, whereas a joint lift requires simultaneous presence and coordinated motion
+thereafter. Such dependencies can be specified globally, leaving the choice of
+participants open, or locally, by identifying actions for which a robot requires
+assistance. The two formulations lead to different ways of representing and resolving
+conflicts among individual plans.
 
  (I) \emph{Global temporal-task coordination}. In the top-down paradigm, the team
 is treated as a composite system and the task is specified over collective behavior. Early
@@ -206,8 +209,8 @@ synchronization points, and temporal dependencies.
 
  (II) \emph{Locally assigned tasks and loosely coupled collaboration}. In bottom-up
 planning, each robot receives a local temporal task. Robots may differ in their
-roles, sensors, and available actions. They collaborate when they share
-resources, depend on the timing of one another's actions, or request assistance.
+roles, sensors, and available actions. Coordination is required when robots share
+resources, must synchronize their actions, or request assistance.
 \citet{filippidis2012decentralized, tumova2014receding} showed that decentralized
 and receding-horizon coordination from local temporal specifications
 need not start from a single team-wide formula. In the methods of
@@ -249,12 +252,10 @@ reconfiguration.
 \subsection{Online coordination under communication constraints and human supervision}
 \label{sec:ch01:rw:online}
 
-A request for assistance may arise only after a robot has inspected
-a site or an operator has reviewed the observations transmitted by
-the team. The time available to act on the request depends on when
-it reaches the robots capable of providing assistance.
-\rev{Under intermittent communication, even a feasible reassignment
-may come too late if a robot has already departed for another site.}
+During a supervised mission, the interval between detecting a need for assistance
+and informing a suitable robot may determine whether a request can still be fulfilled.
+With intermittent communication, the choice of a meeting location can shorten this
+interval at the expense of a detour from the current route.
 The coordination problem therefore extends to scheduling information
 exchanges and determining how an operator can intervene on the basis
 of delayed observations.
@@ -318,17 +319,15 @@ scheduling of collaborative actions and information exchanges.
 
 %==================================================
 %==================================================
-\subsection{Uncertainty, abstraction and dynamic tasks}
+\subsection{Uncertainty and dynamic tasks}
 \label{sec:ch01:rw:extensions}
 
-Even with a known map and a fixed assignment, uncertainty in travel
-times can affect the probability of completing a mission and of
-returning safely. Estimating these probabilities on a finite model
-requires an abstraction that preserves the distinctions relevant to
-each event. For a moving target, for instance, two trajectories through
-the same sequence of regions may differ in whether the robot comes
-within sensing range during the required time window. A timed predicate can express this condition. A new request to
-track a second target changes the specification itself.
+The source of uncertainty determines which aspect of a temporal plan must be
+reassessed. Stochastic motion affects the probability of completing a mission and
+returning safely, whereas uncertainty in target motion affects the times at which an
+encounter is possible. A newly issued tracking request can also change the specification
+itself. These distinctions motivate the separate treatment of probabilistic guarantees,
+prediction, and online task revision.
 
  (I) \emph{Probabilistic temporal-task planning}. Markov decision processes,
 probabilistic model checking, and multi-objective verification make it possible to
@@ -336,9 +335,11 @@ optimize satisfaction probability, cost, or risk under stochastic dynamics
 \citep{ding2011mdp, wolff2012robust, forejt2011quantitative, forejt2012pareto,
 kwiatkowska2011prism}. Learning-based variants combine temporal specifications with
 reinforcement learning when the transition model is not fully known
-\citep{hasanbeig2019reinforcement, bozkurt2020control, wang2015temporal}. \rev{These approaches express the temporal reasoning through the rewards, the policies, or
-the probabilistic verification objectives, broadening the range of problems addressed by
-formal planning.} \rev{Recent work also extends this direction to settings in which robot teams have limited
+\citep{hasanbeig2019reinforcement, bozkurt2020control, wang2015temporal}. Temporal
+abstraction
+allows a policy to select an option that comprises several primitive
+actions~\citep{sutton1999between}. \rev{Recent work also extends this direction to
+settings in which robot teams have limited
 communication and partial knowledge \citep{silva2026probabilistic, zhao2025noregret},
 where the
 uncertainty depends on the stochastic effects and the information flow.}
@@ -357,17 +358,7 @@ which the probability of returning safely is low. A lower bound on the
 return probability from each reachable state constrains the choice of
 policy~\citep{guo2018probabilistic,guo2023hierarchical}.
 
- (III) \emph{Hierarchical and symbolic abstraction}. A third development is
-abstraction. The cost of formal synthesis depends heavily on the finite model presented to
-the planner. Symbolic abstraction, approximate refinement, and hierarchical synthesis seek
-finite representations that preserve the distinctions relevant to the task while
-suppressing irrelevant state detail \citep{tabuada2009verification,
-haesaert2018verification, meyer2019hierarchical, nilsson2014incremental}. Temporal
-abstraction, including options and other temporally extended behaviors
-\citep{sutton1999between}, shortens the planning horizon by grouping
-several primitive transitions into a single decision.
-
- (IV) \emph{Signal temporal logic and dynamic task models}.
+ (III) \emph{Signal temporal logic and dynamic task models}.
 \rev{STL specifies properties of real-valued signals.}
 It can therefore express formation errors, relative distances, time-varying predicates,
 and continuous safety margins. \rev{STL planning methods for robot teams and those formulated as optimization problems

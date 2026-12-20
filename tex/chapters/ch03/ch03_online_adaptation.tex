@@ -3,10 +3,6 @@
 \subsection{Online sensing and plan adaptation}
 \label{ch03:sec:partial}
 
-A blocked passage can invalidate a planned transition, while a change
-in a region label can affect task satisfaction even if the route remains
-open. The robot updates the workspace model as it acquires observations
-and checks whether the remaining plan is valid and safe.
 \rev{The transition system available at time $t \geq 0$ is given by:}
 \begin{equation}\label{ch03:eq:t-FTS}
 \mathcal{T}_c^t\triangleq (\Pi,\, \longrightarrow_c^t,\, \Pi_0,\,AP,\, L_c^t,\, w_c^t),
@@ -24,12 +20,13 @@ Definition~\ref{ch03:def:conj}.
 
 \begin{problem}
 Assume that the workspace is only partially known. The following questions
-arise: (I) how should the robot's sensing information be modeled;
+arise: (I) how should the observations of the robot be modeled;
 (II) how should the transition system be updated accordingly;
 and (III) how can the motion and task plan be kept valid and safe throughout execution?
 \end{problem}
 
 \subsubsection{Initial plan synthesis}
+\label{ch03:subsubsec:initial-local}
 
 \rev{At $t=0$, the robot synthesizes the initial plan for $\varphi$ on
 $\mathcal T_c^0$ by minimizing \eqref{ch03:eq:prod-cost3} over the
@@ -196,7 +193,8 @@ current product state belongs to $Q'_{\tau_{\textup{past}}}$. The revision
 algorithm first attempts to repair the current run by inserting a bridging
 segment around each invalid or unsafe transition, following similar approach from
 \citet{guo2013revising}. \rev{If no bridge exists, the revision calls
-$\operatorname{OptRun}$ with the start set $Q'_{\tau_{\textup{past}}}$ and the same suffix
+$\operatorname{OptRun}(\cdot)$ with the start set $Q'_{\tau_{\textup{past}}}$ and the
+same suffix
 weight $\gamma$ as in the original synthesis.}
 \rev{The application of the penalty bound in \eqref{ch03:underalpha} to the exact
 resynthesis requires a feasible accepting continuation in the updated
@@ -210,7 +208,6 @@ continuation search.}
 \begin{algorithm}[t]
 \caption{Revise the current plan, $\operatorname{Revise}(\cdot)$}
 \label{ch03:alg:revise}
-\DontPrintSemicolon
 \KwIn{\rev{$\Xi$, $\aleph$, $R_{t^-}$, $\tilde{\mathcal{A}}_{r}^{t^+}$,
       $Q'_{\tau_{\textup{past}}}$, $\gamma>0$}}
 \KwOut{$R_{t^+}$}
@@ -260,7 +257,8 @@ transitions in $\Xi \cup \aleph$. Whenever such a bridge is found, the modified
 run remains consistent with the unchanged portion of the original accepting
 run.
 \rev{If no bridging path can be found for some transitions, the algorithm calls
-$\operatorname{OptRun}$ on the updated product with the set of starting states $Q'_{\tau_{\textup{past}}}$
+$\operatorname{OptRun}(\cdot)$ on the updated product with the set of starting states
+$Q'_{\tau_{\textup{past}}}$
 and the suffix weight $\gamma$.}
 \rev{By assumption, a compatible accepting run exists, so the search returns one.} \rev{In either
 case, an accepting run of $\tilde{\mathcal{A}}_{r}^{t^+}$ projects to a plan that

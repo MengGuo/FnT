@@ -2,11 +2,14 @@
 \section{Exploration and Coordination via Intermittent Communication}
 \label{ch05:sec:intermittent_comm}
 
-During exploration, a robot may discover a new passage or receive a
-request while it is out of contact with the operator. The team schedules
-meetings along its exploration routes so that each map update reaches
-the operator within a prescribed delay. The schedule depends on which
-robots can relay the update and which frontiers they plan to visit.
+During exploration, the value of an observation to a remote operator depends on how soon
+it becomes available. The latency requirement in
+Section~\ref{ch05:sec:problem-exploration} allows a robot to continue surveying a
+distant region provided that its observations reach the operator in time. A robot can,
+for example, transfer its latest map to a teammate already traveling toward the operator
+and resume exploration immediately after the exchange. The protocol in
+Section~\ref{ch05:subsec:spread} schedules the encounters through which teammates relay
+these observations.
 
 
 %==============================
@@ -20,9 +23,9 @@ robots can relay the update and which frontiers they plan to visit.
 \subsubsection{Workspace, robot model, and operator model}
 \label{ch05:subsec:ws}
 
-Consider a three-dimensional workspace
-$\mathcal{A} \subset \mathbb{R}^3$, whose map, including the boundary, free
-space, and obstacles, is initially unknown. To construct a complete map of the
+The exploration task is to map a three-dimensional workspace $\mathcal{A} \subset
+\mathbb{R}^3$ whose boundary, free space, and obstacles are initially unknown, while
+keeping the operator informed of new observations. To construct a complete map of the
 workspace together with the relevant features, a single operator and a fleet of
 autonomous robots are deployed in $\mathcal{A}$. Let
 $\mathcal{N} \triangleq \{1,\cdots,N\}$ denote the robot index set, and let
@@ -239,13 +242,6 @@ time.
 \end{problem}
 
 
-Problem~\ref{ch05:prob:intermittent-exploration} gives the mission-level
-specification.
-\rev{Since the map, the communication opportunities, the robot observations, the operator
-motion, and the request set are revealed incrementally, the method makes feasible online
-decisions
-to advance the exploration, propagate the information to the operator, and satisfy the
-active requests.}
 
 
 
@@ -263,19 +259,13 @@ active requests.}
 \subsection{Latency-bounded intermittent communication protocol with dynamic resizing}
 \label{ch05:subsec:spread}
 
-Timely operator-fleet information sharing is enforced through a
-latency-bounded intermittent communication backbone on an embedded joint-wheel
-graph, augmented by a distributed detach-and-rejoin mechanism for dynamic
-resizing. \rev{The planner coordinates the robots that handle incoming requests while the rest
-of the team continues to explore.}
 
 \subsubsection{Latency-bounded intermittent communication protocol}
 \label{ch05:subsubsec:spread-problem}
 
-Consider a single operator-fleet system
-$\mathcal{T} \triangleq \{\texttt{h}\} \cup \mathcal{N}$, where
-$\texttt{h}$ is the operator and $\mathcal{N}$ is the robot fleet. The system
-is assigned information-gathering objectives
+In the system $\mathcal{T} \triangleq \{\texttt{h}\} \cup \mathcal{N}$, the robot fleet
+$\mathcal{N}$ must relay observations to the operator $\texttt{h}$ while pursuing the
+information-gathering objectives
 $\mathcal{F} \triangleq \{f_m\}$, where each task $f_m$ specifies a location to
 be visited for information acquisition, such as exploration. Information
 collected by any robot $i$ at time $t$ must reach the operator within a
@@ -445,7 +435,7 @@ passes the checks, the robots retain the verified plan from Stage~I.}
 
 \textbf{Stage-III: update the embeddings}.
 After the next communication event has been determined, the current event
-$\mathbf{c}_{ij}$ is removed from the plans to obtain the prefixes
+$\mathbf{c}_{ij}$ is removed from the plans to obtain the retained segments
 $\Gamma_i^{-}$ and $\Gamma_j^{-}$. The updated plans satisfy
 $\widehat{\Gamma}_i = \Gamma_i^{-}\Gamma_i^{+}$ and
 $\widehat{\Gamma}_j = \Gamma_j^{-}\Gamma_j^{+}$. The latency vectors are
@@ -467,7 +457,6 @@ $\chi_{ij}$ is defined in \eqref{ch05:eq:chi-merge}. The embedding becomes:
 where the second line is applied only when Stage-I schedules a return. If no
 return is scheduled, the corresponding hub-edge embedding remains
 $\varnothing$.
-
 \begin{revision}
 The initial schedule meets the deadlines in \eqref{ch05:eq:latency}.
 The scheduled exchanges succeed, and the navigation times and operator

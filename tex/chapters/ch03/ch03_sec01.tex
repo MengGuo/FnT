@@ -2,17 +2,21 @@
 {\rev{Collaborative Knowledge Transfer}}
 \label{ch03:sec:task_relaxation_adaptation}
 
+A report from a neighbor may invalidate a route or render the task itself infeasible. If
+a passage is blocked, a robot may still reach its destination by a longer route. If the
+destination becomes inaccessible, the relaxation criterion in
+Section~\ref{ch03:sec:infeasible} permits alternative plans to be compared subject to
+the mandatory requirements distinguished in Section~\ref{ch03:sec:soft-hard}. The local
+checks in Section~\ref{ch03:sec:partial} apply equally to changes detected by the robot
+and to those reported through the knowledge transfer protocol in
+Section~\ref{ch03:sec:multi-partial}.
+
 \input{chapters/ch03/ch03_task_relaxation}
 \input{chapters/ch03/ch03_online_adaptation}
 
 \subsection{Collaborative knowledge transfer}
 \label{ch03:sec:multi-partial}
 
-\rev{Each robot maintains a local motion model and a plan for its own task.}
-\rev{The adaptation procedure in Section~\ref{ch03:sec:partial} updates
-this plan after a sensing event.}
-\rev{A robot can also revise its plan when a neighbor reports a change
-in a region label relevant to the task.}
 \rev{The robots are indexed by
 $i \in \mathcal{N} \triangleq \{1,\, 2,\, \cdots,\, N\}$ and operate in
 a shared partially known workspace~$\mathcal{W}$.}
@@ -47,6 +51,7 @@ model and is compatible with the executed history.}
 
 
 \subsubsection{Initial synthesis}
+\label{ch03:subsubsec:initial-shared}
 
 \rev{At $t=0$, each robot $i\in\mathcal N$ plans for $\varphi_i$ on
 $\mathcal T_i^0$ by minimizing \eqref{ch03:eq:prod-cost3}.} Let
@@ -62,8 +67,8 @@ and safe with respect to $\mathcal{T}_i^0$.
 \subsubsection{Knowledge transfer protocol}
 \label{ch03:subsec:know-transfer}
 
-Knowledge transfer uses the team communication network. Under fixed-topology
-communication, robot~$i$ has neighbor set $\mathcal{N}_i$ and
+The set of robots that can exchange observations depends on the communication model. For
+a fixed topology, robot~$i$ has neighbor set $\mathcal{N}_i$ and
 $\mathcal{N}_i^t \triangleq \mathcal{N}_i$. Under range-limited communication,
 robot~$i$ can send messages to robot~$j$ only when
 $\|x_j(t) - x_i(t)\| \leq C_i$, so
@@ -95,12 +100,15 @@ where
 $S' \triangleq S \cap (\varphi_j|_{AP_j})$ and
 $S_{\neg}' \triangleq S_{\neg} \cap (\varphi_j|_{AP_j})$.
 Only task-relevant propositions are included in the reply, so every
-message carries information that may affect robot~$j$'s local plan.
+message carries information that may affect the local plan of robot~$j$.
+Algorithm~\ref{ch03:alg:transferAlgo} summarizes the protocol. Requests are
+subscription-based, while replies are event-driven and carry only new
+subscriber-relevant information. The mechanism can be implemented over
+multicast or unicast communication.
 
 \begin{algorithm}[t]
 \caption{Transfer knowledge to subscribed robots, $\operatorname{TranKnow}(\cdot)$}
 \label{ch03:alg:transferAlgo}
-\DontPrintSemicolon
 \KwIn{$\textbf{Sense}_i^t$, subscriber list $\mathcal{S}_i^t$}
 \KwOut{$\textbf{Reply}_{i,j}^t$ for reachable subscribers $j$}
 
@@ -120,11 +128,6 @@ Initialize $\textbf{Reply}_{i,j}^t = \emptyset$ for all $j \in \mathcal{N}_i^t$\
 }
 \textbf{return} $\textbf{Reply}_{i,j}^t$ for all reachable subscribers $j$\;
 \end{algorithm}
-
-Algorithm~\ref{ch03:alg:transferAlgo} summarizes the protocol. Requests are
-subscription-based, while replies are event-driven and carry only new
-subscriber-relevant information. The mechanism can be implemented over
-multicast or unicast communication.
 
 \subsubsection{Online plan verification and adaptation}
 \label{ch03:subsec:multi-revise}
@@ -168,21 +171,25 @@ that is consistent with the recorded execution history.}
 $\varnothing$ when no edge is active.}
 \rev{The updated transition system and product
 automaton are carried forward to the next iteration.}
+\rev{The following result concerns uninterrupted execution. After each
+update, a safe accepting continuation must exist for the executed history,
+and the required search or revision must finish successfully before the
+affected transition starts.}
 
 \begin{algorithm}[tp]
 \caption{Cooperative online planning for each robot $i \in \mathcal{N}$}
 \label{ch03:alg:scheme}
-\DontPrintSemicolon
 \KwIn{\rev{$\mathcal{T}_i^0$, $\tilde{\mathcal{A}}_{\varphi_i}$,
       $\tilde{\mathcal{A}}_{r,i}^{0}$, $x_i(t)$, $\gamma>0$}}
 \KwOut{\rev{$R_i^t$, $\tau_i^t$, $\Upsilon_i^t$, $T_i$}}
 
 \rev{$R_i^0 = \operatorname{OptRun}(\tilde{\mathcal{A}}_{r,i}^{0},Q'_{i,0},\gamma)$}\;
-$q'_{i,\textup{cur}} = q'_{i,\textup{next}} = R_{i,[\textup{pre},1]}^0$;
+initialize $q'_{i,\textup{cur}}$ and $q'_{i,\textup{next}}$ to the first state
+of $R_i^0$;
   $\pi_{i,\textup{next}} = q'_{i,\textup{next}}|_{\Pi_i}$\;
 $R_{i,\textup{past}} = [\,]$, $\tau_{i,\textup{past}} = [\,]$; $\Upsilon_i^0 = 0$, $T_i =
   0$\;
-\rev{Wait for confirmation of the initial state in $X_{\pi_{i,\textup{next}}}$.}\;
+\rev{Wait for confirmation of the initial state in $X_{\pi_{i,\textup{next}}}$}\;
 
 \While{\textup{\texttt{True}}}{
 \tcc{\rev{Information exchange}}
@@ -242,14 +249,10 @@ $R_{i,\textup{past}} = [\,]$, $\tau_{i,\textup{past}} = [\,]$; $\Upsilon_i^0 = 0
   $\pi_{i,\textup{cur}} = q'_{i,\textup{cur}}|_{\Pi_i}$; $\pi_{i,\textup{next}} =
     q'_{i,\textup{next}}|_{\Pi_i}$\;
   \rev{Apply $u_i = \mathcal{U}(x_i(t),\, \pi_{i,\textup{cur}},\,
-  \pi_{i,\textup{next}})$.}\;
+  \pi_{i,\textup{next}})$}\;
 }
 \end{algorithm}
 
-\rev{The following result concerns uninterrupted execution. After each
-update, a safe accepting continuation must exist for the executed history,
-and the required search or revision must finish successfully before the
-affected transition starts.}
 \begin{theorem}\label{ch03:theo:improvement}
 \rev{For each robot $i$, Algorithm~\ref{ch03:alg:scheme} maintains a
 valid plan $\tau_i^t$ on $\mathcal T_i^t$ that satisfies

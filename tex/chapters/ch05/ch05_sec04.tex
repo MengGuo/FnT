@@ -2,13 +2,13 @@
 \section{Case Study}
 \label{sec:ch05_case_study}
 
-The two studies in Chapter~\ref{chap:communication} examine how the
-timing of communication affects task execution. In the cave scenario,
-the robots coordinate tasks that require different capabilities
-(Section~\ref{ch05:sec:ch05_interm_team}). In the second study, two
-teams follow the exploration schedule in
-Section~\ref{ch05:sec:intermittent_comm} and adapt their communication
-links to new requests as described in Section~\ref{ch05:sec:ch05_human}.
+The two studies illustrate different constraints on information exchange. Narrow
+passages in the cave environment of Section~\ref{ch05:subsec:case_subterranean_cave}
+restrict the meeting configurations available to robots with complementary capabilities.
+The schedule must allow time for these meetings between dependent operations such as
+exploration and sampling. In the exploration mission of
+Section~\ref{ch05:subsec:case_dual_team_exploration}, service requests change which
+robots can relay information to the operators.
 
 %==============================
 \subsection{Case study in a subterranean cave environment}
@@ -30,17 +30,13 @@ links to new requests as described in Section~\ref{ch05:sec:ch05_human}.
 \subsubsection{Workspace and system description}
 \label{ch05:subsubsec:case_subterranean_cave_workspace}
 
-The simulation is conducted in a
-$40 \times 70\,\mathrm{m}$ subterranean cave environment
-containing irregular obstacles and narrow passages. The fleet
-contains $10$ heterogeneous robots operating under the same
-low-level motion and communication parameters, namely a
+\rev{In the cave simulation, $10$ heterogeneous robots must coordinate their movements
+through narrow passages and around irregular obstacles in a $40 \times 70\,\mathrm{m}$
+workspace.} All robots have a
 maximum speed of $v_i^{\max}=2\,\mathrm{m/s}$, a sensing
 radius of $d_i=8\,\mathrm{m}$, and a communication range of
-$r_i=10\,\mathrm{m}$. \rev{In this setting, the robots must execute their assigned tasks and establish
-feasible communication topologies around occlusions and bottlenecks so that the task
-allocation and the subsequent coordination remain well defined under severe geometric
-constraints.}
+$r_i=10\,\mathrm{m}$. \rev{The limited range and the geometry of the passages restrict
+the locations at which the robots can establish a connected communication network.}
 
 The mission contains four task classes with strict temporal
 precedence constraints. Rescue tasks must be completed before
@@ -79,7 +75,6 @@ the connectivity condition in \eqref{ch05:eq:comm-graph} and the travel
 time constraints in \eqref{ch05:eq:comm-opt}.} The task timeline satisfies
 the temporal constraints in \eqref{ch05:eq:task-constraints}, and the
 assignments agree with \eqref{ch05:eq:task-assign}.
-
 The first meeting takes place $21\,\mathrm{s}$ after deployment.
 At $t=106\,\mathrm{s}$, $7\,\mathrm{s}$ after that meeting, two teams
 are executing their tasks while the other robots travel to their goals.
@@ -107,21 +102,15 @@ in Section~\ref{ch05:subsec:online}.
 \subsection{Case study of dual-team exploration with online tasks}
 \label{ch05:subsec:case_dual_team_exploration}
 
-\rev{The second study examines whether map updates reach the operators
-within the prescribed delay when robots temporarily leave the wheel to
-fulfill requests.}
-
 %==============================
 \subsubsection{Workspace and task description}
 \label{ch05:subsubsec:case_description}
 
-Consider a dual-team exploration mission in an indoor office
-environment of size \(90\,\mathrm{m}\times 70\,\mathrm{m}\). Each team
-consists of four robots and one operator. In addition to the
-exploration objective, four online service tasks are distributed in the
-environment. These tasks include local inspection of target regions,
-direct assistance to a robot, and remote teleoperation for opening an
-access door. In accordance with the request model in
+\rev{Two teams, each comprising four robots and one operator, explore a
+\(90\,\mathrm{m}\times 70\,\mathrm{m}\) office environment.} The four service tasks
+encountered during exploration involve local inspection of target regions, direct
+assistance to a robot, and remote teleoperation to open an access door. In accordance
+with the request model in
 \eqref{ch05:eq:requests}, each operator may issue requests of types
 \(\xi_2\), \(\xi_3\), and \(\xi_4\), together with migration commands,
 whereas a robot that detects a service opportunity may trigger
@@ -237,20 +226,16 @@ migration, respectively.
 \end{figure}
 
 %==============================
+\newpage
 \section{Summary}
 \label{sec:ch05_summary}
 
-\begin{revision}
-When robots can communicate only at meetings, the time and place
-of each meeting constrain the schedule of joint actions.
-The planner in Section~\ref{ch05:sec:ch05_interm_team} schedules
-meetings and joint actions together. During exploration, the time
-limit on relaying map updates to the operator determines how frequently
-robots must exchange information. The wheel topology and the schedule
-in Section~\ref{ch05:sec:intermittent_comm} support these exchanges,
-while the topology adaptations in Section~\ref{ch05:sec:ch05_human}
-accommodate new requests by allowing selected robots to leave and
-rejoin the wheel. The case studies in Section~\ref{sec:ch05_case_study}
-examine underground operations and the
-response of two exploration teams to new requests.
-\end{revision}
+This chapter has established how a communication schedule can be incorporated into a
+multi-robot plan. The joint optimization in Section~\ref{ch05:sec:ch05_interm_team}
+specifies both the work assigned to each robot and a reachable configuration in which
+the team can exchange observations. For a team reporting to an operator, the sequence of
+meetings also determines the delay along a route of successive relays. The latency bound
+in Section~\ref{ch05:sec:intermittent_comm} therefore provides a criterion for assessing
+whether a robot can leave its route to assist a teammate. The topology and role
+assignments in Section~\ref{ch05:sec:ch05_human} identify which links must be maintained
+during its absence.

@@ -2,16 +2,25 @@
 \section{Background}
 \label{sec:ch01_background}
 
+
+A team can undertake several operations in parallel or combine the capabilities of its
+members in a single operation. In the material handling examples of
+Section~\ref{sec:ch01:background:systems}, separate deliveries can proceed
+independently, whereas a joint lift requires the participating robots to arrive at the
+same location and synchronize their actions. The coordination requirements in
+Section~\ref{sec:ch01:background:requirements} identify which decisions must be made
+jointly. Exploiting the independence of the remaining decisions is central to the
+scalability questions in Section~\ref{sec:ch01:background:gap}.
+
 \subsection{From individual autonomy to multi-robot coordination}
 \label{sec:ch01:background:systems}
 
-\rev{A mobile robot equipped with an onboard perception system and a
-manipulator can navigate to a worksite, identify an object, and retrieve
-it. In a fleet of such robots, several retrieval requests can be served
-concurrently. If a load exceeds the capacity of any one robot, two or
-more robots may transport it jointly. The range of missions that a team
-can undertake thus depends both on the capabilities of its members and
-on how their actions are coordinated~\citep{arai2002advances,parker2008multiple}.}
+A fleet of mobile manipulators can serve several retrieval requests concurrently by
+assigning each request to a different robot. If a load exceeds the capacity of any one
+manipulator, however, the same fleet must combine the capabilities of several robots in
+a single operation. Parallel execution and the joint use of complementary capabilities
+thus offer distinct advantages over individual
+operation~\citep{arai2002advances,parker2008multiple}.
 As more robots acquire the capabilities required for a given operation,
 the planner has greater freedom to reassign tasks following a failure.
 It must also choose among more combinations of robots, routes, and
@@ -30,12 +39,12 @@ assistance elsewhere in the workspace.
 \subsection{Coordination requirements in multi-robot systems}
 \label{sec:ch01:background:requirements}
 
-A motion plan must respect the geometry of the workspace and the
-kinematic and dynamic constraints of each robot~\citep{lavalle2006planning}.
-An action plan must account for the preconditions and effects of each
-action~\citep{ghallab2004automated}. The two plans interact whenever
-an action requires a robot to reach a particular region or wait for
-another robot to complete a prerequisite action.
+A feasible allocation must allow each robot to reach the site of its assigned
+operation at a time when the required resources and collaborators are available.
+Assessing feasibility therefore requires both a motion model that respects the geometry
+of the workspace and the dynamics of the robot~\citep{lavalle2006planning} and a task
+model that specifies the preconditions and effects of each
+action~\citep{ghallab2004automated}.
 Consider a facility in which each load must be inspected before two
 robots jointly transport it to a storage area. The robots must keep
 an emergency exit clear throughout the operation and revisit the
@@ -56,13 +65,12 @@ physical constraints of joint transport.
 \subsection{Open challenges in multi-robot coordination}
 \label{sec:ch01:background:gap}
 
-A direct construction of the joint transition system takes the Cartesian
-product of the local state spaces. For $N$ robots with $n$ states each,
-this construction yields $n^N$ combinations even before the state of the
-task automaton is taken into account. In the example above, only the two
-robots assigned to a load need to synchronize for the lift. A central
-question is how to exploit such limited interactions while retaining the
-dependencies that determine whether the mission can be completed.
+The two robots assigned to a joint lift must synchronize their actions, although
+the remaining robots may proceed independently. A joint transition system represents all
+of these robots simultaneously, with up to $n^N$ combinations of local states for $N$
+robots with $n$ states each, even before the task automaton is introduced. The challenge
+is to exploit the limited extent of the interaction without losing any constraint needed
+to establish feasibility.
 \rev{Which decisions remain to be made depends on how the task is
 specified.} With prescribed local tasks, a robot responsible for
 transporting a load may have to arrange assistance from a teammate

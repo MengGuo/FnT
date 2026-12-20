@@ -2,19 +2,16 @@
 \section{Case Study}
 \label{sec:ch03_case_study}
 
-In the simulation, robots with different capabilities plan their motions
-and actions locally. \rev{The methods in
-Sections~\ref{ch03:sec:task_relaxation_adaptation} and~\ref{ch03:sec:dep-local-collab}
-determine how each robot responds to new information and requests for
-assistance during execution.}
 
 %==============================
 \subsection{Workspace and system description}
 \label{ch03:subsec:case_workspace}
 
-The simulation scenario is adapted from the large-scale coordination benchmark of
-\citet{guo2016task}. The execution statistics below are taken from the
-reproduced run shown in
+The simulation examines whether a robot can obtain the required assistance from
+nearby teammates or must extend its search through a group coordinator. The benchmark of
+\citet{guo2016task} combines ground and aerial robots with different capabilities in a
+workspace with limited communication range. The reported statistics refer to the run
+shown in
 Figures~\ref{ch03:fig:case_execution_snapshots}--\ref{ch03:fig:case_messages_over_time}.
 The benchmark setup is a
 $60\,\mathrm{m} \times 60\,\mathrm{m}$ workspace with six task regions,
@@ -38,9 +35,10 @@ $15\,\mathrm{m}$ proximity radius, and $a_{1,1}$, $a_{2,1}$, $a_{3,1}$, and
 $a_{4,1}$ serve as group coordinators for mediated requests. Hence the
 symbols \texttt{g1}--\texttt{g4}, \texttt{R1}--\texttt{R6}, and
 \texttt{S1}--\texttt{S3} in the figures denote groups, task regions, and
-storage areas, respectively. The robots select their partners during execution.
+storage areas, respectively.
 
-The action and task models are capability based. Each UAV can execute a local
+The choice of partners during execution depends on the capabilities required for each
+action. Each UAV can execute a local
 \texttt{record} action and a collaborative \texttt{circle} action; the latter
 requires two assisting actions, denoted \texttt{hcirclea} and
 \texttt{hcircleb}, from two other UAVs. Each UGV group $g_k$, $k=2,3,4$, has
@@ -95,13 +93,12 @@ request event.
 \subsection{Execution results and communication statistics}
 \label{ch03:subsec:case_results}
 
-All $20$ robots complete their assigned local tasks by
-$t_f=156.2\,\mathrm{s}$. Over the full run, the simulator records
-$N_{\mathrm{req}}=46$ coordination-request events.
-\rev{The robots resolve $15$ requests directly with their neighbors and forward the
-other $31$ through the group coordinators.} Hence approximately $32.6\%$ of all requests
-are handled locally, whereas the remaining $67.4\%$ require broader
-coordination. The run contains $40$ local actions, $46$ collaborative actions,
+The extent to which collaboration can be arranged locally is measured by the
+fraction of requests resolved between neighbors. By the time all $20$ robots complete
+their tasks at $t_f=156.2\,\mathrm{s}$, $15$ of the $N_{\mathrm{req}}=46$ requests have
+been resolved directly and $31$ have been forwarded through group coordinators,
+accounting for $32.6\%$ and $67.4\%$ of the requests, respectively. The run contains
+$40$ local actions, $46$ collaborative actions,
 and $64$ assisting actions, for a total of $150$ executed actions. Thus the
 average number of executed actions is $7.5$ per robot, and the overall
 execution rate is approximately $150/156.2 \approx 0.96$ actions per second.
@@ -137,6 +134,18 @@ finite-horizon request mechanism of Algorithm~\ref{ch03:alg:request} and the
 delayed adaptation procedure of Algorithm~\ref{ch03:alg:delay}: only the
 affected plan segments are revised, while unrelated robots continue to progress
 on their own local tasks.
+The number of messages exchanged during execution is plotted as a
+function of time in Figure~\ref{ch03:fig:case_messages_over_time}.
+\rev{Of the $N_{\mathrm{msg}}=782$ messages, $714$ concern requests forwarded through
+the group coordinators and $68$ concern requests handled locally. Local exchanges
+account for $8.7\%$ of the messages and $32.6\%$ of the requests. The corresponding
+shares for the coordinators are $91.3\%$ and $67.4\%$. The average is $17.0$ messages
+per request, with $23.0$ for requests forwarded through the coordinators and $4.5$ for
+local requests.} The mean
+message rate over the full run is approximately
+$782/156.2 \approx 5.01$ messages per second.
+\rev{The robots exchange fewer messages per request when they can arrange
+the collaboration locally.}
 
 \begin{figure}[t!]
 \centering
@@ -150,19 +159,6 @@ stand for pick, drop, record, and circle actions, whereas labels prefixed by
 }
 \label{ch03:fig:case_actions_timeline}
 \end{figure}
-
-The number of messages exchanged during execution is plotted as a
-function of time in Figure~\ref{ch03:fig:case_messages_over_time}.
-\rev{Of the $N_{\mathrm{msg}}=782$ messages, $714$ concern requests forwarded through
-the group coordinators and $68$ concern requests handled locally. Local exchanges
-account for $8.7\%$ of the messages and $32.6\%$ of the requests. The corresponding
-shares for the coordinators are $91.3\%$ and $67.4\%$. The average is $17.0$ messages
-per request, with $23.0$ for requests forwarded through the coordinators and $4.5$ for
-local requests.} The mean
-message rate over the full run is approximately
-$782/156.2 \approx 5.01$ messages per second.
-\rev{The robots exchange fewer messages per request when they can arrange the collaboration
-locally.}
 
 \begin{figure}[t!]
 \centering
@@ -195,17 +191,16 @@ action enters the planning horizon of a robot.
 
 
 %==============================
+\newpage
 \section{Summary}
 \label{sec:ch03_summary}
 
-\begin{revision}
-A robot planning under a local LTL specification may need information
-or assistance from its neighbors. Observations of the workspace are
-exchanged through the protocol in Section~\ref{ch03:sec:task_relaxation_adaptation}. Each robot can then
-revise its plan and, when necessary, relax its preferences while preserving
-its hard
-constraints. The protocol in Section~\ref{ch03:sec:dep-local-collab}
-coordinates the selection of participants and the timing of joint actions.
-The simulation in Section~\ref{sec:ch03_case_study} shows how these
-decisions affect the local plans as a joint action approaches.
-\end{revision}
+This chapter has shown how robots assigned individual temporal tasks can coordinate
+without constructing a joint transition system. The methods in
+Section~\ref{ch03:sec:task_relaxation_adaptation} allow a robot to revise its plan in
+response to a report from a neighbor while preserving mandatory requirements. If the
+revised model admits no plan satisfying all preferences, the violation cost provides a
+basis for comparing the remaining feasible alternatives. When an action requires
+assistance, the protocol in Section~\ref{ch03:sec:dep-local-collab} establishes
+which robots will participate and when they will act. Each robot can then revise
+its own plan subject to this agreement.

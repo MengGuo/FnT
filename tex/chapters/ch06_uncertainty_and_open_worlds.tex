@@ -1,22 +1,16 @@
 \chapter{Dynamic Uncertainty and Constraints}
 \label{chap:uncertainty}
 
-\begin{revision}
-A robot may fail to reach its intended destination even when the
-target is stationary. Under stochastic transitions, the policies in
-Section~\ref{ch06:sec:ch06_safe_plan} balance the cost of the mission with the
-required probabilities of task
-satisfaction and safe return. When targets move, new observations
-and requests can change which robot should pursue each target.
-The resulting reassignment problem is addressed in
-Section~\ref{ch06:sec:ch06_uncertain}. With a nominal motion model, the optimal transport method in
-Section~\ref{ch06:sec:ch06_stl} coordinates the robot
-trajectories under bounded-time LTL tasks. A finite automaton evaluates
-the sampled trajectories against the deadlines and the requirements for
-formation or connectivity.
-The case studies in Section~\ref{ch06:sec:case} illustrate the assignment
-and trajectory planning methods.
-\end{revision}
+This chapter examines how uncertainty in motion and constraints on timing affect the
+feasibility of a temporal task. Under stochastic motion, the probability of safe return
+constrains the choice of an outbound policy in Section~\ref{ch06:sec:ch06_safe_plan}. A
+short route to the goal, for instance, may be inadmissible if a recall could occur at a
+point from which the robot is unlikely to return safely. For moving targets, bounds on
+interception times guide the assignment of robots in
+Section~\ref{ch06:sec:ch06_uncertain}. When the entire team must meet prescribed
+deadlines, the robustness measure in Section~\ref{ch06:sec:ch06_stl} permits candidate
+trajectories to be compared on a common sampling grid. The effects of timing constraints
+on assignment and motion are illustrated in Section~\ref{ch06:sec:case}.
 
 %==============================
 %==============================

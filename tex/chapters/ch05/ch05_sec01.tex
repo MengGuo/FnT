@@ -2,10 +2,15 @@
 \section{Simultaneous Planning for Communication and Collaboration}
 \label{ch05:sec:ch05_interm_team}
 
-A team that receives tasks during execution must decide when and
-where to exchange information about new assignments. A branch-and-bound
-search considers task assignments and communication events jointly.
-An iterative procedure then refines the meeting locations and times.
+For the tasks and communication constraints in Section~\ref{ch05:sec:problem}, an early
+meeting may expedite a new assignment at the expense of a long detour. The search in
+Section~\ref{ch05:subsec:coord-framework} compares the work completed per unit time
+before the next exchange. A longer interval may be preferable if it permits another
+operation near the current worksite with little additional travel. Once the task
+sequence is fixed, the meeting configuration is refined in
+Section~\ref{ch05:subsec:comm-event} to reduce the delay before communication. The
+execution conditions and computational cost of the resulting schedule are examined in
+Section~\ref{ch05:subsec:online}.
 
 
 
@@ -15,11 +20,6 @@ An iterative procedure then refines the meeting locations and times.
 %==============================
 \subsection{\rev{Problem formulation}}
 \label{ch05:sec:problem}
-
-As in Chapters~\ref{chap:bottom-up} and~\ref{chap:top-down}, the robots
-execute timed plans in a common workspace. The temporal relations among
-tasks are only partially known when planning begins. The robots share
-their observations at scheduled communication events.
 
 \subsubsection{Workspace and robot model}
 \label{ch05:subsec:env-task-model}
@@ -212,11 +212,10 @@ team-wise communication condition in \eqref{ch05:eq:comm-graph}.
 \subsubsection{Design of adaptive optimization objective}
 \label{ch05:subsubsec:new-obj}
 
-At a communication event at time $t$, the robots know the detected
-task set $\Omega_t$. Since the locations and release times of future
-tasks are unknown, the planner adapts the objective in
-\eqref{ch05:eq:objective} over the current horizon. It optimizes the local
-plans $J \triangleq \{\tau_i\}_{i \in \mathcal{N}}$ together with the next
+At a communication event at time $t$, the robots know the detected task set $\Omega_t$
+but lack the locations and release times of future tasks. The objective in
+\eqref{ch05:eq:objective} is therefore adapted to the current horizon to optimize the
+local plans $J \triangleq \{\tau_i\}_{i \in \mathcal{N}}$ jointly with the next
 communication event. Since the team-wise intermittent communication protocol
 restores global information exchange at each event, the tasks assigned in the
 interval $[t, t_{\texttt{c}}]$ are completed before the next replanning phase
@@ -299,7 +298,6 @@ collective plan $J_\star$ found.
     \label{ch05:alg:cocoplan}
     \SetAlgoLined
     \SetAlgoNlRelativeSize{-1}
-    \DontPrintSemicolon
     \KwIn{Robot team $\mathcal{N}$, detected tasks $\Omega_t$, time budget $T'$}
     \KwOut{Best collective plan $J_\star$}
 
@@ -323,12 +321,12 @@ collective plan $J_\star$ found.
             \lIf{$LB_\nu > LB_\star$}{$LB_\star \gets LB_\nu$ and $J_\star \gets J_\nu$}
 
             \rev{Determine the feasible task set
-            $\mathcal F\subseteq\Omega_t\setminus\Omega_\nu$ under $\mathcal C_t$.}\;
+            $\mathcal F\subseteq\Omega_t\setminus\Omega_\nu$ under $\mathcal C_t$}\;
 
             \tcc{\rev{Task expansion}}
             \ForEach{$\omega \in \mathcal{F}$}{
                 \rev{Obtain the child $\nu_+$ by inserting $\omega$ into
-                  local plans before the next event.}\;
+                  local plans before the next event}\;
                 $(LB_{\nu_+}, J_{\nu_+})
                   \gets \operatorname{LowBound}(\nu_+, \Omega_t, \mathcal{N})$\;
                 $UB_{\nu_+} \gets \operatorname{UpBound}(\nu_+, \Omega_t, \mathcal{N})$;
@@ -428,20 +426,13 @@ is feasible at the time limit.
 \subsection{Optimization of fleet-wise communication events}
 \label{ch05:subsec:comm-event}
 
-Once a candidate non-communication task sequence has been fixed, the next fleet-wise
-communication event must be optimized explicitly. \rev{The iterative refinement
-seeks to shorten the longest interval from task completion to the next
-communication event while preserving connectivity.}
 
 \subsubsection{Fleet-wise communication events}
 \label{ch05:subsubsec:comm-event-opt}
 
-Given the non-communication plan $J_{\nu_+}$ obtained in the previous step,
-the remaining task is to determine the next team-wise communication event.
-The planner in Section~\ref{ch05:subsec:coord-framework} evaluates
-a collective plan only up to the next communication event. Once the
-task sequence is fixed, the planner optimizes the meeting positions
-and the common meeting time.
+For a fixed non-communication plan $J_{\nu_+}$ obtained in
+Section~\ref{ch05:subsec:coord-framework}, the decision variables are the meeting
+positions of the robots and the common meeting time.
 \rev{The robots must reach their assigned positions in time to form a connected
 communication graph.}
 Let $t_i^{\texttt{f}}$ denote the completion time of the last
@@ -513,10 +504,9 @@ $\Delta>0$.
 \subsubsection{Online execution}
 \label{ch05:subsubsec:online-execution}
 
-The framework is executed online as robots discover tasks and update
-$\Omega_t$. Each robot follows its current plan $\tau_i$ toward either the next
-assigned task or the next communication location, so planning and execution
-remain interleaved. Simple synchronization rules absorb execution uncertainty:
+Between successive updates of the detected task set $\Omega_t$, each robot follows its
+current plan $\tau_i$ toward the next assigned task or communication location. Simple
+synchronization rules absorb execution uncertainty:
 robots wait at collaborative tasks until all required robots arrive, and wait at
 communication events until the full team reaches the designated communication
 configuration. \rev{These waits synchronize the actual arrivals. The planned timing guarantee
@@ -543,8 +533,6 @@ grows as $2^{\mathcal{O}(m\log m)}$. In practice,
 node bounds prune large parts of the tree, especially when
 \eqref{ch05:eq:adaptive_objective} separates productive sequences from
 unproductive ones early in the search.
-
-
 \begin{revision}
 Each complete candidate is checked against the temporal constraints
 and the communication requirements in \eqref{ch05:eq:comm-opt}.

@@ -3,15 +3,13 @@
 \label{ch05:sec:ch05_human}
 
 
-\rev{Some requests can be fulfilled by changing the priorities of
-exploration regions or the times of scheduled meetings. Others require
-robots to form a relay chain, accompany the operator, or exchange data
-with another team.}
-When the current wheel cannot accommodate a request, selected robots
-leave the wheel temporarily and rejoin it after completing the request.
-\rev{The planner assigns roles to these robots and schedules their
-departure. If several requests are pending, it checks their compatibility
-before processing them in sequence.}
+A request for remote access to a distant site may require a chain of robots to maintain
+a link to the operator. For a single request, the procedure in
+Section~\ref{ch05:subsec:requests} identifies a suitable communication topology and
+assigns robots to the required roles. Robots assigned to the chain may have to leave the
+exploration team, in which case the remaining members must establish a shorter cycle of
+meetings. When several requests are pending, the compatibility conditions in
+Section~\ref{ch05:subsec:online-requests} determine which assignments can coexist.
 
 %==============================
 %==============================
@@ -19,21 +17,14 @@ before processing them in sequence.}
 \subsection{Topology optimization for diverse temporal requests}
 \label{ch05:subsec:requests}
 
-For each request, the planner first checks whether a change in the
-embedding of the wheel suffices. If the topology must change, the planner
-assigns robots to the requested roles and determines how the remaining
-robots will maintain communication.
-\rev{The cost below accounts for the time to resize the wheel and move the selected
-robots to their assigned positions.}
 
 % =========================================================
 \subsubsection{Topology match for temporal request}
 \label{ch05:subsubsec:request_problem}
 
-For each request \(\xi\), let
-\(\widehat{\mathcal{G}}_{\xi}\) denote the family of candidate
-embedded topologies that satisfy the requested robot-role structure
-and the required communication pattern. Given the current wheel
+The roles and communication links required by a request \(\xi\) determine a family
+\(\widehat{\mathcal{G}}_{\xi}\) of admissible embedded topologies. Given the current
+wheel
 backbone \(\mathcal{G}_{\texttt{w}}\), the task is to determine a
 resized backbone \(\mathcal{G}_{\texttt{w}'}\), a selected target
 topology \(\mathcal{G}_{\xi}\in\widehat{\mathcal{G}}_{\xi}\), a
@@ -322,7 +313,7 @@ prioritized toward \(\mathcal{P}_{+}\) through the evaluation:
 \label{ch05:eq:frontier_weight}
 J(f)\triangleq
 \sum_{p\in\mathcal{P}_{+}}\|x(f)-p\|,
-\qquad \forall f\in\mathcal{F},
+\qquad \forall f\in\mathcal{F};
 \end{equation}
 where larger values of \(J(f)\) are assigned lower priority.
 \rev{For \(\xi_5^i\), the plan allows robot \(i\) to return immediately
@@ -344,7 +335,7 @@ choosing the external exchange event so that:
 \begin{equation}
 \label{ch05:eq:interteam_req}
 t_{ij}^{+}+T_{\ell}^{\texttt{nav}}
-\le t_{\texttt{e}}, \, \forall \ell\in\{i,j\},
+\le t_{\texttt{e}}, \qquad \forall \ell\in\{i,j\};
 \end{equation}
 where \(\mathbf{c}_{ij}^{+}\triangleq(p_{ij}^{+},t_{ij}^{+})\) is the
 next intra-fleet meeting event. After the data exchange, the external
@@ -362,12 +353,13 @@ T_i^{\texttt{nav}}(p_{\texttt{h}}^{+},p_i^{\ell_i})
 \le
 T_i^{\texttt{nav}}(p_{\texttt{h}},p_i^{\ell_i}),
 \qquad
-\forall i\in\mathcal{N},\ \ell_i\le L_i,
+\forall i\in\mathcal{N},\ \ell_i\le L_i;
 \end{equation}
 \rev{where the inequalities compare the motion required by the relocated embedding with the
 navigation budget of each robot. If they hold, the
 embeddings are updated in place and the backbone topology is retained.}
-\rev{Otherwise, $\operatorname{TopologyMatch}$ selects a star centered at \(\texttt{h}\) and
+\rev{Otherwise, $\operatorname{TopologyMatch}(\cdot)$ selects a star centered at
+\(\texttt{h}\) and
 assigns the robots positions relative to the operator that maintain connectivity
 during the move.} Once the migration is completed,
 the wheel backbone is restored for continued exploration.
@@ -382,7 +374,7 @@ that the estimated quality of each link satisfies:}
 \mathbf{p}_{\xi}\triangleq p_0p_1\cdots p_C,
 \qquad
 \operatorname{Qual}(p_c,p_{c+1},\mathcal{M}_{\texttt{h}})
-\ge \underline{\delta}_{\texttt{c}},
+\ge \underline{\delta}_{\texttt{c}};
 \end{equation}
 where \(c=0,\cdots,C-1\).
 \rev{The planner assigns robots to these positions based on the estimated
@@ -418,18 +410,14 @@ backbone.
 \subsection{Online topological coordination for multiple requests}
 \label{ch05:subsec:online-requests}
 
-Requests that arrive close together may require the same robots.
-\rev{The planner checks whether the remaining robots can maintain the
-wheel while the selected robots establish the links required by the
-active requests.}
 
 % =========================================================
 \subsubsection{Compatibility and sequential request processing}
 \label{ch05:subsubsec:multi_req}
 
-\rev{At time \(t\), the planner evaluates new requests against the robots still
-available on the wheel. The wheel supports exploration and scheduled communication
-with the operator while the detached robots handle previously accepted requests. The
+\rev{Since robots detached for earlier requests may still be occupied at time \(t\), the
+feasibility of a new request depends on which robots remain on the wheel and whether
+they can sustain exploration and scheduled communication with the operator. The
 full topology is given by:}
 \begin{equation}
 \label{ch05:eq:decomposition}
@@ -471,8 +459,8 @@ disjoint robot groups for all requests in \(\Xi'\), it holds that:
 \mathcal{N}_{\texttt{w}},
 \end{equation}
 where \(\mathcal{N}_{\xi}\) denotes the set of robots allocated to
-fulfill request \(\xi\). The migration case of \(\xi_3\) is more
-restrictive. It is compatible only with the complete wheel backbone.
+fulfill request \(\xi\). The migration case of \(\xi_3\) imposes the additional
+requirement that the entire wheel backbone be available.
 Once the fleet has already been split into active request subtopologies,
 robots detached from the backbone cannot, in general, be guaranteed to
 receive the updated operator location during migration. For this

@@ -1,23 +1,26 @@
 %==============================
 \section{\rev{Hierarchical Coordination of Large Fleets}}\label{ch04:subsec:task}
 
-The size of a product that combines the mission automaton with the
-motion models of all robots grows rapidly with the size of the fleet
-\citep{kantaros2020stylus,schillinger2018simultaneous,luo2022temporal,
-leahy2021scalable}. Hierarchical planners separate decisions about
-the capabilities needed for a mission from the choice of individual
-robots \citep{chen2025realtime,liu2024time,luo2025simultaneous,gosrich2025online,
-luo2025hulk}. Here the planner assigns subtasks to abstract teams during
-decomposition. The team formation procedure selects available robots
-with the required capabilities, and each team plans its own motions.
+For the missions in Section~\ref{ch04:subsec:uncertain_mission}, several robots may
+provide the same capabilities despite differences in location and travel time. A full
+product of the motion models distinguishes these robots from the outset and grows
+rapidly with fleet
+size~\citep{kantaros2020stylus,schillinger2018simultaneous,luo2022temporal,
+leahy2021scalable}. The hierarchy exploits this
+redundancy~\citep{chen2025realtime,liu2024time,luo2025simultaneous,gosrich2025online,
+luo2025hulk} by assigning task sequences to abstract teams in
+Section~\ref{ch04:subsubsec:simultaneous_assignment} before selecting their members in
+Section~\ref{ch04:subsubsec:team_formation}. At the latter stage, the required number of
+robots of each capability is known, and travel times can be used to compare disjoint
+teams. Detailed planning is then confined to individual teams in
+Section~\ref{ch04:subsec:local_coordination}. The resulting computational cost is
+analyzed in Section~\ref{ch04:subsubsec:complexity}.
 
 %==============================
 %==============================
 \subsection{\rev{Problem formulation}}
 \label{ch04:subsec:uncertain_mission}
 
-The fleet receives a set of mission formulas. For some collaborative
-tasks, the internal structure of the subtasks is only partially known.
 Consider a fleet of $N$ robots operating in a shared workspace
 $\mathcal{W}\subset\mathbb{R}^{3}$, and let
 $\mathcal{N}\triangleq\{1,\cdots,N\}$ be the robot index set. Each robot
@@ -92,38 +95,23 @@ and the average mission completion time in
 \eqref{ch04:eq:mission_set_objective} is minimized.
 \end{problem}
 
-This formulation combines temporal missions, uncertain collaborative subtasks,
-and fleet-level execution constraints. Centralized formulations soon become intractable
-as missions, tasks, and robots
-increase, motivating the hierarchy below.
-
-
-
-
-
-
-
-
-
-
-
-
 %==============================
 %==============================
 \subsection{Simultaneous task decomposition and team assignment}
 \label{ch04:subsubsec:simultaneous_assignment}
 
-For the finite mission set
-$\Phi \triangleq \{\varphi_1,\cdots,\varphi_M\}$, the next step is to decompose
-missions into executable symbols while assigning them to abstract teams.
+For the mission set $\Phi \triangleq \{\varphi_1,\cdots,\varphi_M\}$, different
+decompositions can lead to different requirements on the number and capabilities of the
+teams. An automaton-guided search assigns task symbols as the mission automata advance.
+Each candidate thus records the work allocated to each team and the capabilities needed
+to carry it out, without enumerating the identities of the robots at this stage.
 Synchronized products between mission automata and full fleet models preserve
 correctness but scale poorly
 \citep{schillinger2018simultaneous,luo2022temporal}. Existing scalability
 mechanisms include local coordination~\citep{lindemann2019coupled}, decision
 trees~\citep{chen2025realtime}, distributed sampling~\citep{kantaros2020stylus},
 hierarchical decoupling~\citep{luo2025simultaneous}, and partial-order reasoning
-\citep{liu2024time}. Here, one automaton-guided search jointly decomposes tasks and
-assigns teams.
+\citep{liu2024time}.
 \begin{revision}
 For each mission $\varphi_m \in \Phi$, the associated automaton is given by:
 \[
@@ -318,7 +306,7 @@ between consecutive task regions.
         \ForEach{$k \in \mathcal{K}$}{
           Generate $\nu_+$ by~\eqref{ch04:eq:expand}. Update $\widehat{Q}_m^+$ for all
             $m\in\mathcal{M}$\;
-          \rev{Discard the child if any $\widehat Q_m^+$ is empty.}\;
+          \rev{Discard the child if any $\widehat Q_m^+$ is empty}\;
           Update $\Lambda_k$ by~\eqref{ch04:eq:update-constraint}. Update
             $t_{\mathrm{e}}(\omega_k^\ell)$ by \eqref{ch04:eq:estimated_time}\;
           \lIf{\eqref{ch04:eq:capacity-bound} is violated}
@@ -338,7 +326,7 @@ between consecutive task regions.
 
 
   \rev{Evaluate $b_\nu$ for each complete candidate and compute
-  $\overline{\mathcal{V}}_\star$ by~\eqref{ch04:eq:complete-nodes}.}
+  $\overline{\mathcal{V}}_\star$ by~\eqref{ch04:eq:complete-nodes}}\;
   \lIf{$\overline{\mathcal{V}}_\star=\varnothing$}{\Return no verified assignment}
   Select $\nu_{K_\star}^\star$ by~\eqref{ch04:eq:termination}\;
   \Return $K_\star$, $\{\Lambda_k\}$, and $\{\Gamma_k\}$\;
@@ -368,11 +356,11 @@ the comparison for dominance follows:}
 \begin{equation}
 \label{ch04:eq:dominance}
 \zeta(\nu_1)\leq \zeta(\nu_2), \qquad
-\zeta(\nu_1)\neq \zeta(\nu_2);
+\zeta(\nu_1)\neq \zeta(\nu_2),
 \end{equation}
-where the inequality is interpreted element-wise. In other words, $\nu_1$ has
-no larger team-end time or team cost, and no worse mission progress, with
-strict improvement in at least one component. The set of frontier nodes is then
+where the inequality holds componentwise and is strict for at least one
+component. Thus, no team finishes later or incurs a higher cost under $\nu_1$,
+and no mission is farther from acceptance. The set of frontier nodes is
 defined by:
 \begin{equation}
 \label{ch04:eq:frontier}
@@ -425,9 +413,8 @@ assignment.
 
 \begin{example}
 \label{ch04:example:task-decomp}
-Suppose the mission automata
-contain the task symbols
-$\omega_1,\omega_2,\omega_3,\omega_4,\omega_5$. The optimal leaf node
+Consider mission automata with task symbols
+$\omega_1,\omega_2,\omega_3,\omega_4,\omega_5$. Suppose the selected node
 $\nu_{K_\star}^\star$ assigns these five tasks to three teams, so that
 $K_\star=3$. One feasible outcome is that the first team executes
 $\omega_1$ followed by $\omega_3$, the second executes $\omega_2$ followed by
@@ -461,9 +448,11 @@ verified schedule.
 \subsection{Capacity-based and redundancy-aware team formation}
 \label{ch04:subsubsec:team_formation}
 
-\rev{The assignment $\nu_{K_\star}^\star$ specifies the capabilities required by each
-team. The planner selects disjoint groups of robots that meet these requirements and
-allows extra robots to provide redundancy.}
+A robot with several capabilities may be eligible for more than one team in the
+abstract assignment $\nu_{K_\star}^\star$. Choosing the members of each team
+independently could therefore commit the same robot twice. A mixed-integer formulation
+selects disjoint teams subject to the capacity and redundancy bounds and minimizes the
+largest estimated team completion time.
 
 \begin{problem}
 \label{ch04:prob:team_formation}
@@ -507,8 +496,8 @@ addition, concrete team memberships must remain disjoint, which is imposed by:
 \end{equation}
 where each robot can belong to at most one team.
 The margin $\alpha_j$ accounts for workload uncertainty and possible robot
-unavailability. Larger values improve robustness but reserve more robots,
-whereas smaller values increase utilization.
+unavailability. Increasing $\alpha_j$ relaxes the upper bound on the
+number of robots capable of $a_j$ without changing the minimum requirement.
 \rev{The estimated completion time depends on the arrival times of the team members.} Let
 $S_k^1$ be the region of the first task in the local plan $\Gamma_k$. For each
 robot $i$ and team $k$, define the expected arrival time by
@@ -524,7 +513,8 @@ J_k \triangleq
 +\sum_{\omega\in\Gamma_k} T_{\mathrm{exec}}(\omega),
 \end{equation}
 \rev{where the first term is the latest predicted arrival time at the first task
-location and the second is the sum of the execution times of the tasks in $\Gamma_k$.} The overall objective is given by:
+location and the second is the sum of the execution times of the tasks in
+$\Gamma_k$.} The overall objective is given by:
 \begin{equation}
 \label{ch04:eq:formation_objective}
 \min \max_{k\in\mathcal{K}} J_k,
@@ -553,12 +543,13 @@ the team plan $\Gamma_k$ and is given by:}
 \end{equation}
 where $\omega_k^\ell$ is the $\ell$th task in $\Gamma_k$, $S_k^\ell$ is its
 associated execution region, and $L_k$ is the number of tasks assigned to team
-$k$. Thus, every robot receives a concrete task sequence that is consistent
-with the team assignment and the mission-level decomposition.
+$k$. Thus, each assigned robot receives a task sequence consistent with
+the team assignment and the mission-level decomposition.
 
 \begin{example}
 \label{ch04:example:formation}
-Consider the team formation induced by assignment $\nu_{K_\star}^\star$. In that example, the team
+In a separate mission instance, the selected assignment
+$\nu_{K_\star}^\star$ yields the following teams. The team
 $\mathcal{N}_1=\{2,4,6,7,9\}$ executes the sequence
 $\omega_2\omega_3\omega_6\omega_8$, the team
 $\mathcal{N}_2=\{3,8,13,14,15\}$ executes $\omega_1\omega_5$, and the team
@@ -585,14 +576,11 @@ $\omega_9\omega_{11}\omega_{10}$.
 \subsection{Local task and trajectory coordination within teams}
 \label{ch04:subsec:local_coordination}
 
-Given the concrete formation
-$\overline{\mathcal{N}}=\{\mathcal{N}_1,\cdots,\mathcal{N}_{K_\star}\}$, each
-robot inherits the team sequence in \eqref{ch04:eq:robot-plan}. For team
+For team
 $k$, let $\Gamma_k=(\omega_k^1,\omega_k^2,\cdots,\omega_k^{L_k})$, where task
 $\omega_k^\ell$ has region $S_k^\ell$ and required subtasks
-$\Xi_k^\ell=\{(n_j,a_j,s_j)\}_{j=1}^{J_k^\ell}$. Execution still requires a
-timed local plan and feasible trajectory for each robot. To distinguish this
-object from the fleet-level plan in Subsection~\ref{ch04:subsec:uncertain_mission}, denote the
+$\Xi_k^\ell=\{(n_j,a_j,s_j)\}_{j=1}^{J_k^\ell}$. To distinguish a timed local plan from
+the fleet-level plan in Subsection~\ref{ch04:subsec:uncertain_mission}, denote the
 local execution plan of robot $i$ during $\omega_k^\ell$ by:
 \[
 \widetilde{\tau}_i^\ell \triangleq
@@ -606,8 +594,7 @@ $\widetilde{\tau}_k^\ell \triangleq
 robot trajectories are denoted by $\{x_i^\ell\}_{i\in\mathcal{N}_k}$.
 Local task allocation and trajectory generation are coupled because subtask
 execution time depends on both the assigned robot and its route to the target
-location. The subsection treats three cases: static and known subtasks, static
-and unknown subtasks, and dynamic and known subtasks.
+location.
 
 \begin{problem}
 \label{ch04:prob:local_coordination}
@@ -655,13 +642,6 @@ and hybrid A$^\star$ search~\citep{erke2020improved} to obtain plans
 $\widetilde{\tau}_k^\ell$ and trajectories
 $\{x_i^\ell\}_{i\in\mathcal{N}_k}$.}
 
-\begin{example}
-\label{ch04:example:StaticKnown}
-In a known, static environment, the planner assigns $14$ delivery
-subtasks to $5$ robots. Replacing holonomic motion constraints with
-non-holonomic constraints changes both the assignments and the trajectories.
-\end{example}
-
 \subsubsection{Static and unknown subtasks}
 \label{ch04:sec:staticunknown}
 
@@ -687,15 +667,6 @@ inserting the newly discovered subtasks. The objective in \eqref{ch04:eq:min-dis
 online assignment selects the feasible robot with the smallest increment and
 updates the corresponding trajectory. Non-holonomic robots use the same
 motion-primitive construction as in the static and known case.
-
-\begin{example}
-\label{ch04:example:StaticUnknown}
-In one static and
-unknown case, five robots are assigned to a task containing $8$ initially
-unknown targets. The initial trajectories are chosen for coverage, and the
-plans are then updated as targets are discovered. The resulting execution
-simultaneously explores the task region and completes all revealed subtasks.
-\end{example}
 
 \subsubsection{Dynamic and known subtasks}
 \label{ch04:sec:dynamicknown}
@@ -747,24 +718,14 @@ required to apply
 this test consistently. The target motion can change the objective between the updates.
 \end{revision}
 
-\begin{example}
-\label{ch04:example:DynamicKnown}
-In one dynamic and known
-case, five robots are assigned to five moving targets through the distributed
-coalition updates. Initially, each
-robot is assigned to one target. Later, robots $2$ and $3$ exchange targets,
-and once target $3$ is completed, robots $2$ and $4$ form a coalition for
-target $2$, while robot $3$ proceeds to target $4$.
-\end{example}
-
-The method for moving subtasks requires their number and locations
-to be known. If either is unknown, the robots must also explore the
-workspace to determine whether all subtasks have been completed.
-
 %==============================
 \subsection{Complexity and scalability analysis}\label{ch04:subsubsec:complexity}
 
-The computational complexity is summarized as follows.
+The hierarchy reduces the number of individual robot decisions considered during
+mission decomposition. Its computational benefit depends on how many candidate
+assignments require verification and team formation, as well as on the size of the local
+routing problems. These contributions to the total cost scale with different properties
+of the fleet and mission.
 {In each iteration of Algorithm~\ref{ch04:alg:ss-TaskAssign}, selecting a batch of~$P$
 nodes and expanding up to~$B \triangleq (K{+}1)\,|\Omega^-_{\nu_h^\star}|$
 children incurs $\mathcal{O}(PBK)$ for the automaton-state

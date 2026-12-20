@@ -1,16 +1,18 @@
 \chapter{\rev{Coordination under Global Temporal Logic Tasks}}
 \label{chap:top-down}
 
-\rev{The local specifications in Chapter~\ref{chap:bottom-up} determine
-which task each robot must perform. A global specification leaves the
-assignment open.} \rev{The planner must determine which subtasks can
-proceed concurrently and which robots can carry them out.}
-The partial orders in Section~\ref{ch04:sec:po_decomp_assignment} constrain
-the assignment and timing of subtasks. For large fleets, the planner in
-Section~\ref{ch04:subsec:task} groups robots into teams according to the
-capabilities required. The online procedure in
-Section~\ref{ch04:sec:online_continual_tasks} revises the remaining plan
-as new missions arrive.
+This chapter considers missions specified for a team as a whole, for which the
+responsibilities of individual robots are to be determined during planning. The same
+requirement may admit several execution orders, and the earliest completion time depends
+on the capabilities and locations of the available robots. For instance, a robot
+awaiting assistance at one site might first complete an independent inspection nearby if
+it can return before its partner arrives. The partial orders in
+Section~\ref{ch04:sec:po_decomp_assignment} preserve alternatives until assignments can
+be compared. For large fleets, the hierarchy in Section~\ref{ch04:subsec:task} separates
+the choice of capabilities from the selection of individual robots. The online procedure
+in Section~\ref{ch04:sec:online_continual_tasks} revises outstanding assignments upon
+the arrival of new missions. The resulting changes in team composition are illustrated
+in Section~\ref{sec:ch04_case_study}.
 
 
 %==============================

@@ -1,16 +1,16 @@
 \chapter{\rev{Collaboration under Local Temporal Logic Tasks}}
 \label{chap:bottom-up}
 
-\rev{Each robot receives a local temporal task. Its plan may depend on
-observations made by another robot or on assistance with a particular
-action.}
-\rev{The planner in Section~\ref{ch03:sec:task_relaxation_adaptation}
-revises a local plan when the robot discovers a change in the workspace.
-The knowledge transfer protocol in Section~\ref{ch03:sec:multi-partial}
-extends this procedure to observations received from neighbors.}
-For actions that require several robots, the protocol in
-Section~\ref{ch03:sec:dep-local-collab} coordinates their participation.
-\rev{The robots agree on the timing of the action during execution.}
+This chapter considers teams in which each robot is assigned its own temporal task. A
+robot may learn from a neighbor that a planned route is blocked or may need a partner to
+perform an operation. In the first case, the robot can revise its own plan using the
+information exchanged through the protocol in
+Section~\ref{ch03:sec:task_relaxation_adaptation}. Whether a detour suffices depends on
+the remaining obligations of the robot and on which requirements admit relaxation. In
+the second, the participants must agree on an execution time compatible with their
+individual commitments. The coordination procedure in
+Section~\ref{ch03:sec:dep-local-collab} establishes this agreement during execution, as
+illustrated in Section~\ref{sec:ch03_case_study}.
 
 %==============================
 %==============================

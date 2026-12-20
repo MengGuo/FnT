@@ -6,19 +6,22 @@
 %==================================================
 %==================================================
 %==================================================
+For the mission in Section~\ref{ch04:subsec:problem_statement}, assigning robots
+according to a single accepting run may delay operations that could proceed
+concurrently. If two operations occur successively in the run, their order may reflect a
+choice made during the search or a genuine prerequisite for the second operation. The
+partial orders in Section~\ref{ch04:subsec:task-decompose-posets} expose alternative
+schedules and allow their completion times to be compared subject to verification
+against the original task automaton.
+
 \subsection{\rev{Problem formulation}}
 \label{ch04:subsec:problem_statement}
 
-\rev{Each robot is assigned a local task in Chapter~\ref{chap:bottom-up}.
-Here the team task is specified by a single formula.} An assignment
-must account for the motion and action capabilities of the robots and
-the combinations of capabilities required for collaborative actions.
 
 \subsubsection{Team model}
 \label{ch04:subsubsec:team_model}
 
-Consider $N$ robots in a workspace
-$\mathcal{W} \subset \mathbb{R}^{3}$. Let
+Consider $N$ robots in a workspace $\mathcal{W} \subset \mathbb{R}^{3}$. Let
 $\mathbb{W} \triangleq \{W_{1}, W_{2}, \cdots, W_{M}\}$ be the finite set of
 regions of interest. For each robot $n \in \mathcal{N} \triangleq
 \{1, \cdots, N\}$, the admissible motion is represented by the weighted graph
@@ -43,9 +46,9 @@ of collaborative actions, where $\ell_{k} > 0$ and
 $a_{k,j} \in \mathcal{A}_{\mathrm{c}}$ for all
 $j \in \{1, \cdots, \ell_{k}\}$. Behavior $C_{k}$ has duration
 $d_{c}(C_{k}) \in \mathbb{R}_{>0}$.
-
-\rev{A collaborative behavior specifies the required action capabilities; a feasible robot or
-coalition is selected later.} \rev{Representative examples include formation, herding,
+\rev{A collaborative behavior specifies the required action capabilities.
+A feasible robot or coalition is selected later.} \rev{Representative examples include
+formation, herding,
 consensus, and
 coverage behaviors
 \citep{chen2005formation, pan2007multi, li2009consensus, mesbahi2010graph}.}
@@ -146,9 +149,6 @@ approximate multi-robot allocation and scheduling
 \subsection{Task decomposition based on posets}
 \label{ch04:subsec:task-decompose-posets}
 
-An accepting run of the task automaton orders the subtask occurrences.
-The decomposition identifies which ordering constraints can be relaxed
-so that the planner can consider concurrent execution.
 
 \subsubsection{B\"{u}chi automaton pruning}
 \label{ch04:subsubsec:NBA-pruning}
@@ -163,8 +163,8 @@ $\mathcal{B}_{\varphi}$
 follows the construction of Section~\ref{ch02:subsec:syntax} for recognizing good
 prefixes,
 with absorbing
-accepting states. Here, an accepting run means a finite prefix ending at
-such a state.} \rev{In the multi-robot setting, this automaton may contain infeasible labels,
+accepting states. In this construction, a finite run is accepting if it ends at such a
+state.} \rev{In the multi-robot setting, this automaton may contain infeasible labels,
 states that lie outside all accepting runs, and direct transitions that have
 an alternative path through an intermediate state.} Pruning these elements reduces the automaton used for later
 decomposition and assignment.
@@ -390,9 +390,9 @@ durations of $\omega_{\ell}$ and $\omega_{\ell'}$, respectively.
 \end{definition}
 
 \begin{revision}
-The relations in $P_\varphi$ generate candidate schedules.
-Each complete schedule is checked on $\mathcal{B}_\varphi$ before it can
-be returned. The set $L_{\mathrm{v}}(P)$ contains the schedules in $L(P)$ whose induced
+Before a complete schedule generated from the relations in $P_\varphi$ can be returned,
+it must be checked on $\mathcal{B}_\varphi$. The set $L_{\mathrm{v}}(P)$ contains the
+schedules in $L(P)$ whose induced
 traces pass this check.
 The search enumerates simple paths from an initial state to an accepting state, with a
 local visited
@@ -409,6 +409,13 @@ $\delta^{-1}(q,q')\triangleq
 This inverse image is a set of letters, whereas $\sigma_\ell^s$ is a set
 of propositions. Their updates must therefore preserve these types.
 \end{revision}
+\rev{Algorithm~\ref{ch04:alg:compute-poset} performs a depth-first search with
+local visited sets~\citep{sedgewick2001algorithms}. The adjacent switches and
+concurrency tests propose relaxations of each initial subtask order. The stored words
+have been checked individually. A complete schedule is accepted only if its actual trace
+passes the
+original
+task automaton check.}
 
 \begin{algorithm}[t!]
 \color{blue}
@@ -422,43 +429,44 @@ $\operatorname{compute\_poset}(\cdot)$}
 $\mathcal{W}_{\varphi}$.}
 
 \tcc{Accepting paths}
-Initialize $\mathcal{P}_{\varphi}=\mathcal{W}_{\varphi}=\emptyset$.\;
+Initialize $\mathcal{P}_{\varphi}=\mathcal{W}_{\varphi}=\emptyset$\;
 \rev{Begin DFS over simple paths from $Q_0^-$ to $Q_F^-$, stopping
-at the first accepting state.}\;
+at the first accepting state}\;
 
 \While{$\mathrm{time}<t_{0}$}{
-    \rev{Skip an accepting path whose self-loop guards cannot be represented by exclusion sets.}\;
+    \rev{Skip an accepting path whose self-loop guards cannot be represented by
+    exclusion sets}\;
     Compute $\Omega$ and a word $w$ from $\rho$ according to
-    Definition~\ref{ch04:def:subtasks}.\label{ch04:alg-line:decompose}\;
+    Definition~\ref{ch04:def:subtasks}\label{ch04:alg-line:decompose}\;
 
     \If{$w \notin \mathcal{W}_{\varphi}$\label{ch04:alg1:inlp}}{
         Initialize
         $P=(\Omega,\preceq_{\varphi}=\mathbb{F},
-        \neq_{\varphi}=2_{\ge 2}^{\Omega})$.\;
+        \neq_{\varphi}=2_{\ge 2}^{\Omega})$\;
         \label{ch04:alg-line:initial}
-        Set $\mathcal W_P=\{w\}$, $Que=[w]$, and $I_{1}=I_{2}=\emptyset$.\;
+        Set $\mathcal W_P=\{w\}$, $Que=[w]$, and $I_{1}=I_{2}=\emptyset$\;
         \label{ch04:alg-line:que}
 
         \tcc{Order relaxation}
         \While{$|Que|>0$ and $\mathrm{time}<t_{0}$
         \label{ch04:alg1:begin_que}}{
-            Pop one word $w$ from $Que$.\;
+            Pop one word $w$ from $Que$\;
 
             \For{$i=1,2,\cdots,|w|-1$}{
                 Let $\omega_{1}=w[i]$ and $\omega_{2}=w[i+1]$. Obtain $w'$ by switching
-                  $\omega_{1}$ and $\omega_{2}$ in $w$.\label{ch04:alg1:switch}\;
+                  $\omega_{1}$ and $\omega_{2}$ in $w$\label{ch04:alg1:switch}\;
 
                 \eIf{$w'$ is accepting\label{ch04:alg1:waccepting}}{
                     Add $(\omega_{1},\omega_{2})$ to $I_{1}$. Add $w'$ to $Que$ and
-                      $\mathcal W_P$ if $w' \notin \mathcal W_P$.\;
+                      $\mathcal W_P$ if $w' \notin \mathcal W_P$\;
                     \label{ch04:alg1:add-w}
                 }{
-                    Add $(\omega_{1},\omega_{2})$ to $I_{2}$.\;
+                    Add $(\omega_{1},\omega_{2})$ to $I_{2}$\;
                     \label{ch04:alg1:end_que}
                 }
             }
 
-            Remove $I_{1}\setminus I_{2}$ from $\preceq_{\varphi}$.\;
+            Remove $I_{1}\setminus I_{2}$ from $\preceq_{\varphi}$\;
             \label{ch04:alg-line:remove}
         }
 
@@ -467,39 +475,31 @@ at the first accepting state.}\;
         \label{ch04:alg-line:calculate_neq}}{
             Obtain $w'$ by replacing every
             $\omega_{i}\in\widehat{\omega}$ in $w$ by
-            $\bigcup_{\omega_{i}\in\widehat{\omega}}\omega_{i}$.\;
+            $\bigcup_{\omega_{i}\in\widehat{\omega}}\omega_{i}$\;
             \label{ch04:alg1:word-neq}
 
             \lIf{$w'$ is accepting\label{ch04:alg1:waccepting-neq}}{Remove
-              $\widehat{\omega}$ from $\neq_{\varphi}$. \label{ch04:alg-line:remove_neq}}
+              $\widehat{\omega}$ from $\neq_{\varphi}$\label{ch04:alg-line:remove_neq}}
         }
 
         \For{$w\in \mathcal W_P$}{
-            Recover the associated path $\rho'$.\;
+            Recover the associated path $\rho'$\;
             \For{$i=1,2,\cdots,|\rho'|$}{
                 \rev{Recover the self-loop guard at $\rho'[i-1]$ and its
-                exclusion set, when that representation exists.}\;
+                exclusion set, when that representation exists}\;
             }
         }
         \label{ch04:alg-line:self-loop}
 
         Add $P$ to $\mathcal{P}_{\varphi}$ and add $\mathcal W_P$ to
-        $\mathcal{W}_{\varphi}$.\;
+        $\mathcal{W}_{\varphi}$\;
     }
 
-    Continue the modified DFS and update $\rho$ and the elapsed time.\;
+    Continue the modified DFS and update $\rho$ and the elapsed time\;
 }
 
-\Return{$\mathcal{P}_{\varphi},\mathcal{W}_{\varphi}$}.\;
+\Return{$\mathcal{P}_{\varphi},\mathcal{W}_{\varphi}$}\;
 \end{algorithm}
-
-\rev{Algorithm~\ref{ch04:alg:compute-poset} performs a depth-first search with
-local visited sets~\citep{sedgewick2001algorithms}. The adjacent switches and
-concurrency tests propose relaxations of each initial subtask order. The stored words
-have been checked individually. A complete schedule is accepted only if its actual trace
-passes the
-original
-task automaton check.}
 
 \begin{example}
 \label{ch04:example:r_poset}
@@ -516,8 +516,8 @@ satisfying $\varphi$.
 \end{lemma}
 \begin{proof}
 The check requires the finite trace to reach an accepting state of the original
-automaton that recognizes the good prefixes. Its acceptance condition recognizes exactly
-the good prefixes of $\varphi$. The claim follows independently of which
+automaton, which recognizes exactly the good prefixes of $\varphi$. The claim follows
+independently of which
 swap or concurrency tests produced the candidate schedule.
 \end{proof}
 
@@ -718,36 +718,36 @@ times $T_{\Omega}^{\star}$.}
 
 Initialize the root node $\nu_{0}$ and queue
   $Q=\{(\nu_{0},0)\}$.\label{ch04:algline:init-start} Set $T_{\star}=\infty$,
-  $J_{\star}=()$, and $T_{\Omega}^{\star}=()$.\label{ch04:algline:init-end}\;
+  $J_{\star}=()$, and $T_{\Omega}^{\star}=()$\label{ch04:algline:init-end}\;
 
 \While{$Q\neq\emptyset$ and $\mathrm{time}<t_{0}$}{
-    Remove from $Q$ the node $\nu$ with the smallest lower bound.\;
+    Remove from $Q$ the node $\nu$ with the smallest lower bound\;
 
 \tcc{Incumbent update}
     $\overline{J}_{\nu},\,\overline{T}_{\nu},\,\overline{T}_{\Omega}
-    = \operatorname{upper\_bound}(\nu,P_{\varphi})$.\label{ch04:algline:upper}\;
+    = \operatorname{upper\_bound}(\nu,P_{\varphi})$\label{ch04:algline:upper}\;
 
     \If{\rev{$\overline{T}_\nu<T_\star$ and the complete schedule passes the trace check on the original automaton}\label{ch04:algline:update1}}{
         Set $T_{\star}=\overline{T}_{\nu}$,
         $J_{\star}=\overline{J}_{\nu}$, and
-        $T_{\Omega}^{\star}=\overline{T}_{\Omega}$.\;
+        $T_{\Omega}^{\star}=\overline{T}_{\Omega}$\;
         \label{ch04:algline:update2}
     }
 
 \tcc{Branch pruning}
-    Expand the child nodes $\{\nu_{+}\}$ of $\nu$.\;
+    Expand the child nodes $\{\nu_{+}\}$ of $\nu$\;
 
     \ForEach{$\nu_{+}\in\{\nu_{+}\}$}{
         $\underline{T}_{\nu_{+}}
-        = \operatorname{lower\_bound}(\nu_{+},P_{\varphi})$.\;
+        = \operatorname{lower\_bound}(\nu_{+},P_{\varphi})$\;
         \label{ch04:algline:lower}
 
         \lIf{$\underline{T}_{\nu_{+}}\leq T_{\star}$ \label{ch04:algline:store1}}{Add
-          $(\nu_{+},\underline{T}_{\nu_{+}})$ to $Q$. \label{ch04:algline:store2}}
+          $(\nu_{+},\underline{T}_{\nu_{+}})$ to $Q$\label{ch04:algline:store2}}
     }
 }
-\rev{If $T_\star=\infty$, return failure within the budget.}\;
-\Return{$J_{\star},T_{\star},T_{\Omega}^{\star}$}.\;
+\rev{If $T_\star=\infty$, return failure within the budget}\;
+\Return{$J_{\star},T_{\star},T_{\Omega}^{\star}$}\;
 \end{algorithm}
 
 \begin{lemma}

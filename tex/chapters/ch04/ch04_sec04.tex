@@ -2,32 +2,27 @@
 \section{Case Study}
 \label{sec:ch04_case_study}
 
-\rev{The simulation examines how a heterogeneous fleet responds to
-successive releases of new missions.} The hardware trials examine how
-teams reorganize during an industrial emergency.
+The two studies examine how a fleet responds to changes in its workload. In the
+simulation of Section~\ref{ch04:subsec:case_large_scale}, 30 collaborative tasks are
+released in six waves to a fleet of 80 robots. The time spent computing new assignments
+can thus be compared with the time required to execute them. In the hardware experiment
+of Section~\ref{ch04:subsec:hardware_validation}, the timing and location of the
+required interventions depend on hazards detected during an industrial emergency.
 
 %==============================
 \subsection{Large-scale continual mission with heterogeneous robots}
 \label{ch04:subsec:case_large_scale}
 
-The simulation follows the hierarchical procedure in
-Section~\ref{ch04:subsec:task}. For missions of the form in
-\eqref{ch04:eq:mission_formula}, the planner combines decomposition and assignment
-(Section~\ref{ch04:subsubsec:simultaneous_assignment}).
-It selects robots according to the required capabilities
-(Section~\ref{ch04:subsubsec:team_formation}), and each team coordinates
-its actions locally (Section~\ref{ch04:subsec:local_coordination}).
 
 %==============================
 \subsubsection{Workspace and system description}
 \label{ch04:subsubsec:case_large_scale_workspace}
 
-The simulation is conducted in a two-dimensional environment of size
-$130\,\mathrm{m} \times 40\,\mathrm{m}$. The fleet contains
-$80$ robots of three heterogeneous types, denoted by \texttt{uavA},
-\texttt{uavB}, and \texttt{uavC}. These types differ in their
-primitive action sets. In the considered instance, the relevant actions
-are perception, delivery, and grasping, with
+The simulation considers a fleet of $80$ robots operating in a $130\,\mathrm{m} \times
+40\,\mathrm{m}$ planar workspace. The fleet comprises three types of robots, denoted by
+\texttt{uavA},
+\texttt{uavB}, and \texttt{uavC}. The three types differ in their ability to perform
+perception, delivery, and grasping actions, with
 $A_{\mathrm{uavA}} = \{\textsf{perception},\textsf{delivery}\},
 A_{\mathrm{uavB}} = \{\textsf{perception},\textsf{grasping}\}$,
 $A_{\mathrm{uavC}} = \{\textsf{delivery},\textsf{grasping}\}$,
@@ -132,9 +127,7 @@ per second, equivalent to $2.91$ subtasks per second.
 $24.4\,\mathrm{s}$, respectively, with a mean of $24.65\,\mathrm{s}$ per wave. The
 wave released at $105.0\,\mathrm{s}$ takes the longest to complete,
 $33.1\,\mathrm{s}$, about $34.3\%$ above the mean.}
-
-Online replanning is triggered $8$ times in total. The corresponding
-replanning times are
+The $8$ online replanning events require computation times of
 $0.752\,\mathrm{s}$, $0.677\,\mathrm{s}$, $0.688\,\mathrm{s}$,
 $0.749\,\mathrm{s}$, $0.053\,\mathrm{s}$, $0.159\,\mathrm{s}$,
 $0.204\,\mathrm{s}$, and $0.273\,\mathrm{s}$. Hence the total
@@ -171,8 +164,8 @@ active subteams over time, whose peak value is approximately $6$.
 
 All $80$ robots remained available throughout the simulation. On average,
 $8.64$ robots were travelling, $3.98$ were ready, and $25.33$ were working.
-The number of unassigned tasks rises at each release and falls as the
-tasks are assigned to teams (Figure~\ref{ch04:fig:case_large_scale_states}).
+As shown in Figure~\ref{ch04:fig:case_large_scale_states}, the number of unassigned
+tasks rises at each release and falls as tasks are allocated to teams.
 \rev{Some releases occurred before the teams had completed the preceding
 tasks, but the backlog cleared during the simulation.}
 \rev{The increase in the number of assigned and unassigned tasks near
@@ -180,6 +173,15 @@ $105.0\,\mathrm{s}$ coincides with the release of the wave that takes the longes
 complete.} The red dashed lines in the figure
 mark all $8$ replanning instants, including both the $6$ task-release
 updates and the additional threshold-triggered replanning events.
+A complementary view is provided by the Sankey diagram in
+Figure~\ref{ch04:fig:case_large_scale_sankey}. The left side represents
+individual robots, the middle layers represent intermediate subteams
+formed during planning and regrouping, and the right side represents the
+high-level execution units that carry the mission through its later
+stages. The varying edge widths indicate different amounts of member
+flow and capability transfer. \rev{Under the assignment procedure in
+Section~\ref{ch04:subsec:task}, some subteams retain their members
+across missions while others merge or exchange robots.}
 
 \begin{figure}[t!]
 \centering
@@ -194,16 +196,6 @@ updates and additional threshold-triggered replanning events.
 }
 \label{ch04:fig:case_large_scale_states}
 \end{figure}
-
-A complementary view is provided by the Sankey diagram in
-Fig.~\ref{ch04:fig:case_large_scale_sankey}. The left side represents
-individual robots, the middle layers represent intermediate subteams
-formed during planning and regrouping, and the right side represents the
-high-level execution units that carry the mission through its later
-stages. The varying edge widths indicate different amounts of member
-flow and capability transfer. \rev{Under the assignment procedure in
-Section~\ref{ch04:subsec:task}, some subteams retain their members
-across missions while others merge or exchange robots.}
 
 \begin{figure}[t!]
 \centering
@@ -224,17 +216,15 @@ reorganization.
 scenario}
 \label{ch04:subsec:hardware_validation}
 
-\rev{Hardware validation in an industrial emergency-response scenario
-complements the simulations. The deployment evaluates the hierarchical
-coordination framework on a heterogeneous robot team under practical sensing,
-communication, and execution constraints.}
 
 %==============================
 %==============================
 \subsubsection{Workspace and system description}
-The experimental site measures $16\,\mathrm{m} \times 18\,\mathrm{m}$ and
-emulates an industrial plant with pipelines, storage tanks, fire events,
-injured personnel, and chemical leaks, as shown in
+\label{ch04:subsubsec:industrial-site}
+The emergency response experiment takes place at a $16\,\mathrm{m} \times
+18\,\mathrm{m}$ site that emulates an industrial plant with pipelines and storage tanks.
+The simulated hazards include fires and chemical leaks, and the robots must also locate
+injured personnel, as shown in
 Figure~\ref{ch04:fig:hardware_validation_results}.
 The validation instance uses $8$
 robots, including $2$ UAVs, $4$ UGVs, and $2$ legged robots, supervised
@@ -326,10 +316,12 @@ reallocation and physical intervention by heterogeneous robots.
 %==============================
 % Experimental provenance: see AUTHOR_QUESTIONS.md for code and log checks.
 \subsubsection{Experimental results}
+\label{ch04:subsubsec:industrial-results}
 The hardware trial lasts approximately $11$ minutes and contains $8$
-tasks with $33$ subtasks in total. Fires, injured personnel, damaged tanks, and signs of leakage
-are detected during execution
-(Figure~\ref{ch04:fig:hardware_validation_results}). The cloud layer is invoked $6$ times for mission
+tasks with $33$ subtasks in total. The detections made during execution include fires,
+injured personnel, damaged tanks, and signs of leakage, as shown in
+Figure~\ref{ch04:fig:hardware_validation_results}. The cloud layer is invoked $6$ times
+for mission
 updates and cross-group coordination, whereas the edge layer is triggered
 $44$ times for local task processing. The average edge-side assignment
 time is $0.5\,\mathrm{s}$, the average subtask execution time is
@@ -347,21 +339,16 @@ Each trial involves about $50$ operator interactions.}
 % Plan consistency was 95%. Operator workload fell from 7.5 (manual) to 3.3 (56%).
 
 %==============================
+\newpage
 \section{Summary}
 \label{ch04:sec:summary}
 
-\begin{revision}
-For a global temporal specification, several assignments may satisfy
-the same precedence constraints. The partial orders in
-Section~\ref{ch04:sec:po_decomp_assignment} preserve these constraints
-among subtasks while leaving the planner free to explore alternative
-assignments and execution orders. For large heterogeneous fleets, the
-hierarchical method in Section~\ref{ch04:subsec:task} separates the
-assignment of missions to teams from the coordination of robots within
-each team. As new missions and operator requests arrive, the planner
-reconsiders the outstanding assignments over a receding horizon
-(Section~\ref{ch04:sec:online_continual_tasks}). The case studies in
-Section~\ref{sec:ch04_case_study} cover continual mission planning in
-simulation and team coordination in an industrial emergency response
-experiment.
-\end{revision}
+This chapter has shown how a global temporal specification can be converted into timed
+plans for individual robots. The partial orders in
+Section~\ref{ch04:sec:po_decomp_assignment} retain opportunities for concurrent
+execution while the task automaton provides a means of verifying each proposed schedule.
+When several groups can supply the required capabilities, the hierarchy in
+Section~\ref{ch04:subsec:task} allows team membership to be reconsidered without
+changing the assigned task sequence. As new missions arrive, the online procedure
+in Section~\ref{ch04:sec:online_continual_tasks} preserves completed work and
+allows actions in progress to finish while revising the remaining assignments.
