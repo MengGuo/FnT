@@ -73,11 +73,11 @@ W_r(\langle \pi_i,\, q_m \rangle,\,
 \label{ch03:eq:WR}
 \end{equation}
 where $\langle \pi_j,\, q_n \rangle \in
-\delta'(\langle \pi_i,\, q_m \rangle)$ and $\alpha \geq 0$. Here,
+\delta'(\langle \pi_i,\, q_m \rangle)$ and $\alpha \geq 0$. \rev{Here,
 $\chi(q_m,\, q_n) \triangleq
-\{\, l \in 2^{AP} \mid q_n \in \delta(q_m,\, l) \,\}$ collects all alphabets
+\{\, l \in 2^{AP} \mid q_n \in \delta(q_m,\, l) \,\}$ collects all symbols
 that enable the transition from $q_m$ to $q_n$ in
-$\mathcal{A}_{\varphi}$. By Definition~\ref{ch03:def:relaxpro}, this set is
+$\mathcal{A}_{\varphi}$.} By Definition~\ref{ch03:def:relaxpro}, this set is
 nonempty whenever the relaxed transition exists. \rev{Thus
 \eqref{ch03:eq:WR} combines the implementation cost with a penalty for violating
 the original automaton constraint; larger $\alpha$ favors the original task.}
@@ -89,7 +89,8 @@ proposition mismatch.} \rev{The reduction of the accumulated distance by one uni
 $\alpha$ units of accumulated motion cost.} \rev{The resulting nonnegative scalar
 edge weights allow the same search for a prefix and a suffix as in the standard product.}
 \rev{In a lexicographic alternative, the violation distance is minimized first, and the
-motion cost resolves any ties.} \rev{The alternative assigns a separate mismatch cost to each proposition.} \rev{The hard task
+motion cost resolves any ties.} \rev{Another option is to assign a
+different mismatch cost to each proposition.} \rev{The hard task
 requirements are enforced through both the transition guards and the
 B\"uchi acceptance condition in Section~\ref{ch03:sec:soft-hard}.}
 
@@ -356,9 +357,9 @@ $q_t \in \mathcal{F}_t$ with
 $\check{t} = \operatorname{mod}(t,\, 2) + 1$.
 \end{definition}
 
-Definition~\ref{ch03:def:conj} relaxes only the soft component: the actual
-alphabet must satisfy the hard transition, whereas the soft transition must
-only be enabled by some alphabet. The auxiliary variable $t \in \{1,\, 2\}$
+\rev{Definition~\ref{ch03:def:conj} relaxes only the soft component.
+The observed symbol must enable the hard transition, whereas some symbol
+in $2^{AP}$ must enable the soft transition.} The auxiliary variable $t \in \{1,\, 2\}$
 alternates the acceptance condition as in the standard NBA intersection
 \citep{baier2008principles}. \rev{The projections of the run $r$ onto the hard and soft automata are
 denoted by $r|_{Q_1}$ and $r|_{Q_2}$, respectively.}

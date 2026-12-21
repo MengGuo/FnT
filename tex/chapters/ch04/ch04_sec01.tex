@@ -174,8 +174,8 @@ infeasible for the team.} This can be checked by verifying whether the
 propositions in $\sigma$ can be generated either by one robot that can reach
 the required region and execute the required local action, or by a feasible
 group of robots that can jointly realize the required collaborative action.
-Second, a state is removed if it is unreachable from the initial set, or if
-it cannot reach an accepting state that is itself reachable from that state.
+\rev{Second, a state is removed if it is unreachable from the initial set
+or if no accepting state is reachable from it.}
 Such a state cannot belong to any accepting run.
 \rev{Third, a direct transition whose label contains several propositions may be
 replaced by a path through an intermediate state, subject to the test below.
