@@ -3,8 +3,12 @@
 
 Advances in autonomous navigation and manipulation have extended the
 range of missions that heterogeneous robot teams can undertake in
-logistics, infrastructure inspection, and emergency response. Shared
-resources and synchronization requirements couple task allocation
+logistics, infrastructure inspection, and emergency response.
+\rev{Such missions may require robots to perform subtasks in a prescribed
+order and within specified time windows. When travel times are uncertain
+and communication is restricted, robots may also need to plan when
+and where to meet to exchange information.}
+Shared resources and synchronization requirements couple task allocation
 with the motion of individual robots. Even when few robots need to
 coordinate at any given time, the size of the joint state space grows
 as the product of the sizes of the local state spaces. A central
@@ -32,15 +36,14 @@ the team to adapt its assignments as new tasks are discovered.
 of task satisfaction and imposes a lower bound on the probability of
 safe return from each reachable state.} For moving targets, probabilistic
 bounds on subtask completion times derived from conformal prediction
-regions guide online reassignment. Trajectory synthesis under
-bounded-time temporal logic
-specifications combines optimal transport with automata-based evaluation
-of robustness at the sampling instants.
+regions guide online reassignment. \rev{Lastly, trajectory} synthesis under
+bounded-time temporal logic specifications combines \rev{collaborative}
+optimal transport with automata-based evaluation of robustness at the
+sampling instants.
 
 The case studies range from simulations of fleet scheduling, subterranean
 exploration, and moving-target interception to hardware experiments
-with aerial and ground robots engaged in fire suppression, casualty
-assistance, and chemical containment.
+with aerial and ground robots engaged in \rev{search and rescue missions}.
 The monograph concludes with open problems
 in distributed synthesis and task satisfaction under continual plan
 revision. It is intended for graduate students and researchers in
