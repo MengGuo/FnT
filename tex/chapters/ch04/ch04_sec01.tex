@@ -1,19 +1,18 @@
 \section{\rev{Task Decomposition and Assignment via Partial Orders}}
 \label{ch04:sec:po_decomp_assignment}
 
+This section presents a method for decomposing a global temporal logic task and
+assigning the resulting subtasks to a heterogeneous team of robots. The minimization of
+the overall completion time in Section~\ref{ch04:subsec:problem_statement} requires the
+joint consideration of task assignment and scheduling, since the order in which subtasks
+are executed affects the availability of individual robots. To exploit the flexibility
+in the global task specification, the decomposition procedure in
+Section~\ref{ch04:subsec:task-decompose-posets} derives partial orders from the
+associated task automaton. These partial orders allow independent subtasks to be
+executed concurrently and provide the basis for comparing alternative assignments and
+schedules.
 
-%==================================================
-%==================================================
-%==================================================
-%==================================================
-For the mission in Section~\ref{ch04:subsec:problem_statement}, assigning robots
-according to a single accepting run may delay operations that could proceed
-concurrently. If two operations occur successively in the run, their order may reflect a
-choice made during the search or a genuine prerequisite for the second operation. The
-partial orders in Section~\ref{ch04:subsec:task-decompose-posets} expose alternative
-schedules and allow their completion times to be compared subject to verification
-against the original task automaton.
-
+%==============================
 \subsection{\rev{Problem formulation}}
 \label{ch04:subsec:problem_statement}
 

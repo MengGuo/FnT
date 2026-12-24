@@ -2,15 +2,19 @@
 {\rev{Collaborative Knowledge Transfer}}
 \label{ch03:sec:task_relaxation_adaptation}
 
-A report from a neighbor may invalidate a route or render the task itself infeasible. If
-a passage is blocked, a robot may still reach its destination by a longer route. If the
-destination becomes inaccessible, the relaxation criterion in
-Section~\ref{ch03:sec:infeasible} permits alternative plans to be compared subject to
-the mandatory requirements distinguished in Section~\ref{ch03:sec:soft-hard}. The local
-checks in Section~\ref{ch03:sec:partial} apply equally to changes detected by the robot
-and to those reported through the knowledge transfer protocol in
-Section~\ref{ch03:sec:multi-partial}.
+This section considers the collaboration among robots through the exchange of
+information acquired during task execution in a partially known workspace. Since newly
+acquired information may affect the feasibility of the original task, the formulation in
+Section~\ref{ch03:sec:infeasible} allows the degree of task satisfaction to be
+quantified when the specification cannot be fully satisfied. The distinction between
+soft and hard specifications in Section~\ref{ch03:sec:soft-hard} further determines
+which requirements can be relaxed during plan revision. Based on these formulations, the
+online adaptation procedure in Section~\ref{ch03:sec:partial} allows an individual robot
+to revise its plan according to local observations. This procedure is extended to
+multiple robots in Section~\ref{ch03:sec:multi-partial} through the exchange of
+information relevant to their respective tasks.
 
+%==============================
 \input{chapters/ch03/ch03_task_relaxation}
 \input{chapters/ch03/ch03_online_adaptation}
 
@@ -155,6 +159,8 @@ $Q'_{i,\tau_{\textup{past}}}$, after which $\Upsilon_i^t$ and $T_i$ are reset.
 
 \rev{Algorithm~\ref{ch03:alg:scheme} starts from a safe accepting run for each robot.}
 \rev{Here $Q'_{i,0}$ is the initial state set of $\tilde{\mathcal{A}}_{r,i}^{0}$.}
+\rev{While the execution history $\tau_{i,\textup{past}}$ is empty,
+$\operatorname{CorProd}$ returns $Q'_{i,0}$.}
 \rev{The robot activates the first controller after confirming that its initial state lies
 in the admissible set.}
 \rev{During the execution, the robot exchanges information that is relevant to the task and

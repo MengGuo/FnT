@@ -1,17 +1,20 @@
 \section{Online Adaptation for Continual Temporal Tasks}
 \label{ch04:sec:online_continual_tasks}
 
-A new mission may compete for robots already engaged in earlier tasks. Reconstructing
-the conjunction of all active formulas becomes increasingly expensive as the mission set
-grows~\citep{schillinger2018simultaneous,kantaros2020stylus,luo2022temporal,
-liu2024time,luo2025hulk}. An update must preserve the progress made on each mission and
-allow robots engaged in nonpreemptive actions to finish before they are reassigned. The
-online product in Section~\ref{ch04:subsec:online_poset_product} incorporates the new
-requirements, while the receding horizon in Section~\ref{ch04:subsec:online_execution}
-limits the number of assignments reconsidered at each update. The same procedures
-accommodate the operator requests in Section~\ref{ch04:subsec:human_requests}.
+This section extends the task decomposition and assignment framework to missions in
+which new temporal requirements become available during
+execution~\citep{schillinger2018simultaneous,kantaros2020stylus,luo2022temporal,
+liu2024time,luo2025hulk}. Since the completion of earlier subtasks and the ongoing
+activities of individual robots constrain subsequent assignments, the planning problem
+needs to account for the execution history of the team. The online product of R-posets
+in Section~\ref{ch04:subsec:online_poset_product} incorporates new requirements into the
+existing task decomposition while retaining the progress of previously assigned tasks.
+To limit the computational cost of repeated assignment, the online execution procedure
+in Section~\ref{ch04:subsec:online_execution} adopts a receding-horizon strategy. The
+same formulation allows human requests to be incorporated as additional temporal tasks,
+as described in Section~\ref{ch04:subsec:human_requests}.
 
-
+%==============================
 \subsection{Online product of R-posets}
 \label{ch04:subsec:online_poset_product}
 

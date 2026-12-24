@@ -2,17 +2,21 @@
 \label{chap:communication}
 
 
-This chapter examines coordination when robots have partial knowledge of the workspace
-and can communicate only intermittently. A robot may have to travel to a meeting to
-enlist assistance, and the detour may delay work already assigned. For example, two
-robots that complete their assignments at opposite ends of a worksite may spend more
-time returning to communication range than performing the next joint action. The joint
-scheduling method in Section~\ref{ch05:sec:ch05_interm_team} therefore evaluates each
-assignment together with the travel required for the next exchange. During exploration,
-a sequence of such meetings can relay observations to an operator within a prescribed
-delay, as shown in Section~\ref{ch05:sec:intermittent_comm}. The problem of maintaining
-these exchanges while robots respond to new requests is treated in
-Section~\ref{ch05:sec:ch05_human} and illustrated in Section~\ref{sec:ch05_case_study}.
+\vspace{-2\baselineskip}
+This chapter considers multi-robot coordination in partially known environments where
+communication among robots is limited by their relative positions and the geometry of
+the workspace. Under these conditions, the motion of individual robots determines both
+the acquisition of new information and the opportunities for exchanging it. Since the
+time spent establishing communication affects the progress of collaborative tasks, the
+planning framework in Section~\ref{ch05:sec:ch05_interm_team} jointly determines the
+task assignments and the schedule of communication events. For exploration missions
+involving a remote operator, an additional requirement concerns the delay between the
+acquisition and delivery of information. The intermittent communication protocol in
+Section~\ref{ch05:sec:intermittent_comm} provides a means of satisfying this requirement
+during exploration. The fulfillment of additional temporal requests may further require
+changes in the communication topology and the composition of the exploration team, as
+considered in Section~\ref{ch05:sec:ch05_human}. The effects of these communication
+requirements on mission execution are illustrated in Section~\ref{sec:ch05_case_study}.
 
 %==============================
 %==============================

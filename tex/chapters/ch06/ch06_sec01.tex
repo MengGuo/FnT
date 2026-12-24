@@ -2,18 +2,20 @@
 \section{\rev{Probabilistic Temporal Tasks and Constraints on Safe Return}}
 \label{ch06:sec:ch06_safe_plan}
 
-A robot may be recalled before reaching its destination. Under stochastic motion, even a
-policy with a high probability of mission success may lead to states from which safe
-return is unlikely. The formulation in Section~\ref{ch06:sec:problem-formulate}
-represents the motion by a labeled Markov decision process (MDP) and specifies the two
-requirements by separate LTL
-formulas~\citep{guo2018probabilistic,belta2017formal,ding2014ltl}. Since the recall may
-occur after any outbound transition, a bound evaluated only at the destination would
-leave the intermediate states unchecked. The sequential synthesis in
-Section~\ref{ch06:sec:analysis} uses the return probabilities to restrict outbound
-motion, a principle retained in the smaller models of Section~\ref{ch06:sec:solution}.
+This section addresses the synthesis of control policies for a robot subject to
+stochastic motion and temporal requirements on both mission execution and safe return.
+Since the robot may be recalled at any stage of the mission, the feasibility of an
+outbound policy depends on the probability of returning safely from every state
+reachable under that policy. The probabilistic formulation in
+Section~\ref{ch06:sec:problem-formulate} therefore distinguishes the nominal task from
+the safe-return requirement~\citep{guo2018probabilistic,belta2017formal,ding2014ltl}.
+This distinction motivates the sequential synthesis procedure in
+Section~\ref{ch06:sec:analysis}, in which the return policy is determined before the
+nominal policy. To reduce the computational cost of constructing and solving the
+associated product models, a hierarchical abstraction is introduced in
+Section~\ref{ch06:sec:solution}.
 
-%==============================================================
+%==============================
 \subsection{\rev{Problem formulation}}
 \label{ch06:sec:problem-formulate}
 
@@ -22,7 +24,7 @@ motion, a principle retained in the smaller models of Section~\ref{ch06:sec:solu
 
 To evaluate the probability of completing a temporal task under stochastic motion, the
 transition probabilities and the propositions that hold at each state are represented in
-a finite labeled MDP given by:
+a finite labeled Markov decision process, or MDP, given by:
 \begin{equation}
 \label{ch06:eq:mdp}
 \mathcal{M} \triangleq

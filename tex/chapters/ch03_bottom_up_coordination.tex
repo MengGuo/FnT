@@ -1,16 +1,22 @@
 \chapter{\rev{Collaboration under Local Temporal Logic Tasks}}
 \label{chap:bottom-up}
 
-This chapter considers teams in which each robot is assigned its own temporal task. A
-robot may learn from a neighbor that a planned route is blocked or may need a partner to
-perform an operation. In the first case, the robot can revise its own plan using the
-information exchanged through the protocol in
-Section~\ref{ch03:sec:task_relaxation_adaptation}. Whether a detour suffices depends on
-the remaining obligations of the robot and on which requirements admit relaxation. In
-the second, the participants must agree on an execution time compatible with their
-individual commitments. The coordination procedure in
-Section~\ref{ch03:sec:dep-local-collab} establishes this agreement during execution, as
-illustrated in Section~\ref{sec:ch03_case_study}.
+\enlargethispage{\baselineskip}
+\vspace{-2\baselineskip}
+This chapter considers the coordination of multiple robots, each of which is assigned an
+individual temporal logic task. Although the tasks are specified locally, the ability of
+a robot to fulfill its task may depend on the information available to other robots or
+on their participation in certain actions. In the former case, the exchange of
+information allows each robot to improve its knowledge of the workspace and revise its
+plan accordingly. The methods in Section~\ref{ch03:sec:task_relaxation_adaptation}
+address the associated problems of task feasibility, plan adaptation, and knowledge
+transfer. In the latter case, the execution of a collaborative action requires an
+agreement among the participating robots on their respective roles and the time of
+execution. The distributed coordination framework in
+Section~\ref{ch03:sec:dep-local-collab} establishes such agreements during execution
+while accounting for the individual tasks of the participants. The resulting
+collaboration and communication requirements are examined in the case study in
+Section~\ref{sec:ch03_case_study}.
 
 %==============================
 %==============================

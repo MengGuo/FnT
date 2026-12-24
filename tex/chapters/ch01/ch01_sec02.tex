@@ -3,16 +3,17 @@
 
 %==================================================
 %==================================================
-The allocation methods in Section~\ref{sec:ch01:rw:allocation} and the formal synthesis
-methods in Section~\ref{sec:ch01:rw:formal} differ in how much of the task structure is
-known before planning begins. For example, an allocation may specify who performs an
-inspection, whereas synthesis may also determine which inspection site to visit and
-which operations can precede the visit. Incomplete models and dependencies among robots
-further constrain the choice of plans, as discussed in
-Sections~\ref{sec:ch01:rw:incomplete} and~\ref{sec:ch01:rw:coordination}. The
-possibilities for revising a plan during execution depend on when information can be
-exchanged, as examined in Section~\ref{sec:ch01:rw:online}, and on the uncertainty in
-motion and task requirements considered in Section~\ref{sec:ch01:rw:extensions}.
+This section reviews how existing methods address the coordination challenges
+identified in Section~\ref{sec:ch01:background:gap}. The extent to which task allocation
+can be separated from motion planning depends on whether the subtasks are given or
+must be derived from a mission specification. This distinction motivates the review
+of allocation and synthesis methods in Sections~\ref{sec:ch01:rw:allocation}
+and~\ref{sec:ch01:rw:formal}. When new observations invalidate a local plan,
+the dependencies among robots determine which other plans require revision, as
+discussed in Sections~\ref{sec:ch01:rw:incomplete} and~\ref{sec:ch01:rw:coordination}.
+The review then examines how limited communication constrains such revisions in
+Section~\ref{sec:ch01:rw:online} and how uncertain motion and changing tasks affect
+plan feasibility in Section~\ref{sec:ch01:rw:extensions}.
 
 \subsection{Task planning and allocation in multi-robot systems}
 \label{sec:ch01:rw:allocation}

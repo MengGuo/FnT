@@ -2,20 +2,23 @@
 \section{\rev{Collaborative Optimal Transport under Bounded-time Temporal Tasks}}
 \label{ch06:sec:ch06_stl}
 
-When a team must reach a region before a deadline while maintaining communication,
-feasibility depends on the positions of the robots at specific times. The formulation in
-Section~\ref{ch06:subsec:problem_formulation} uses bounded-time LTL, the fragment of
-metric temporal logic with bounded future operators on a uniform sampling
-grid~\citep{koymans1990specifying}. A timed abstraction can encode deadlines in the
-states of a standard LTL planning problem~\citep{maity2015motion}. Here the time windows
-select the samples at which the predicates are evaluated~\citep{alsmann2025metric}. For
-example, $\mathsf{F}_{[0,h]}a$ requires a visit to $a$ within the duration $h$. Among
-trajectories that satisfy this requirement, a visit well inside the region provides a
-larger spatial margin than one near its boundary. The robustness evaluation in
-Section~\ref{ch06:subsec:batch-stl} guides the local trajectory updates in
-Section~\ref{ch06:sec:local} and the search over planning orders in
-Section~\ref{ch06:sec:hybrid}. The verification in Section~\ref{ch06:subsec:overall}
-establishes whether the resulting trajectories satisfy the task on the sampling grid.
+This section presents a trajectory synthesis method for multiple robots under temporal
+specifications with explicit time bounds. The formulation in
+Section~\ref{ch06:subsec:problem_formulation} relates the satisfaction of bounded-time
+temporal tasks to the collective motion of the robots over a finite
+horizon~\citep{koymans1990specifying}. To distinguish among candidate trajectories
+according to their margins of task satisfaction, the automata-based procedure in
+Section~\ref{ch06:subsec:batch-stl} evaluates the robustness of the task specification.
+This quantitative measure is incorporated into the local trajectory optimization in
+Section~\ref{ch06:sec:local} through optimal transport. Since the resulting collective
+trajectory depends on the order in which individual trajectories are optimized, the
+hybrid search in Section~\ref{ch06:sec:hybrid} further considers alternative planning
+sequences. The verification of the resulting trajectories and the computational
+complexity of the overall procedure are discussed in Section~\ref{ch06:subsec:overall}.
+
+\rev{A timed abstraction can encode deadlines in the states of a standard LTL planning
+problem~\citep{maity2015motion}. Here the time windows select the samples at which the
+predicates are evaluated~\citep{alsmann2025metric}.}
 
 %==============================
 \subsection{\rev{Problem formulation}}

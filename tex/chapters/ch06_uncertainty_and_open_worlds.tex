@@ -1,16 +1,23 @@
 \chapter{Dynamic Uncertainty and Constraints}
 \label{chap:uncertainty}
 
-This chapter examines how uncertainty in motion and constraints on timing affect the
-feasibility of a temporal task. Under stochastic motion, the probability of safe return
-constrains the choice of an outbound policy in Section~\ref{ch06:sec:ch06_safe_plan}. A
-short route to the goal, for instance, may be inadmissible if a recall could occur at a
-point from which the robot is unlikely to return safely. For moving targets, bounds on
-interception times guide the assignment of robots in
-Section~\ref{ch06:sec:ch06_uncertain}. When the entire team must meet prescribed
-deadlines, the robustness measure in Section~\ref{ch06:sec:ch06_stl} permits candidate
-trajectories to be compared on a common sampling grid. The effects of timing constraints
-on assignment and motion are illustrated in Section~\ref{ch06:sec:case}.
+\enlargethispage{\baselineskip}
+\vspace{-2\baselineskip}
+This chapter examines the effects of motion uncertainty and explicit temporal
+constraints on task satisfaction and multi-robot coordination. When the outcome of a
+motion command is stochastic, the satisfaction of a temporal task can be characterized
+in terms of its probability. The policy synthesis problem in
+Section~\ref{ch06:sec:ch06_safe_plan} further accounts for the possibility of recalling
+a robot during execution by imposing a lower bound on the probability of safe return.
+For tasks involving moving targets, uncertainty in their future positions affects the
+time required to complete individual subtasks and consequently the assignment of robots
+to subsequent ones. The coordination framework in Section~\ref{ch06:sec:ch06_uncertain}
+incorporates this uncertainty into task assignment and online adaptation. When the task
+specification additionally imposes time windows on the collective motion, the spatial
+and temporal constraints must be considered jointly during trajectory synthesis. The
+collaborative optimal transport approach in Section~\ref{ch06:sec:ch06_stl} addresses
+this problem through the quantitative evaluation of task satisfaction. The corresponding
+case studies are presented in Section~\ref{ch06:sec:case}.
 
 %==============================
 %==============================

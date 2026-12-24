@@ -2,20 +2,17 @@
 \section{Exploration and Coordination via Intermittent Communication}
 \label{ch05:sec:intermittent_comm}
 
-During exploration, the value of an observation to a remote operator depends on how soon
-it becomes available. The latency requirement in
-Section~\ref{ch05:sec:problem-exploration} allows a robot to continue surveying a
-distant region provided that its observations reach the operator in time. A robot can,
-for example, transfer its latest map to a teammate already traveling toward the operator
-and resume exploration immediately after the exchange. The protocol in
-Section~\ref{ch05:subsec:spread} schedules the encounters through which teammates relay
-these observations.
-
+This section considers multi-robot exploration under a prescribed bound on the delay in
+delivering newly acquired information to a remote operator. Since continuous
+connectivity may severely restrict the motion of individual robots, information can be
+relayed through a sequence of intermittent communication events. The formulation in
+Section~\ref{ch05:sec:problem-exploration} relates the resulting delivery delay to the
+exploration routes and meeting schedules of the robots. Based on this formulation, the
+distributed communication protocol in Section~\ref{ch05:subsec:spread} coordinates
+successive information exchanges and allows the exploration team to change in size while
+satisfying the prescribed latency bound.
 
 %==============================
-%==============================
-%==============================
-
 \subsection{\rev{Problem formulation}}
 \label{ch05:sec:problem-exploration}
 

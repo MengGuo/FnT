@@ -1,19 +1,18 @@
 \section{Dependent Local Tasks with Collaborative Actions}
 \label{ch03:sec:dep-local-collab}
 
-The motion and action model in Section~\ref{ch03:sec:action-plan} describes what a robot
-can accomplish at a given location. For example, a robot may reach a workstation
-independently yet require a second robot to hold a component in place during inspection.
-For operations requiring assistance, the dependencies introduced in
-Section~\ref{ch03:sec:collaborative} specify the contributions needed from other robots.
-The protocol in Section~\ref{ch03:sec:coordination} selects participants during
-execution, when each can assess the request against its current commitments.
+This section addresses the coordination of robots whose individual tasks involve actions
+that require assistance from other robots. To determine when and where such actions can
+be performed, the motion capabilities of each robot need to be considered together with
+the actions available at different locations. The integrated motion and action model
+introduced in Section~\ref{ch03:sec:action-plan} provides the basis for describing these
+capabilities and the dependencies among local tasks in
+Section~\ref{ch03:sec:collaborative}. Since the availability of potential collaborators
+depends on the progress of their individual tasks, the distributed coordination
+procedure in Section~\ref{ch03:sec:coordination} determines the participants and
+execution times of collaborative actions during execution.
 
-
-
-
-%=============================================================================================
-
+%==============================
 \subsection{Motion and action planning}
 \label{ch03:sec:action-plan}
 

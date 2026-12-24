@@ -2,13 +2,15 @@
 \section{Case Study}
 \label{sec:ch05_case_study}
 
-The two studies illustrate different constraints on information exchange. Narrow
-passages in the cave environment of Section~\ref{ch05:subsec:case_subterranean_cave}
-restrict the meeting configurations available to robots with complementary capabilities.
-The schedule must allow time for these meetings between dependent operations such as
-exploration and sampling. In the exploration mission of
-Section~\ref{ch05:subsec:case_dual_team_exploration}, service requests change which
-robots can relay information to the operators.
+This section examines the effects of communication constraints on collaborative task
+execution and multi-robot exploration. In the subterranean environment considered in
+Section~\ref{ch05:subsec:case_subterranean_cave}, the geometry of the workspace
+restricts the locations at which the robots can establish communication, thereby
+affecting the assignment and scheduling of collaborative tasks. The exploration mission
+in Section~\ref{ch05:subsec:case_dual_team_exploration} further considers changes in the
+communication requirements during execution and illustrates how the team composition and
+communication topology can be adapted to accommodate additional requests from human
+operators.
 
 %==============================
 \subsection{Case study in a subterranean cave environment}
@@ -226,16 +228,14 @@ migration, respectively.
 \end{figure}
 
 %==============================
-\newpage
 \section{Summary}
 \label{sec:ch05_summary}
 
-This chapter has established how a communication schedule can be incorporated into a
-multi-robot plan. The joint optimization in Section~\ref{ch05:sec:ch05_interm_team}
-specifies both the work assigned to each robot and a reachable configuration in which
-the team can exchange observations. For a team reporting to an operator, the sequence of
-meetings also determines the delay along a route of successive relays. The latency bound
-in Section~\ref{ch05:sec:intermittent_comm} therefore provides a criterion for assessing
-whether a robot can leave its route to assist a teammate. The topology and role
-assignments in Section~\ref{ch05:sec:ch05_human} identify which links must be maintained
-during its absence.
+This chapter has established how communication requirements can be incorporated into
+multi-robot planning. The joint optimization in Section~\ref{ch05:sec:ch05_interm_team}
+accounts for the motion required to establish communication when scheduling
+collaborative actions. The intermittent communication protocol in
+Section~\ref{ch05:sec:intermittent_comm} ensures bounded information delivery delays
+during exploration. The topology adaptation methods in Section~\ref{ch05:sec:ch05_human}
+further allow the team to fulfill additional temporal requests while maintaining the
+required communication links.

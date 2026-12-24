@@ -2,12 +2,13 @@
 \section{Case Study}
 \label{sec:ch04_case_study}
 
-The two studies examine how a fleet responds to changes in its workload. In the
-simulation of Section~\ref{ch04:subsec:case_large_scale}, 30 collaborative tasks are
-released in six waves to a fleet of 80 robots. The time spent computing new assignments
-can thus be compared with the time required to execute them. In the hardware experiment
-of Section~\ref{ch04:subsec:hardware_validation}, the timing and location of the
-required interventions depend on hazards detected during an industrial emergency.
+This section evaluates the scalability and adaptability of the proposed coordination
+framework under continual task arrivals. The large-scale simulation in
+Section~\ref{ch04:subsec:case_large_scale} examines the computational cost of updating
+task assignments in relation to the execution time of the assigned tasks. The hardware
+experiments in Section~\ref{ch04:subsec:hardware_validation} further investigate the
+ability of a heterogeneous team to reorganize its activities in response to newly
+detected events and requests from human operators during an industrial emergency.
 
 %==============================
 \subsection{Large-scale continual mission with heterogeneous robots}
@@ -339,16 +340,17 @@ Each trial involves about $50$ operator interactions.}
 % Plan consistency was 95%. Operator workload fell from 7.5 (manual) to 3.3 (56%).
 
 %==============================
-\newpage
+\begin{samepage}
 \section{Summary}
 \label{ch04:sec:summary}
 
-This chapter has shown how a global temporal specification can be converted into timed
-plans for individual robots. The partial orders in
-Section~\ref{ch04:sec:po_decomp_assignment} retain opportunities for concurrent
-execution while the task automaton provides a means of verifying each proposed schedule.
-When several groups can supply the required capabilities, the hierarchy in
-Section~\ref{ch04:subsec:task} allows team membership to be reconsidered without
-changing the assigned task sequence. As new missions arrive, the online procedure
-in Section~\ref{ch04:sec:online_continual_tasks} preserves completed work and
-allows actions in progress to finish while revising the remaining assignments.
+This chapter has addressed task decomposition and assignment under global temporal logic
+specifications. The partial orders in Section~\ref{ch04:sec:po_decomp_assignment}
+capture the temporal dependencies among subtasks and identify opportunities for
+concurrent execution. The hierarchical framework in Section~\ref{ch04:subsec:task}
+further exploits the redundancy in robot capabilities to improve scalability. For
+continual missions, the online procedure in
+Section~\ref{ch04:sec:online_continual_tasks} incorporates new tasks while preserving
+the progress of ongoing ones.
+\par
+\end{samepage}

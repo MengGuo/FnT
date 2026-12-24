@@ -3,20 +3,19 @@
 \section{Reactive Coordination under Dynamic Temporal Tasks}
 \label{ch06:sec:ch06_uncertain}
 
-For the interception problem in Section~\ref{ch06:sec:problem}, the nearest robot may
-take longer to reach a moving target than a more distant robot approaching from another
-direction. The prediction regions in Section~\ref{ch06:subsec:trajectory} bound the
-uncertainty in target position, while the partial orders in
-Section~\ref{ch06:subsec:poset} identify which subsequent actions depend on the
-interception. A delay in intercepting one target may therefore postpone the release of a
-robot needed elsewhere. Both the estimated interception times and these dependencies
-enter the assignment procedure in Section~\ref{ch06:subsec:assignment}. The execution
-rules in Section~\ref{ch06:subsec:execution} determine when a change in the forecast
-warrants reassignment.
+This section considers the coordination of multiple robots under temporal tasks
+involving moving targets. The assignment problem formulated in
+Section~\ref{ch06:sec:problem} is complicated by the uncertainty in future target
+positions and the temporal dependencies among subtasks. To characterize the former, the
+trajectory prediction method in Section~\ref{ch06:subsec:trajectory} constructs
+probabilistic regions for the future positions of individual targets. The R-posets in
+Section~\ref{ch06:subsec:poset} capture the dependencies that determine how delays in
+individual subtasks affect the completion of subsequent ones. Both sources of
+information are incorporated into the task assignment procedure in
+Section~\ref{ch06:subsec:assignment}. The resulting bounds on completion times and their
+implications for online reassignment are analyzed in
+Section~\ref{ch06:subsec:execution}.
 
-%==============================
-%==============================
-%==============================
 %==============================
 \subsection{\rev{Problem formulation}}
 \label{ch06:sec:problem}

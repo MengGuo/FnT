@@ -3,15 +3,6 @@
 \label{sec:ch01_background}
 
 
-A team can undertake several operations in parallel or combine the capabilities of its
-members in a single operation. In the material handling examples of
-Section~\ref{sec:ch01:background:systems}, separate deliveries can proceed
-independently, whereas a joint lift requires the participating robots to arrive at the
-same location and synchronize their actions. The coordination requirements in
-Section~\ref{sec:ch01:background:requirements} identify which decisions must be made
-jointly. Exploiting the independence of the remaining decisions is central to the
-scalability questions in Section~\ref{sec:ch01:background:gap}.
-
 \subsection{From individual autonomy to multi-robot coordination}
 \label{sec:ch01:background:systems}
 
@@ -82,6 +73,6 @@ During execution, a blocked passage may delay one robot beyond an
 agreed meeting time. A detour that restores access to the station may
 still require the other robot to revise its plan. If communication is
 intermittent, the two robots must also agree on a revised schedule
-using the information available to them. The methods reviewed in
-Section~\ref{ch01:sec:related_work} differ in how they represent these
-dependencies and which parts of a plan they can retain after an update.
+using the information available to them. The challenge is to determine how much
+of each local plan can be retained while honoring the commitments
+already made to other robots.

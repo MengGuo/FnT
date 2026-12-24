@@ -1,15 +1,17 @@
 \section{Outline}
 \label{sec:ch01:outline}
 
-The organization of the monograph is shown in Figure~\ref{fig:ch01:organization}. The
-single-robot formulation in Section~\ref{sec:ch01:outline:foundations} provides a common
-basis for the two coordination problems in Sections~\ref{sec:ch01:outline:bottomup}
-and~\ref{sec:ch01:outline:topdown}. With local specifications, the robots must resolve
-dependencies among their plans. With a global specification, the planner must also
-determine how to distribute the work. The effects of limited communication and uncertain
-motion on these decisions are outlined in Sections~\ref{sec:ch01:outline:partial}
-and~\ref{sec:ch01:outline:uncertainty} and motivate the open problems in
-Section~\ref{sec:ch01:outline:outlook}.
+This section outlines how the review in Section~\ref{ch01:sec:related_work} informs
+the organization of the monograph shown in Figure~\ref{fig:ch01:organization}.
+The single-robot planning problem in Section~\ref{sec:ch01:outline:foundations}
+admits two extensions to robot teams. With prescribed local tasks, the robots must
+coordinate their plans, as discussed in Section~\ref{sec:ch01:outline:bottomup}.
+A global specification leaves the allocation of work to the planner, as explained in
+Section~\ref{sec:ch01:outline:topdown}. In both settings, limited communication and
+uncertain motion can compromise plan feasibility. The methods reviewed in
+Sections~\ref{sec:ch01:outline:partial} and~\ref{sec:ch01:outline:uncertainty} lead
+to the open question in Section~\ref{sec:ch01:outline:outlook} of how to preserve
+task satisfaction as plans evolve.
 
 \begin{figure}[t!]
 \centering

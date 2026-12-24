@@ -1,32 +1,26 @@
 \chapter{\rev{Nominal Temporal Logic Task Planning}}
 \label{chap:preliminaries}
 
-This chapter develops a method for converting a temporal task into a feedback control
-strategy for a single robot in a known workspace. A patrol, for example, may require an
-initial inspection followed by repeated visits to selected regions. The motion and task
-models in Section~\ref{ch02:sec:system_abstraction_task_specification} permit both
-requirements to be expressed over the same set of regions. The controller must
-distinguish the first visit to a region from subsequent visits if different operations
-are required on each occasion. The synthesis procedure in
-Section~\ref{ch02:sec:solution} accounts for the cost of reaching the patrol area and
-the cost of each subsequent circuit. The resulting controller is illustrated on the
-TIAGo platform in Section~\ref{ch02:sec:case_study}.
+\vspace{-2\baselineskip}
+This chapter presents the synthesis of motion plans and feedback controllers for a
+single robot under temporal logic specifications in a known workspace. The central
+problem is to relate the satisfaction of a temporal task to the continuous motion of the
+robot. To this end, the motion abstraction and task specification introduced in
+Section~\ref{ch02:sec:system_abstraction_task_specification} provide a common basis for
+reasoning about motion feasibility, task satisfaction, and execution cost. Based on
+these models, the synthesis procedure in Section~\ref{ch02:sec:solution} projects a
+minimum-cost accepting run of the product automaton onto the transition system to
+obtain a discrete plan. This plan determines when to switch between feedback
+controllers. The computational complexity of this procedure also motivates the
+coordination methods developed in subsequent chapters. The case study in
+Section~\ref{ch02:sec:case_study} demonstrates the implementation of the proposed
+approach on a mobile manipulation platform.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \section{Robot and Task Modeling}
 \label{ch02:sec:system_abstraction_task_specification}
-
-
-The partition in Section~\ref{ch02:subsec:workspacemodel} associates robot positions
-with labeled regions. Two neighboring regions may share a boundary even when the
-dynamics of the robot preclude a transition between them. The transition system in
-Section~\ref{ch02:subsec:FTS} therefore records the motions that can be realized by
-local controllers, together with their costs. The temporal formulas in
-Section~\ref{ch02:subsec:syntax} specify which sequences of labels are admissible. The
-synthesis problem in Section~\ref{ch02:sec:single-problem} requires an executable path
-whose labels satisfy the formula.
 
 \subsection{Workspace model}
 \label{ch02:subsec:workspacemodel}
@@ -373,16 +367,6 @@ resulting symbolic plan in the continuous workspace.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Hybrid Controller Synthesis}
 \label{ch02:sec:solution}
-
-A robot may return to the same region at different stages of a task. The task automaton
-in Section~\ref{ch02:subsec:NBA} records these stages, and its product with the motion
-model in Section~\ref{ch02:subsec:product} distinguishes the corresponding visits. For
-each candidate accepting state, the search in Section~\ref{ch02:subsec:optimality}
-weighs the cost of reaching it against the cost of a cycle through it. The selected run
-determines the controller switches in Section~\ref{ch02:sec:hybrid}. The complexity
-estimates in Sections~\ref{ch02:sssec:complexity_on_the_fly}
-and~\ref{ch02:sssec:multi_robot_scalability} distinguish the cost of translating the
-formula from the additional cost of representing joint motion.
 
 \subsection{B\"uchi automaton associated with the task formula}
 \label{ch02:subsec:NBA}
@@ -867,14 +851,13 @@ $\delta'_{\textup{vis}} \subseteq \delta'$
 denote the set of product transitions that are explicitly constructed.
 With a binary heap and constant-time access to each
 generated edge, the graph searches in Algorithm~\ref{ch02:alg:optimal} take time
-\[
+$
 T_{\textup{otf}} =
 \mathcal{O}\Bigl(
 \bigl(|S'|+|\mathcal{F}'_{\textup{vis}}|\bigr)
 \bigl(|Q'_{\textup{vis}}|+|\delta'_{\textup{vis}}|\bigr)
 \log(2+|Q'_{\textup{vis}}|)
-\Bigr),
-\]
+\Bigr)$,
 where $\mathcal{F}'_{\textup{vis}} \triangleq \mathcal{F}' \cap Q'_{\textup{vis}}$.
 The bound counts one shortest-path search per allowed start state and one cycle
 search per accepting state considered. If every accepting state is examined,
@@ -1050,11 +1033,12 @@ Under the prescribed local tasks, robot~1 handles the inspection and delivery, a
 robot~2 performs the service at $E$. Under a global task, the planner assigns these
 services
 subject to this order and the robot capabilities.
-Variants of this setting involving blocked routes, delayed communication,
-stochastic motion, moving service locations, and timed formations are
-considered in Chapters~\ref{chap:bottom-up}--\ref{chap:uncertainty}. The variants illustrate the modeling and
-planning differences; quantitative comparisons require matched task inputs,
-execution assumptions, and performance measures.
+The distinction between coordinating local plans and assigning a global task
+underlies the approaches in Chapters~\ref{chap:bottom-up} and~\ref{chap:top-down},
+respectively. If different robots perform the inspection and delivery, the
+delivery robot needs confirmation that the inspection is complete. This need
+for communication motivates Chapter~\ref{chap:communication}. Uncertain travel
+times can also affect the schedule, as discussed in Chapter~\ref{chap:uncertainty}.
 \end{revision}
 
 %==============================
@@ -1266,15 +1250,14 @@ execution stack; see \citep{guo_tiago_ltl_flexbe} for implementation details.
 
  %==============================
 
-\newpage
 \section{Summary}
 \label{ch02:sec:ch02_summary}
 
-This chapter has shown how a task of indefinite duration can be implemented by a finite
-sequence of controller selections followed by a recurrent cycle. Each transition in the
-model of Section~\ref{ch02:sec:system_abstraction_task_specification} has an associated
-local controller. Consequently, the minimum-cost accepting run obtained in
-Section~\ref{ch02:sec:solution} determines both a route and a switching strategy for its
-execution. The cost of reaching an accepting state and the cost of one cycle through
-that state enter the objective separately. Their relative weight determines the
-trade-off between transient and recurrent motion costs.
+This chapter has presented an automata-based approach to temporal logic task planning
+for a single robot. The motion abstraction in
+Section~\ref{ch02:sec:system_abstraction_task_specification} relates the continuous
+robot dynamics to a weighted transition system. Based on this abstraction, the synthesis
+procedure in Section~\ref{ch02:sec:solution} derives a prefix-suffix plan from a
+minimum-cost accepting run of the product automaton. The corresponding switching
+strategy among local feedback controllers ensures the execution of the symbolic
+plan in the continuous workspace.

@@ -4,15 +4,19 @@
 
 
 %==============================
-This chapter introduces the problem of coordinating robots whose actions are subject to
-temporal constraints. A requirement to inspect a load before moving it, for example,
-determines when transport may begin but may leave the choice of the inspecting robot
-open. The examples in Section~\ref{sec:ch01_background} illustrate how such choices
-couple the routes and schedules of individual robots. A central distinction in the
-literature reviewed in Section~\ref{ch01:sec:related_work} is whether responsibilities
-are prescribed for each robot or must be inferred from a team specification. This
-distinction underlies the organization of the monograph in
-Section~\ref{sec:ch01:outline}.
+\vspace{-2\baselineskip}
+This monograph addresses the problem of multi-robot coordination under complex temporal
+logic specifications. The increasing complexity of robotic missions gives rise to
+dependencies among individual robots in terms of their capabilities, motion, and the
+temporal ordering of their actions. The nature of these dependencies and the associated
+planning challenges are discussed in Section~\ref{sec:ch01_background}. Of particular
+interest is the extent to which the decisions concerning task assignment, scheduling,
+and motion planning can be made independently. This question underlies the review of
+existing approaches in Section~\ref{ch01:sec:related_work} and motivates the distinction
+between coordination under local and global task specifications. The organization of the
+monograph in Section~\ref{sec:ch01:outline} follows this distinction and further
+accounts for the limitations imposed by partial knowledge, communication constraints,
+and uncertainty.
 
 \input{chapters/ch01/ch01_sec01}
 %==============================

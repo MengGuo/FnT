@@ -1,29 +1,23 @@
 \chapter{Outlook and Open Problems}
 \label{chap:outlook}
 
-This chapter examines which guarantees of coordination can be retained as the scale and
-duration of a mission increase. A plan that is feasible for the current team may require
-revision after a change in the task, the workspace, or the availability of a single
-robot. For example, an assignment that is feasible for the team as a whole may conflict
-with a periodic inspection already entrusted to the only robot equipped to perform the
-new operation. The open problems in Section~\ref{sec:ch07_research_challenges} concern
-how such changes affect earlier commitments and what evidence is needed to continue
-execution safely. The implications for the deployment of increasingly capable robots are
-considered in Section~\ref{sec:ch07_concluding}.
+\vspace{-2\baselineskip}
+The coordination methods presented in the preceding chapters rely on assumptions
+concerning the capabilities of individual robots, the structure of the task
+specifications, and the information available during planning and execution. As the
+number of robots and the duration of a mission increase, the computational cost of
+verifying these assumptions and adapting existing plans becomes increasingly important.
+Moreover, the continual arrival of new tasks, the discovery of previously unknown
+objects, and the use of learned models raise further questions concerning the validity
+of the guarantees established during synthesis. The open problems discussed in
+Section~\ref{sec:ch07_research_challenges} concern the development of scalable
+coordination methods that retain such guarantees under changing operating conditions.
+Their implications for the deployment of autonomous multi-robot systems are discussed in
+Section~\ref{sec:ch07_concluding}.
 
 %=================================================
 \section{Research Challenges and Open Problems}
 \label{sec:ch07_research_challenges}
-
-The computational advantage of a decomposition depends on which commitments must be
-shared across the team, as discussed in Section~\ref{sec:ch07_scalability}. The validity
-of these commitments may change as new tasks arrive or the robots discover previously
-unknown objects, raising the questions in Sections~\ref{sec:ch07_continual}
-and~\ref{sec:ch07_open_world}. When decisions also depend on learned models, the
-accuracy requirements in Section~\ref{sec:ch07_learning} and the runtime checks in
-Section~\ref{sec:ch07_deployment} become closely related. For instance, a bound on the
-error of a predicted arrival time can be compared with the time available before a joint
-operation to determine when a new assignment should be considered.
 
 \subsection{Scalability and compositional interfaces}
 \label{sec:ch07_scalability}
@@ -210,24 +204,16 @@ communication failures.
 planners, optimization methods, and planners that use learned models.}
 
 %==============================
-\newpage
 \section{Concluding Perspective}
 \label{sec:ch07_concluding}
 
-This chapter has examined how far the consequences of a local change extend through a
-team. If a robot is delayed, the commitments it has made to other robots indicate which
-parts of the plan may require revision. As long as a revised arrival time precedes the
-agreed start of a joint operation, a local detour may leave all other schedules intact.
-A later arrival calls for a check of the deadlines of dependent operations. The open
-problems in Section~\ref{sec:ch07_research_challenges} thus connect the design of
-scalable coordination methods with the ability to monitor and revise a plan during
-execution. A central question is when the information available to the affected robots
-suffices to establish that the remaining mission is feasible.
-
-As embodied robots are deployed more widely, an improvement in the capabilities of one
-robot can extend the range of missions feasible for an entire team. A robot equipped to
-clear a blocked passage, for instance, may restore access to a worksite for several
-others. The methods developed in this monograph provide a basis for identifying such
-dependencies, assigning the necessary actions, and coordinating their execution. As
-deployments grow in scale and duration, the ability to sustain these collaborations
-under changing conditions will remain a central problem in multi-robot coordination.
+The methods presented in this monograph use temporal logic to describe how the actions
+of individual robots depend on one another and to determine how their capabilities can
+be combined to accomplish a common mission. As embodied robots mature and become more
+widely deployed, the ability to coordinate their actions will become increasingly
+important. With advances in individual autonomy, future teams of robots may
+independently organize their activities, share newly acquired skills, and collaborate
+with humans to accomplish missions of unprecedented scale and complexity. The results
+presented in this monograph, together with future advances in multi-robot
+coordination, are expected to contribute to a future in which collaboration among
+humans and robots becomes an integral part of everyday life.

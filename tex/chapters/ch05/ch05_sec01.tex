@@ -2,21 +2,18 @@
 \section{Simultaneous Planning for Communication and Collaboration}
 \label{ch05:sec:ch05_interm_team}
 
-For the tasks and communication constraints in Section~\ref{ch05:sec:problem}, an early
-meeting may expedite a new assignment at the expense of a long detour. The search in
-Section~\ref{ch05:subsec:coord-framework} compares the work completed per unit time
-before the next exchange. A longer interval may be preferable if it permits another
-operation near the current worksite with little additional travel. Once the task
-sequence is fixed, the meeting configuration is refined in
-Section~\ref{ch05:subsec:comm-event} to reduce the delay before communication. The
-execution conditions and computational cost of the resulting schedule are examined in
-Section~\ref{ch05:subsec:online}.
+This section addresses the simultaneous planning of collaborative actions and
+communication events for a team of robots operating in a partially known workspace.
+Under the communication constraints formulated in Section~\ref{ch05:sec:problem}, the
+time and location of the next information exchange affect both the tasks that can be
+completed before the exchange and the availability of new information for subsequent
+planning. To account for this dependence, the adaptive coordination framework in
+Section~\ref{ch05:subsec:coord-framework} evaluates candidate assignments according to
+the task completion rate between successive communication events. For a given
+assignment, the optimization procedure in Section~\ref{ch05:subsec:comm-event} further
+reduces the time required to establish communication. The properties and computational
+complexity of the resulting algorithm are analyzed in Section~\ref{ch05:subsec:online}.
 
-
-
-
-
-%==============================
 %==============================
 \subsection{\rev{Problem formulation}}
 \label{ch05:sec:problem}

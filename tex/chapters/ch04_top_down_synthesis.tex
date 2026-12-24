@@ -1,18 +1,22 @@
 \chapter{\rev{Coordination under Global Temporal Logic Tasks}}
 \label{chap:top-down}
 
-This chapter considers missions specified for a team as a whole, for which the
-responsibilities of individual robots are to be determined during planning. The same
-requirement may admit several execution orders, and the earliest completion time depends
-on the capabilities and locations of the available robots. For instance, a robot
-awaiting assistance at one site might first complete an independent inspection nearby if
-it can return before its partner arrives. The partial orders in
-Section~\ref{ch04:sec:po_decomp_assignment} preserve alternatives until assignments can
-be compared. For large fleets, the hierarchy in Section~\ref{ch04:subsec:task} separates
-the choice of capabilities from the selection of individual robots. The online procedure
-in Section~\ref{ch04:sec:online_continual_tasks} revises outstanding assignments upon
-the arrival of new missions. The resulting changes in team composition are illustrated
-in Section~\ref{sec:ch04_case_study}.
+\enlargethispage{\baselineskip}
+\vspace{-2\baselineskip}
+This chapter addresses the synthesis of coordinated plans for a heterogeneous team of
+robots under a global temporal logic specification. Since the specification generally
+admits multiple assignments and execution orders, the choice of robots for each subtask
+is closely related to the scheduling of the remaining subtasks. The partial order
+representation introduced in Section~\ref{ch04:sec:po_decomp_assignment} captures the
+temporal dependencies among subtasks and provides the basis for their joint assignment
+and scheduling. For large fleets, the availability of multiple robots with similar
+capabilities further motivates the hierarchical coordination framework in
+Section~\ref{ch04:subsec:task}, in which the capabilities required for a group of
+subtasks can be determined before individual robots are selected. As new tasks become
+available during execution, the existing decomposition and assignment need to be revised
+in accordance with the progress of the team. The online adaptation procedure in
+Section~\ref{ch04:sec:online_continual_tasks} addresses this problem, followed by the
+simulation and hardware studies in Section~\ref{sec:ch04_case_study}.
 
 
 %==============================

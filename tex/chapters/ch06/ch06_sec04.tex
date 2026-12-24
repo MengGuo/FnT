@@ -2,12 +2,14 @@
 \section{Case Study}
 \label{ch06:sec:case}
 
-The studies examine how timing affects the allocation and motion of a team. In the urban
-scenario of Section~\ref{ch06:subsec:case_dynamic_tasks}, the choice of robots for
-interception depends on the predicted motion of the targets. The execution record allows
-changes due to new tasks to be distinguished from those due to a deterioration in
-predicted performance. The navigation tasks in Section~\ref{ch06:subsec:case_stl}
-require the robots to meet time windows while maintaining specified communication links.
+This section examines the effects of uncertainty in target motion and explicit temporal
+constraints on multi-robot coordination. The interception mission in
+Section~\ref{ch06:subsec:case_dynamic_tasks} illustrates how predictions of future
+target positions influence task assignment and how the team adapts to changes in these
+predictions during execution. The collective navigation tasks in
+Section~\ref{ch06:subsec:case_stl} further examine the synthesis of robot trajectories
+that satisfy prescribed time windows while maintaining the required communication links
+and respecting individual motion constraints.
 
 %==============================
 \subsection{Reactive coordination under dynamic temporal tasks}
@@ -67,6 +69,7 @@ where $\texttt{scout}_{s_i}$ denotes the scouting task in region
 $s_i$, and $\texttt{track}_{\xi}$ and
 $\texttt{intercept}_{\xi}$ denote the tracking and interception tasks
 for suspect $\xi \in \{\texttt{f},\texttt{b},\texttt{c}\}$.
+Each suspect is intercepted only once, which completes the corresponding task.
 
 
 During execution, two additional scouting tasks are released online.
@@ -272,16 +275,17 @@ disjunctive target set confirms satisfaction.
 
 
 %==============================
-\newpage
+\begin{samepage}
 \section{Summary}
 \label{sec:ch06_summary}
 
-This chapter has related three planning decisions to the information available about
-future motion. The return probabilities computed in
-Section~\ref{ch06:sec:ch06_safe_plan} determine which states may be visited during an
-outbound mission. For moving targets, the prediction regions in
-Section~\ref{ch06:sec:ch06_uncertain} yield bounds on completion time that guide
-reassignment. For a given collective trajectory, the automaton in
-Section~\ref{ch06:sec:ch06_stl} yields an exact margin of satisfaction on the sampling
-grid. A positive margin certifies satisfaction at the prescribed sampling instants.
-Safety between samples requires additional bounds on the motion of the robots.
+This chapter has examined the effects of motion uncertainty and temporal constraints on
+planning and coordination. The policy synthesis procedure in
+Section~\ref{ch06:sec:ch06_safe_plan} accounts for the probability of safe return under
+stochastic motion. For moving targets, the probabilistic bounds on completion times in
+Section~\ref{ch06:sec:ch06_uncertain} guide online task assignment. The collaborative
+optimal transport approach in Section~\ref{ch06:sec:ch06_stl} incorporates the
+robustness of bounded-time temporal specifications into collective trajectory
+optimization.
+\par
+\end{samepage}

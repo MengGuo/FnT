@@ -1,22 +1,23 @@
 %==============================
 \section{\rev{Hierarchical Coordination of Large Fleets}}\label{ch04:subsec:task}
 
-For the missions in Section~\ref{ch04:subsec:uncertain_mission}, several robots may
-provide the same capabilities despite differences in location and travel time. A full
-product of the motion models distinguishes these robots from the outset and grows
-rapidly with fleet
-size~\citep{kantaros2020stylus,schillinger2018simultaneous,luo2022temporal,
-leahy2021scalable}. The hierarchy exploits this
-redundancy~\citep{chen2025realtime,liu2024time,luo2025simultaneous,gosrich2025online,
-luo2025hulk} by assigning task sequences to abstract teams in
-Section~\ref{ch04:subsubsec:simultaneous_assignment} before selecting their members in
-Section~\ref{ch04:subsubsec:team_formation}. At the latter stage, the required number of
-robots of each capability is known, and travel times can be used to compare disjoint
-teams. Detailed planning is then confined to individual teams in
-Section~\ref{ch04:subsec:local_coordination}. The resulting computational cost is
+This section addresses the scalability of task decomposition and assignment for large
+heterogeneous
+fleets~\citep{kantaros2020stylus,schillinger2018simultaneous,luo2022temporal,
+leahy2021scalable}. An important feature of the problem formulated in
+Section~\ref{ch04:subsec:uncertain_mission} is that multiple robots may possess the
+capabilities required for the same subtask. This redundancy allows the task
+decomposition and assignment in Section~\ref{ch04:subsubsec:simultaneous_assignment} to
+be performed in terms of the capabilities required of each team before its individual
+members are
+selected~\citep{chen2025realtime,liu2024time,luo2025simultaneous,gosrich2025online,
+luo2025hulk}. The team formation procedure in
+Section~\ref{ch04:subsubsec:team_formation} then accounts for the availability and
+locations of the robots. Consequently, the detailed task and trajectory planning in
+Section~\ref{ch04:subsec:local_coordination} can be performed within individual teams.
+The computational advantages and limitations of this hierarchical decomposition are
 analyzed in Section~\ref{ch04:subsubsec:complexity}.
 
-%==============================
 %==============================
 \subsection{\rev{Problem formulation}}
 \label{ch04:subsec:uncertain_mission}

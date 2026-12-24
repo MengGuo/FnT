@@ -2,17 +2,17 @@
 \section{\rev{Fulfillment of Temporal Requests with Adaptive Topologies}}
 \label{ch05:sec:ch05_human}
 
+This section considers the fulfillment of additional temporal requests during
+exploration under limited communication. Such requests may impose different requirements
+on the communication links among the participating robots and the operator.
+Consequently, the selection of robots to fulfill a request depends on both the required
+communication topology and the ability of the remaining robots to continue exploration.
+The optimization framework in Section~\ref{ch05:subsec:requests} jointly considers
+topology selection, robot detachment, and role assignment for an individual request.
+When multiple requests are received during execution, the compatibility conditions and
+online coordination procedure in Section~\ref{ch05:subsec:online-requests} determine how
+the corresponding assignments can be combined and updated.
 
-A request for remote access to a distant site may require a chain of robots to maintain
-a link to the operator. For a single request, the procedure in
-Section~\ref{ch05:subsec:requests} identifies a suitable communication topology and
-assigns robots to the required roles. Robots assigned to the chain may have to leave the
-exploration team, in which case the remaining members must establish a shorter cycle of
-meetings. When several requests are pending, the compatibility conditions in
-Section~\ref{ch05:subsec:online-requests} determine which assignments can coexist.
-
-%==============================
-%==============================
 %==============================
 \subsection{Topology optimization for diverse temporal requests}
 \label{ch05:subsec:requests}
