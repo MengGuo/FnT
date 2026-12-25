@@ -171,7 +171,7 @@ specifies when and where each robot leaves the backbone, while the role assignme
 specifies where it must go. Both are needed to compute the travel time from the
 detachment point to the assigned location. We have used $\widehat{\pi}_{\xi}$ for the
 schedule and $\Pi_{\xi}$ for the assignment in Section~5.3.1 on Pages~83--84,
-Algorithm~5.2 on Page~84, and the List of Symbols on Page~123.
+Algorithm~5.2 on Page~84, and the List of Symbols on Page~122.
 
 We have made the following changes in the revision:\nopagebreak
 \begin{itemize}
@@ -222,7 +222,7 @@ the detachment schedule from the role assignment. \change{``The detachment sched
 realize \(\mathcal{G}_{\xi}\). The event \(\pi_r^{\xi}\triangleq(r,t_r,p_r)\) gives the
 time \(t_r\) and location \(p_r\) at which robot \(r\) leaves the backbone. The
 assignment \(\Pi_{\xi}\) maps each detached robot to its role location in
-\(\mathcal{G}_{\xi}\).''} The List of Symbols (p.~123) defines $\widehat{\pi}_{\xi}$ as
+\(\mathcal{G}_{\xi}\).''} The List of Symbols (p.~122) defines $\widehat{\pi}_{\xi}$ as
 \change{``The detachment schedule that specifies the time and location at which each
 assigned robot leaves the backbone for the request $\xi$.''} The entry for $\Pi_{\xi}$
 reads \change{``The assignment that maps the detached robots to the role locations for
@@ -316,7 +316,7 @@ material quickly. The earlier solutions rely on automata-based approaches, where
 discussion adopts a different methodology without clearly explaining the transition. A
 reader new to the subject may struggle to understand how this discussion relates to the
 preceding framework. The connection to the organization of Chapter 6 is also unclear. The
-chapter, titled ``Dynamic Uncertainty and Constraints'' begins with an MDP representation
+chapter, titled ``Dynamic Uncertainty and Constraints,'' begins with an MDP representation
 of the robot and its environment. However, the STL discussion does not appear to involve
 the same type of uncertainty, and its connection to the ``constraints'' component of the
 title is not clearly articulated. Explaining the motivation for introducing STL, the
@@ -347,7 +347,7 @@ uses trajectory optimization to choose the motions. Section~6.3.2 on Pages~109--
 explains the automaton construction. Section~6.3.3 on Page~111 uses the exact task term
 to compare waypoint perturbations, and Section~6.3.5 on Pages~113--114 checks the
 dynamics, clearances, and strictly positive robustness of the complete team trajectory.
-Section~6.4.2 on Pages~115--116 specifies the grid used in both examples, with 48 samples
+Section~6.4.2 on Page~115 specifies the grid used in both examples, with 48 samples
 at intervals of $0.1\,\mathrm{s}$ from $0$ to $4.7\,\mathrm{s}$.
 
 We have made the following changes in the revision:\nopagebreak
@@ -359,7 +359,7 @@ The horizon is chosen to contain the samples required by the formula, including 
 time windows. The formula $\phi_1\mathsf{U}_I\phi_2$ holds at $t$ if $\phi_2$ holds at
 some $j\in t\oplus I$ and $\phi_1$ holds at every sample from $t$ through $j-1$. The
 operators $\mathsf{F}_I$ and $\mathsf{G}_I$ are derived from $\mathsf{U}_I$ as in the
-untimed case.''} Section~6.4.2 (pp.~115--116) gives the grid used in the two examples.
+untimed case.''} Section~6.4.2 (p.~115) gives the grid used in the two examples.
 \change{``In both examples, the temporal intervals are in seconds, and the robustness is
 evaluated at samples within those intervals. The robot radius is $r=0.1\,\mathrm{m}$ and
 the sampling period is $\Delta t=0.1\,\mathrm{s}$. The 48 samples are indexed from $0$
@@ -410,7 +410,7 @@ the meeting time. For moving targets, the planner estimates the risk of delay ov
 sampled trajectories. A numerical comparison would require a common scenario, execution
 model and performance measure. Theorems~4.1 and~5.1 on Pages~59 and~77 specify which
 candidates enter the respective comparisons. Section~6.2.4 on Page~104 describes how the
-risk is estimated. Section~7.1.5 on Page~121 discusses the need for common scenarios.
+risk is estimated. Section~7.1.5 on Page~120 discusses the need for common scenarios.
 
 We have made the following changes in the revision:\nopagebreak
 \begin{itemize}
@@ -434,7 +434,7 @@ coordinating local plans and assigning a global task underlies the approaches in
 Chapters~3 and~4, respectively. If different robots perform the inspection and delivery,
 the delivery robot needs confirmation that the inspection is complete. This need for
 communication motivates Chapter~5. Uncertain travel times can also affect the schedule,
-as discussed in Chapter~6.''} Section~7.1.5 (p.~121) returns to the question of
+as discussed in Chapter~6.''} Section~7.1.5 (p.~120) returns to the question of
 benchmarking. \change{``Common scenarios would allow comparisons among symbolic planners,
 optimization methods, and planners that use learned models.''}
 
@@ -462,7 +462,7 @@ automata-based approaches and therefore need not provide a detailed treatment of
 alternative. However, this choice of scope is applied inconsistently. Throughout the
 earlier chapters, the authors focus on automata-based methods despite the availability of
 alternative approaches. Yet, in the STL discussion, they focus on a non-automata-based
-method even though an automatabased approach is available: Maity and Baras [R2] formulate
+method even though an automata-based approach is available: Maity and Baras [R2] formulate
 bounded-time temporal logic specifications using LTL in a space-time representation,
 enabling the use of automata-based planning tools. It is therefore unclear why the authors
 depart from their chosen methodological focus in the final subsection when an approach
@@ -477,8 +477,8 @@ Technology, 2014. doi:10.7907/TGFR-SS39.
 \href{https://johnbaras.com/wp-content/uploads/2020/10/15-08-MCC-2015-Final-Pub-Ver.pdf}%
 {``Motion planning in dynamic environments with bounded time temporal logic
 specifications.''} In
-\emph{23rd Mediterranean Conference on Control and Automation (MED)}.
-IEEE, 2015.
+\emph{2015 23rd Mediterranean Conference on Control and Automation (MED)}.
+IEEE, 2015. Author-hosted paper.
 \end{shaded*}
 \noindent\textbf{A:} Thank you for drawing our attention to Wolff (2014) and Maity and
 Baras (2015). We agree that the original discussion gave little indication of why the
@@ -828,6 +828,7 @@ starting time $t_s\geq0$ is given, whereas a finite arrival time $t_f>t_s$ must 
 The same controller must work for every admissible initial state and every starting time,
 but the time required to reach the target may depend on both. Definition~2.2 in
 Section~2.1.2 on Page~11 now makes this order of quantifiers explicit.
+We have made the following changes in the revision:\nopagebreak
 \begin{itemize}
 \item \textbf{Starting and arrival times.} Definition~2.2 in Section~2.1.2 (p.~11)
 specifies the quantifiers and the control
@@ -852,6 +853,7 @@ referred to the position constraint. Reaching $\pi_j$ from $\pi_i$ would by itse
 a visit to a third region. Such a visit would be absent from the discrete plan and could
 affect the truth of a task formula. Immediately after Definition~2.2 in Section~2.1.2 on
 Page~11, we now state the confinement condition explicitly and explain why it is needed.
+We have made the following changes in the revision:\nopagebreak
 \begin{itemize}
 \item \textbf{Confinement during motion.} The paragraph after Definition~2.2 in
 Section~2.1.2 (p.~11) identifies the confinement condition explicitly.
@@ -873,6 +875,7 @@ $L_c$ at each step gives the sequence $\operatorname{trace}(\tau)$ of sets of tr
 propositions. Each set is a symbol in $2^{AP}$, and the resulting sequence is the word on
 which the formula is evaluated. We have introduced the alphabet, its symbols, and words
 alongside the trace after Definition~2.3 in Section~2.1.2 on Page~12.
+We have made the following changes in the revision:\nopagebreak
 \begin{itemize}
 \item \textbf{Words and traces.} Section~2.1.2 (p.~12) introduces the terminology after
 Definition~2.3. \change{``An infinite word over an alphabet is an infinite sequence of

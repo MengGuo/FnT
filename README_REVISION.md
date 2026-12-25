@@ -11,6 +11,6 @@ technical corrections; internal audit assertions and author questions are exclud
 from the reviewer-facing PDF.
 
 `REFERENCE_AUDIT.md` and `REFERENCE_AUDIT.csv` give the reference-verification scope.
-`VALIDATION.md` records the final build and consistency checks. `AUTHOR_QUESTIONS.md`
+`AUTHOR_QUESTIONS.md`
 identifies implementation, calibration, and empirical provenance checks that cannot
 be completed from the source alone.

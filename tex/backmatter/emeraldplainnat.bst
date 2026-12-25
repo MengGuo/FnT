@@ -980,7 +980,11 @@ FUNCTION {misc}
   format.authors output
   author format.key output
   title howpublished new.block.checkb
-  format.title output
+  type field.or.null "Software" = url empty$ not and
+    { "\href{" url * "}{\textcolor{black}{" * format.title * "}}" * }
+    { format.title }
+  if$
+  output
   howpublished new.block.checka
   howpublished empty$
     { skip$ }

@@ -72,9 +72,16 @@ for suspect $\xi \in \{\texttt{f},\texttt{b},\texttt{c}\}$.
 Each suspect is intercepted only once, which completes the corresponding task.
 
 
-During execution, two additional scouting tasks are released online.
-According to the update rule in \eqref{ch06:eq:task-update}, these
-reactive tasks are appended to the current formula as:
+\subsubsection{Execution results and online adaptation}
+\label{ch06:subsubsec:case_dynamic_tasks_results}
+
+The left panel of Figure~\ref{ch06:fig:case_dynamic_tasks_urban_setup} shows
+the initial deployment of the $12$ UAVs, the three suspects, and the scouting
+regions. The right panel shows the trajectories as the team executes
+\eqref{ch06:eq:case_dynamic_static} and responds to new requests.
+During execution, two additional scouting tasks are released at times
+$t_1$ and $t_2$. The update rule in \eqref{ch06:eq:task-update} appends
+the following requests to the pending obligations at their respective release times:
 \begin{equation}
 \varphi_{\texttt{r}}(t_1)
 =
@@ -85,37 +92,15 @@ reactive tasks are appended to the current formula as:
 \Diamond \texttt{scout}_{s_4},
 \label{ch06:eq:case_dynamic_reactive}
 \end{equation}
-where $t_1$ and $t_2$ are the release times of the new scouting tasks
-in regions $s_3$ and $s_4$, respectively.
-The initial deployment of the UAV team, the three suspects, and the
-designated scouting regions are shown in the left panel of
-Figure~\ref{ch06:fig:case_dynamic_tasks_urban_setup}. The trajectories
-generated during execution are shown on the right. In this scenario, the task
-formula in \eqref{ch06:eq:case_dynamic_static}, together with the
-reactive updates in \eqref{ch06:eq:case_dynamic_reactive}, is abstracted
-into an R-poset. The resulting
-precedence structure is then used by the CP-based Monte Carlo tree
-search to generate and revise team
-assignments under predicted target motion and uncertainty.
+where $s_3$ and $s_4$ are the two additional scouting regions.
+At each release, the planner constructs an R-poset for the remaining tasks
+and uses the CP-based Monte Carlo tree search to revise the assignment
+under uncertainty in the predicted target motion.
 
-
-\subsubsection{Execution results and online adaptation}
-\label{ch06:subsubsec:case_dynamic_tasks_results}
-
-Tracking, interception, and scouting tasks are executed concurrently
-by the $12$ UAVs in Figure~\ref{ch06:fig:case_dynamic_tasks_timeline}.
-In the eight-UAV simulation reported by \citet{zhao2026umbrella}, the planner
-revises the assignment at $t=40\,\mathrm{s}$ and $t=80\,\mathrm{s}$
-in response to the new tasks, as specified in \eqref{ch06:eq:task-update}.
-Performance checks under \eqref{ch06:eq:update_eta} at
-$t=64\,\mathrm{s}$, $t=79\,\mathrm{s}$, and $t=104\,\mathrm{s}$
-leave the schedule unchanged.
-\rev{The decision rule compares the estimated CVaR of the average completion
-time in \eqref{ch06:eq:avg-makespan} for the candidate and current assignments.
-The candidate is adopted only if its estimated risk is lower.}
-\rev{In the eight-UAV simulation, the mean completion time of the ten tasks
-is $66.9\,\mathrm{s}$ measured from the start of the mission.
-The mission ends at $t=136\,\mathrm{s}$.}
+Figure~\ref{ch06:fig:case_dynamic_tasks_timeline} shows the task intervals for
+each UAV. Two tracking UAVs scout region $s_3$ while other UAVs
+carry out interception tasks. Near the end of the mission,
+a tracking UAV and an interception UAV scout region $s_4$ together.
 
 \begin{figure}[t!]
 \centering
@@ -244,7 +229,7 @@ horizon.
 The planned trajectories in the left panel of
 Figure~\ref{ch06:fig:alternative-visitation} preserve the chain
 structure while navigating around the non-convex obstacles and
-eventually reaches one admissible target region from each objective
+eventually reach one admissible target region from each objective
 pair. In the right panel, the robustness of the chain constraint remains
 positive throughout the horizon. For each pair of regions, one visitation
 predicate has a positive margin within its time window. The trajectory
